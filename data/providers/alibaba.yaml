@@ -1,0 +1,2178 @@
+provider:
+  id: alibaba
+  name: Alibaba Cloud
+  name_zh: 阿里云
+  region: cn
+  website: https://www.aliyun.com
+  domains:
+    - aliyun.com
+    - alibabacloud.com
+  pricing_pages:
+    - url: https://help.aliyun.com/zh/model-studio/model-pricing
+      note: China site (CNY), all regions; prices are in the server-rendered HTML.
+    - url: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      note: International site (USD).
+    - url: https://help.aliyun.com/zh/model-studio/context-cache
+      note: Context-cache rules (cache price ratios and supported models).
+models:
+
+  - id: qwen4-max
+    name: Qwen4-Max
+    aliases:
+      - qwen4-max-preview
+    status: active
+    context_window: 1000000
+    max_output: 262144
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+    prices:
+      - currency: CNY
+        input: 10
+        output: 30
+      - tier: batch
+        currency: CNY
+        input: 5
+        output: 15
+        note: "Batch File price as listed on the qwen4-max page (Batch Chat: 50% off for a limited time)."
+        source: https://help.aliyun.com/zh/model-studio/qwen4-max
+      - region: intl
+        currency: USD
+        input: 1.5
+        output: 4.5
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+      specs: https://help.aliyun.com/zh/model-studio/qwen4-max
+    verified: 2026-11-30
+    unverified:
+      - cache_write
+      - cache_read
+    notes: "Thinking and non-thinking modes share one price. Max output 262,144 in thinking mode, 131,072 in non-thinking mode. qwen4-max-preview is retired and routed to qwen4-max at the qwen4-max price. Explicit cache: creation about 125% (5m) or 200% (1h) of input, read price only in the console; implicit cache rate is also not the usual 20%."
+
+  - id: qwen3.8-max
+    name: Qwen3.8-Max
+    aliases:
+      - qwen3.8-max-0902
+    status: legacy
+    context_window: 1000000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+    prices:
+      - currency: CNY
+        input: 12
+        output: 36
+        cache_write: 15
+        cache_write_ttl: 5m
+      - tier: batch
+        currency: CNY
+        input: 6
+        output: 18
+        note: "Batch File API: 50% of the real-time price (batch-interfaces page). Batch requests for this model are limited to 256K context."
+        source: https://help.aliyun.com/zh/model-studio/batch-interfaces-compatible-with-openai
+      - region: intl
+        currency: USD
+        input: 2
+        output: 6
+        cache_write: 2.5
+        cache_write_ttl: 5m
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+      specs: https://help.aliyun.com/zh/model-studio/text-generation-model
+    verified: 2026-11-30
+    unverified:
+      - cache_read
+      - max_output
+    notes: cache_write = 125% of input (context-cache page); the cache-hit price is not the usual 10%/20% and is only shown in the console. qwen3.8-max-0902 has the same price but is not listed for Batch. Docs list max output as 128k.
+
+  - id: qwen3.7-max
+    name: Qwen3.7-Max
+    aliases:
+      - qwen3.7-max-2026-05-20
+      - qwen3.7-max-2026-06-08
+    status: legacy
+    context_window: 1000000
+    capabilities:
+      tools: true
+      vision: null
+      reasoning: true
+      prompt_caching: true
+    prices:
+      - currency: CNY
+        input: 12
+        output: 36
+        cache_write: 15
+        cache_write_ttl: 5m
+        cache_read: 1.2
+      - tier: batch
+        currency: CNY
+        input: 6
+        output: 18
+        note: "Batch File API: 50% of the real-time price (batch-interfaces page). Batch requests for this model are limited to 256K context."
+        source: https://help.aliyun.com/zh/model-studio/batch-interfaces-compatible-with-openai
+      - region: intl
+        currency: USD
+        input: 2.5
+        output: 7.5
+        cache_write: 3.125
+        cache_write_ttl: 5m
+        cache_read: 0.25
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+      specs: https://help.aliyun.com/zh/model-studio/text-generation-model
+    verified: 2026-11-30
+    unverified:
+      - max_output
+      - vision
+    notes: "qwen3.7-max currently equals qwen3.7-max-2026-05-20; qwen3.7-max-2026-06-08 has the same price. Batch only for qwen3.7-max. Cache prices derived from the context-cache page: explicit cache creation 125% and hit 10% of the input price (5-minute lifetime); implicit cache hit 20%."
+
+  - id: qwen3.7-max-preview
+    name: Qwen3.7-Max Preview
+    aliases:
+      - qwen3.7-max-2026-05-17
+    status: legacy
+    capabilities:
+      tools: null
+      vision: null
+      reasoning: true
+      prompt_caching: false
+    prices:
+      - currency: CNY
+        input: 12
+        output: 36
+      - region: intl
+        currency: USD
+        input: 2.5
+        output: 7.5
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+    verified: 2026-11-30
+    unverified:
+      - context_window
+      - max_output
+      - tools
+      - vision
+    notes: Thinking mode only. Currently equals qwen3.7-max-2026-05-17. Not listed for context cache.
+
+  - id: qwen-max
+    name: Qwen-Max
+    status: legacy
+    capabilities:
+      tools: true
+      vision: null
+      reasoning: false
+      prompt_caching: true
+    prices:
+      - currency: CNY
+        input: 2.4
+        output: 9.6
+        cache_read: 0.48
+      - region: intl
+        currency: USD
+        input: 1.6
+        output: 6.4
+        cache_read: 0.32
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+      specs: https://help.aliyun.com/zh/model-studio/text-generation-model
+    verified: 2026-11-30
+    unverified:
+      - context_window
+      - max_output
+      - vision
+    notes: Non-thinking only. Docs list context as 32k. Implicit cache only; cache_read = 20% of the input price per the context-cache page. Batch (half price) is offered only in the Singapore region.
+
+  - id: qwen3.7-plus
+    name: Qwen3.7-Plus
+    status: active
+    context_window: 1000000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+    prices:
+      - currency: CNY
+        input: 1.6
+        output: 6.4
+        when:
+          input_tokens_lte: 256000
+        note: Limited-time 20% off (限时8折); regular price 2 CNY / 8 CNY. End date not stated on the page.
+      - currency: CNY
+        input: 4.8
+        output: 19.2
+        when:
+          input_tokens_gt: 256000
+          input_tokens_lte: 1000000
+        note: Limited-time 20% off (限时8折); regular price 6 CNY / 24 CNY. End date not stated on the page.
+      - region: intl
+        currency: USD
+        input: 0.32
+        output: 1.28
+        when:
+          input_tokens_lte: 256000
+        note: Singapore region (International deployment scope), USD. Limited-time 20% off (限时8折); regular price $0.4 / $1.6. End date not stated on the page.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      - region: intl
+        currency: USD
+        input: 0.96
+        output: 3.84
+        when:
+          input_tokens_gt: 256000
+          input_tokens_lte: 1000000
+        note: Singapore region (International deployment scope), USD. Limited-time 20% off (限时8折); regular price $1.2 / $4.8. End date not stated on the page.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+      specs: https://help.aliyun.com/zh/model-studio/text-generation-model
+    verified: 2026-11-30
+    unverified:
+      - cache_write
+      - cache_read
+      - batch
+      - max_output
+    notes: Prices are today's discounted price (20% off the listed regular price). Thinking and non-thinking output share one price. Supports explicit/implicit cache and Batch, but the pages do not say how those combine with the limited-time discount. Docs list max output as 128k. Currently equals qwen3.7-plus-2026-05-26.
+
+  - id: qwen3.7-plus-2026-05-26
+    name: Qwen3.7-Plus (2026-05-26)
+    status: active
+    context_window: 1000000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+    prices:
+      - currency: CNY
+        input: 2
+        output: 8
+        cache_write: 2.5
+        cache_write_ttl: 5m
+        cache_read: 0.2
+        when:
+          input_tokens_lte: 256000
+      - currency: CNY
+        input: 6
+        output: 24
+        cache_write: 7.5
+        cache_write_ttl: 5m
+        cache_read: 0.6
+        when:
+          input_tokens_gt: 256000
+          input_tokens_lte: 1000000
+      - region: intl
+        currency: USD
+        input: 0.4
+        output: 1.6
+        cache_write: 0.5
+        cache_write_ttl: 5m
+        cache_read: 0.04
+        when:
+          input_tokens_lte: 256000
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      - region: intl
+        currency: USD
+        input: 1.2
+        output: 4.8
+        cache_write: 1.5
+        cache_write_ttl: 5m
+        cache_read: 0.12
+        when:
+          input_tokens_gt: 256000
+          input_tokens_lte: 1000000
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+      specs: https://help.aliyun.com/zh/model-studio/text-generation-model
+    verified: 2026-11-30
+    unverified:
+      - max_output
+    notes: "Snapshot that qwen3.7-plus currently points to; not covered by the limited-time discount on qwen3.7-plus. Cache prices derived from the context-cache page: explicit cache creation 125% and hit 10% of the input price (5-minute lifetime); implicit cache hit 20%."
+
+  - id: qwen3.6-plus
+    name: Qwen3.6-Plus
+    aliases:
+      - qwen3.6-plus-2026-04-02
+    status: legacy
+    context_window: 1000000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+    prices:
+      - currency: CNY
+        input: 2
+        output: 12
+        cache_write: 2.5
+        cache_write_ttl: 5m
+        cache_read: 0.2
+        when:
+          input_tokens_lte: 256000
+      - currency: CNY
+        input: 8
+        output: 48
+        cache_write: 10
+        cache_write_ttl: 5m
+        cache_read: 0.8
+        when:
+          input_tokens_gt: 256000
+          input_tokens_lte: 1000000
+      - tier: batch
+        currency: CNY
+        input: 1
+        output: 6
+        when:
+          input_tokens_lte: 256000
+        note: "Batch File API: 50% of the real-time price (batch-interfaces page). Batch requests for this model are limited to 256K context."
+        source: https://help.aliyun.com/zh/model-studio/batch-interfaces-compatible-with-openai
+      - region: intl
+        currency: USD
+        input: 0.5
+        output: 3
+        cache_write: 0.625
+        cache_write_ttl: 5m
+        cache_read: 0.05
+        when:
+          input_tokens_lte: 256000
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      - region: intl
+        currency: USD
+        input: 2
+        output: 6
+        cache_write: 2.5
+        cache_write_ttl: 5m
+        cache_read: 0.2
+        when:
+          input_tokens_gt: 256000
+          input_tokens_lte: 1000000
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+      specs: https://help.aliyun.com/zh/model-studio/text-generation-model
+    verified: 2026-11-30
+    unverified:
+      - max_output
+    notes: "Currently equals qwen3.6-plus-2026-04-02. Thinking and non-thinking output share one price. Explicit cache only (no implicit cache): creation 125%, hit 10% of input (context-cache page). Docs list max output as 64k."
+
+  - id: qwen3.5-plus
+    name: Qwen3.5-Plus
+    aliases:
+      - qwen3.5-plus-2026-02-15
+      - qwen3.5-plus-2026-04-20
+    status: legacy
+    context_window: 1000000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+    prices:
+      - currency: CNY
+        input: 0.8
+        output: 4.8
+        cache_write: 1
+        cache_write_ttl: 5m
+        cache_read: 0.08
+        when:
+          input_tokens_lte: 128000
+      - currency: CNY
+        input: 2
+        output: 12
+        cache_write: 2.5
+        cache_write_ttl: 5m
+        cache_read: 0.2
+        when:
+          input_tokens_gt: 128000
+          input_tokens_lte: 256000
+      - currency: CNY
+        input: 4
+        output: 24
+        cache_write: 5
+        cache_write_ttl: 5m
+        cache_read: 0.4
+        when:
+          input_tokens_gt: 256000
+          input_tokens_lte: 1000000
+      - tier: batch
+        currency: CNY
+        input: 0.4
+        output: 2.4
+        when:
+          input_tokens_lte: 128000
+        note: "Batch File API: 50% of the real-time price (batch-interfaces page). Batch requests for this model are limited to 256K context."
+        source: https://help.aliyun.com/zh/model-studio/batch-interfaces-compatible-with-openai
+      - tier: batch
+        currency: CNY
+        input: 1
+        output: 6
+        when:
+          input_tokens_gt: 128000
+          input_tokens_lte: 256000
+        note: "Batch File API: 50% of the real-time price (batch-interfaces page). Batch requests for this model are limited to 256K context."
+        source: https://help.aliyun.com/zh/model-studio/batch-interfaces-compatible-with-openai
+      - region: intl
+        currency: USD
+        input: 0.4
+        output: 2.4
+        cache_write: 0.5
+        cache_write_ttl: 5m
+        cache_read: 0.04
+        when:
+          input_tokens_lte: 256000
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      - region: intl
+        currency: USD
+        input: 0.5
+        output: 3
+        cache_write: 0.625
+        cache_write_ttl: 5m
+        cache_read: 0.05
+        when:
+          input_tokens_gt: 256000
+          input_tokens_lte: 1000000
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+      specs: https://help.aliyun.com/zh/model-studio/text-generation-model
+    verified: 2026-11-30
+    unverified:
+      - max_output
+    notes: "Currently equals qwen3.5-plus-2026-02-15; qwen3.5-plus-2026-04-20 has the same price. Explicit cache only: creation 125%, hit 10% of input (context-cache page). Docs list max output as 64k."
+
+  - id: qwen-plus
+    name: Qwen-Plus
+    aliases:
+      - qwen-plus-latest
+      - qwen-plus-2025-12-01
+    status: legacy
+    context_window: 1000000
+    capabilities:
+      tools: true
+      vision: null
+      reasoning: true
+      prompt_caching: true
+    prices:
+      - currency: CNY
+        input: 0.8
+        output: 2
+        cache_write: 1
+        cache_write_ttl: 5m
+        cache_read: 0.08
+        when:
+          input_tokens_lte: 128000
+          mode: non-thinking
+      - currency: CNY
+        input: 0.8
+        output: 8
+        cache_write: 1
+        cache_write_ttl: 5m
+        cache_read: 0.08
+        when:
+          input_tokens_lte: 128000
+          mode: thinking
+      - currency: CNY
+        input: 2.4
+        output: 20
+        cache_write: 3
+        cache_write_ttl: 5m
+        cache_read: 0.24
+        when:
+          input_tokens_gt: 128000
+          input_tokens_lte: 256000
+          mode: non-thinking
+      - currency: CNY
+        input: 2.4
+        output: 24
+        cache_write: 3
+        cache_write_ttl: 5m
+        cache_read: 0.24
+        when:
+          input_tokens_gt: 128000
+          input_tokens_lte: 256000
+          mode: thinking
+      - currency: CNY
+        input: 4.8
+        output: 48
+        cache_write: 6
+        cache_write_ttl: 5m
+        cache_read: 0.48
+        when:
+          input_tokens_gt: 256000
+          input_tokens_lte: 1000000
+          mode: non-thinking
+      - currency: CNY
+        input: 4.8
+        output: 64
+        cache_write: 6
+        cache_write_ttl: 5m
+        cache_read: 0.48
+        when:
+          input_tokens_gt: 256000
+          input_tokens_lte: 1000000
+          mode: thinking
+      - tier: batch
+        currency: CNY
+        input: 0.4
+        output: 1
+        when:
+          input_tokens_lte: 128000
+          mode: non-thinking
+        note: "Batch File API: 50% of the real-time price (batch-interfaces page)."
+        source: https://help.aliyun.com/zh/model-studio/batch-interfaces-compatible-with-openai
+      - tier: batch
+        currency: CNY
+        input: 0.4
+        output: 4
+        when:
+          input_tokens_lte: 128000
+          mode: thinking
+        note: "Batch File API: 50% of the real-time price (batch-interfaces page)."
+        source: https://help.aliyun.com/zh/model-studio/batch-interfaces-compatible-with-openai
+      - tier: batch
+        currency: CNY
+        input: 1.2
+        output: 10
+        when:
+          input_tokens_gt: 128000
+          input_tokens_lte: 256000
+          mode: non-thinking
+        note: "Batch File API: 50% of the real-time price (batch-interfaces page)."
+        source: https://help.aliyun.com/zh/model-studio/batch-interfaces-compatible-with-openai
+      - tier: batch
+        currency: CNY
+        input: 1.2
+        output: 12
+        when:
+          input_tokens_gt: 128000
+          input_tokens_lte: 256000
+          mode: thinking
+        note: "Batch File API: 50% of the real-time price (batch-interfaces page)."
+        source: https://help.aliyun.com/zh/model-studio/batch-interfaces-compatible-with-openai
+      - tier: batch
+        currency: CNY
+        input: 2.4
+        output: 24
+        when:
+          input_tokens_gt: 256000
+          input_tokens_lte: 1000000
+          mode: non-thinking
+        note: "Batch File API: 50% of the real-time price (batch-interfaces page)."
+        source: https://help.aliyun.com/zh/model-studio/batch-interfaces-compatible-with-openai
+      - tier: batch
+        currency: CNY
+        input: 2.4
+        output: 32
+        when:
+          input_tokens_gt: 256000
+          input_tokens_lte: 1000000
+          mode: thinking
+        note: "Batch File API: 50% of the real-time price (batch-interfaces page)."
+        source: https://help.aliyun.com/zh/model-studio/batch-interfaces-compatible-with-openai
+      - region: intl
+        currency: USD
+        input: 0.4
+        output: 1.2
+        cache_write: 0.5
+        cache_write_ttl: 5m
+        cache_read: 0.04
+        when:
+          input_tokens_lte: 256000
+          mode: non-thinking
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      - region: intl
+        currency: USD
+        input: 0.4
+        output: 4
+        cache_write: 0.5
+        cache_write_ttl: 5m
+        cache_read: 0.04
+        when:
+          input_tokens_lte: 256000
+          mode: thinking
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      - region: intl
+        currency: USD
+        input: 1.2
+        output: 3.6
+        cache_write: 1.5
+        cache_write_ttl: 5m
+        cache_read: 0.12
+        when:
+          input_tokens_gt: 256000
+          input_tokens_lte: 1000000
+          mode: non-thinking
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      - region: intl
+        currency: USD
+        input: 1.2
+        output: 12
+        cache_write: 1.5
+        cache_write_ttl: 5m
+        cache_read: 0.12
+        when:
+          input_tokens_gt: 256000
+          input_tokens_lte: 1000000
+          mode: thinking
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+      specs: https://help.aliyun.com/zh/model-studio/text-generation-model
+    verified: 2026-11-30
+    unverified:
+      - max_output
+      - vision
+    notes: "Currently equals qwen-plus-2025-12-01. Output price differs between non-thinking and thinking mode. Cache prices derived from the context-cache page: explicit cache creation 125% and hit 10% of the input price (5-minute lifetime); implicit cache hit 20%."
+
+  - id: qwen-plus-2025-07-14
+    name: Qwen-Plus (2025-07-14)
+    status: legacy
+    capabilities:
+      tools: null
+      vision: null
+      reasoning: true
+      prompt_caching: false
+    prices:
+      - currency: CNY
+        input: 0.8
+        output: 2
+        when:
+          mode: non-thinking
+      - currency: CNY
+        input: 0.8
+        output: 8
+        when:
+          mode: thinking
+      - region: intl
+        currency: USD
+        input: 0.4
+        output: 1.2
+        when:
+          mode: non-thinking
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      - region: intl
+        currency: USD
+        input: 0.4
+        output: 4
+        when:
+          mode: thinking
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+    verified: 2026-11-30
+    unverified:
+      - context_window
+      - max_output
+      - tools
+      - vision
+    notes: Dated snapshot with flat pricing (no input-length tiers). Not listed for context cache.
+
+  - id: qwen-plus-2025-04-28
+    name: Qwen-Plus (2025-04-28)
+    status: legacy
+    capabilities:
+      tools: null
+      vision: null
+      reasoning: true
+      prompt_caching: false
+    prices:
+      - currency: CNY
+        input: 0.8
+        output: 2
+        when:
+          mode: non-thinking
+      - currency: CNY
+        input: 0.8
+        output: 8
+        when:
+          mode: thinking
+      - region: intl
+        currency: USD
+        input: 0.4
+        output: 1.2
+        when:
+          mode: non-thinking
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      - region: intl
+        currency: USD
+        input: 0.4
+        output: 4
+        when:
+          mode: thinking
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+    verified: 2026-11-30
+    unverified:
+      - context_window
+      - max_output
+      - tools
+      - vision
+    notes: Dated snapshot with flat pricing (no input-length tiers). Not listed for context cache.
+
+  - id: qwen-plus-2025-01-25
+    name: Qwen-Plus (2025-01-25)
+    status: legacy
+    capabilities:
+      tools: null
+      vision: null
+      reasoning: null
+      prompt_caching: false
+    prices:
+      - currency: CNY
+        input: 0.8
+        output: 2
+      - region: intl
+        currency: USD
+        input: 0.4
+        output: 1.2
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+    verified: 2026-11-30
+    unverified:
+      - context_window
+      - max_output
+      - tools
+      - vision
+      - reasoning
+    notes: Dated snapshot, flat pricing, single output price. Not listed for context cache.
+
+  - id: qwen-plus-2025-01-12
+    name: Qwen-Plus (2025-01-12)
+    status: legacy
+    capabilities:
+      tools: null
+      vision: null
+      reasoning: null
+      prompt_caching: false
+    prices:
+      - currency: CNY
+        input: 0.8
+        output: 2
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+    verified: 2026-11-30
+    unverified:
+      - context_window
+      - max_output
+      - tools
+      - vision
+      - reasoning
+    notes: Dated snapshot, flat pricing, single output price. Not listed for context cache. No Singapore price listed.
+
+  - id: qwen-plus-2024-12-20
+    name: Qwen-Plus (2024-12-20)
+    status: legacy
+    capabilities:
+      tools: null
+      vision: null
+      reasoning: null
+      prompt_caching: false
+    prices:
+      - currency: CNY
+        input: 0.8
+        output: 2
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+    verified: 2026-11-30
+    unverified:
+      - context_window
+      - max_output
+      - tools
+      - vision
+      - reasoning
+    notes: Dated snapshot, flat pricing, single output price. Not listed for context cache. No Singapore price listed.
+
+  - id: qwen3.8-flash
+    name: Qwen3.8-Flash
+    status: active
+    context_window: 1000000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+    prices:
+      - currency: CNY
+        input: 0.8
+        output: 2.7
+      - tier: batch
+        currency: CNY
+        input: 0.4
+        output: 1.35
+        note: "Batch File API: 50% of the real-time price (batch-interfaces page). Batch requests for this model are limited to 256K context."
+        source: https://help.aliyun.com/zh/model-studio/batch-interfaces-compatible-with-openai
+      - region: intl
+        currency: USD
+        input: 0.15
+        output: 0.47
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+      specs: https://help.aliyun.com/zh/model-studio/text-generation-model
+    verified: 2026-11-30
+    unverified:
+      - cache_write
+      - cache_read
+      - max_output
+    notes: Thinking and non-thinking share one price. Supports explicit and implicit cache, but its cache prices are not the usual ratios and differ by region (console only). Docs list max output as 128k.
+
+  - id: qwen3.7-flash
+    name: Qwen3.7-Flash
+    aliases:
+      - qwen3.7-flash-2026-07-15
+    status: legacy
+    context_window: 1000000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+    prices:
+      - currency: CNY
+        input: 0.2
+        output: 0.8
+        cache_write: 0.25
+        cache_write_ttl: 5m
+        cache_read: 0.02
+        when:
+          input_tokens_lte: 32000
+      - currency: CNY
+        input: 0.6
+        output: 2.4
+        cache_write: 0.75
+        cache_write_ttl: 5m
+        cache_read: 0.06
+        when:
+          input_tokens_gt: 32000
+          input_tokens_lte: 256000
+      - currency: CNY
+        input: 1.2
+        output: 4.8
+        cache_write: 1.5
+        cache_write_ttl: 5m
+        cache_read: 0.12
+        when:
+          input_tokens_gt: 256000
+          input_tokens_lte: 1000000
+      - tier: batch
+        currency: CNY
+        input: 0.1
+        output: 0.4
+        when:
+          input_tokens_lte: 32000
+        note: "Batch File API: 50% of the real-time price (batch-interfaces page). Batch requests for this model are limited to 256K context."
+        source: https://help.aliyun.com/zh/model-studio/batch-interfaces-compatible-with-openai
+      - tier: batch
+        currency: CNY
+        input: 0.3
+        output: 1.2
+        when:
+          input_tokens_gt: 32000
+          input_tokens_lte: 256000
+        note: "Batch File API: 50% of the real-time price (batch-interfaces page). Batch requests for this model are limited to 256K context."
+        source: https://help.aliyun.com/zh/model-studio/batch-interfaces-compatible-with-openai
+      - region: intl
+        currency: USD
+        input: 0.03
+        output: 0.13
+        cache_write: 0.0375
+        cache_write_ttl: 5m
+        cache_read: 0.003
+        when:
+          input_tokens_lte: 32000
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      - region: intl
+        currency: USD
+        input: 0.1
+        output: 0.4
+        cache_write: 0.125
+        cache_write_ttl: 5m
+        cache_read: 0.01
+        when:
+          input_tokens_gt: 32000
+          input_tokens_lte: 256000
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      - region: intl
+        currency: USD
+        input: 0.2
+        output: 0.8
+        cache_write: 0.25
+        cache_write_ttl: 5m
+        cache_read: 0.02
+        when:
+          input_tokens_gt: 256000
+          input_tokens_lte: 1000000
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+      specs: https://help.aliyun.com/zh/model-studio/text-generation-model
+    verified: 2026-11-30
+    unverified:
+      - max_output
+    notes: "Currently equals qwen3.7-flash-2026-07-15. Docs list max output as 64k. Cache prices derived from the context-cache page: explicit cache creation 125% and hit 10% of the input price (5-minute lifetime); implicit cache hit 20%."
+
+  - id: qwen3.6-flash
+    name: Qwen3.6-Flash
+    aliases:
+      - qwen3.6-flash-2026-04-16
+    status: legacy
+    context_window: 1000000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+    prices:
+      - currency: CNY
+        input: 1.2
+        output: 7.2
+        cache_write: 1.5
+        cache_write_ttl: 5m
+        cache_read: 0.12
+        when:
+          input_tokens_lte: 256000
+      - currency: CNY
+        input: 4.8
+        output: 28.8
+        cache_write: 6
+        cache_write_ttl: 5m
+        cache_read: 0.48
+        when:
+          input_tokens_gt: 256000
+          input_tokens_lte: 1000000
+      - tier: batch
+        currency: CNY
+        input: 0.6
+        output: 3.6
+        when:
+          input_tokens_lte: 256000
+        note: "Batch File API: 50% of the real-time price (batch-interfaces page). Batch requests for this model are limited to 256K context."
+        source: https://help.aliyun.com/zh/model-studio/batch-interfaces-compatible-with-openai
+      - region: intl
+        currency: USD
+        input: 0.25
+        output: 1.5
+        cache_write: 0.3125
+        cache_write_ttl: 5m
+        cache_read: 0.025
+        when:
+          input_tokens_lte: 256000
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      - region: intl
+        currency: USD
+        input: 1
+        output: 4
+        cache_write: 1.25
+        cache_write_ttl: 5m
+        cache_read: 0.1
+        when:
+          input_tokens_gt: 256000
+          input_tokens_lte: 1000000
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+      specs: https://help.aliyun.com/zh/model-studio/text-generation-model
+    verified: 2026-11-30
+    unverified:
+      - max_output
+    notes: "Currently equals qwen3.6-flash-2026-04-16. Explicit cache only: creation 125%, hit 10% of input (context-cache page). Docs list max output as 64k."
+
+  - id: qwen3.5-flash
+    name: Qwen3.5-Flash
+    aliases:
+      - qwen3.5-flash-2026-02-23
+    status: legacy
+    context_window: 1000000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+    prices:
+      - currency: CNY
+        input: 0.2
+        output: 2
+        cache_write: 0.25
+        cache_write_ttl: 5m
+        cache_read: 0.02
+        when:
+          input_tokens_lte: 128000
+      - currency: CNY
+        input: 0.8
+        output: 8
+        cache_write: 1
+        cache_write_ttl: 5m
+        cache_read: 0.08
+        when:
+          input_tokens_gt: 128000
+          input_tokens_lte: 256000
+      - currency: CNY
+        input: 1.2
+        output: 12
+        cache_write: 1.5
+        cache_write_ttl: 5m
+        cache_read: 0.12
+        when:
+          input_tokens_gt: 256000
+          input_tokens_lte: 1000000
+      - tier: batch
+        currency: CNY
+        input: 0.1
+        output: 1
+        when:
+          input_tokens_lte: 128000
+        note: "Batch File API: 50% of the real-time price (batch-interfaces page). Batch requests for this model are limited to 256K context."
+        source: https://help.aliyun.com/zh/model-studio/batch-interfaces-compatible-with-openai
+      - tier: batch
+        currency: CNY
+        input: 0.4
+        output: 4
+        when:
+          input_tokens_gt: 128000
+          input_tokens_lte: 256000
+        note: "Batch File API: 50% of the real-time price (batch-interfaces page). Batch requests for this model are limited to 256K context."
+        source: https://help.aliyun.com/zh/model-studio/batch-interfaces-compatible-with-openai
+      - region: intl
+        currency: USD
+        input: 0.1
+        output: 0.4
+        cache_write: 0.125
+        cache_write_ttl: 5m
+        cache_read: 0.01
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+      specs: https://help.aliyun.com/zh/model-studio/text-generation-model
+    verified: 2026-11-30
+    unverified:
+      - max_output
+    notes: "Currently equals qwen3.5-flash-2026-02-23. Explicit cache only: creation 125%, hit 10% of input (context-cache page). Singapore has a single tier up to 1M. Docs list max output as 64k."
+
+  - id: qwen-flash
+    name: Qwen-Flash
+    aliases:
+      - qwen-flash-2025-07-28
+    status: legacy
+    context_window: 1000000
+    capabilities:
+      tools: true
+      vision: null
+      reasoning: true
+      prompt_caching: true
+    prices:
+      - currency: CNY
+        input: 0.15
+        output: 1.5
+        cache_write: 0.1875
+        cache_write_ttl: 5m
+        cache_read: 0.015
+        when:
+          input_tokens_lte: 128000
+      - currency: CNY
+        input: 0.6
+        output: 6
+        cache_write: 0.75
+        cache_write_ttl: 5m
+        cache_read: 0.06
+        when:
+          input_tokens_gt: 128000
+          input_tokens_lte: 256000
+      - currency: CNY
+        input: 1.2
+        output: 12
+        cache_write: 1.5
+        cache_write_ttl: 5m
+        cache_read: 0.12
+        when:
+          input_tokens_gt: 256000
+          input_tokens_lte: 1000000
+      - tier: batch
+        currency: CNY
+        input: 0.075
+        output: 0.75
+        when:
+          input_tokens_lte: 128000
+        note: "Batch File API: 50% of the real-time price (batch-interfaces page)."
+        source: https://help.aliyun.com/zh/model-studio/batch-interfaces-compatible-with-openai
+      - tier: batch
+        currency: CNY
+        input: 0.3
+        output: 3
+        when:
+          input_tokens_gt: 128000
+          input_tokens_lte: 256000
+        note: "Batch File API: 50% of the real-time price (batch-interfaces page)."
+        source: https://help.aliyun.com/zh/model-studio/batch-interfaces-compatible-with-openai
+      - tier: batch
+        currency: CNY
+        input: 0.6
+        output: 6
+        when:
+          input_tokens_gt: 256000
+          input_tokens_lte: 1000000
+        note: "Batch File API: 50% of the real-time price (batch-interfaces page)."
+        source: https://help.aliyun.com/zh/model-studio/batch-interfaces-compatible-with-openai
+      - region: intl
+        currency: USD
+        input: 0.05
+        output: 0.4
+        cache_write: 0.0625
+        cache_write_ttl: 5m
+        cache_read: 0.005
+        when:
+          input_tokens_lte: 256000
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      - region: intl
+        currency: USD
+        input: 0.25
+        output: 2
+        cache_write: 0.3125
+        cache_write_ttl: 5m
+        cache_read: 0.025
+        when:
+          input_tokens_gt: 256000
+          input_tokens_lte: 1000000
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+      specs: https://help.aliyun.com/zh/model-studio/text-generation-model
+    verified: 2026-11-30
+    unverified:
+      - max_output
+      - vision
+    notes: "Currently equals qwen-flash-2025-07-28. Thinking and non-thinking share one price. Cache prices derived from the context-cache page: explicit cache creation 125% and hit 10% of the input price (5-minute lifetime); implicit cache hit 20%."
+
+  - id: qwen-long
+    name: Qwen-Long
+    status: active
+    context_window: 10000000
+    max_output: 32768
+    capabilities:
+      tools: false
+      vision: null
+      reasoning: false
+      prompt_caching: false
+    prices:
+      - currency: CNY
+        input: 0.5
+        output: 2
+      - tier: batch
+        currency: CNY
+        input: 0.25
+        output: 1
+        note: "Batch File API: 50% of the real-time price (batch-interfaces page)."
+        source: https://help.aliyun.com/zh/model-studio/batch-interfaces-compatible-with-openai
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+      specs: https://help.aliyun.com/zh/model-studio/long-context-qwen-long
+    verified: 2026-11-30
+    unverified:
+      - vision
+    notes: China (Beijing) only. Not listed for context cache.
+
+  - id: qwen3-vl-plus
+    name: Qwen3-VL-Plus
+    status: legacy
+    capabilities:
+      tools: null
+      vision: true
+      reasoning: true
+      prompt_caching: true
+    prices:
+      - currency: CNY
+        input: 1
+        output: 10
+        cache_write: 1.25
+        cache_write_ttl: 5m
+        cache_read: 0.1
+        when:
+          input_tokens_lte: 32000
+      - currency: CNY
+        input: 1.5
+        output: 15
+        cache_write: 1.875
+        cache_write_ttl: 5m
+        cache_read: 0.15
+        when:
+          input_tokens_gt: 32000
+          input_tokens_lte: 128000
+      - currency: CNY
+        input: 3
+        output: 30
+        cache_write: 3.75
+        cache_write_ttl: 5m
+        cache_read: 0.3
+        when:
+          input_tokens_gt: 128000
+          input_tokens_lte: 256000
+      - tier: batch
+        currency: CNY
+        input: 0.5
+        output: 5
+        when:
+          input_tokens_lte: 32000
+        note: "Batch File API: 50% of the real-time price (batch-interfaces page)."
+        source: https://help.aliyun.com/zh/model-studio/batch-interfaces-compatible-with-openai
+      - tier: batch
+        currency: CNY
+        input: 0.75
+        output: 7.5
+        when:
+          input_tokens_gt: 32000
+          input_tokens_lte: 128000
+        note: "Batch File API: 50% of the real-time price (batch-interfaces page)."
+        source: https://help.aliyun.com/zh/model-studio/batch-interfaces-compatible-with-openai
+      - tier: batch
+        currency: CNY
+        input: 1.5
+        output: 15
+        when:
+          input_tokens_gt: 128000
+          input_tokens_lte: 256000
+        note: "Batch File API: 50% of the real-time price (batch-interfaces page)."
+        source: https://help.aliyun.com/zh/model-studio/batch-interfaces-compatible-with-openai
+      - region: intl
+        currency: USD
+        input: 0.2
+        output: 1.6
+        cache_write: 0.25
+        cache_write_ttl: 5m
+        cache_read: 0.02
+        when:
+          input_tokens_lte: 32000
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      - region: intl
+        currency: USD
+        input: 0.3
+        output: 2.4
+        cache_write: 0.375
+        cache_write_ttl: 5m
+        cache_read: 0.03
+        when:
+          input_tokens_gt: 32000
+          input_tokens_lte: 128000
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      - region: intl
+        currency: USD
+        input: 0.6
+        output: 4.8
+        cache_write: 0.75
+        cache_write_ttl: 5m
+        cache_read: 0.06
+        when:
+          input_tokens_gt: 128000
+          input_tokens_lte: 256000
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+      specs: https://help.aliyun.com/zh/model-studio/text-generation-model
+    verified: 2026-11-30
+    unverified:
+      - context_window
+      - max_output
+      - tools
+    notes: "Vision-language model; thinking and non-thinking share one price. Cache prices derived from the context-cache page: explicit cache creation 125% and hit 10% of the input price (5-minute lifetime); implicit cache hit 20%."
+
+  - id: qwen3.5-ocr
+    name: Qwen3.5-OCR
+    status: active
+    capabilities:
+      tools: null
+      vision: true
+      reasoning: null
+      prompt_caching: false
+    prices:
+      - currency: CNY
+        input: 0.5
+        output: 2
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+      specs: https://help.aliyun.com/zh/model-studio/qwen-vl-ocr
+    verified: 2026-11-30
+    unverified:
+      - context_window
+      - max_output
+      - tools
+      - reasoning
+    notes: Text extraction from images (OCR). No Singapore price listed.
+
+  - id: qwen-vl-ocr
+    name: Qwen-VL-OCR
+    aliases:
+      - qwen-vl-ocr-2025-11-20
+    status: active
+    capabilities:
+      tools: null
+      vision: true
+      reasoning: null
+      prompt_caching: false
+    prices:
+      - currency: CNY
+        input: 0.3
+        output: 0.5
+      - tier: batch
+        currency: CNY
+        input: 0.15
+        output: 0.25
+        note: "Batch File API: 50% of the real-time price (batch-interfaces page)."
+        source: https://help.aliyun.com/zh/model-studio/batch-interfaces-compatible-with-openai
+      - region: intl
+        currency: USD
+        input: 0.07
+        output: 0.16
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+      specs: https://help.aliyun.com/zh/model-studio/qwen-vl-ocr
+    verified: 2026-11-30
+    unverified:
+      - context_window
+      - max_output
+      - tools
+      - reasoning
+    notes: Text extraction from images (OCR). Currently equals qwen-vl-ocr-2025-11-20.
+
+  - id: qwen-vl-ocr-2024-10-28
+    name: Qwen-VL-OCR (2024-10-28)
+    status: legacy
+    capabilities:
+      tools: null
+      vision: true
+      reasoning: null
+      prompt_caching: false
+    prices:
+      - currency: CNY
+        input: 5
+        output: 5
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+      specs: https://help.aliyun.com/zh/model-studio/qwen-vl-ocr
+    verified: 2026-11-30
+    unverified:
+      - context_window
+      - max_output
+      - tools
+      - reasoning
+    notes: Older OCR snapshot. No Singapore price listed.
+
+  - id: qwen3-coder-flash
+    name: Qwen3-Coder-Flash
+    aliases:
+      - qwen3-coder-flash-2025-07-28
+    status: legacy
+    context_window: 1000000
+    capabilities:
+      tools: true
+      vision: null
+      reasoning: true
+      prompt_caching: true
+    prices:
+      - currency: CNY
+        input: 1
+        output: 4
+        cache_write: 1.25
+        cache_write_ttl: 5m
+        cache_read: 0.1
+        when:
+          input_tokens_lte: 32000
+      - currency: CNY
+        input: 1.5
+        output: 6
+        cache_write: 1.875
+        cache_write_ttl: 5m
+        cache_read: 0.15
+        when:
+          input_tokens_gt: 32000
+          input_tokens_lte: 128000
+      - currency: CNY
+        input: 2.5
+        output: 10
+        cache_write: 3.125
+        cache_write_ttl: 5m
+        cache_read: 0.25
+        when:
+          input_tokens_gt: 128000
+          input_tokens_lte: 256000
+      - currency: CNY
+        input: 5
+        output: 25
+        cache_write: 6.25
+        cache_write_ttl: 5m
+        cache_read: 0.5
+        when:
+          input_tokens_gt: 256000
+          input_tokens_lte: 1000000
+      - region: intl
+        currency: USD
+        input: 0.3
+        output: 1.5
+        cache_write: 0.375
+        cache_write_ttl: 5m
+        cache_read: 0.03
+        when:
+          input_tokens_lte: 32000
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      - region: intl
+        currency: USD
+        input: 0.5
+        output: 2.5
+        cache_write: 0.625
+        cache_write_ttl: 5m
+        cache_read: 0.05
+        when:
+          input_tokens_gt: 32000
+          input_tokens_lte: 128000
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      - region: intl
+        currency: USD
+        input: 0.8
+        output: 4
+        cache_write: 1
+        cache_write_ttl: 5m
+        cache_read: 0.08
+        when:
+          input_tokens_gt: 128000
+          input_tokens_lte: 256000
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      - region: intl
+        currency: USD
+        input: 1.6
+        output: 9.6
+        cache_write: 2
+        cache_write_ttl: 5m
+        cache_read: 0.16
+        when:
+          input_tokens_gt: 256000
+          input_tokens_lte: 1000000
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+      specs: https://help.aliyun.com/zh/model-studio/text-generation-model
+    verified: 2026-11-30
+    unverified:
+      - max_output
+      - vision
+    notes: "Currently equals qwen3-coder-flash-2025-07-28. No Batch. Cache prices derived from the context-cache page: explicit cache creation 125% and hit 10% of the input price (5-minute lifetime); implicit cache hit 20%."
+
+  - id: qwen-doc-turbo
+    name: Qwen-Doc-Turbo
+    status: active
+    context_window: 262144
+    max_output: 32768
+    capabilities:
+      tools: null
+      vision: null
+      reasoning: null
+      prompt_caching: true
+    prices:
+      - currency: CNY
+        input: 0.6
+        output: 1
+        cache_write: 0.75
+        cache_write_ttl: 5m
+        cache_read: 0.06
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+      specs: https://help.aliyun.com/zh/model-studio/data-mining-qwen-doc
+    verified: 2026-11-30
+    unverified:
+      - tools
+      - vision
+      - reasoning
+    notes: "Data-mining model (extraction, tagging, summaries). China (Beijing) only. Cache prices derived from the context-cache page: explicit cache creation 125% and hit 10% of the input price (5-minute lifetime); implicit cache hit 20%."
+
+  - id: qwen-deep-research
+    name: Qwen Deep Research
+    status: active
+    context_window: 1000000
+    max_output: 32768
+    capabilities:
+      tools: null
+      vision: true
+      reasoning: null
+      prompt_caching: false
+    prices:
+      - currency: CNY
+        input: 54
+        output: 163
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+      specs: https://help.aliyun.com/zh/model-studio/qwen-deep-research
+    verified: 2026-11-30
+    unverified:
+      - tools
+      - reasoning
+    notes: Research agent model (planning plus multi-round web search). China (Beijing) only.
+
+  - id: qwen-deep-research-2025-12-15
+    name: Qwen Deep Research (2025-12-15)
+    status: active
+    context_window: 1000000
+    max_output: 32768
+    capabilities:
+      tools: null
+      vision: true
+      reasoning: null
+      prompt_caching: false
+    prices:
+      - currency: CNY
+        input: 79
+        output: 236
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+      specs: https://help.aliyun.com/zh/model-studio/qwen-deep-research
+    verified: 2026-11-30
+    unverified:
+      - tools
+      - reasoning
+    notes: Snapshot with deeper research and MCP tool support; priced separately. China (Beijing) only.
+
+  - id: tongyi-xiaomi-analysis-flash
+    name: Tongyi Xiaomi Analysis Flash
+    status: active
+    capabilities:
+      tools: null
+      vision: null
+      reasoning: null
+      prompt_caching: true
+    prices:
+      - currency: CNY
+        input: 0.2
+        output: 0.4
+        cache_read: 0.04
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+      specs: https://help.aliyun.com/zh/model-studio/dialogue-analysis
+    verified: 2026-11-30
+    unverified:
+      - context_window
+      - max_output
+      - tools
+      - vision
+      - reasoning
+    notes: Conversation-analysis model. Implicit cache only; cache_read = 20% of the input price per the context-cache page.
+
+  - id: tongyi-xiaomi-analysis-pro
+    name: Tongyi Xiaomi Analysis Pro
+    status: active
+    capabilities:
+      tools: null
+      vision: null
+      reasoning: null
+      prompt_caching: true
+    prices:
+      - currency: CNY
+        input: 1
+        output: 2.7
+        cache_read: 0.2
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+      specs: https://help.aliyun.com/zh/model-studio/dialogue-analysis
+    verified: 2026-11-30
+    unverified:
+      - context_window
+      - max_output
+      - tools
+      - vision
+      - reasoning
+    notes: Conversation-analysis model. Implicit cache only; cache_read = 20% of the input price per the context-cache page.
+
+  - id: tongyi-intent-detect-v3
+    name: Tongyi Intent Detect v3
+    status: active
+    capabilities:
+      tools: null
+      vision: null
+      reasoning: null
+      prompt_caching: false
+    prices:
+      - currency: CNY
+        input: 0.4
+        output: 1
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+    verified: 2026-11-30
+    unverified:
+      - context_window
+      - max_output
+      - tools
+      - vision
+      - reasoning
+    notes: Intent-recognition model (industry models section). China (Beijing) only. Not listed for context cache.
+
+  - id: qwen-plus-character
+    name: Qwen-Plus-Character
+    status: active
+    context_window: 32768
+    max_output: 32768
+    capabilities:
+      tools: false
+      vision: null
+      reasoning: false
+      prompt_caching: true
+    prices:
+      - currency: CNY
+        input: 0.8
+        output: 2
+        cache_write: 1
+        cache_write_ttl: 5m
+        cache_read: 0.08
+      - region: intl
+        currency: USD
+        input: 0.5
+        output: 1.4
+        cache_read: 0.1
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+      specs: https://help.aliyun.com/zh/model-studio/role-play
+    verified: 2026-11-30
+    unverified:
+      - vision
+    notes: "Role-play model. Context/output are the China (Beijing) values; Singapore lists 131,072 / 32,768. Beijing supports explicit cache (creation 125%, hit 10%); session-cache hits are billed as implicit cache (20%). Singapore row: implicit cache only (20%)."
+
+  - id: qwen-flash-character
+    name: Qwen-Flash-Character
+    status: active
+    context_window: 8192
+    max_output: 4096
+    capabilities:
+      tools: false
+      vision: null
+      reasoning: false
+      prompt_caching: true
+    prices:
+      - currency: CNY
+        input: 0.25
+        output: 1.5
+        cache_read: 0.05
+      - region: intl
+        currency: USD
+        input: 0.05
+        output: 0.4
+        cache_read: 0.01
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+      specs: https://help.aliyun.com/zh/model-studio/role-play
+    verified: 2026-11-30
+    unverified:
+      - vision
+    notes: Role-play model. Context/output are the China (Beijing) values; Singapore lists 32,768 / 32,768. Implicit cache only; cache_read = 20% of the input price per the context-cache page.
+
+  - id: qwen-flash-character-2026-02-26
+    name: Qwen-Flash-Character (2026-02-26)
+    status: active
+    context_window: 262144
+    max_output: 32768
+    capabilities:
+      tools: null
+      vision: null
+      reasoning: null
+      prompt_caching: true
+    prices:
+      - currency: CNY
+        input: 0.18
+        output: 1.5
+        cache_read: 0.036
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+      specs: https://help.aliyun.com/zh/model-studio/role-play
+    verified: 2026-11-30
+    unverified:
+      - tools
+      - vision
+      - reasoning
+    notes: Role-play snapshot with its own price. China (Beijing) only. Default max output 4,096. Implicit cache only; cache_read = 20% of the input price per the context-cache page.
+
+  - id: qwen-plus-character-ja
+    name: Qwen-Plus-Character-JA
+    status: active
+    context_window: 8192
+    max_output: 4096
+    capabilities:
+      tools: false
+      vision: null
+      reasoning: false
+      prompt_caching: true
+    prices:
+      - currency: CNY
+        input: 3.67
+        output: 10.275
+        cache_read: 0.734
+        note: Singapore (International deployment) price as listed on the China site; no China (Beijing) deployment.
+      - region: intl
+        currency: USD
+        input: 0.5
+        output: 1.4
+        cache_read: 0.1
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+      specs: https://help.aliyun.com/zh/model-studio/role-play
+    verified: 2026-11-30
+    unverified:
+      - vision
+    notes: Japanese role-play model, Singapore region only. Implicit cache only; cache_read = 20% of the input price per the context-cache page.
+
+  - id: gui-plus
+    name: GUI-Plus
+    status: active
+    context_window: 256000
+    max_output: 32768
+    capabilities:
+      tools: null
+      vision: true
+      reasoning: false
+      prompt_caching: false
+    prices:
+      - currency: CNY
+        input: 1.5
+        output: 4.5
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+      specs: https://help.aliyun.com/zh/model-studio/gui-automation
+    verified: 2026-11-30
+    unverified:
+      - tools
+    notes: GUI-interaction model (screenshot plus instruction). Non-thinking only. China (Beijing) only.
+
+  - id: gui-plus-2026-02-26
+    name: GUI-Plus (2026-02-26)
+    status: active
+    context_window: 262144
+    max_output: 32768
+    capabilities:
+      tools: null
+      vision: true
+      reasoning: true
+      prompt_caching: false
+    prices:
+      - currency: CNY
+        input: 1.5
+        output: 4.5
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+      specs: https://help.aliyun.com/zh/model-studio/gui-automation
+    verified: 2026-11-30
+    unverified:
+      - tools
+    notes: Upgraded GUI-interaction model with thinking and non-thinking modes; same price as gui-plus but different specs, so listed separately. China (Beijing) only.
+
+  - id: qwen3.8-2.4t-a95b
+    name: Qwen3.8-2.4T-A95B
+    status: active
+    capabilities:
+      tools: null
+      vision: null
+      reasoning: true
+      prompt_caching: true
+    prices:
+      - currency: CNY
+        input: 12
+        output: 36
+        cache_write: 15
+        cache_write_ttl: 5m
+      - region: intl
+        currency: USD
+        input: 2
+        output: 6
+        cache_write: 2.5
+        cache_write_ttl: 5m
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+    verified: 2026-11-30
+    unverified:
+      - cache_read
+      - context_window
+      - max_output
+      - tools
+      - vision
+    notes: Open-weight model. cache_write = 125% of input (context-cache page); the cache-hit price is not the usual 10%/20% and is only shown in the console.
+
+  - id: qwen3.8-27b
+    name: Qwen3.8-27B
+    status: active
+    capabilities:
+      tools: null
+      vision: null
+      reasoning: true
+      prompt_caching: true
+    prices:
+      - currency: CNY
+        input: 3
+        output: 12
+        cache_write: 3.75
+        cache_write_ttl: 5m
+        cache_read: 0.3
+      - region: intl
+        currency: USD
+        input: 0.5
+        output: 3
+        cache_write: 0.625
+        cache_write_ttl: 5m
+        cache_read: 0.05
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+    verified: 2026-11-30
+    unverified:
+      - context_window
+      - max_output
+      - tools
+      - vision
+    notes: "Open-weight model. Cache prices derived from the context-cache page: explicit cache creation 125% and hit 10% of the input price (5-minute lifetime); implicit cache hit 20%."
+
+  - id: qwen3.6-35b-a3b
+    name: Qwen3.6-35B-A3B
+    status: legacy
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: false
+    prices:
+      - currency: CNY
+        input: 1.8
+        output: 10.8
+      - region: intl
+        currency: USD
+        input: 0.375
+        output: 2.25
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+      specs: https://help.aliyun.com/zh/model-studio/text-generation-model
+    verified: 2026-11-30
+    unverified:
+      - context_window
+      - max_output
+    notes: Open-weight model, input up to 256K. Thinking and non-thinking share one price. Docs list context 256k, max output 64k.
+
+  - id: qwen3.6-27b
+    name: Qwen3.6-27B
+    status: legacy
+    capabilities:
+      tools: null
+      vision: null
+      reasoning: true
+      prompt_caching: false
+    prices:
+      - currency: CNY
+        input: 3
+        output: 18
+      - region: intl
+        currency: USD
+        input: 0.6
+        output: 3.6
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+    verified: 2026-11-30
+    unverified:
+      - context_window
+      - max_output
+      - tools
+      - vision
+    notes: Open-weight model, input up to 256K. Thinking and non-thinking share one price.
+
+  - id: qwen3.5-397b-a17b
+    name: Qwen3.5-397B-A17B
+    status: legacy
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: false
+    prices:
+      - currency: CNY
+        input: 1.2
+        output: 7.2
+        when:
+          input_tokens_lte: 128000
+      - currency: CNY
+        input: 3
+        output: 18
+        when:
+          input_tokens_gt: 128000
+          input_tokens_lte: 256000
+      - region: intl
+        currency: USD
+        input: 0.6
+        output: 3.6
+        when:
+          input_tokens_lte: 256000
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+      specs: https://help.aliyun.com/zh/model-studio/text-generation-model
+    verified: 2026-11-30
+    unverified:
+      - context_window
+      - max_output
+    notes: Open-weight model. Thinking and non-thinking share one price. The docs give conflicting context sizes (256k in the feature table, 32k context / 8k output in the image-and-video table).
+
+  - id: qwen3.5-122b-a10b
+    name: Qwen3.5-122B-A10B
+    status: legacy
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: false
+    prices:
+      - currency: CNY
+        input: 0.8
+        output: 6.4
+        when:
+          input_tokens_lte: 128000
+      - currency: CNY
+        input: 2
+        output: 16
+        when:
+          input_tokens_gt: 128000
+          input_tokens_lte: 256000
+      - region: intl
+        currency: USD
+        input: 0.4
+        output: 3.2
+        when:
+          input_tokens_lte: 256000
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+      specs: https://help.aliyun.com/zh/model-studio/text-generation-model
+    verified: 2026-11-30
+    unverified:
+      - context_window
+      - max_output
+    notes: Open-weight model. Thinking and non-thinking share one price. The docs give conflicting context sizes (256k in the feature table, 32k context / 8k output in the image-and-video table).
+
+  - id: qwen3.5-27b
+    name: Qwen3.5-27B
+    status: legacy
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: false
+    prices:
+      - currency: CNY
+        input: 0.6
+        output: 4.8
+        when:
+          input_tokens_lte: 128000
+      - currency: CNY
+        input: 1.8
+        output: 14.4
+        when:
+          input_tokens_gt: 128000
+          input_tokens_lte: 256000
+      - region: intl
+        currency: USD
+        input: 0.3
+        output: 2.4
+        when:
+          input_tokens_lte: 256000
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+      specs: https://help.aliyun.com/zh/model-studio/text-generation-model
+    verified: 2026-11-30
+    unverified:
+      - context_window
+      - max_output
+    notes: Open-weight model. Thinking and non-thinking share one price. The docs give conflicting context sizes (256k in the feature table, 32k context / 8k output in the image-and-video table).
+
+  - id: qwen3.5-35b-a3b
+    name: Qwen3.5-35B-A3B
+    status: legacy
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: false
+    prices:
+      - currency: CNY
+        input: 0.4
+        output: 3.2
+        when:
+          input_tokens_lte: 128000
+      - currency: CNY
+        input: 1.6
+        output: 12.8
+        when:
+          input_tokens_gt: 128000
+          input_tokens_lte: 256000
+      - region: intl
+        currency: USD
+        input: 0.25
+        output: 2
+        when:
+          input_tokens_lte: 256000
+        note: Singapore region (International deployment scope), USD.
+        source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    sources:
+      pricing: https://help.aliyun.com/zh/model-studio/model-pricing
+      specs: https://help.aliyun.com/zh/model-studio/text-generation-model
+    verified: 2026-11-30
+    unverified:
+      - context_window
+      - max_output
+    notes: Open-weight model. Thinking and non-thinking share one price. The docs give conflicting context sizes (256k in the feature table, 32k context / 8k output in the image-and-video table).
+
+  - id: qwen-math-plus-2024-09-19
+    name: Qwen-Math-Plus (2024-09-19)
+    status: legacy
+    capabilities:
+      tools: null
+      vision: null
+      reasoning: null
+      prompt_caching: null
+    prices:
+      - currency: USD
+        input: 0.574
+        output: 1.721
+        note: Listed only on the international site, in its China (Beijing) table (Chinese mainland deployment); the China-site pricing page does not list it.
+    sources:
+      pricing: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    verified: 2026-11-30
+    unverified:
+      - context_window
+      - max_output
+      - tools
+      - vision
+      - reasoning
+      - prompt_caching
+    notes: Listed only on the international site, in its China (Beijing) table (Chinese mainland deployment); the China-site pricing page does not list it.
+
+  - id: qwen2-vl-72b-instruct
+    name: Qwen2-VL-72B-Instruct
+    status: legacy
+    capabilities:
+      tools: null
+      vision: true
+      reasoning: null
+      prompt_caching: null
+    prices:
+      - currency: USD
+        input: 2.294
+        output: 6.881
+        note: Listed only on the international site, in its China (Beijing) table (Chinese mainland deployment); the China-site pricing page does not list it.
+    sources:
+      pricing: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    verified: 2026-11-30
+    unverified:
+      - context_window
+      - max_output
+      - tools
+      - reasoning
+      - prompt_caching
+    notes: Listed only on the international site, in its China (Beijing) table (Chinese mainland deployment); the China-site pricing page does not list it.
+
+  - id: qwen2-vl-7b-instruct
+    name: Qwen2-VL-7B-Instruct
+    status: legacy
+    capabilities:
+      tools: null
+      vision: true
+      reasoning: null
+      prompt_caching: null
+    prices:
+      - currency: USD
+        input: 0
+        output: 0
+        note: Limited Time Free; regular price and end date not stated.
+    sources:
+      pricing: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    verified: 2026-11-30
+    unverified:
+      - context_window
+      - max_output
+      - tools
+      - reasoning
+      - prompt_caching
+    notes: Listed only on the international site, in its China (Beijing) table (Chinese mainland deployment); the China-site pricing page does not list it. Currently limited-time free.
+
+  - id: qwen2-vl-2b-instruct
+    name: Qwen2-VL-2B-Instruct
+    status: legacy
+    capabilities:
+      tools: null
+      vision: true
+      reasoning: null
+      prompt_caching: null
+    prices:
+      - currency: USD
+        input: 0
+        output: 0
+        note: Limited Time Free; regular price and end date not stated.
+    sources:
+      pricing: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    verified: 2026-11-30
+    unverified:
+      - context_window
+      - max_output
+      - tools
+      - reasoning
+      - prompt_caching
+    notes: Listed only on the international site, in its China (Beijing) table (Chinese mainland deployment); the China-site pricing page does not list it. Currently limited-time free.

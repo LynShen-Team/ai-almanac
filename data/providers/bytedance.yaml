@@ -1,0 +1,540 @@
+provider:
+  id: bytedance
+  name: Volcengine
+  name_zh: 火山引擎
+  region: cn
+  website: https://www.volcengine.com
+  domains:
+    - volcengine.com
+  pricing_pages:
+    - url: https://www.volcengine.com/docs/82379/1544106
+      note: Ark model pricing doc; prices are in the server-rendered HTML.
+    - url: https://www.volcengine.com/docs/82379/1330310
+      note: Ark model list (lineup, context sizes, capabilities).
+models:
+
+  - id: doubao-seed-evolving
+    name: Doubao Seed Evolving
+    status: active
+    context_window: 1048576
+    max_output: 262144
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+    prices:
+      - currency: CNY
+        input: 6
+        output: 30
+        cache_read: 1.2
+        cache_storage_per_hour: 0.017
+    sources:
+      pricing: https://www.volcengine.com/docs/82379/1544106
+      specs: https://www.volcengine.com/docs/82379/2549861
+    verified: 2026-11-30
+    notes: Rolling model id that always serves the latest Seed-Evolving version (latest update 2026-11-05). Single price tier for input up to 1024K. Max output 256K plus up to 256K chain of thought. No audio input. cache_read = 缓存命中 price. Cache storage 0.017 CNY per 1M tokens per hour applies to explicit cache (Responses API) only; implicit cache has no storage fee. No separate cache-write price. Ark writes token limits and price tiers in K tokens; converted with K = 1,024 (the text-generation doc writes 131072 as 128K).
+
+  - id: doubao-seed-2-1-pro-260915
+    name: Doubao Seed 2.1 Pro
+    aliases:
+      - doubao-seed-2-1-pro-260628
+    status: active
+    context_window: 1048576
+    max_output: 262144
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+    prices:
+      - currency: CNY
+        input: 6
+        output: 30
+        cache_read: 1.2
+        cache_storage_per_hour: 0.017
+      - tier: flex
+        currency: CNY
+        input: 3
+        output: 15
+        cache_read: 1.2
+        note: 在线推理（低优） low-priority online inference; implicit cache only, no storage fee.
+      - tier: batch
+        currency: CNY
+        input: 3
+        output: 15
+        cache_read: 1.2
+        note: 批量推理 batch inference.
+    sources:
+      pricing: https://www.volcengine.com/docs/82379/1544106
+      specs: https://www.volcengine.com/docs/82379/1330310
+    verified: 2026-11-30
+    notes: Pricing page name doubao-seed-2.1-pro; single tier for input up to 1024K. doubao-seed-2-1-pro-260628 is priced the same but has a 256K context window. No low-latency tier. cache_read = 缓存命中 price. Cache storage 0.017 CNY per 1M tokens per hour applies to explicit cache (Responses API) only; implicit cache has no storage fee. No separate cache-write price. Ark writes token limits and price tiers in K tokens; converted with K = 1,024 (the text-generation doc writes 131072 as 128K).
+
+  - id: doubao-seed-2-1-lite-260915
+    name: Doubao Seed 2.1 Lite
+    status: active
+    context_window: 1048576
+    max_output: 262144
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+    prices:
+      - currency: CNY
+        input: 0.8
+        output: 2.7
+        cache_read: 0.16
+        cache_storage_per_hour: 0.017
+      - tier: fast
+        currency: CNY
+        input: 1.6
+        output: 5.4
+        cache_read: 0.32
+        note: 在线推理（低延迟） low-latency online inference.
+      - tier: flex
+        currency: CNY
+        input: 0.4
+        output: 1.35
+        cache_read: 0.16
+        note: 在线推理（低优） low-priority online inference; implicit cache only, no storage fee.
+      - tier: batch
+        currency: CNY
+        input: 0.4
+        output: 1.35
+        cache_read: 0.16
+        note: 批量推理 batch inference.
+    sources:
+      pricing: https://www.volcengine.com/docs/82379/1544106
+      specs: https://www.volcengine.com/docs/82379/1330310
+    verified: 2026-11-30
+    notes: Pricing page name doubao-seed-2.1-lite; single tier for input up to 1024K. Audio input 12.00 CNY/1M (cache hit 2.40) on standard; low-latency 24.00 (4.80); low-priority and batch 6.00 (2.40). cache_read = 缓存命中 price. Cache storage 0.017 CNY per 1M tokens per hour applies to explicit cache (Responses API) only; implicit cache has no storage fee. No separate cache-write price. Ark writes token limits and price tiers in K tokens; converted with K = 1,024 (the text-generation doc writes 131072 as 128K).
+
+  - id: doubao-seed-2-1-turbo-260628
+    name: Doubao Seed 2.1 Turbo
+    status: active
+    context_window: 262144
+    max_output: 262144
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+    prices:
+      - currency: CNY
+        input: 3
+        output: 15
+        cache_read: 0.6
+        cache_storage_per_hour: 0.017
+      - tier: fast
+        currency: CNY
+        input: 6
+        output: 30
+        cache_read: 1.2
+        note: 在线推理（低延迟） low-latency online inference.
+      - tier: flex
+        currency: CNY
+        input: 1.5
+        output: 7.5
+        cache_read: 0.6
+        note: 在线推理（低优） low-priority online inference; implicit cache only, no storage fee.
+      - tier: batch
+        currency: CNY
+        input: 1.5
+        output: 7.5
+        cache_read: 0.6
+        note: 批量推理 batch inference.
+    sources:
+      pricing: https://www.volcengine.com/docs/82379/1544106
+      specs: https://www.volcengine.com/docs/82379/1330310
+    verified: 2026-11-30
+    notes: Pricing page name doubao-seed-2.1-turbo; single tier for input up to 256K. cache_read = 缓存命中 price. Cache storage 0.017 CNY per 1M tokens per hour applies to explicit cache (Responses API) only; implicit cache has no storage fee. No separate cache-write price. Ark writes token limits and price tiers in K tokens; converted with K = 1,024 (the text-generation doc writes 131072 as 128K).
+
+  - id: doubao-seed-2-0-pro-260215
+    name: Doubao Seed 2.0 Pro
+    status: deprecated
+    context_window: 262144
+    max_output: 131072
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+    prices:
+      - currency: CNY
+        input: 3.2
+        output: 16
+        cache_read: 0.64
+        cache_storage_per_hour: 0.017
+        when:
+          input_tokens_lte: 32768
+      - currency: CNY
+        input: 4.8
+        output: 24
+        cache_read: 0.96
+        cache_storage_per_hour: 0.017
+        when:
+          input_tokens_gt: 32768
+          input_tokens_lte: 131072
+      - currency: CNY
+        input: 9.6
+        output: 48
+        cache_read: 1.92
+        cache_storage_per_hour: 0.017
+        when:
+          input_tokens_gt: 131072
+          input_tokens_lte: 262144
+      - tier: fast
+        currency: CNY
+        input: 9.6
+        output: 48
+        cache_read: 1.92
+        when:
+          input_tokens_lte: 32768
+        note: 在线推理（低延迟） low-latency online inference.
+      - tier: fast
+        currency: CNY
+        input: 14.4
+        output: 72
+        cache_read: 2.88
+        when:
+          input_tokens_gt: 32768
+          input_tokens_lte: 131072
+        note: 在线推理（低延迟） low-latency online inference.
+      - tier: fast
+        currency: CNY
+        input: 28.8
+        output: 144
+        cache_read: 5.76
+        when:
+          input_tokens_gt: 131072
+          input_tokens_lte: 262144
+        note: 在线推理（低延迟） low-latency online inference.
+      - tier: flex
+        currency: CNY
+        input: 1.6
+        output: 8
+        cache_read: 0.64
+        when:
+          input_tokens_lte: 32768
+        note: 在线推理（低优） low-priority online inference; implicit cache only, no storage fee.
+      - tier: flex
+        currency: CNY
+        input: 2.4
+        output: 12
+        cache_read: 0.96
+        when:
+          input_tokens_gt: 32768
+          input_tokens_lte: 131072
+        note: 在线推理（低优） low-priority online inference; implicit cache only, no storage fee.
+      - tier: flex
+        currency: CNY
+        input: 4.8
+        output: 24
+        cache_read: 1.92
+        when:
+          input_tokens_gt: 131072
+          input_tokens_lte: 262144
+        note: 在线推理（低优） low-priority online inference; implicit cache only, no storage fee.
+      - tier: batch
+        currency: CNY
+        input: 1.6
+        output: 8
+        cache_read: 0.64
+        when:
+          input_tokens_lte: 32768
+        note: 批量推理 batch inference.
+      - tier: batch
+        currency: CNY
+        input: 2.4
+        output: 12
+        cache_read: 0.96
+        when:
+          input_tokens_gt: 32768
+          input_tokens_lte: 131072
+        note: 批量推理 batch inference.
+      - tier: batch
+        currency: CNY
+        input: 4.8
+        output: 24
+        cache_read: 1.92
+        when:
+          input_tokens_gt: 131072
+          input_tokens_lte: 262144
+        note: 批量推理 batch inference.
+    sources:
+      pricing: https://www.volcengine.com/docs/82379/1544106
+      specs: https://www.volcengine.com/docs/82379/1330310
+    verified: 2026-11-30
+    notes: Pricing page name doubao-seed-2.0-pro. Marked 即将下线; end of service 2027-01-22 14:00 (UTC+8) per the model retirement notice. Max input 224K. cache_read = 缓存命中 price. Cache storage 0.017 CNY per 1M tokens per hour applies to explicit cache (Responses API) only; implicit cache has no storage fee. No separate cache-write price. Ark writes token limits and price tiers in K tokens; converted with K = 1,024 (the text-generation doc writes 131072 as 128K).
+
+  - id: doubao-seed-2-0-lite-260428
+    name: Doubao Seed 2.0 Lite
+    status: active
+    context_window: 262144
+    max_output: 131072
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+    prices:
+      - currency: CNY
+        input: 0.6
+        output: 3.6
+        cache_read: 0.12
+        cache_storage_per_hour: 0.017
+        when:
+          input_tokens_lte: 32768
+      - currency: CNY
+        input: 0.9
+        output: 5.4
+        cache_read: 0.18
+        cache_storage_per_hour: 0.017
+        when:
+          input_tokens_gt: 32768
+          input_tokens_lte: 131072
+      - currency: CNY
+        input: 1.8
+        output: 10.8
+        cache_read: 0.36
+        cache_storage_per_hour: 0.017
+        when:
+          input_tokens_gt: 131072
+          input_tokens_lte: 262144
+      - tier: fast
+        currency: CNY
+        input: 1.2
+        output: 7.2
+        cache_read: 0.24
+        when:
+          input_tokens_lte: 32768
+        note: 在线推理（低延迟） low-latency online inference.
+      - tier: fast
+        currency: CNY
+        input: 1.8
+        output: 10.8
+        cache_read: 0.36
+        when:
+          input_tokens_gt: 32768
+          input_tokens_lte: 131072
+        note: 在线推理（低延迟） low-latency online inference.
+      - tier: fast
+        currency: CNY
+        input: 3.6
+        output: 21.6
+        cache_read: 0.72
+        when:
+          input_tokens_gt: 131072
+          input_tokens_lte: 262144
+        note: 在线推理（低延迟） low-latency online inference.
+      - tier: flex
+        currency: CNY
+        input: 0.3
+        output: 1.8
+        cache_read: 0.12
+        when:
+          input_tokens_lte: 32768
+        note: 在线推理（低优） low-priority online inference; implicit cache only, no storage fee.
+      - tier: flex
+        currency: CNY
+        input: 0.45
+        output: 2.7
+        cache_read: 0.18
+        when:
+          input_tokens_gt: 32768
+          input_tokens_lte: 131072
+        note: 在线推理（低优） low-priority online inference; implicit cache only, no storage fee.
+      - tier: flex
+        currency: CNY
+        input: 0.9
+        output: 5.4
+        cache_read: 0.36
+        when:
+          input_tokens_gt: 131072
+          input_tokens_lte: 262144
+        note: 在线推理（低优） low-priority online inference; implicit cache only, no storage fee.
+      - tier: batch
+        currency: CNY
+        input: 0.3
+        output: 1.8
+        cache_read: 0.12
+        when:
+          input_tokens_lte: 32768
+        note: 批量推理 batch inference.
+      - tier: batch
+        currency: CNY
+        input: 0.45
+        output: 2.7
+        cache_read: 0.18
+        when:
+          input_tokens_gt: 32768
+          input_tokens_lte: 131072
+        note: 批量推理 batch inference.
+      - tier: batch
+        currency: CNY
+        input: 0.9
+        output: 5.4
+        cache_read: 0.36
+        when:
+          input_tokens_gt: 131072
+          input_tokens_lte: 262144
+        note: 批量推理 batch inference.
+    sources:
+      pricing: https://www.volcengine.com/docs/82379/1544106
+      specs: https://www.volcengine.com/docs/82379/1330310
+    verified: 2026-11-30
+    notes: "Pricing page name doubao-seed-2.0-lite; LTS version. Max input 224K. Audio input per tier (0-32K / 32-128K / 128-256K): standard 9.0 / 13.5 / 27.0 CNY/1M (cache hit 1.8 / 2.7 / 5.4); low-latency 18.0 / 27.0 / 54.0; low-priority and batch 4.5 / 6.75 / 13.5. cache_read = 缓存命中 price. Cache storage 0.017 CNY per 1M tokens per hour applies to explicit cache (Responses API) only; implicit cache has no storage fee. No separate cache-write price. Ark writes token limits and price tiers in K tokens; converted with K = 1,024 (the text-generation doc writes 131072 as 128K)."
+
+  - id: doubao-seed-2-0-mini-260428
+    name: Doubao Seed 2.0 Mini
+    status: active
+    context_window: 262144
+    max_output: 131072
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+    prices:
+      - currency: CNY
+        input: 0.2
+        output: 2
+        cache_read: 0.04
+        cache_storage_per_hour: 0.017
+        when:
+          input_tokens_lte: 32768
+      - currency: CNY
+        input: 0.4
+        output: 4
+        cache_read: 0.08
+        cache_storage_per_hour: 0.017
+        when:
+          input_tokens_gt: 32768
+          input_tokens_lte: 131072
+      - currency: CNY
+        input: 0.8
+        output: 8
+        cache_read: 0.16
+        cache_storage_per_hour: 0.017
+        when:
+          input_tokens_gt: 131072
+          input_tokens_lte: 262144
+      - tier: fast
+        currency: CNY
+        input: 0.4
+        output: 4
+        cache_read: 0.08
+        when:
+          input_tokens_lte: 32768
+        note: 在线推理（低延迟） low-latency online inference.
+      - tier: fast
+        currency: CNY
+        input: 0.8
+        output: 8
+        cache_read: 0.16
+        when:
+          input_tokens_gt: 32768
+          input_tokens_lte: 131072
+        note: 在线推理（低延迟） low-latency online inference.
+      - tier: fast
+        currency: CNY
+        input: 1.6
+        output: 16
+        cache_read: 0.32
+        when:
+          input_tokens_gt: 131072
+          input_tokens_lte: 262144
+        note: 在线推理（低延迟） low-latency online inference.
+      - tier: flex
+        currency: CNY
+        input: 0.1
+        output: 1
+        cache_read: 0.04
+        when:
+          input_tokens_lte: 32768
+        note: 在线推理（低优） low-priority online inference; implicit cache only, no storage fee.
+      - tier: flex
+        currency: CNY
+        input: 0.2
+        output: 2
+        cache_read: 0.08
+        when:
+          input_tokens_gt: 32768
+          input_tokens_lte: 131072
+        note: 在线推理（低优） low-priority online inference; implicit cache only, no storage fee.
+      - tier: flex
+        currency: CNY
+        input: 0.4
+        output: 4
+        cache_read: 0.16
+        when:
+          input_tokens_gt: 131072
+          input_tokens_lte: 262144
+        note: 在线推理（低优） low-priority online inference; implicit cache only, no storage fee.
+      - tier: batch
+        currency: CNY
+        input: 0.1
+        output: 1
+        cache_read: 0.04
+        when:
+          input_tokens_lte: 32768
+        note: 批量推理 batch inference.
+      - tier: batch
+        currency: CNY
+        input: 0.2
+        output: 2
+        cache_read: 0.08
+        when:
+          input_tokens_gt: 32768
+          input_tokens_lte: 131072
+        note: 批量推理 batch inference.
+      - tier: batch
+        currency: CNY
+        input: 0.4
+        output: 4
+        cache_read: 0.16
+        when:
+          input_tokens_gt: 131072
+          input_tokens_lte: 262144
+        note: 批量推理 batch inference.
+    sources:
+      pricing: https://www.volcengine.com/docs/82379/1544106
+      specs: https://www.volcengine.com/docs/82379/1330310
+    verified: 2026-11-30
+    notes: "Pricing page name doubao-seed-2.0-mini; LTS version. Max input 224K. Audio input per tier: standard 3.0 / 6.0 / 12.0 CNY/1M (cache hit 0.6 / 1.2 / 2.4); low-latency 6.0 / 12.0 / 24.0; low-priority and batch 1.5 / 3.0 / 6.0. cache_read = 缓存命中 price. Cache storage 0.017 CNY per 1M tokens per hour applies to explicit cache (Responses API) only; implicit cache has no storage fee. No separate cache-write price. Ark writes token limits and price tiers in K tokens; converted with K = 1,024 (the text-generation doc writes 131072 as 128K)."
+
+  - id: doubao-seed-character-260628
+    name: Doubao Seed Character
+    aliases:
+      - doubao-seed-character-251128
+    status: active
+    context_window: 131072
+    max_output: 32768
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+    prices:
+      - currency: CNY
+        input: 0.8
+        output: 2
+        cache_read: 0.16
+        cache_storage_per_hour: 0.017
+        when:
+          input_tokens_lte: 32768
+      - currency: CNY
+        input: 1.2
+        output: 6
+        cache_read: 0.16
+        cache_storage_per_hour: 0.017
+        when:
+          input_tokens_gt: 32768
+          input_tokens_lte: 131072
+    sources:
+      pricing: https://www.volcengine.com/docs/82379/1544106
+      specs: https://www.volcengine.com/docs/82379/1330310
+    verified: 2026-11-30
+    notes: Role-play model; pricing page name doubao-seed-character. doubao-seed-character-251128 has the same price but no thinking mode, text input only and a 96K max input. cache_read = 缓存命中 price. Cache storage 0.017 CNY per 1M tokens per hour applies to explicit cache (Responses API) only; implicit cache has no storage fee. No separate cache-write price. Ark writes token limits and price tiers in K tokens; converted with K = 1,024 (the text-generation doc writes 131072 as 128K).

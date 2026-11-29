@@ -1,0 +1,321 @@
+# Mistral AI API prices. Source: docs.mistral.ai and mistral.ai (official). Prices per 1M tokens, USD and EUR as published.
+provider:
+  id: mistral
+  name: "Mistral AI"
+  name_zh: "Mistral AI"
+  region: intl
+  website: https://mistral.ai
+  domains: [mistral.ai]
+  pricing_pages:
+    - url: https://docs.mistral.ai/inference/pricing
+      note: "Docs pricing tables (server-rendered Next.js; USD shown by default, EUR and Batch/Priority via toggles from data embedded in the page). The docs sidebar is part of the page text."
+    - url: https://mistral.ai/cloud/inference/
+      note: "Marketing API pricing page (server-rendered Astro); model cards carry USD and EUR prices in data attributes. Lists Mistral Medium 3.5, which the docs table omits."
+models:
+  - id: mistral-large-4-0
+    name: "Mistral Large 4"
+    aliases: [mistral-large-4, mistral-large-latest]
+    status: active
+    context_window: 1000000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+    prices:
+      - currency: USD
+        input: 0.7
+        output: 2.1
+        cache_read: 0.07
+      - tier: batch
+        currency: USD
+        input: 0.35
+        output: 1.05
+        cache_read: 0.035
+        note: "Batch: 50% of Standard (pricing page Batch toggle)."
+      - tier: priority
+        currency: USD
+        input: 1.225
+        output: 3.675
+        cache_read: 0.1225
+        note: "Priority Tier: 1.75x Standard (pricing page Priority toggle and Priority Tier docs)."
+      - currency: EUR
+        input: 0.595
+        output: 1.785
+        cache_read: 0.0595
+      - tier: batch
+        currency: EUR
+        input: 0.2975
+        output: 0.8925
+        cache_read: 0.02975
+        note: "Batch: 50% of Standard (pricing page Batch toggle)."
+      - tier: priority
+        currency: EUR
+        input: 1.04125
+        output: 3.12375
+        cache_read: 0.104125
+        note: "Priority Tier: 1.75x Standard (pricing page Priority toggle and Priority Tier docs)."
+    sources:
+      pricing: https://docs.mistral.ai/inference/pricing
+      specs: https://docs.mistral.ai/models/mistral-large-4-0
+    verified: 2026-11-30
+    unverified: [max_output]
+    notes: "GA (released 2026-10-05). Max output not published. Regional inference endpoints (api.eu.mistral.ai, api.us.mistral.ai; supported models only): 1.1x standard list price on input, output, cached reads and cache writes. Priority Tier needs account setup with Mistral (custom per-model limits). EUR prices are the ones the pricing page shows with its EUR toggle (excl. VAT)."
+  - id: mistral-medium-3-5
+    name: "Mistral Medium 3.5"
+    aliases: [mistral-medium-latest]
+    status: deprecated
+    context_window: 256000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: null
+    prices:
+      - currency: USD
+        input: 1.5
+        output: 7.5
+      - tier: batch
+        currency: USD
+        input: 0.75
+        output: 3.75
+        note: "Batch: 50% of Standard (pricing page Batch toggle)."
+      - tier: priority
+        currency: USD
+        input: 2.625
+        output: 13.125
+        note: "Priority Tier: 1.75x Standard (pricing page Priority toggle and Priority Tier docs)."
+      - currency: EUR
+        input: 1.275
+        output: 6.375
+      - tier: batch
+        currency: EUR
+        input: 0.6375
+        output: 3.1875
+        note: "Batch: 50% of Standard (pricing page Batch toggle)."
+      - tier: priority
+        currency: EUR
+        input: 2.23125
+        output: 11.15625
+        note: "Priority Tier: 1.75x Standard (pricing page Priority toggle and Priority Tier docs)."
+    sources:
+      pricing: https://mistral.ai/cloud/inference/
+      specs: https://docs.mistral.ai/models/mistral-medium-3-5-26-04
+    verified: 2026-11-30
+    unverified: [max_output, prompt_caching, cache_read]
+    notes: "Deprecated since 2026-10-31; retirement 2027-04-30; replacement Mistral Large 4. Listed on mistral.ai/cloud/inference but not in the docs pricing table; that page rounds Batch/Priority prices of 1-dollar-plus models to 2 decimals for display, the rows here are the exact 0.5x/1.75x multiples. Max output not published. The pricing page shows no cached-input price for this model; the prompt caching guide says cached tokens bill at 10% of input but does not list supported models. Regional inference endpoints (api.eu.mistral.ai, api.us.mistral.ai; supported models only): 1.1x standard list price on input, output, cached reads and cache writes. Priority Tier needs account setup with Mistral (custom per-model limits). EUR prices are the ones the pricing page shows with its EUR toggle (excl. VAT)."
+  - id: mistral-small-2603
+    name: "Mistral Small 4"
+    aliases: [mistral-small-latest]
+    status: active
+    context_window: 256000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: null
+    prices:
+      - currency: USD
+        input: 0.15
+        output: 0.6
+      - tier: batch
+        currency: USD
+        input: 0.075
+        output: 0.3
+        note: "Batch: 50% of Standard (pricing page Batch toggle)."
+      - tier: priority
+        currency: USD
+        input: 0.2625
+        output: 1.05
+        note: "Priority Tier: 1.75x Standard (pricing page Priority toggle and Priority Tier docs)."
+      - currency: EUR
+        input: 0.1275
+        output: 0.51
+      - tier: batch
+        currency: EUR
+        input: 0.06375
+        output: 0.255
+        note: "Batch: 50% of Standard (pricing page Batch toggle)."
+      - tier: priority
+        currency: EUR
+        input: 0.223125
+        output: 0.8925
+        note: "Priority Tier: 1.75x Standard (pricing page Priority toggle and Priority Tier docs)."
+    sources:
+      pricing: https://docs.mistral.ai/inference/pricing
+      specs: https://docs.mistral.ai/models/mistral-small-4-0-26-03
+    verified: 2026-11-30
+    unverified: [max_output, prompt_caching, cache_read]
+    notes: "Max output not published. The pricing page shows no cached-input price for this model; the prompt caching guide says cached tokens bill at 10% of input but does not list supported models. Regional inference endpoints (api.eu.mistral.ai, api.us.mistral.ai; supported models only): 1.1x standard list price on input, output, cached reads and cache writes. Priority Tier needs account setup with Mistral (custom per-model limits). EUR prices are the ones the pricing page shows with its EUR toggle (excl. VAT)."
+  - id: ministral-14b-2512
+    name: "Ministral 3 (14B)"
+    aliases: [ministral-14b-latest]
+    status: active
+    context_window: 256000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: false
+      prompt_caching: null
+    prices:
+      - currency: USD
+        input: 0.2
+        output: 0.2
+      - tier: batch
+        currency: USD
+        input: 0.1
+        output: 0.1
+        note: "Batch: 50% of Standard (pricing page Batch toggle)."
+      - tier: priority
+        currency: USD
+        input: 0.35
+        output: 0.35
+        note: "Priority Tier: 1.75x Standard (pricing page Priority toggle and Priority Tier docs)."
+      - currency: EUR
+        input: 0.17
+        output: 0.17
+      - tier: batch
+        currency: EUR
+        input: 0.085
+        output: 0.085
+        note: "Batch: 50% of Standard (pricing page Batch toggle)."
+      - tier: priority
+        currency: EUR
+        input: 0.2975
+        output: 0.2975
+        note: "Priority Tier: 1.75x Standard (pricing page Priority toggle and Priority Tier docs)."
+    sources:
+      pricing: https://docs.mistral.ai/inference/pricing
+      specs: https://docs.mistral.ai/models/ministral-3-14b-25-12
+    verified: 2026-11-30
+    unverified: [max_output, prompt_caching, cache_read]
+    notes: "Max output not published. The pricing page shows no cached-input price for this model; the prompt caching guide says cached tokens bill at 10% of input but does not list supported models. Regional inference endpoints (api.eu.mistral.ai, api.us.mistral.ai; supported models only): 1.1x standard list price on input, output, cached reads and cache writes. Priority Tier needs account setup with Mistral (custom per-model limits). EUR prices are the ones the pricing page shows with its EUR toggle (excl. VAT)."
+  - id: ministral-8b-2512
+    name: "Ministral 3 (8B)"
+    aliases: [ministral-8b-latest]
+    status: active
+    context_window: 256000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: false
+      prompt_caching: null
+    prices:
+      - currency: USD
+        input: 0.15
+        output: 0.15
+      - tier: batch
+        currency: USD
+        input: 0.075
+        output: 0.075
+        note: "Batch: 50% of Standard (pricing page Batch toggle)."
+      - tier: priority
+        currency: USD
+        input: 0.2625
+        output: 0.2625
+        note: "Priority Tier: 1.75x Standard (pricing page Priority toggle and Priority Tier docs)."
+      - currency: EUR
+        input: 0.1275
+        output: 0.1275
+      - tier: batch
+        currency: EUR
+        input: 0.06375
+        output: 0.06375
+        note: "Batch: 50% of Standard (pricing page Batch toggle)."
+      - tier: priority
+        currency: EUR
+        input: 0.223125
+        output: 0.223125
+        note: "Priority Tier: 1.75x Standard (pricing page Priority toggle and Priority Tier docs)."
+    sources:
+      pricing: https://docs.mistral.ai/inference/pricing
+      specs: https://docs.mistral.ai/models/ministral-3-8b-25-12
+    verified: 2026-11-30
+    unverified: [max_output, prompt_caching, cache_read]
+    notes: "Max output not published. The pricing page shows no cached-input price for this model; the prompt caching guide says cached tokens bill at 10% of input but does not list supported models. Regional inference endpoints (api.eu.mistral.ai, api.us.mistral.ai; supported models only): 1.1x standard list price on input, output, cached reads and cache writes. Priority Tier needs account setup with Mistral (custom per-model limits). EUR prices are the ones the pricing page shows with its EUR toggle (excl. VAT)."
+  - id: ministral-3b-2512
+    name: "Ministral 3 (3B)"
+    aliases: [ministral-3b-latest]
+    status: active
+    context_window: 256000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: false
+      prompt_caching: null
+    prices:
+      - currency: USD
+        input: 0.1
+        output: 0.1
+      - tier: batch
+        currency: USD
+        input: 0.05
+        output: 0.05
+        note: "Batch: 50% of Standard (pricing page Batch toggle)."
+      - tier: priority
+        currency: USD
+        input: 0.175
+        output: 0.175
+        note: "Priority Tier: 1.75x Standard (pricing page Priority toggle and Priority Tier docs)."
+      - currency: EUR
+        input: 0.085
+        output: 0.085
+      - tier: batch
+        currency: EUR
+        input: 0.0425
+        output: 0.0425
+        note: "Batch: 50% of Standard (pricing page Batch toggle)."
+      - tier: priority
+        currency: EUR
+        input: 0.14875
+        output: 0.14875
+        note: "Priority Tier: 1.75x Standard (pricing page Priority toggle and Priority Tier docs)."
+    sources:
+      pricing: https://docs.mistral.ai/inference/pricing
+      specs: https://docs.mistral.ai/models/ministral-3-3b-25-12
+    verified: 2026-11-30
+    unverified: [max_output, prompt_caching, cache_read]
+    notes: "Max output not published. The pricing page shows no cached-input price for this model; the prompt caching guide says cached tokens bill at 10% of input but does not list supported models. Regional inference endpoints (api.eu.mistral.ai, api.us.mistral.ai; supported models only): 1.1x standard list price on input, output, cached reads and cache writes. Priority Tier needs account setup with Mistral (custom per-model limits). EUR prices are the ones the pricing page shows with its EUR toggle (excl. VAT)."
+  - id: codestral-2508
+    name: Codestral
+    aliases: [codestral-latest]
+    status: active
+    context_window: 128000
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: false
+      prompt_caching: null
+    prices:
+      - currency: USD
+        input: 0.3
+        output: 0.9
+      - tier: batch
+        currency: USD
+        input: 0.15
+        output: 0.45
+        note: "Batch: 50% of Standard (pricing page Batch toggle)."
+      - tier: priority
+        currency: USD
+        input: 0.525
+        output: 1.575
+        note: "Priority Tier: 1.75x Standard (pricing page Priority toggle and Priority Tier docs)."
+      - currency: EUR
+        input: 0.255
+        output: 0.765
+      - tier: batch
+        currency: EUR
+        input: 0.1275
+        output: 0.3825
+        note: "Batch: 50% of Standard (pricing page Batch toggle)."
+      - tier: priority
+        currency: EUR
+        input: 0.44625
+        output: 1.33875
+        note: "Priority Tier: 1.75x Standard (pricing page Priority toggle and Priority Tier docs)."
+    sources:
+      pricing: https://docs.mistral.ai/inference/pricing
+      specs: https://docs.mistral.ai/models/codestral-25-08
+    verified: 2026-11-30
+    unverified: [max_output, prompt_caching, cache_read]
+    notes: "Code model (supports fill-in-the-middle). Max output not published. The pricing page shows no cached-input price for this model; the prompt caching guide says cached tokens bill at 10% of input but does not list supported models. Regional inference endpoints (api.eu.mistral.ai, api.us.mistral.ai; supported models only): 1.1x standard list price on input, output, cached reads and cache writes. Priority Tier needs account setup with Mistral (custom per-model limits). EUR prices are the ones the pricing page shows with its EUR toggle (excl. VAT)."
