@@ -1,0 +1,95 @@
+Grok 4.7
+Image Quality Model Retirement (Nov 2, 2026)
+Model Retirement (May 15, 2026)
+Meet grok-4.7
+Prices per 1M tokens
+grok-4.7
+Long context ≥ 200k tokens
+500k $2.00 $0.50 $6.00 $4.00 $1.00 $12.00
+grok-4.6
+Long context ≥ 200k tokens
+500k $2.00 $0.50 $6.00 $4.00 $1.00 $12.00
+grok-4.5
+Long context ≥ 200k tokens
+500k $2.00 $0.30 $6.00 $4.00 $0.60 $12.00
+grok-4.3
+Long context ≥ 200k tokens
+1M $1.25 $0.20 $2.50 $2.50 $0.40 $5.00
+grok-4.20-multi-agent-0309
+Long context ≥ 200k tokens
+1M $1.25 $0.20 $2.50 $2.50 $0.40 $5.00
+grok-4.20-0309-reasoning
+Long context ≥ 200k tokens
+1M $1.25 $0.20 $2.50 $2.50 $0.40 $5.00
+grok-4.20-0309-non-reasoning
+Long context ≥ 200k tokens
+1M $1.25 $0.20 $2.50 $2.50 $0.40 $5.00
+Requests sent to the US regional endpoint run inference in the United States; their token usage is billed at 1.1x the global token rates, a 10% premium.
+grok-imagine-image-2.0
+$0.01 / img 1K · Low $0.04 / img
+1.5K · Low $0.05 / img
+2K · Low $0.06 / img
+1K · Medium $0.06 / img
+1.5K · Medium $0.07 / img
+2K · Medium $0.08 / img
+$0.002 / img 1K $0.02 / img
+2K $0.02 / img
+grok-imagine-video-1.5
+$0.01 / img
+480p $0.08 / sec
+720p $0.14 / sec
+1080p $0.25 / sec
+$0.01 / sec
+$0.002 / img
+480p $0.05 / sec
+720p $0.07 / sec
+grok-imagine-video-1.5-lite
+$0.01 / img
+480p $0.02 / sec
+720p $0.03 / sec
+1080p $0.14 / sec
+Speech to Speech (grok-voice-2.0)
+$0.08 / min ($4.80 / hr)
+$0.004 / text input
+Speech to Speech (grok-voice-3.0)
+$0.08 / min ($4.80 / hr)
+$0.004 / text input
+Speech to Text $0.10 / hr (REST), $0.20 / hr (Streaming)
+Text to Speech $15.00 / 1M chars
+Tool Tool Name Description Cost / 1k Calls
+Search the internet and browse web pages $5
+$5 / 1k posts
+$10 / 1k profiles
+Run Python code in a sandboxed environment $5
+Search through files attached to messages $5
+Query your uploaded document collections (RAG) $2.50
+The Batch API lets you process large volumes of requests asynchronously at a discount to standard pricing. The size of the discount varies by model. Batch requests are queued and processed in the background, with most completing within 24 hours.
+Response time Immediate (seconds) Typically within 24 hours
+grok-4.7
+grok-4.6
+grok-4.5
+grok-4.3
+grok-4.20-0309-reasoning
+grok-4.20-0309-non-reasoning
+grok-4.20-multi-agent-0309
+20%
+Priority Processing gives text requests higher scheduling priority for lower latency. Priority requests are billed at a 2x premium over standard rates.
+Token pricing Standard rates 2x standard rates
+The 2x multiplier applies to all token types — input, output, cached, and reasoning. Prompt caching discounts are applied before the multiplier.
+Grok 4.7 Fast pricing (Cursor and Grok Build only)
+Grok 4.7 Fast is the same Grok 4.7 model served on faster infrastructure. It costs 2x the standard token rates, or 1.5x for long-context requests. It's available only in Cursor and Grok Build, and is billed through your plan there. It is not available on the public xAI API, and Grok Build's free tier does not include it.
+< 200k $4.00 / 1M $1.00 / 1M $12.00 / 1M
+≥ 200k $6.00 / 1M $1.50 / 1M $18.00 / 1M
+Long-context rates apply once a request's prompt reaches 200k tokens. Cursor bills its own fast variant through your Cursor plan.
+Requests sent to the US regional endpoint, https://us.api.x.ai/v1, run inference in the United States; their token usage is billed at 1.1x the global token rates, a 10% premium.
+Base URL https://api.x.ai/v1 https://us.api.x.ai/v1
+Token pricing Standard rates 1.1x standard rates
+Models All models available to your team Currently grok-4.7 and grok-4.6 only
+For grok-4.7 this is $2.20 / $0.55 / $6.60 per 1M tokens (input / cached input / output) below 200k prompt tokens, and $4.40 / $1.10 / $13.20 from 200k. The 1.1x multiplier applies to input, output, and cached input tokens, including long-context rates. Prompt caching discounts are applied before the multiplier. See the Regional Endpoints documentation for the scope of the US processing and storag …
+File storage $0.025 / GiB / day
+Collection storage $0.10 / GiB / day
+File downloads $0.20 / GiB downloaded
+Collection downloads $0.20 / GiB downloaded
+For violations that are caught before generation in the Responses API, we will charge a $0.05 usage guideline violation fee per request.
+Last updated: November 24, 2026
+Grok 4.7 Fast pricing (Cursor and Grok Build only)

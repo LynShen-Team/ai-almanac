@@ -1,0 +1,187 @@
+更新时间：2026-11-27 01:58:32
+qwen4-max: Prompt Cache.
+显式缓存：需要主动开启的缓存模式。需要主动为指定内容创建缓存，以在有效期（5分钟）内实现确定性命中。除了输入 Token 计费，用于创建缓存的 Token 通常按输入 Token 标准单价的 125% 计费，后续命中通常仅需支付 10% 的费用，具体价格见如何计费。 qwen4-max 的显式缓存用法请参见 显式缓存（Qwen4）。
+隐式缓存：此为自动模式，无需额外配置，且无法关闭，适合追求便捷的通用场景。系统会自动识别请求内容的公共前缀并进行缓存，但缓存命中率不确定。对命中缓存的部分，通常按输入 Token 标准单价的 20% 计费，具体价格见如何计费。
+通常为输入 Token 单价的125%
+输入 Token 单价的100%
+通常为输入 Token 单价的10%（详见计费说明）
+通常为输入 Token 单价的20%（详见计费说明）
+1024
+5分钟（命中后重置）
+两者的最小 Token 数虽然相同，但含义不同：显式缓存由用户主动创建和管理；隐式缓存由系统自动创建和管理，达到 1,024 Token 仅代表具备命中条件，不保证实际命中。
+在 messages 中加入"cache_control": {"type": "ephemeral"}标记，系统将以每个cache_control标记位置为终点，向前回溯最多 20 个 content 块，尝试命中缓存。
+单次请求最多支持加入4 个缓存标记。
+系统将从messages数组开头到 cache_control标记之间的内容创建为新的缓存块，有效期为 5 分钟。
+缓存块的内容最少为 1024 Token。
+选取最长的匹配前缀作为命中的缓存块，并将该缓存块的有效期重置为5分钟。
+发起第一个请求：发送包含超 1024 Token 文本 A 的系统消息，并加入缓存标记：
+系统将创建首个缓存块，记为 A 缓存块。 2. 发起第二个请求：发送以下结构的请求：
+若“其他message”不超过 20 条，则命中 A 缓存块，并将其有效期重置为 5 分钟；同时，系统会基于 A、其他message和 B 创建一个新的缓存块。
+若“其他message”超过 20 条，则无法命中 A 缓存块，系统仍会基于完整上下文（A + 其他message + B）创建新缓存块。
+华北2（北京）美国（弗吉尼亚）新加坡德国（法兰克福）日本（东京）中国香港
+千问 Max：qwen4-max、qwen3.8-max、qwen3.8-max-0902、qwen3.7-max、qwen3.7-max-2026-05-20、qwen3.7-max-2026-06-08
+千问开源：qwen3.8-2.4t-a95b、qwen3.8-27b
+千问 Plus：qwen3.7-plus、qwen3.7-plus-2026-05-26、qwen3.6-plus、qwen3.5-plus、qwen3.5-plus-2026-04-20、qwen-plus
+千问 Flash：qwen3.8-flash、qwen3.7-flash、qwen3.7-flash-2026-07-15、qwen3.6-flash、qwen3.5-flash、qwen-flash
+千问 Coder：qwen3-coder-flash
+千问 VL：qwen3-vl-plus
+Kimi：kimi-k2.6、kimi-k2.5、kimi-k2.7-code
+GLM：glm-5.1
+# 以下为华北2（北京）地域的URL，调用时请将WorkspaceId替换为真实的业务空间ID，各地域的URL不同。
+base_url="https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+# 模拟的代码仓库内容，最小可缓存提示词长度为 1024 Token
+long_text_content = "<Your Code Here>" * 400
+model="qwen3.8-max",
+print("=" * 20)
+第一次请求创建缓存 Token：1605
+第一次请求命中缓存 Token：0
+第二次请求创建缓存 Token：0
+第二次请求命中缓存 Token：1605
+创建缓存：新创建的缓存内容按标准输入单价的 125% 计费。若新请求的缓存内容包含已有缓存作为前缀，则仅对新增部分计费（即新缓存 Token 数减去已有缓存 Token 数）。
+例如：若已有 1200 Token 的缓存 A，新请求需缓存 1500 Token 的内容 AB，则前 1200 Token 按缓存命中计费（标准单价的 10%），新增的 300 Token 按创建缓存计费（标准单价的 125%）。
+命中缓存：按标准输入单价的 10% 计费。
+qwen4-max：显式缓存创建和命中价格不适用上述通用比例。 具体价格请参见百炼控制台。
+qwen3.8-max、qwen3.8-max-0902、qwen3.8-2.4t-a95b：创建缓存按标准输入单价的 125% 计费，但命中缓存的价格不是标准输入单价的 10%。
+qwen3.8-flash：创建缓存的价格不是标准输入单价的 125%，命中缓存的价格也不是标准输入单价的 10%，且不同地域的比例不同。
+使用qwen3-vl-plus模型创建缓存时，cache_control标记可放置在多模态内容或文本之后，其位置不影响缓存整个用户消息的效果。
+最小可缓存提示词长度为 1024Token。
+缓存采用从后向前的前缀匹配策略，系统会自动检查最近的 20 个 content 块。若待匹配内容与带有 cache_control 标记的消息之间间隔超过 20 个 content 块，则无法命中缓存。
+仅支持将 type 设置为 ephemeral，有效期为 5 分钟。
+单次请求最多可添加 4 个缓存标记。
+若缓存标记个数大于4，则最后四个缓存标记生效。
+在并行工具调用场景下，模型会一次返回多个 tool_calls，需逐一执行这些工具并将结果回传。如果将每个工具结果作为独立的 tool 消息传入，多条连续同角色消息会在消息数组中各自占据一个 content 块位置。当待匹配内容（如系统消息上的缓存标记）与最后一条 tool 消息之间的 content 块数量超过 20，缓存将无法命中。
+优化方案：在发送请求前，将连续同角色的 tool 消息预先合并为一条消息 + 多个 content 块，减少消息数组中的块层级，降低超出 20 块回溯窗口的风险。
+# 若工具数量较多，连续tool消息可能使缓存标记超出20块回溯范围
+"tool_call_id": "call_abc123",
+"content": "北京当前气温：25°C，晴"
+"tool_call_id": "call_def456",
+"content": "当前时间：2024-01-15 14:30:00"
+"tool_call_id": "call_ghi789",
+"content": "1 USD = 7.24 CNY"
+for tool_call in response.choices[0].message.tool_calls:
+tool_results[-1]["cache_control"] = {"type": "ephemeral"}
+在消息数组的其他稳定位置（如系统消息末尾）可设置额外的 cache_control 标记，单次请求最多支持 4 个标记，合理分布可进一步提升缓存命中率。
+华北2（北京）新加坡美国（弗吉尼亚）德国（法兰克福）日本（东京）中国香港
+千问 Omni：qwen3.8-omni-flash
+千问 Max：qwen4-max、qwen3.8-max、qwen3.8-max-0902、qwen3.7-max、qwen3.7-max-2026-05-20、qwen3.7-max-2026-06-08、qwen-max
+千问 Plus：qwen3.7-plus、qwen3.7-plus-2026-05-26、qwen-plus
+千问 Flash：qwen3.8-flash、qwen3.7-flash、qwen3.7-flash-2026-07-15、qwen-flash
+千问 Coder：qwen3-coder-flash
+千问 Character：qwen-plus-character、qwen-flash-character、qwen-flash-character-2026-02-26
+千问开源：qwen3.8-2.4t-a95b、qwen3.8-27b
+DeepSeek（阿里云百炼部署）：deepseek-v4.1-flash、deepseek-v4.1-flash-1017、deepseek-v4-pro、deepseek-v4-pro-0813、deepseek-v4-flash-0731
+DeepSeek（快手万擎部署）：vanchin/deepseek-v4.1-flash、vanchin/deepseek-v4-pro、vanchin/deepseek-v4-pro-0813、vanchin/deepseek-v3.2-think、vanchin/deepseek-v3.1-terminus、vanchin/deepseek-r1、vanchin/deepseek-v3
+Kimi（阿里云百炼部署）：kimi-k3.1-pro、kimi-k3.1-pro-prime、kimi-k3、kimi-k2.7-code、kimi-k2.6、kimi-k2.5
+Kimi（月之暗面部署）：kimi/kimi-k3.1-pro、kimi/kimi-k3.1-pro-highspeed、kimi/kimi-k3、kimi/kimi-k2.8-preview、kimi/kimi-k2.7-code-highspeed、kimi/kimi-k2.7-code、kimi/kimi-k2.6
+GLM（阿里云百炼部署）：glm-5.3、glm-5.3-prime、glm-5.2、glm-5.2-fast-preview、glm-5.1、glm-5
+GLM（智谱部署）：ZHIPU/GLM-5.3-FlashX、ZHIPU/GLM-5.3-Flash、ZHIPU/GLM-5.3、ZHIPU/GLM-5.2、ZHIPU/GLM-5.1、ZHIPU/GLM-5
+MiniMax（阿里云百炼部署）：MiniMax-M2.5
+MiniMax（稀宇科技部署）：MiniMax/MiniMax-M3.1-Flash、MiniMax/MiniMax-M3、MiniMax/MiniMax-M2.7、MiniMax/MiniMax-M2.5、MiniMax/MiniMax-M2.1
+MiMo（小米部署）：xiaomi/mimo-v2.6-pro-ultraspeed、xiaomi/mimo-v2.5-pro
+Stepfun（阶跃星辰部署）：stepfun/step-3.7-flash、stepfun/step-5-preview
+Unisound（云知声部署）：unisound/unisound-u2
+Ling（蚂蚁数科部署）：antdigital/Ling-3.1-flash
+Xing（星辰大模型部署）：Xing/Xing4.1-Preview
+千问 VL：qwen3-vl-plus
+系统会定期清理长期未使用的缓存数据。上下文缓存命中概率并非100%，即使请求上下文完全一致，仍可能未命中，具体命中概率由系统判定。
+对于阿里云百炼部署的支持隐式缓存的模型，当请求之间存在不少于 1024 Token 的相同前缀时，该公共前缀具备隐式缓存写入和命中的技术条件。智谱部署的GLM、稀宇科技部署的 MiniMax 模型为 512。
+阿里云百炼部署的模型（deepseek-v4.1-flash、deepseek-v4.1-flash-1017、deepseek-v4-pro、deepseek-v4-pro-0813、deepseek-v4-flash-0731、qwen4-max、qwen3.8-max、qwen3.8-max-0902、qwen3.8-flash、qwen3.8-2.4t-a95b、qwen3.8-omni-flash 除外）：cached_token 单价为 input_token 单价的 20%
+qwen3.8-omni-flash：命中缓存的输入 Token 按固定单价计费，各地域单价见模型价格。
+deepseek-v4-pro：cached_token 单价不是 input_token 单价的 20%，具体价格请参见百炼控制台
+deepseek-v4.1-flash、deepseek-v4.1-flash-1017：cached_token 单价为 input_token 单价的 2%。在华北2（北京）、新加坡、美国（弗吉尼亚）、德国（法兰克福）、日本（东京）和中国香港六个地域的繁忙、闲时时段均适用，按对应地域和时段的输入单价计算。
+deepseek-v4-pro-0813、deepseek-v4-flash-0731：cached_token 单价为 input_token 单价的 10%
+qwen4-max、qwen3.8-max、qwen3.8-max-0902、qwen3.8-flash、qwen3.8-2.4t-a95b：cached_token 单价不是 input_token 单价的 20%，具体价格请参见百炼控制台
+DeepSeek（快手万擎部署）：vanchin/deepseek-v4.1-flash 为 2%；vanchin/deepseek-v4-pro-0813 为 3.33%；vanchin/deepseek-v4-pro 为 8.33%；vanchin/deepseek-v3.2-think 为 10%；vanchin/deepseek-v3.1-terminus、vanchin/deepseek-r1、vanchin/deepseek-v3 为 40%
+Kimi（阿里云百炼部署）：kimi-k3 为 10%
+Kimi（月之暗面部署）：kimi/kimi-k3.1-pro、kimi/kimi-k3 为 10%；kimi/kimi-k3.1-pro-highspeed 为 5%；kimi/kimi-k2.6 为 16.9%；kimi/kimi-k2.8-preview 为 26.15%
+GLM（阿里云百炼部署）：cached_token 单价比例因地域而异，具体价格请参见百炼控制台。glm-5.3、glm-5.3-prime、glm-5.2、glm-5.2-fast-preview 在新加坡以及美国（弗吉尼亚）的美国服务部署范围下为 20%，在其他地域为 25%；glm-5.1 在新加坡为 18.57%，在其他地域为 20%；glm-5 为 20%
+MiniMax（稀宇科技部署）：MiniMax/MiniMax-M3.1-Flash、MiniMax/MiniMax-M2.5、MiniMax/MiniMax-M2.1 为 10%，MiniMax/MiniMax-M3、MiniMax/MiniMax-M2.7 为 20%
+GLM（智谱部署）：ZHIPU/GLM-5.3、ZHIPU/GLM-5.2、ZHIPU/GLM-5.1、ZHIPU/GLM-5 均为 25%；ZHIPU/GLM-5.3-Flash 为 28.75%；ZHIPU/GLM-5.3-FlashX 为 28.5%
+Stepfun（阶跃星辰部署）：stepfun/step-5-preview 为 5%
+Ling（蚂蚁数科部署）：antdigital/Ling-3.1-flash 为 20%
+Xing（星辰大模型部署）：Xing/Xing4.1-Preview 为 2%
+示例：某请求包含 10,000 个输入 Token，其中 5,000 个命中缓存。费用计算如下：
+未命中 Token (5,000)：按 100% 单价计费
+命中 Token (5,000)：按 20% 单价计费
+总输入费用相当于无缓存模式的 60%：(50% × 100%) + (50% × 20%) = 60%。
+"index": 0,
+"prompt_tokens": 3019,
+"completion_tokens": 104,
+"total_tokens": 3123,
+"cached_tokens": 2048
+"created": 1735120033,
+"id": "chatcmpl-6ada9ed2-7f33-9de2-8bb0-78bd4035025a"
+虽然提问的问题不同，但都基于同一篇文章。相同的系统提示和文章内容构成了大量重复的前缀信息，有较大概率命中缓存。 2. 代码自动补全
+在代码自动补全场景，大模型会结合上下文中存在的代码进行代码自动补全。随着用户的持续编码，代码的前缀部分会保持不变。上下文缓存可以缓存之前的代码，提升补全速度。 3. 多轮对话
+随着对话轮数的增加，缓存带来的推理速度优势与成本优势会更明显。 4. 角色扮演或 Few Shot
+1. 目标受众：xxx
+2. 主要卖点：xxx
+3. 营销渠道：xxx
+12. 长期发展策略：xxx
+messages_1=[
+messages_2=[
+使用上下文缓存后，即使用户频繁更换询问的产品类型（如从智能手表到笔记本电脑），系统也可以在触发缓存后快速响应。 5. 视频理解
+messages1 = [
+{"video": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250328/eepdcq/phase_change_480p.mov"},
+messages2 = [
+{"video": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250328/eepdcq/phase_change_480p.mov"},
+显式缓存：有效期为 5 分钟，且每次命中后会重新计时 5 分钟；若超过 5 分钟未被命中，系统将自动清理该缓存块。
+创建后 5 分钟内未被命中，超过有效期系统将清理该缓存块；
+最后一个content与已存在的缓存块的间隔大于20个content块时，不会命中缓存，建议创建新的缓存块。
+A：是的，每次命中都会将该缓存块的有效期重置为5分钟。
+A：为了确保模型输出效果，后端服务会在用户提供的提示词之后追加少量 Token（通常在10以内），这些 Token 在 cache_control 标记之后，因此不会被计入缓存的创建或读取，但会计入总的 input_tokens。
+下一篇：显式缓存（Qwen4）
+本页导读 （1）
+千问官方 MaaS 平台，为开发者和 Agent 而生，新用户赠送 1 亿 + tokens 额度
+Qwen3.8-Max
+0902 快照版本重磅更新，智能体时代全能旗舰模型
+Qwen3.8-Flash
+Qwen3-VL-Plus
+Kimi-K3
+Deepseek-v4-pro
+GLM-5.2
+1M上下文，专为长程任务能力而生
+Wan3.0-Video
+Qwen-Image-3.0-Pro
+HappyHorse-1.1-T2V
+Qwen3-TTS-Flash
+Cosyvoice-V3-Flash
+个人版上线、团队版降价；千问3.8-Max首发发尝鲜
+10 分钟在聊天系统中增加一个 AI 助手
+10分钟微调：让0.6B模型媲美235B模型
+用1%尺寸在特定领域达到大模型90%以上效果
+即刻拥有 DeepSeek-R1 满血版
+国内短信简单易用，安全可靠，秒级触达，全球覆盖200+国家和地区。
+提供一站式管理容器应用的 K8s 服务
+100%兼容MySQL、PostgreSQL，兼容Oracle，支持集中和分布式
+百炼上线 Qwen4-Max 旗舰多模态模型
+千问办公新增支持 10 款模型
+MiniMax-H3：一键部署，即刻创作
+通过计算巢快速部署 MiniMax H3 全模态视频创作环境。
+Qwen-Audio-3.0-Realtime 端到端实时语音角色扮演
+即刻拥有 DeepSeek-V4-Pro
+轻松解锁专属 DeepSeek-V4-Pro
+Qwen4-Max：百万上下文，重塑专业生产力
+10 分钟搭建微信、支付宝小程序
+上云优选，普惠好价，为开发者和企业提供多款超值优选上云必备产品；超 140 款免费试用产品；初创企业最高可得 100 万抵扣金。
+云服务器38元/年起，超值低价云产品抢先购
+推荐新用户得奖励，单订单最高返9万
+高校专属算力普惠，学生认证享300元代金券
+最高领取价值200元试用点，立即开启云上创新
+30+款产品和旗舰模型免费体验
+170+云产品 免费试用
+产品新客免费试用，最长12个月
+千问 AI 双 11，好价好 AI
+Qwen4-max 首发 Token Plan 低至 5 折
+Token Plan 39元起，节省计划低至 4.5 折
+万小智 AI 建站低至 15元/月
+Night Plan：3.8-Max/Flash 限时4折
+22:00 后开跑，Qoder / Meoo 客户直接生效
+万镜一刻，视频创作低至59元/月
+0 代码专业建站，无忧落地极速上线
+一句话做分析，99 元开启经营洞察
+覆盖90%+业务场景，专享组合折扣价
+千问 AI 双 11，好价好 AI
+Qwen4-Max 首发 Token Plan 低至5折，赢百万 AI 助力金
+2026 阿里云峰会
+4008013260
