@@ -10,6 +10,7 @@ provider:
     - url: https://www.volcengine.com/docs/82379/1544106
       note: Ark model pricing doc; prices are in the server-rendered HTML.
     - url: https://www.volcengine.com/docs/82379/1330310
+      expect_prices: false
       note: Ark model list (lineup, context sizes, capabilities).
 models:
 

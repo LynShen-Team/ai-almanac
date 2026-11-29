@@ -12,6 +12,7 @@ provider:
     - url: https://developers.openai.com/api/docs/pricing
       note: "HTML pricing page (platform.openai.com/docs/pricing redirects here). Server-rendered; the docs sidebar/nav text is part of the page and changes when the docs navigation changes."
     - url: https://developers.openai.com/api/docs/models/all.md
+      expect_prices: false
       note: "Model catalog with Deprecated / Shut down labels; watch for lineup and status changes."
 models:
   - id: gpt-6.2-astra

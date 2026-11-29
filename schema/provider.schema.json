@@ -110,6 +110,10 @@
               },
               "note": {
                 "type": "string"
+              },
+              "expect_prices": {
+                "type": "boolean",
+                "description": "Set false for model-list pages that carry no prices; the daily check then only requires readable text."
               }
             }
           }

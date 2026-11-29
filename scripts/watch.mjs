@@ -96,7 +96,7 @@ async function main() {
     const doc = loadFile(file);
     const p = doc.provider;
     if (only.length && !only.includes(p.id)) continue;
-    for (const pg of p.pricing_pages) pages.push({ provider: p.id, url: pg.url, ignore: pg.ignore || [], id: pageId(p.id, pg.url) });
+    for (const pg of p.pricing_pages) pages.push({ provider: p.id, url: pg.url, ignore: pg.ignore || [], expectPrices: pg.expect_prices !== false, id: pageId(p.id, pg.url) });
   }
   mkdirSync(SNAP_DIR, { recursive: true });
 
@@ -111,7 +111,7 @@ async function main() {
         try {
           const text = await fetchPage(browser, pg.url);
           const norm = normalize(text, pg.ignore);
-          if (norm.length < MIN_LINES || !PRICE_HINT.test(norm.join('\n')))
+          if (norm.length < MIN_LINES || (pg.expectPrices && !PRICE_HINT.test(norm.join('\n'))))
             throw new Error(`page loaded but no prices found (${norm.length} lines) — blocked, empty or redesigned`);
           lines = norm;
         } catch (e) {
