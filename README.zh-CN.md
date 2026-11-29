@@ -7,7 +7,7 @@
 
 - 价格只取自厂商自己的价格页或文档，每个模型都记着来源网址和最后核对日期。
 - 价格保留厂商公布的原币种：海外厂商多为美元，国内厂商为人民币。换算价单独放一个字段，并写明汇率和日期。
-- 定时任务每天读一遍各家官方价格页。页面有变化就开一个 PR 把改动给人看，不会自己改价格。
+- 定时任务每天读一遍各家官方价格页。页面有变化就开一个 issue 把改动给人看，不会自己改价格。
 
 ## 使用数据
 
@@ -64,7 +64,7 @@ const cost = (inputTokens * p.input + outputTokens * p.output) / 1e6; // 币种�
 [`watch.yml`](.github/workflows/watch.yml) 每天运行一次：用无头浏览器打开每个 `pricing_pages` 网址，保留含数字的行，
 和 [`watch/snapshots/`](watch/snapshots/) 里的快照比较。
 
-- 页面变了：开一个名为 “Price pages changed” 的 PR 显示差异，维护者核对官网后，如果价格真的变了，就在同一个 PR 里改数据。
+- 页面变了：新快照推到 `watch/price-pages` 分支，同时开一个带 `price-change` 标签的 issue 显示差异。维护者核对官网，价格真变了就在这个分支上改数据，再通过 PR 合并。
 - 页面读不到（被拦、改版、搬家）：开一个带 `fetch-failure` 标签的 issue 列出来；之后全部读到时它会自动关闭。
 
 ## 常见问题

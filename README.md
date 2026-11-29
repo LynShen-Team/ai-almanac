@@ -9,8 +9,8 @@ ByteDance (Doubao), Zhipu (GLM), Moonshot (Kimi), MiniMax and StepFun, as an ope
   date it was last checked.
 - Prices stay in the currency the provider publishes: USD for most international providers, CNY for Chinese
   providers. Converted amounts are kept in a separate, clearly labelled field.
-- A scheduled job reads every official pricing page once a day. When a page changes it opens a pull request that
-  shows the change for a person to review. It never edits prices by itself.
+- A scheduled job reads every official pricing page once a day. When a page changes it opens an issue that shows
+  the change for a person to review. It never edits prices by itself.
 
 ## Use the data
 
@@ -118,8 +118,9 @@ accepted. The full format is in [CONTRIBUTING.md](CONTRIBUTING.md).
 [`watch.yml`](.github/workflows/watch.yml) runs every day. It opens each URL in `pricing_pages` with a headless browser,
 keeps the lines that contain numbers, and compares them with the snapshot in [`watch/snapshots/`](watch/snapshots/).
 
-- A page changed: a pull request named "Price pages changed" shows the diff. A maintainer checks the page and
-  updates the data in the same pull request if a price really moved.
+- A page changed: the new snapshot is pushed to the branch `watch/price-pages` and an issue labelled
+  `price-change` shows the diff. A maintainer checks the page, updates the data on that branch if a price really
+  moved, and merges it through a pull request.
 - A page could not be read (blocked, moved, empty): an issue labelled `fetch-failure` lists it. The issue closes
   itself once every page is read again.
 

@@ -184,10 +184,10 @@ function prBody(r) {
   const out = [
     `The daily check on ${r.date} found differences on official pricing pages.`,
     '',
-    'This pull request only updates the text snapshots in `watch/snapshots/`. It does not change any price.',
+    'Only the text snapshots in `watch/snapshots/` were updated (on branch `watch/price-pages`). No price was changed.',
     '',
-    '**To review:** open each page, compare it with the matching file in `data/providers/`, and if a price really changed, ' +
-      'push a commit to this branch that updates the data (and `verified`). Merging accepts the new snapshots as the baseline.',
+    '**To review:** open each page and compare it with the matching file in `data/providers/`. If a price really changed, ' +
+      'update the data (and `verified`) in a pull request from `watch/price-pages`. Merging that branch accepts the new snapshots as the baseline.',
     '',
   ];
   for (const c of r.changed) {

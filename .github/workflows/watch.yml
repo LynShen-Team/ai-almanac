@@ -8,7 +8,6 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
   issues: write
 
 concurrency:
@@ -32,18 +31,38 @@ jobs:
         id: snap
         run: node scripts/watch.mjs --report "$RUNNER_TEMP/watch.json" --summary "$RUNNER_TEMP/pr-body.md"
 
-      - name: Open or update the review pull request
+      - name: Push changed snapshots to the review branch
         if: steps.snap.outputs.changed != '0'
-        uses: peter-evans/create-pull-request@v8
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B watch/price-pages
+          git add -A watch/snapshots
+          git commit -m "watch: price page snapshots changed (${{ steps.snap.outputs.providers }})"
+          git push -f origin watch/price-pages
+
+      - name: Open or update the review issue
+        if: steps.snap.outputs.changed != '0'
+        uses: actions/github-script@v9
+        env:
+          BODY: ${{ runner.temp }}/pr-body.md
+          PROVIDERS: ${{ steps.snap.outputs.providers }}
         with:
-          branch: watch/price-pages
-          base: main
-          add-paths: watch/snapshots/**
-          commit-message: "watch: price page snapshots changed (${{ steps.snap.outputs.providers }})"
-          title: "Price pages changed: ${{ steps.snap.outputs.providers || 'snapshots' }}"
-          body-path: ${{ runner.temp }}/pr-body.md
-          labels: price-change
-          delete-branch: true
+          script: |
+            const fs = require('fs');
+            const { owner, repo } = context.repo;
+            const compare = `${context.serverUrl}/${owner}/${repo}/compare/main...watch/price-pages?expand=1`;
+            const body = fs.readFileSync(process.env.BODY, 'utf8') +
+              `\n\n---\nSnapshots are on branch \`watch/price-pages\`. Open a pull request from it to accept them: ${compare}`;
+            const label = 'price-change';
+            const title = `Price pages changed: ${process.env.PROVIDERS || 'snapshots'}`;
+            const { data: open } = await github.rest.issues.listForRepo({ owner, repo, state: 'open', labels: label, per_page: 5 });
+            if (open.length) {
+              await github.rest.issues.update({ owner, repo, issue_number: open[0].number, title, body: body.slice(0, 65000) });
+              await github.rest.issues.createComment({ owner, repo, issue_number: open[0].number, body: `Updated by the check on ${new Date().toISOString().slice(0, 10)}.` });
+            } else {
+              await github.rest.issues.create({ owner, repo, title, body: body.slice(0, 65000), labels: [label] });
+            }
 
       - name: Report pages that could not be fetched
         if: always()
