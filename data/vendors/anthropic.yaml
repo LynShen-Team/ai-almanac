@@ -10,6 +10,7 @@ vendor:
     - url: https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan
       expect_prices: false
     - url: https://support.claude.com/en/articles/11049741-what-is-the-max-plan
+      expect_prices: false
     - url: https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan
     - url: https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan
       expect_prices: false
