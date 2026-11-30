@@ -212,6 +212,8 @@ export async function flashduty(src) {
   const sections = jsonAt(s, '"sections":') || [];
   const secName = new Map(sections.map((x) => [x.section_id, x.name]));
   const compName = new Map(comps.map((c) => [c.component_id, c.name]));
+  const secOf = new Map(comps.filter((c) => c.section_id).map((c) => [c.component_id, c.section_id]));
+  for (const x of impacts) if (x.section_id) secOf.set(x.component_id, x.section_id);
   const changes = jsonAt(s, '"changes":') || [];
   const byId = new Map(changes.map((c) => [String(c.change_id), c]));
   const titles = new Map();
@@ -251,8 +253,8 @@ export async function flashduty(src) {
     const start = ch?.start_at_seconds ? ch.start_at_seconds * 1000 : Math.min(...list.map((x) => x.start_at_seconds * 1000));
     const open = ch ? ch.status !== 'resolved' : list.some((x) => !x.end_at_seconds);
     const end = ch?.close_at_seconds ? ch.close_at_seconds * 1000 : Math.max(...list.map((x) => (x.end_at_seconds || 0) * 1000));
-    const names = list.map((x) => label(secName.get(x.section_id), compName.get(x.component_id) || x.component_id));
-    for (const c of ch?.affected_components || []) names.push(c.name);
+    const ids = uniq([...list.map((x) => x.component_id), ...(ch?.affected_components || []).map((c) => c.component_id)]);
+    const names = ids.map((cid) => label(secName.get(secOf.get(cid)), compName.get(cid) || cid));
     incidents.push({
       id,
       title: String(ch?.title || t?.title || '').trim(),

@@ -111,6 +111,7 @@ function esc(s) {
 
 function fmtDur(m, lang) {
   if (m === null || m === undefined) return '—';
+  if (m === 0) return '0';
   const mins = Math.round(m);
   if (mins < 1) return lang === 'zh' ? '不到 1 分钟' : '<1m';
   const d = Math.floor(mins / 1440);
@@ -215,6 +216,7 @@ footer .wrap{display:flex;gap:8px 24px;flex-wrap:wrap}
 .prow .cnt,.prow .dur{display:none}.prow .mob{grid-area:m;display:block}
 .trow,.nopage div{grid-template-columns:1fr}
 .inc li{grid-template-columns:1fr}.inc .r{justify-content:flex-start}
+table.data tr{display:block;padding:10px 0;border-bottom:1px solid var(--rule)}table.data td{display:block;padding:2px 0;border:0}
 nav a{margin-left:14px}
 }
 .mob{display:none;color:var(--ink3);font-size:12.5px}
@@ -276,7 +278,7 @@ export function renderPage(data, lang) {
         .map((i) => incidentLine(i, L))
         .join('');
       const months = p.monthly
-        .map((m) => `<div>${m.month}<b>${pct(m.availability)}</b>${m.incidents ?? 0} · ${L.min(m.incident_minutes)}</div>`)
+        .map((m) => `<div>${m.month}<b>${pct(m.availability)}</b>${L.incidents(m.incidents ?? 0)} · ${L.min(m.incident_minutes)}</div>`)
         .join('');
       const w = p.window;
       const has = p.daily.length > 0;
