@@ -7,6 +7,7 @@ import { build as viteBuild } from 'vite';
 import { ROOT } from './lib.mjs';
 import { STR } from '../site/src/lib/strings.js';
 import { PROVIDER_ORDER, providerRank, prepare } from '../site/src/lib/format.js';
+import { platformBoard } from '../site/src/lib/metrics.js';
 
 export { PROVIDER_ORDER, providerRank };
 
@@ -42,7 +43,7 @@ async function bundle(dist) {
   const entry = manifest['src/main.jsx'];
   const fonts = Object.values(manifest)
     .map((x) => x.file)
-    .filter((f) => /instrument-sans.*\.woff2$/.test(f));
+    .filter((f) => /inter-latin.*\.woff2$/.test(f));
 
   await viteBuild({
     ...common,
@@ -53,14 +54,15 @@ async function bundle(dist) {
   return { js: entry.file, css: entry.css || [], fonts, render };
 }
 
-function page({ lang, dataset, siteUrl, repoUrl, assets, models, providers }) {
+function page({ lang, dataset, siteUrl, repoUrl, assets, models, providers, platform }) {
   const S = STR[lang];
   const base = lang === 'en' ? '' : '../';
   const url = lang === 'en' ? siteUrl : siteUrl + 'zh/';
   const desc = lang === 'en'
     ? `Official API prices of ${models.length} large language models from ${providers.length} providers (Anthropic, OpenAI, Google, DeepSeek, Qwen and more), per 1M tokens, with source links. Free JSON and CSV.`
     : `${providers.length} 家厂商 ${models.length} 个大模型的官方 API 价格（Anthropic、OpenAI、Google、DeepSeek、通义千问等），每百万 token，附官网来源，可下载 JSON 和 CSV。`;
-  const body = assets.render({ lang, dataset, base, siteUrl, repoUrl });
+  const body = assets.render({ lang, dataset, base, siteUrl, repoUrl, platform });
+  const boot = JSON.stringify({ platform }).replace(/</g, '\\u003c');
   const ld = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'Dataset',
@@ -96,8 +98,8 @@ function page({ lang, dataset, siteUrl, repoUrl, assets, models, providers }) {
 <meta property="og:url" content="${esc(url)}">
 <meta name="twitter:card" content="summary">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23141414'/%3E%3Cpath d='M4 11h8M4 8h8M4 5h5' stroke='%23fff' stroke-width='1.4'/%3E%3C/svg%3E">
 ${assets.fonts.map((f) => `<link rel="preload" href="${base}${f}" as="font" type="font/woff2" crossorigin>`).join('\n')}
 <link rel="preload" href="${base}v1/models.json" as="fetch" crossorigin>
@@ -105,6 +107,7 @@ ${assets.css.map((f) => `<link rel="stylesheet" href="${base}${f}">`).join('\n')
 <script>(function(d){if(window.matchMedia&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('m-enter');window.__mEnter=setTimeout(function(){d.classList.add('m-enter-done','m-enter-late')},900)}})(document.documentElement)</script>
 <script type="module" src="${base}${assets.js}"></script>
 <script type="application/ld+json">${ld}</script>
+<script type="application/json" id="boot">${boot}</script>
 </head>
 <body>
 <div id="app" data-lang="${lang}" data-base="${base}" data-site-url="${esc(siteUrl)}" data-repo-url="${esc(repoUrl)}">${body}</div>
@@ -139,10 +142,11 @@ function llmsTxt({ dataset, siteUrl, repoUrl, providers, models }) {
   return lines.join('\n');
 }
 
-export async function renderSite({ dataset, dist, siteUrl, repoUrl }) {
+export async function renderSite({ dataset, offers, dist, siteUrl, repoUrl }) {
   const { providers, models } = prepare(dataset);
+  const platform = platformBoard(models, offers);
   const assets = await bundle(dist);
-  const args = { dataset, siteUrl, repoUrl, providers, models, assets };
+  const args = { dataset, siteUrl, repoUrl, providers, models, assets, platform };
   writeFileSync(join(dist, 'index.html'), page({ lang: 'en', ...args }));
   mkdirSync(join(dist, 'zh'), { recursive: true });
   writeFileSync(join(dist, 'zh', 'index.html'), page({ lang: 'zh', ...args }));

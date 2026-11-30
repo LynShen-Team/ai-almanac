@@ -11,6 +11,12 @@ gsap.registerPlugin(Flip, SplitText);
 const html = document.documentElement;
 const root = document.getElementById('app');
 const { lang, base, siteUrl, repoUrl } = root.dataset;
+let platform = [];
+try {
+  platform = JSON.parse(document.getElementById('boot')?.textContent || '{}').platform || [];
+} catch {
+  /* the board then shows no rows */
+}
 
 function store(k, v) {
   try {
@@ -38,7 +44,7 @@ fetch(base + 'v1/models.json')
   .then((dataset) => {
     // The hero entrance plays only if script arrived before the words were shown anyway.
     const enter = html.classList.contains('m-enter') && !html.classList.contains('m-enter-done');
-    hydrateRoot(root, <App lang={lang} dataset={dataset} base={base} siteUrl={siteUrl} repoUrl={repoUrl} enter={enter} />);
+    hydrateRoot(root, <App lang={lang} dataset={dataset} base={base} siteUrl={siteUrl} repoUrl={repoUrl} platform={platform} enter={enter} />);
   })
   .catch(() => {
     html.classList.add('m-enter-done'); // the pre-rendered page stays usable

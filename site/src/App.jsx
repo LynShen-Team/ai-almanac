@@ -3,6 +3,8 @@ import { prepare } from './lib/format.js';
 import { STR } from './lib/strings.js';
 import Hero from './components/Hero.jsx';
 import PriceTable from './components/PriceTable.jsx';
+import Scatter from './components/Scatter.jsx';
+import Boards from './components/Boards.jsx';
 import DataSection from './components/DataSection.jsx';
 import Footer from './components/Footer.jsx';
 
@@ -58,7 +60,7 @@ function toUrl(f) {
   history.replaceState(null, '', (qs ? '?' + qs : location.pathname) + location.hash);
 }
 
-export default function App({ lang, dataset, base, siteUrl, repoUrl, enter = false }) {
+export default function App({ lang, dataset, base, siteUrl, repoUrl, platform = [], enter = false }) {
   const data = useMemo(() => prepare(dataset), [dataset]);
   const [filters, setFilters] = useState(DEFAULT_FILTERS);
   const [open, setOpen] = useState(() => new Set());
@@ -95,6 +97,8 @@ export default function App({ lang, dataset, base, siteUrl, repoUrl, enter = fal
             <span>{S.title}</span>
           </a>
           <nav className="top__nav" aria-label={S.navData}>
+            <a href="#compare">{S.navCompare}</a>
+            <a href="#leaders">{S.navLeaders}</a>
             <a href="#prices">{S.navPrices}</a>
             <a href="#data">{S.navData}</a>
             <a href={repoUrl}>GitHub</a>
@@ -104,6 +108,8 @@ export default function App({ lang, dataset, base, siteUrl, repoUrl, enter = fal
       </header>
       <main>
         <Hero lang={lang} data={data} base={base} enter={enter} onFind={update} onReveal={reveal} />
+        <Scatter lang={lang} data={data} base={base} onReveal={reveal} />
+        <Boards lang={lang} data={data} base={base} platform={platform} onReveal={reveal} />
         <PriceTable lang={lang} data={data} base={base} filters={filters} update={update} open={open} setOpen={setOpen} />
         <DataSection lang={lang} data={data} siteUrl={siteUrl} repoUrl={repoUrl} base={base} />
       </main>

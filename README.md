@@ -184,7 +184,7 @@ Yes. The data is CC BY 4.0 and the code is MIT. See the licence section.
 - Data (`data/`, and the generated `models.json` and `models.csv`): [CC BY 4.0](DATA_LICENSE.md).
 - Code (scripts, site, workflows): [MIT](LICENSE).
 - Third-party files in the site keep their own licences: provider icons from LobeHub Icons (MIT, `site/icons/LICENSE.md`),
-  Instrument Sans and DM Mono fonts (OFL, `site/src/fonts/`), and two components adapted from React Bits
+  Inter and DM Mono fonts (OFL, `site/src/fonts/`), and two components adapted from React Bits
   (MIT + Commons Clause, `site/src/vendor/react-bits/LICENSE.md`).
 
 Made by LynShen-Team

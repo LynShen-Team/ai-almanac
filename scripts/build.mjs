@@ -292,7 +292,7 @@ async function main() {
     join(DIST, 'v1', 'models-dev.json'),
     JSON.stringify(toModelsDev([...models, ...offers], [...providerList, ...platformList], makerIndex)) + '\n',
   );
-  await renderSite({ dataset, dist: DIST, siteUrl: SITE_URL, repoUrl: REPO_URL });
+  await renderSite({ dataset, offers: offersSet, dist: DIST, siteUrl: SITE_URL, repoUrl: REPO_URL });
 
   const rows = models.reduce((n, m) => n + m.prices.length, 0);
   console.log(`built: ${providerList.length} makers, ${models.length} models, ${rows} price rows; ${platformList.length} platforms, ${offers.length} offers → dist/`);

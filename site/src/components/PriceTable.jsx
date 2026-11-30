@@ -1,22 +1,19 @@
-import { Fragment, memo, useDeferredValue, useLayoutEffect, useMemo, useRef } from 'react';
+import { memo, useDeferredValue, useLayoutEffect, useMemo, useRef } from 'react';
 import { gsap } from 'gsap';
 import { STR, t } from '../lib/strings.js';
-import { CAPS, PRICE_COLS, mainRow, usd, fmtTokens, bandText, matchesQuery, providerName } from '../lib/format.js';
+import { CAPS, mainRow, usd, fmtTokens, bandText, matchesQuery, providerName } from '../lib/format.js';
+import { priceOf, money } from '../lib/metrics.js';
+import { Seg } from './PriceChart.jsx';
 import { Price, Detail } from './Detail.jsx';
 import Logo from './Logo.jsx';
-
-const COL_LABEL = { input: 'colInput', output: 'colOutput', cache_write: 'colCacheWrite', cache_read: 'colCacheRead' };
 
 const SORTERS = {
   name: (m) => m.name.toLowerCase(),
   provider: (m) => m.provider,
   input: (m) => usd(mainRow(m), 'input'),
   output: (m) => usd(mainRow(m), 'output'),
-  cache_write: (m) => usd(mainRow(m), 'cache_write'),
-  cache_read: (m) => usd(mainRow(m), 'cache_read'),
+  blended: (m) => priceOf(m, 'blended', 'USD')?.v ?? null,
   context: (m) => m.context_window,
-  max_output: (m) => m.max_output,
-  verified: (m) => m.verified,
 };
 
 function sortList(list, sort, dir) {
@@ -37,29 +34,26 @@ function sortList(list, sort, dir) {
     .map(([m]) => m);
 }
 
-function Seg({ label, value, options, onChange, className = '' }) {
-  return (
-    <div className={`seg ${className}`} role="group" aria-label={label}>
-      {options.map(([v, text]) => (
-        <button key={v} type="button" aria-pressed={value === v} onClick={() => onChange(v)}>
-          {text}
-        </button>
-      ))}
-    </div>
-  );
-}
-
 function Spec({ value, field, m, S }) {
   if (value) return fmtTokens(value);
   if (m.unverified.includes(field)) return <span className="pending">{S.pending}</span>;
   return <span className="nil">{S.none}</span>;
 }
 
-const Row = memo(function Row({ m, lang, base, cur, isOpen, provider, onToggle }) {
+// Blended price in the table's currency: the row's own currency for "Original".
+function blendedIn(m, cur) {
+  const r = mainRow(m);
+  if (!r) return null;
+  return priceOf(m, 'blended', cur === 'orig' ? r.currency : cur);
+}
+
+const Row = memo(function Row({ m, lang, base, cur, isOpen, provider, max, onToggle }) {
   const S = STR[lang];
   const r = mainRow(m);
   const next = (m.upcoming || []).map((u) => u.from).sort()[0];
-  const src = r ? r.source : m.sources.pricing;
+  const bl = blendedIn(m, cur);
+  const bu = priceOf(m, 'blended', 'USD');
+  const w = bu ? Math.max(0.6, (bu.v / max) * 100) : 0;
   return (
     <>
       <tr
@@ -80,7 +74,7 @@ const Row = memo(function Row({ m, lang, base, cur, isOpen, provider, onToggle }
       >
         <th scope="row" className="name">
           <span className="name__in">
-            <Logo id={m.provider} base={base} size={18} />
+            <Logo id={m.provider} base={base} size={22} />
             <span className="name__txt">
               <span className="nm">
                 {m.name}
@@ -92,29 +86,33 @@ const Row = memo(function Row({ m, lang, base, cur, isOpen, provider, onToggle }
                 {r && r.when ? ` · ${bandText(r.when, lang)}` : ''}
               </span>
             </span>
-            <svg className="chev" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </span>
         </th>
         <td className="prov">{provider}</td>
-        {PRICE_COLS.map((f) => (
-          <td key={f} className="num price">
-            <Price row={r} field={f} m={m} cur={cur} lang={lang} />
-          </td>
-        ))}
-        <td className="num"><Spec value={m.context_window} field="context_window" m={m} S={S} /></td>
-        <td className="num"><Spec value={m.max_output} field="max_output" m={m} S={S} /></td>
-        <td className="feats">
-          {CAPS.filter((k) => m.capabilities[k] === true).map((k) => (
-            <span key={k} className="feat">{S[k]}</span>
-          ))}
+        <td className="num price"><Price row={r} field="input" m={m} cur={cur} lang={lang} /></td>
+        <td className="num price"><Price row={r} field="output" m={m} cur={cur} lang={lang} /></td>
+        <td className="blend">
+          {bl ? (
+            <span className="blend__in">
+              <span className="blend__v price">{money(bl.v, cur === 'orig' ? r.currency : cur, bl.conv)}</span>
+              <span className="blend__bar" aria-hidden="true">
+                <span style={{ width: `${w}%` }}>
+                  <i className="pc__a" style={{ flexGrow: bl.a }} />
+                  <i className="pc__b" style={{ flexGrow: bl.b }} />
+                </span>
+              </span>
+            </span>
+          ) : (
+            <span className="nil">{S.none}</span>
+          )}
         </td>
-        <td className="src">
-          <a href={src} rel="noopener" target="_blank" title={src}>{S.official}</a>
-          <span className="date">{t(lang, 'checked', { d: m.verified.slice(5) })}</span>
+        <td className="num"><Spec value={m.context_window} field="context_window" m={m} S={S} /></td>
+        <td className="chevc" aria-hidden="true">
+          <svg className="chev" viewBox="0 0 16 16" width="14" height="14"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </td>
       </tr>
       <tr className="d" data-flip-id={`${m.key}#d`} hidden={!isOpen}>
-        <td colSpan={10}>{isOpen ? <Detail m={m} cur={cur} lang={lang} base={base} /> : null}</td>
+        <td colSpan={7}>{isOpen ? <Detail m={m} cur={cur} lang={lang} base={base} /> : null}</td>
       </tr>
     </>
   );
@@ -141,6 +139,8 @@ export default function PriceTable({ lang, data, base, filters, update, open, se
     return sortList(out, f.sort, f.dir);
   }, [data, region, q, filters.legacy, filters.provider, filters.region, filters.caps, filters.sort, filters.dir]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const max = useMemo(() => Math.max(1e-9, ...list.map((m) => priceOf(m, 'blended', 'USD')?.v ?? 0)), [list]);
+
   // Moment: when the order changes, rows on screen slide from their old place to the new one; rows that arrive
   // from far off screen rise in a short way instead, so the table never goes blank mid-move.
   const rowsOf = () => [...body.current.querySelectorAll('tr.m, tr.d:not([hidden])')];
@@ -156,10 +156,10 @@ export default function PriceTable({ lang, data, base, filters, update, open, se
     if (!flip.current) return;
     const tops = flip.current;
     flip.current = null;
-    const scroller = body.current.closest('.scroller');
-    const h = scroller.clientHeight;
-    const lo = scroller.scrollTop - 80;
-    const hi = scroller.scrollTop + h;
+    const h = window.innerHeight;
+    const t0 = body.current.getBoundingClientRect().top;
+    const lo = -t0 - 80;
+    const hi = -t0 + h;
     rowsOf().forEach((el, i) => {
       const y = el.offsetTop;
       if (y < lo || y > hi) return;
@@ -179,7 +179,7 @@ export default function PriceTable({ lang, data, base, filters, update, open, se
     if (!curFade.current) return;
     curFade.current = false;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    gsap.fromTo(body.current.querySelectorAll('td.price, .dtable td.num'), { opacity: 0, y: 4 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out', stagger: { amount: 0.18 }, clearProps: 'all' });
+    gsap.fromTo(body.current.querySelectorAll('td.price, .blend__v, .dtable td.num'), { opacity: 0, y: 4 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out', stagger: { amount: 0.18 }, clearProps: 'all' });
   }, [filters.cur]);
 
   const toggle = (key) =>
@@ -203,24 +203,31 @@ export default function PriceTable({ lang, data, base, filters, update, open, se
   };
 
   return (
-    <section className="prices" id="prices" aria-labelledby="prices-h">
-      <div className="wrap prices__wrap">
-        <div className="prices__head">
-          <h2 id="prices-h">{S.pricesH2}</h2>
-          <p className="prices__count" aria-live="polite">{t(lang, 'shown', { n: list.length, t: data.models.length })}</p>
+    <section className="sect prices" id="prices" aria-labelledby="prices-h">
+      <div className="wrap">
+        <div className="sect__head">
+          <div>
+            <h2 id="prices-h">{S.pricesH2}</h2>
+            <p className="sect__sub" aria-live="polite">{t(lang, 'shown', { n: list.length, t: data.models.length })} · {S.perM}</p>
+          </div>
+          <Seg
+            className="seg--cur"
+            label={S.currency}
+            value={filters.cur}
+            onChange={(v) => {
+              curFade.current = v !== filters.cur;
+              update({ cur: v });
+            }}
+            options={[['orig', S.curOrig], ['USD', 'USD'], ['CNY', 'CNY']]}
+          />
         </div>
         <div className="tools" role="search">
-          <div className="tools__field">
+          <label className="tools__field">
+            <span className="sr">{S.search}</span>
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="m20 20-3.5-3.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
-            <input type="search" placeholder={S.search} aria-label={S.search} autoComplete="off" spellCheck="false" value={filters.q} onChange={(e) => update({ q: e.target.value })} />
-          </div>
-          <select aria-label={S.colProvider} value={filters.provider} onChange={(e) => update({ provider: e.target.value })}>
-            <option value="">{S.allProviders}</option>
-            {data.providers.map((p) => (
-              <option key={p.id} value={p.id}>{names[p.id]}</option>
-            ))}
-          </select>
-          <Seg label={S.colProvider} value={filters.region} onChange={(v) => update({ region: v })} options={[['', S.regionAll], ['intl', S.regionIntl], ['cn', S.regionCn]]} />
+            <input type="search" placeholder={S.search} autoComplete="off" spellCheck="false" value={filters.q} onChange={(e) => update({ q: e.target.value })} />
+          </label>
+          <Seg label={S.region} value={filters.region} onChange={(v) => update({ region: v })} options={[['', S.regionAll], ['intl', S.regionIntl], ['cn', S.regionCn]]} />
           <div className="chips">
             {CAPS.map((k) => {
               const on = filters.caps.includes(k);
@@ -234,18 +241,17 @@ export default function PriceTable({ lang, data, base, filters, update, open, se
               {S.legacy}
             </button>
           </div>
-          <Seg
-            className="seg--cur"
-            label={S.currency}
-            value={filters.cur}
-            onChange={(v) => {
-              curFade.current = v !== filters.cur;
-              update({ cur: v });
-            }}
-            options={[['orig', S.curOrig], ['USD', 'USD'], ['CNY', 'CNY']]}
-          />
+          <label className="tools__sel">
+            <span className="sr">{S.colProvider}</span>
+            <select value={filters.provider} onChange={(e) => update({ provider: e.target.value })}>
+              <option value="">{S.allProviders}</option>
+              {data.providers.map((p) => (
+                <option key={p.id} value={p.id}>{names[p.id]}</option>
+              ))}
+            </select>
+          </label>
         </div>
-        <div className="sheet" data-ui>
+        <div className="sheet card" data-ui>
           <div className="scroller">
             <table>
               <caption className="sr">{`${S.pricesH2}, ${S.perM}`}</caption>
@@ -253,20 +259,20 @@ export default function PriceTable({ lang, data, base, filters, update, open, se
                 <tr>
                   {th('name', S.colModel, 'name')}
                   {th('provider', S.colProvider, 'prov')}
-                  {PRICE_COLS.map((f) => <Fragment key={f}>{th(f, S[COL_LABEL[f]], 'num')}</Fragment>)}
+                  {th('input', S.colInput, 'num')}
+                  {th('output', S.colOutput, 'num')}
+                  {th('blended', S.mBlendedCol, 'blend')}
                   {th('context', S.colContext, 'num')}
-                  {th('max_output', S.colMaxOut, 'num')}
-                  <th scope="col">{S.colFeatures}</th>
-                  {th('verified', S.colSource)}
+                  <th scope="col" className="chevc"><span className="sr">{S.details}</span></th>
                 </tr>
               </thead>
               <tbody ref={body}>
                 {list.length ? (
                   list.map((m) => (
-                    <Row key={m.key} m={m} lang={lang} base={base} cur={filters.cur} isOpen={open.has(m.key)} provider={names[m.provider]} onToggle={toggle} />
+                    <Row key={m.key} m={m} lang={lang} base={base} cur={filters.cur} isOpen={open.has(m.key)} provider={names[m.provider]} max={max} onToggle={toggle} />
                   ))
                 ) : (
-                  <tr className="empty"><td colSpan={10}>{S.empty}</td></tr>
+                  <tr className="empty"><td colSpan={7}>{S.empty}</td></tr>
                 )}
               </tbody>
             </table>
