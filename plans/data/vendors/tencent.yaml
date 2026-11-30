@@ -1,0 +1,155 @@
+vendor:
+  id: tencent
+  name: Tencent (CodeBuddy)
+  name_zh: 腾讯（CodeBuddy）
+  region: cn
+  website: https://www.codebuddy.cn
+  domains: [codebuddy.cn, codebuddy.ai, tencent.com]
+  pages:
+    - url: https://www.codebuddy.cn/pricing/
+      note: copilot.tencent.com/pricing redirects here; default view is 连续包月, 月付 and 连续包年 need tab clicks; 旗舰版 is behind 切换旗舰版
+    - url: https://www.codebuddy.ai/pricing
+      note: Default view is 月付 with a first-month offer; 年付 needs a tab click
+products:
+  - id: codebuddy
+    name: CodeBuddy (China)
+    name_zh: CodeBuddy（中国站）
+    category: coding
+    url: https://www.codebuddy.cn
+    note:
+      en: "China-site personal plans also cover WorkBuddy. Paid tiers can be bought as single month, auto-renew monthly (30% off), single year or auto-renew yearly (44% off). Tencent Yuanbao (元宝) shows no paid membership on its official site, so it is not listed."
+      zh: "中国站个人套餐同样适用于 WorkBuddy。付费档可单月、连续包月（7 折）、单年、连续包年（5.6 折）购买。腾讯元宝官网未展示付费会员，未收录。"
+    plans:
+      - id: free
+        name: Trial
+        name_zh: 体验版
+        audience: individual
+        free: true
+        prices:
+          - currency: CNY
+            monthly: 0
+            annual: null
+            source: https://www.codebuddy.cn/pricing/
+            verified: 2026-11-30
+        models:
+          - text: { en: "Auto model routing (all models free for a limited time)", zh: "Auto 模型调度（限时免费可选全模型）" }
+        limits:
+          - text: { en: "500 credits per month", zh: "每月 500 积分" }
+          - text: { en: "5,000 code completions (unlimited for a limited time); 3 automated tasks (99 for a limited time)", zh: "5000 次代码实时补全（限免无限次）；3 个自动任务（限免 99 个）" }
+          - text: { en: "5 projects, 3 collaborators each; 5 GB library; 10 cloud apps", zh: "5 个项目，每项目 3 人协作；5GB 资料库；10 个云服务应用" }
+        features:
+          - text: { en: "Cross-file understanding; code from comments", zh: "跨文件理解；注释生成代码" }
+          - text: { en: "No CLI access", zh: "不含 CLI 访问" }
+        sources: [https://www.codebuddy.cn/pricing/]
+        verified: 2026-11-30
+      - id: standard
+        name: Standard
+        name_zh: 标准版
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: 99
+            annual: 672
+            note: { en: "Single month ¥99; auto-renew monthly (连续包月) ¥70. Annual is the 连续包年 total (list ¥1,188).", zh: "单月 ¥99；连续包月 ¥70。年价为连续包年总价（原价 ¥1,188）。" }
+            source: https://www.codebuddy.cn/pricing/
+            verified: 2026-11-30
+        models:
+          - text: { en: "All models selectable", zh: "全部模型可选" }
+        limits:
+          - text: { en: "4,000 credits per month (2,000 base + 2,000 bonus)", zh: "每月 4,000 积分（基础 2,000 + 赠送 2,000）" }
+          - text: { en: "Unlimited code completions; 15 automated tasks (99 for a limited time)", zh: "无限次代码实时补全；15 个自动任务（限免 99 个）" }
+          - text: { en: "10 projects, 5 collaborators each; 10 GB library; 30 cloud apps", zh: "10 个项目，每项目 5 人协作；10GB 资料库；30 个云服务应用" }
+        features:
+          - text: { en: "CLI access", zh: "CLI 访问" }
+          - text: { en: "Early feature access (rolled out by resources)", zh: "功能抢先体验（依资源逐步开放）" }
+        sources: [https://www.codebuddy.cn/pricing/]
+        verified: 2026-11-30
+      - id: advanced
+        name: Advanced
+        name_zh: 高级版
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: 199
+            annual: 1344
+            note: { en: "Single month ¥199; auto-renew monthly (连续包月) ¥140. Annual is the 连续包年 total (list ¥2,388).", zh: "单月 ¥199；连续包月 ¥140。年价为连续包年总价（原价 ¥2,388）。" }
+            source: https://www.codebuddy.cn/pricing/
+            verified: 2026-11-30
+        models:
+          - text: { en: "All models selectable", zh: "全部模型可选" }
+        limits:
+          - text: { en: "9,000 credits per month (4,000 base + 5,000 bonus)", zh: "每月 9,000 积分（基础 4,000 + 赠送 5,000）" }
+          - text: { en: "Unlimited code completions; 30 automated tasks (99 for a limited time)", zh: "无限次代码实时补全；30 个自动任务（限免 99 个）" }
+          - text: { en: "15 projects, 8 collaborators each; 20 GB library; 50 cloud apps", zh: "15 个项目，每项目 8 人协作；20GB 资料库；50 个云服务应用" }
+        features:
+          - text: { en: "CLI access", zh: "CLI 访问" }
+        sources: [https://www.codebuddy.cn/pricing/]
+        verified: 2026-11-30
+      - id: flagship
+        name: Flagship
+        name_zh: 旗舰版
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: 700
+            annual: 6720
+            note: { en: "Promotional 连续包月 / 连续包年 prices stated in the page FAQ; the comparison table lists ¥999/month. Buddy One VIP (adds Tencent Meeting Pro, Tencent Docs Super Member Plus, 1 TB shared storage) costs the same during the promotion.", zh: "推广期连续包月/包年价，见页面常见问题；对比表原价 ¥999/月。推广期 Buddy One VIP（另含腾讯会议专业版、腾讯文档超级会员 Plus、1TB 共享存储）同价。" }
+            source: https://www.codebuddy.cn/pricing/
+            verified: 2026-11-30
+        models:
+          - text: { en: "All models", zh: "全部模型" }
+        limits:
+          - text: { en: "50,000 credits per month (20,000 base + 30,000 bonus)", zh: "每月 50,000 积分（基础 20,000 + 赠送 30,000）" }
+          - text: { en: "Unlimited code completions; 99 automated tasks", zh: "无限次代码实时补全；99 个自动任务" }
+          - text: { en: "20 projects, 10 collaborators each; 50 GB library; 99 cloud apps", zh: "20 个项目，每项目 10 人协作；50GB 资料库；99 个云服务应用" }
+        features:
+          - text: { en: "Priority early feature access", zh: "功能抢先体验优先" }
+          - text: { en: "CLI access", zh: "CLI 访问" }
+        sources: [https://www.codebuddy.cn/pricing/]
+        verified: 2026-11-30
+  - id: codebuddy-intl
+    name: CodeBuddy (International)
+    name_zh: CodeBuddy（国际站）
+    category: coding
+    url: https://www.codebuddy.ai
+    plans:
+      - id: free
+        name: Free
+        audience: individual
+        free: true
+        prices:
+          - currency: USD
+            monthly: 0
+            annual: null
+            source: https://www.codebuddy.ai/pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Auto model routing (all models free for a limited time)", zh: "Auto 模型调度（限时免费可选全模型）" }
+        limits:
+          - text: { en: "100 credits per month; 30 credits per active day (limited time)", zh: "每月 100 积分；每日活跃奖励 30 积分（限时）" }
+          - text: { en: "5,000 code completions; 3 automated tasks (99 for a limited time)", zh: "5,000 次代码补全；3 个自动任务（限免 99 个）" }
+        features:
+          - text: { en: "Experts, skills and connectors", zh: "专家、技能和连接器" }
+          - text: { en: "Cross-file understanding; code from comments", zh: "跨文件理解；注释生成代码" }
+        sources: [https://www.codebuddy.ai/pricing]
+        verified: 2026-11-30
+      - id: pro
+        name: Pro
+        audience: individual
+        prices:
+          - currency: USD
+            monthly: 10
+            annual: 96
+            note: { en: "Monthly: $10/month after a $7 first month for new subscribers (auto-renew). Annual: shown as $8/month billed yearly ($96).", zh: "月付：新用户连续包月首月 $7，之后每月 $10。年付：页面显示 $8/月，按年计费（$96）。" }
+            source: https://www.codebuddy.ai/pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "All models", zh: "可使用全部模型" }
+        limits:
+          - text: { en: "2,000 credits per month (1,000 base + 1,000 bonus); 50 credits per active day (limited time)", zh: "每月 2,000 积分（基础 1,000 + 赠送 1,000）；每日活跃奖励 50 积分（限时）" }
+          - text: { en: "Unlimited code completions; 15 automated tasks (99 for a limited time)", zh: "无限代码补全；15 个自动化任务（限免 99 个）" }
+        features:
+          - text: { en: "Experts, skills and connectors", zh: "专家、技能和连接器" }
+          - text: { en: "Early feature access (rolled out gradually)", zh: "功能抢先体验（逐步开放）" }
+        sources: [https://www.codebuddy.ai/pricing]
+        verified: 2026-11-30

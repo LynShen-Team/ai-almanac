@@ -1,13 +1,15 @@
 vendor:
   id: alibaba
-  name: Alibaba Cloud Model Studio (Bailian)
-  name_zh: 阿里云百炼
+  name: Alibaba Cloud
+  name_zh: 阿里云
   region: cn
   website: https://www.aliyun.com
-  domains: [aliyun.com]
+  domains: [aliyun.com, qoder.com.cn]
   pages:
     - url: https://help.aliyun.com/zh/model-studio/token-plan-personal-overview
     - url: https://help.aliyun.com/zh/model-studio/coding-plan
+    - url: https://qoder.com.cn/pricing
+      note: Qoder CN (formerly 通义灵码 / Lingma); lingma.aliyun.com/pricing redirects here
 products:
   - id: token-plan
     name: Model Studio Token Plan (Personal)
@@ -115,4 +117,95 @@ products:
           - text: { en: "Coding tools only; scripted/API use prohibited", zh: "仅限编程工具，禁止脚本/API 调用" }
         features: []
         sources: [https://help.aliyun.com/zh/model-studio/coding-plan]
+        verified: 2026-11-30
+  - id: qoder-cn
+    name: Qoder CN (formerly Lingma)
+    name_zh: Qoder CN（原通义灵码）
+    category: coding
+    url: https://qoder.com.cn/pricing
+    note:
+      en: "通义灵码 (Lingma) was renamed Qoder CN; lingma.aliyun.com/pricing redirects to qoder.com.cn/pricing. Extra credits cost ¥40 per 1,000 (valid one month)."
+      zh: "通义灵码已升级为 Qoder CN，lingma.aliyun.com/pricing 跳转到 qoder.com.cn/pricing。加购额度 ¥40 / 1,000 Credits，有效期一个月。"
+    plans:
+      - id: free
+        name: Free
+        name_zh: 体验版
+        audience: individual
+        free: true
+        prices:
+          - currency: CNY
+            monthly: 0
+            annual: null
+            source: https://qoder.com.cn/pricing
+            verified: 2026-11-30
+        models: []
+        limits:
+          - text: { en: "Limited trial quota (amount not published)", zh: "有限的体验额度（未公布具体数值）" }
+            unverified: true
+          - text: { en: "Two-week Pro trial with 300 credits", zh: "为期 2 周的专业版试用及 300 Credits" }
+        features: []
+        sources: [https://qoder.com.cn/pricing]
+        verified: 2026-11-30
+      - id: pro
+        name: Pro
+        name_zh: 专业版
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: 59
+            annual: 637.2
+            note: { en: "Yearly billing is 10% off; the page shows the saving (¥70.8), so the yearly total is 12 × ¥59 − ¥70.8.", zh: "年付 9 折；页面写“年付立省 ¥70.8”，年付总价按 12 × ¥59 − ¥70.8 计算。" }
+            source: https://qoder.com.cn/pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Model list per plan not published", zh: "官网未列出各档可用模型" }
+            unverified: true
+        limits:
+          - text: { en: "2,000 base credits a month", zh: "每月基础 2,000 Credits" }
+          - text: { en: "More chat and agent requests; priority at peak times", zh: "更多的对话与智能体请求数；高峰期优先响应" }
+        features:
+          - text: { en: "Qoder IDE, JetBrains plugin, CLI and the other Qoder CN products", zh: "Qoder IDE、JetBrains 插件、CLI 等 Qoder CN 全系列产品" }
+        sources: [https://qoder.com.cn/pricing]
+        verified: 2026-11-30
+      - id: advanced
+        name: Advanced
+        name_zh: 高级版
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: 169
+            annual: 1825.2
+            note: { en: "Yearly billing is 10% off; the page shows the saving (¥202.8), so the yearly total is 12 × ¥169 − ¥202.8.", zh: "年付 9 折；页面写“年付立省 ¥202.8”，年付总价按 12 × ¥169 − ¥202.8 计算。" }
+            source: https://qoder.com.cn/pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Model list per plan not published", zh: "官网未列出各档可用模型" }
+            unverified: true
+        limits:
+          - text: { en: "6,000 base credits a month", zh: "每月基础 6,000 Credits" }
+          - text: { en: "Everything in Pro; new models first", zh: "包含专业版全部功能；新模型优先使用" }
+        features:
+          - text: { en: "Qoder IDE, JetBrains plugin, CLI and the other Qoder CN products", zh: "Qoder IDE、JetBrains 插件、CLI 等 Qoder CN 全系列产品" }
+        sources: [https://qoder.com.cn/pricing]
+        verified: 2026-11-30
+      - id: flagship
+        name: Flagship
+        name_zh: 旗舰版
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: 559
+            annual: 6037.2
+            note: { en: "Yearly billing is 10% off; the page shows the saving (¥670.8), so the yearly total is 12 × ¥559 − ¥670.8.", zh: "年付 9 折；页面写“年付立省 ¥670.8”，年付总价按 12 × ¥559 − ¥670.8 计算。" }
+            source: https://qoder.com.cn/pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Model list per plan not published", zh: "官网未列出各档可用模型" }
+            unverified: true
+        limits:
+          - text: { en: "20,000 base credits a month", zh: "每月基础 20,000 Credits" }
+          - text: { en: "Everything in Advanced", zh: "包含高级版全部功能" }
+        features:
+          - text: { en: "Qoder IDE, JetBrains plugin, CLI and the other Qoder CN products", zh: "Qoder IDE、JetBrains 插件、CLI 等 Qoder CN 全系列产品" }
+        sources: [https://qoder.com.cn/pricing]
         verified: 2026-11-30

@@ -1,0 +1,201 @@
+vendor:
+  id: trae
+  name: Trae
+  name_zh: TRAE
+  region: cn
+  website: https://www.trae.ai
+  domains: [trae.ai, trae.cn]
+  pages:
+    - url: https://www.trae.ai/pricing
+      note: Default view is Monthly; Yearly needs a toggle click
+    - url: https://www.trae.cn/pricing
+      note: Single view; cards show a "低至" price and an original price without saying which billing option the 低至 price is; FAQ mentions 单月, 连续包月 and 年费
+products:
+  - id: trae
+    name: TRAE (International)
+    name_zh: TRAE（国际版）
+    category: coding
+    url: https://www.trae.ai
+    note:
+      en: "Usage is a dollar-denominated balance consumed per AI request; it refreshes each paid period (one-time for Free). Enterprise plans are sold via BytePlus and not listed."
+      zh: "用量为美元计的额度，按 AI 请求消耗，付费版每个订阅周期刷新（免费版为一次性额度）。企业版经 BytePlus 销售，未收录。"
+    plans:
+      - id: free
+        name: Free
+        audience: individual
+        free: true
+        prices:
+          - currency: USD
+            monthly: 0
+            annual: null
+            source: https://www.trae.ai/pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Auto mode only", zh: "仅 Auto 模式" }
+        limits:
+          - text: { en: "Limited one-time usage (amount not published)", zh: "有限的一次性用量（具体数额未公布）" }
+            unverified: true
+          - text: { en: "5,000 autocompletions per month; 2 concurrent cloud tasks; standard queue", zh: "每月 5000 次自动补全；2 个云端任务并发；标准队列" }
+        features: []
+        sources: [https://www.trae.ai/pricing]
+        verified: 2026-11-30
+      - id: pro
+        name: Pro
+        audience: individual
+        prices:
+          - currency: USD
+            monthly: 20
+            annual: 200.04
+            note: { en: "Yearly view shows $16.67/month billed yearly (save 17%); annual = 12 × $16.67.", zh: "年付页面显示 $16.67/月，按年计费（省 17%）；年价 = 12 × $16.67。" }
+            source: https://www.trae.ai/pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Auto + all models", zh: "Auto + 全部模型" }
+        limits:
+          - text: { en: "$20 of usage per month", zh: "每月 $20 用量" }
+          - text: { en: "Unlimited autocompletion; up to 10 concurrent cloud tasks; fast queue", zh: "无限自动补全；最多 10 个云端任务并发；快速队列" }
+        features: []
+        sources: [https://www.trae.ai/pricing]
+        verified: 2026-11-30
+      - id: pro-plus
+        name: Pro+
+        audience: individual
+        prices:
+          - currency: USD
+            monthly: 60
+            annual: 600
+            note: { en: "Yearly view shows $50/month billed yearly.", zh: "年付页面显示 $50/月，按年计费。" }
+            source: https://www.trae.ai/pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Auto + all models", zh: "Auto + 全部模型" }
+        limits:
+          - text: { en: "$60 of usage per month (3× Pro)", zh: "每月 $60 用量（Pro 的 3 倍）" }
+          - text: { en: "Up to 15 concurrent cloud tasks; fast queue", zh: "最多 15 个云端任务并发；快速队列" }
+        features:
+          - text: { en: "Everything in Pro", zh: "包含 Pro 全部权益" }
+        sources: [https://www.trae.ai/pricing]
+        verified: 2026-11-30
+      - id: ultra
+        name: Ultra
+        audience: individual
+        prices:
+          - currency: USD
+            monthly: 200
+            annual: 2000.04
+            note: { en: "Yearly view shows $166.67/month billed yearly; annual = 12 × $166.67.", zh: "年付页面显示 $166.67/月，按年计费；年价 = 12 × $166.67。" }
+            source: https://www.trae.ai/pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Auto + all models; new-model early access", zh: "Auto + 全部模型；新模型抢先体验" }
+        limits:
+          - text: { en: "$200 of usage per month (10× Pro)", zh: "每月 $200 用量（Pro 的 10 倍）" }
+          - text: { en: "Up to 20 concurrent cloud tasks; fast queue", zh: "最多 20 个云端任务并发；快速队列" }
+        features:
+          - text: { en: "Everything in Pro+", zh: "包含 Pro+ 全部权益" }
+        sources: [https://www.trae.ai/pricing]
+        verified: 2026-11-30
+  - id: trae-cn
+    name: TRAE (China)
+    name_zh: TRAE（中国版）
+    category: coding
+    url: https://www.trae.cn
+    note:
+      en: "Credits are TRAE's usage unit; consumption depends on model, task and context length. Plans can be bought as single month, auto-renew monthly or yearly. Enterprise plans are sold via Volcano Engine and not listed."
+      zh: "积分是 TRAE 统一用量单位，按模型、任务、上下文长度等实际消耗。可单月、连续包月或包年购买。企业版经火山引擎销售，未收录。"
+    plans:
+      - id: free
+        name: Free
+        name_zh: 免费
+        audience: individual
+        free: true
+        prices:
+          - currency: CNY
+            monthly: 0
+            annual: null
+            source: https://www.trae.cn/pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Seed-2.1-Turbo and Seed-Code at 50% off; DeepSeek-V4.1-Flash and DeepSeek-V4-Pro 50% off off-peak", zh: "Seed-2.1-Turbo、Seed-Code 5 折；DeepSeek-V4.1-Flash、DeepSeek-V4-Pro 闲时 5 折" }
+        limits:
+          - text: { en: "500 credits per month; 2 concurrent cloud tasks", zh: "每月 500 积分；2 个云端任务并发" }
+        features:
+          - text: { en: "All features available", zh: "所有功能均可免费使用" }
+        sources: [https://www.trae.cn/pricing]
+        verified: 2026-11-30
+      - id: lite
+        name: Lite
+        name_zh: 会员 Lite
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: "unverified"
+            annual: "unverified"
+            note: { en: "Card shows 'from ¥39/month' with a first-month offer, ¥49 shown as the original price; the page does not say which billing option each figure is, and no yearly price is shown.", zh: "卡片显示「首月优惠 低至 ¥39/月」，原价 ¥49，未说明分别对应单月/连续包月/包年；页面未显示包年价。" }
+            source: https://www.trae.cn/pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Seed-2.1-Turbo and Seed-Code at 25% of list; DeepSeek-V4.1-Flash / V4-Pro 50% off off-peak", zh: "Seed-2.1-Turbo、Seed-Code 2.5 折；DeepSeek-V4.1-Flash / V4-Pro 闲时 5 折" }
+        limits:
+          - text: { en: "2,000 credits per month (+3,000 via check-in); 2 concurrent cloud tasks", zh: "每月 2,000 积分（签到多得 3000）；2 个云端任务并发" }
+        features:
+          - text: { en: "Priority at peak times", zh: "高峰期优先响应" }
+        sources: [https://www.trae.cn/pricing]
+        verified: 2026-11-30
+      - id: pro
+        name: Pro
+        name_zh: 会员 Pro
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: "unverified"
+            annual: "unverified"
+            note: { en: "Card shows 'from ¥69/month' with a first-month offer, original price ¥99; billing option for each figure not stated.", zh: "卡片显示「首月优惠 低至 ¥69/月」，原价 ¥99，未说明对应的购买方式。" }
+            source: https://www.trae.cn/pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Seed-2.1-Turbo and Seed-Code at 25% of list; DeepSeek-V4.1-Flash / V4-Pro 50% off off-peak", zh: "Seed-2.1-Turbo、Seed-Code 2.5 折；DeepSeek-V4.1-Flash / V4-Pro 闲时 5 折" }
+        limits:
+          - text: { en: "4,000 credits per month (+3,000 via check-in); 10 concurrent cloud tasks", zh: "每月 4,000 积分（签到多得 3000）；10 个云端任务并发" }
+        features:
+          - text: { en: "Priority at peak times", zh: "高峰期优先响应" }
+        sources: [https://www.trae.cn/pricing]
+        verified: 2026-11-30
+      - id: pro-plus
+        name: Pro+
+        name_zh: 会员 Pro+
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: "unverified"
+            annual: "unverified"
+            note: { en: "Card shows 'from ¥219/month', original price ¥239; billing option for each figure not stated.", zh: "卡片显示「低至 ¥219/月」，原价 ¥239，未说明对应的购买方式。" }
+            source: https://www.trae.cn/pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Seed-2.1-Turbo and Seed-Code at 25% of list; DeepSeek-V4.1-Flash / V4-Pro 50% off off-peak", zh: "Seed-2.1-Turbo、Seed-Code 2.5 折；DeepSeek-V4.1-Flash / V4-Pro 闲时 5 折" }
+        limits:
+          - text: { en: "12,000 credits per month (+3,000 via check-in); 10 concurrent cloud tasks", zh: "每月 12,000 积分（签到多得 3000）；10 个云端任务并发" }
+        features:
+          - text: { en: "Priority at peak times", zh: "高峰期优先响应" }
+        sources: [https://www.trae.cn/pricing]
+        verified: 2026-11-30
+      - id: ultra
+        name: Ultra
+        name_zh: 会员 Ultra
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: "unverified"
+            annual: "unverified"
+            note: { en: "Card shows 'from ¥629/month', original price ¥699; billing option for each figure not stated.", zh: "卡片显示「低至 ¥629/月」，原价 ¥699，未说明对应的购买方式。" }
+            source: https://www.trae.cn/pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Seed-2.1-Turbo and Seed-Code at 25% of list; DeepSeek-V4.1-Flash / V4-Pro 50% off off-peak; new-model priority", zh: "Seed-2.1-Turbo、Seed-Code 2.5 折；DeepSeek-V4.1-Flash / V4-Pro 闲时 5 折；新模型优先体验" }
+        limits:
+          - text: { en: "40,000 credits per month (+3,000 via check-in); 20 concurrent cloud tasks", zh: "每月 40,000 积分（签到多得 3000）；20 个云端任务并发" }
+        features:
+          - text: { en: "Priority at peak times", zh: "高峰期优先响应" }
+        sources: [https://www.trae.cn/pricing]
+        verified: 2026-11-30

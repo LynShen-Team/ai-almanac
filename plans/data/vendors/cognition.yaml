@@ -1,0 +1,116 @@
+vendor:
+  id: cognition
+  name: Cognition (Devin / Windsurf)
+  name_zh: Cognition（Devin / Windsurf）
+  region: intl
+  website: https://devin.ai
+  domains: [devin.ai, windsurf.com, cognition.ai]
+  pages:
+    - url: https://devin.ai/pricing
+    - url: https://docs.devin.ai/admin/billing/self-serve
+      note: Plan overview, quota refresh, Teams credits
+products:
+  - id: devin
+    name: Devin
+    category: coding
+    url: https://devin.ai
+    note:
+      en: "windsurf.com/pricing now redirects to devin.ai/pricing; the editor is sold as Devin Desktop. Enterprise is priced by sales (billed in ACUs)."
+      zh: "windsurf.com/pricing 已跳转到 devin.ai/pricing，编辑器改名 Devin Desktop。企业版找销售报价（按 ACU 计费）。"
+    plans:
+      - id: free
+        name: Free
+        name_zh: 免费版
+        audience: individual
+        free: true
+        prices:
+          - currency: USD
+            monthly: 0
+            annual: null
+            source: https://devin.ai/pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Limited model availability; no premium models", zh: "可用模型有限，没有高级模型" }
+        limits:
+          - text: { en: "Light quota to code with agents", zh: "智能体编程额度很少" }
+          - text: { en: "Exact quota not published", zh: "具体额度未公布" }
+            unverified: true
+        features:
+          - text: { en: "Unlimited Tab completions and inline edits", zh: "Tab 补全和行内编辑不限量" }
+          - text: { en: "Devin Review and DeepWiki", zh: "Devin Review 和 DeepWiki" }
+            source: https://docs.devin.ai/admin/billing/self-serve
+        sources: [https://devin.ai/pricing, https://docs.devin.ai/admin/billing/self-serve]
+        verified: 2026-11-30
+      - id: pro
+        name: Pro
+        audience: individual
+        prices:
+          - currency: USD
+            monthly: 20
+            annual: "unverified"
+            note: { en: "Only a monthly price is listed", zh: "只列了月付价" }
+            source: https://devin.ai/pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Frontier models from OpenAI, Claude, Gemini, SpaceXAI, plus open-source models", zh: "OpenAI、Claude、Gemini、SpaceXAI 前沿模型及开源模型" }
+          - text: { en: "Free use of SWE-2", zh: "SWE-2 免费用" }
+          - text: { en: "Can use an eligible ChatGPT plan to pay for GPT usage", zh: "可用 ChatGPT 订阅抵 GPT 模型用量" }
+        limits:
+          - text: { en: "Daily and weekly quota (daily is more than 1/7 of weekly)", zh: "每日和每周额度（每日额度大于每周的 1/7）" }
+            source: https://docs.devin.ai/admin/billing/self-serve
+          - text: { en: "Up to 10 concurrent sessions", zh: "最多 10 个并行会话" }
+          - text: { en: "Extra usage at API pricing", zh: "超出部分按 API 价购买" }
+          - text: { en: "Exact quota size not published", zh: "具体额度未公布" }
+            unverified: true
+        features:
+          - text: { en: "Devin Desktop, CLI and cloud agents (Devin Cloud)", zh: "Devin Desktop、CLI 和云端智能体（Devin Cloud）" }
+          - text: { en: "Slack, Linear and MCP integrations", zh: "Slack、Linear、MCP 集成" }
+            source: https://docs.devin.ai/admin/billing/self-serve
+        sources: [https://devin.ai/pricing, https://docs.devin.ai/admin/billing/self-serve]
+        verified: 2026-11-30
+      - id: max
+        name: Max
+        audience: individual
+        prices:
+          - currency: USD
+            monthly: 200
+            annual: "unverified"
+            note: { en: "Only a monthly price is listed", zh: "只列了月付价" }
+            source: https://devin.ai/pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Same as Pro", zh: "同 Pro" }
+        limits:
+          - text: { en: "Significantly higher weekly quota, no daily cap", zh: "每周额度大幅提高，没有每日上限" }
+            source: https://docs.devin.ai/admin/billing/self-serve
+          - text: { en: "Up to 10 concurrent sessions", zh: "最多 10 个并行会话" }
+          - text: { en: "Exact quota size not published", zh: "具体额度未公布" }
+            unverified: true
+        features:
+          - text: { en: "Everything in Pro", zh: "包含 Pro 全部功能" }
+          - text: { en: "Devin Bots", zh: "Devin Bots" }
+        sources: [https://devin.ai/pricing, https://docs.devin.ai/admin/billing/self-serve]
+        verified: 2026-11-30
+      - id: teams
+        name: Teams
+        audience: team
+        prices:
+          - currency: USD
+            monthly: 80
+            annual: "unverified"
+            per_seat: false
+            note: { en: "Flat $80/month per team (not per seat), added as shared on-demand credits", zh: "每个团队固定 80 美元/月（不按席位），以共享按需额度充入" }
+            source: https://docs.devin.ai/admin/billing/self-serve
+            verified: 2026-11-30
+        models:
+          - text: { en: "Same as Pro; Free mode powered by SWE-2", zh: "同 Pro；免费模式用 SWE-2" }
+        limits:
+          - text: { en: "Up to 100 users, no per-member quota: all usage from shared credits", zh: "最多 100 人，无个人额度，用量都从共享额度扣" }
+          - text: { en: "2 concurrent Free-mode sessions per user at no cost", zh: "每人 2 个免费模式并行会话" }
+          - text: { en: "Unlimited concurrent sessions", zh: "并行会话不限" }
+        features:
+          - text: { en: "Devin Bots, multiplayer sessions", zh: "Devin Bots、多人协作会话" }
+          - text: { en: "SAML/OIDC SSO, cost controls with 3 usage tiers", zh: "SAML/OIDC 单点登录，3 档用量控制" }
+          - text: { en: "Centralized billing, Slack channel support", zh: "统一账单、Slack 频道支持" }
+        sources: [https://devin.ai/pricing, https://docs.devin.ai/admin/billing/self-serve]
+        verified: 2026-11-30

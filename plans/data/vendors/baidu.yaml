@@ -1,0 +1,83 @@
+vendor:
+  id: baidu
+  name: Baidu (Comate)
+  name_zh: 百度（文心快码）
+  region: cn
+  website: https://comate.baidu.com
+  domains: [comate.baidu.com, baidu.com]
+  pages:
+    - url: https://comate.baidu.com/zh/pricing
+      note: 个人版 tab is the default; only monthly prices are shown
+products:
+  - id: comate
+    name: Baidu Comate
+    name_zh: 文心快码
+    category: coding
+    url: https://comate.baidu.com
+    note:
+      en: "Personal tiers on the pricing page. The pricing page shows no annual option. The Wenxin (文心 / 文小言) chat site shows no paid membership without signing in, so it is not listed."
+      zh: "定价页个人版档位；页面未列包年选项。文心（文心一言/文小言）网站未登录时不展示付费会员，未收录。"
+    plans:
+      - id: free
+        name: Standard (Free)
+        name_zh: 个人标准版
+        audience: individual
+        free: true
+        prices:
+          - currency: CNY
+            monthly: 0
+            annual: null
+            source: https://comate.baidu.com/zh/pricing
+            verified: 2026-11-30
+        models: []
+        limits:
+          - text: { en: "5,000 credits once on first sign-up", zh: "首次注册赠送 5000 积分" }
+        features:
+          - text: { en: "Coding agent; completion and rewrite", zh: "编程智能体；续写与改写" }
+          - text: { en: "Spec mode; Figma to code; Mission mode", zh: "Spec 模式；Figma 转代码；Mission 工作模式" }
+          - text: { en: "Custom agents, skills and rules", zh: "自定义智能体、技能、规则" }
+        sources: [https://comate.baidu.com/zh/pricing]
+        verified: 2026-11-30
+      - id: pro
+        name: Pro
+        name_zh: 个人专业版
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: 59
+            annual: null
+            note: { en: "Page shows ¥59/month only; whether it auto-renews is not stated there.", zh: "页面仅显示 ¥59/月，未说明是否为连续包月。" }
+            source: https://comate.baidu.com/zh/pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Official models, switch freely; early access to leading Chinese models", zh: "官方模型无缝切换；优先体验国内 SOTA 模型" }
+        limits:
+          - text: { en: "25,000 credits per month", zh: "每月 25000 积分" }
+          - text: { en: "Free Auto-Free mode 150k tokens/hour when model credits run out", zh: "免费 Auto-Free 模式 150k tokens/h（无模型额度时自动切换）" }
+        features:
+          - text: { en: "Everything in Free", zh: "包含标准版全部功能" }
+          - text: { en: "High concurrency; dedicated inference service", zh: "高并发支持；专用推理服务" }
+        sources: [https://comate.baidu.com/zh/pricing]
+        verified: 2026-11-30
+      - id: max
+        name: Max
+        name_zh: 个人旗舰版
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: 199
+            annual: null
+            note: { en: "Page shows ¥199/month only.", zh: "页面仅显示 ¥199/月。" }
+            source: https://comate.baidu.com/zh/pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Official models, switch freely; early access to leading Chinese models", zh: "官方模型无缝切换；优先体验国内 SOTA 模型" }
+        limits:
+          - text: { en: "100,000 credits per month", zh: "每月 100000 积分" }
+          - text: { en: "Auto-Free mode 500k tokens/hour; unlimited until Dec 31 (limited time)", zh: "Auto-Free 模式 500k tokens/h；限时不限量至 12 月 31 日" }
+          - text: { en: "10 concurrent tasks (limited time)", zh: "支持 10 个任务并发执行（限时）" }
+        features:
+          - text: { en: "Everything in Pro", zh: "包含专业版全部功能" }
+          - text: { en: "Early access to new features", zh: "优先体验新功能" }
+        sources: [https://comate.baidu.com/zh/pricing]
+        verified: 2026-11-30

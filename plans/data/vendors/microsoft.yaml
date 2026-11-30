@@ -1,0 +1,150 @@
+vendor:
+  id: microsoft
+  name: Microsoft
+  name_zh: 微软
+  region: intl
+  website: https://www.microsoft.com
+  domains: [microsoft.com]
+  pages:
+    - url: https://www.microsoft.com/en-us/copilot/pricing/individuals
+      note: Copilot plans for individuals (Microsoft 365 Personal, Family, Premium, Pro)
+    - url: https://www.microsoft.com/en-us/microsoft-365/buy/compare-all-microsoft-365-products
+      note: Yearly prices and promo prices
+    - url: https://support.microsoft.com/en-us/microsoft-365-copilot/ai-credits-and-limits-for-microsoft-365-subscriptions
+      expect_prices: false
+      note: Copilot feature limits per plan
+products:
+  - id: microsoft-copilot
+    name: Microsoft Copilot
+    name_zh: 微软 Copilot
+    category: chat
+    url: https://copilot.microsoft.com
+    note:
+      en: "Copilot for individuals is sold inside Microsoft 365 plans. The old Copilot Pro store page now redirects to Microsoft 365 Premium. AI benefits are for the subscription owner only; Family/Premium/Pro members do not get them."
+      zh: "个人版 Copilot 现在包含在 Microsoft 365 套餐里。原 Copilot Pro 商店页已跳转到 Microsoft 365 Premium。AI 权益只给订阅所有者，家庭成员不能用。"
+    plans:
+      - id: free
+        name: Copilot (free)
+        name_zh: 免费版
+        audience: individual
+        free: true
+        prices:
+          - currency: USD
+            monthly: 0
+            annual: null
+            source: https://www.microsoft.com/en-us/copilot/pricing/individuals
+            verified: 2026-11-30
+        models:
+          - text: { en: "Models not named on the pricing pages", zh: "定价页未写明模型" }
+            unverified: true
+        limits:
+          - text: { en: "Limited free version, subject to available capacity and limits", zh: "有限的免费版，受容量和用量限制" }
+          - text: { en: "Exact caps not published", zh: "具体上限未公布" }
+            unverified: true
+        features:
+          - text: { en: "Copilot chat with a free Microsoft account", zh: "用免费微软账号使用 Copilot 聊天" }
+        sources: [https://www.microsoft.com/en-us/copilot/pricing/individuals, https://www.microsoft.com/en-us/microsoft-365/buy/compare-all-microsoft-365-products]
+        verified: 2026-11-30
+      - id: m365-personal
+        name: Microsoft 365 Personal
+        audience: individual
+        prices:
+          - region: US
+            currency: USD
+            monthly: 9.99
+            annual: 99.99
+            note: { en: "Limited-time offer: $6.99 first month or $69.99 first year, then regular price", zh: "限时优惠：首月 6.99 美元或首年 69.99 美元，之后恢复原价" }
+            source: https://www.microsoft.com/en-us/microsoft-365/buy/compare-all-microsoft-365-products
+            verified: 2026-11-30
+        models:
+          - text: { en: "Models not named on the pricing pages", zh: "定价页未写明模型" }
+            unverified: true
+        limits:
+          - text: { en: "Overall AI usage higher than free", zh: "AI 总用量高于免费版" }
+          - text: { en: "Chat, deep reasoning, Pages: extensive usage", zh: "聊天、深度推理、Pages：大量使用" }
+            source: https://support.microsoft.com/en-us/microsoft-365-copilot/ai-credits-and-limits-for-microsoft-365-subscriptions
+          - text: { en: "Voice, vision, image gen, Audio Overview: standard usage", zh: "语音、视觉、生图、音频概览：标准用量" }
+            source: https://support.microsoft.com/en-us/microsoft-365-copilot/ai-credits-and-limits-for-microsoft-365-subscriptions
+          - text: { en: "No Researcher, Analyst or Cowork", zh: "没有 Researcher、Analyst、Cowork" }
+            source: https://support.microsoft.com/en-us/microsoft-365-copilot/ai-credits-and-limits-for-microsoft-365-subscriptions
+        features:
+          - text: { en: "Copilot in Word, Excel, PowerPoint, Outlook, OneNote", zh: "Word、Excel、PowerPoint、Outlook、OneNote 内置 Copilot" }
+          - text: { en: "AI image creation, AI audio (English only), screen/camera vision", zh: "AI 生图、AI 音频（仅英文）、屏幕/摄像头视觉" }
+          - text: { en: "1 person, 1 TB OneDrive", zh: "1 人，1 TB OneDrive" }
+        sources: [https://www.microsoft.com/en-us/copilot/pricing/individuals, https://www.microsoft.com/en-us/microsoft-365/buy/compare-all-microsoft-365-products]
+        verified: 2026-11-30
+      - id: m365-family
+        name: Microsoft 365 Family
+        audience: individual
+        prices:
+          - region: US
+            currency: USD
+            monthly: 12.99
+            annual: 129.99
+            source: https://www.microsoft.com/en-us/microsoft-365/buy/compare-all-microsoft-365-products
+            verified: 2026-11-30
+        models:
+          - text: { en: "Models not named on the pricing pages", zh: "定价页未写明模型" }
+            unverified: true
+        limits:
+          - text: { en: "Same Copilot usage as Personal, for the subscription owner only", zh: "Copilot 用量同 Personal，只限订阅所有者" }
+            source: https://support.microsoft.com/en-us/microsoft-365-copilot/ai-credits-and-limits-for-microsoft-365-subscriptions
+          - text: { en: "No Researcher, Analyst or Cowork", zh: "没有 Researcher、Analyst、Cowork" }
+            source: https://support.microsoft.com/en-us/microsoft-365-copilot/ai-credits-and-limits-for-microsoft-365-subscriptions
+        features:
+          - text: { en: "Everything in Personal", zh: "包含 Personal 全部功能" }
+          - text: { en: "1 to 6 people, 2 TB shared OneDrive (AI for owner only)", zh: "1–6 人，共享 2 TB OneDrive（AI 只给所有者）" }
+        sources: [https://www.microsoft.com/en-us/copilot/pricing/individuals, https://www.microsoft.com/en-us/microsoft-365/buy/compare-all-microsoft-365-products]
+        verified: 2026-11-30
+      - id: m365-premium
+        name: Microsoft 365 Premium
+        audience: individual
+        prices:
+          - region: US
+            currency: USD
+            monthly: 19.99
+            annual: 199.99
+            note: { en: "Limited-time offer: $13.99 first month or $139.99 first year, then regular price", zh: "限时优惠：首月 13.99 美元或首年 139.99 美元，之后恢复原价" }
+            source: https://www.microsoft.com/en-us/microsoft-365/buy/compare-all-microsoft-365-products
+            verified: 2026-11-30
+        models:
+          - text: { en: "Models not named on the pricing pages", zh: "定价页未写明模型" }
+            unverified: true
+        limits:
+          - text: { en: "Overall AI usage: extensive", zh: "AI 总用量：大量" }
+          - text: { en: "Image gen, Audio Overview, Researcher, Analyst: extensive usage", zh: "生图、音频概览、Researcher、Analyst：大量使用" }
+            source: https://support.microsoft.com/en-us/microsoft-365-copilot/ai-credits-and-limits-for-microsoft-365-subscriptions
+          - text: { en: "Voice and vision: more usage; Cowork (preview, US/Canada): limited", zh: "语音和视觉：更多用量；Cowork（预览，美加）：有限" }
+            source: https://support.microsoft.com/en-us/microsoft-365-copilot/ai-credits-and-limits-for-microsoft-365-subscriptions
+        features:
+          - text: { en: "Everything in Family", zh: "包含 Family 全部功能" }
+          - text: { en: "Copilot features exclusive to Premium and Pro", zh: "Premium 和 Pro 独享的 Copilot 功能" }
+          - text: { en: "Agentic AI for advanced research and analytics", zh: "智能体：深度研究和数据分析" }
+        sources: [https://www.microsoft.com/en-us/copilot/pricing/individuals, https://www.microsoft.com/en-us/microsoft-365/buy/compare-all-microsoft-365-products, https://www.microsoft.com/en-us/store/b/copilotpro]
+        verified: 2026-11-30
+      - id: m365-pro
+        name: Microsoft 365 Pro
+        audience: individual
+        prices:
+          - region: US
+            currency: USD
+            monthly: 99.99
+            annual: null
+            note: { en: "Monthly billing only", zh: "只能按月付" }
+            source: https://www.microsoft.com/en-us/copilot/pricing/individuals
+            verified: 2026-11-30
+        models:
+          - text: { en: "Models not named on the pricing pages", zh: "定价页未写明模型" }
+            unverified: true
+        limits:
+          - text: { en: "Highest usage limits of the individual plans", zh: "个人套餐里用量最高" }
+          - text: { en: "Voice, vision, Cowork: highest usage", zh: "语音、视觉、Cowork：最高用量" }
+            source: https://support.microsoft.com/en-us/microsoft-365-copilot/ai-credits-and-limits-for-microsoft-365-subscriptions
+          - text: { en: "Chat, image gen, Researcher, Analyst: extensive usage", zh: "聊天、生图、Researcher、Analyst：大量使用" }
+            source: https://support.microsoft.com/en-us/microsoft-365-copilot/ai-credits-and-limits-for-microsoft-365-subscriptions
+        features:
+          - text: { en: "Everything in Premium", zh: "包含 Premium 全部功能" }
+          - text: { en: "Highest usage for agentic AI (research and analytics)", zh: "智能体（研究和分析）最高用量" }
+          - text: { en: "Up to 6 people, 5 TB shared OneDrive (AI for owner only)", zh: "最多 6 人，共享 5 TB OneDrive（AI 只给所有者）" }
+        sources: [https://www.microsoft.com/en-us/copilot/pricing/individuals, https://support.microsoft.com/en-us/microsoft-365-copilot/ai-credits-and-limits-for-microsoft-365-subscriptions]
+        verified: 2026-11-30
