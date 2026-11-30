@@ -43,7 +43,7 @@ export function normalize(text, ignore = [], keepAll = false) {
   return out;
 }
 
-async function fetchPage(browser, url) {
+async function fetchPage(browser, url, mainOnly = false) {
   const ctx = await browser.newContext({
     userAgent: UA,
     locale: 'en-US',
@@ -58,10 +58,15 @@ async function fetchPage(browser, url) {
     await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
     await page.waitForTimeout(1500);
     const read = () =>
-      page.evaluate(() => {
-        document.querySelectorAll('script,style,noscript,nav,footer').forEach((n) => n.remove());
+      page.evaluate((mainOnly) => {
+        document.querySelectorAll(mainOnly ? 'script,style,noscript,nav,footer,aside,header' : 'script,style,noscript,nav,footer').forEach((n) => n.remove());
+        // Help pages: read only the article body, so sidebar and navigation edits are not reported as changes.
+        if (mainOnly) {
+          const main = document.querySelector('article, main, [role=main]');
+          if (main && main.innerText.trim().length > 200) return main.innerText;
+        }
         return document.body ? document.body.innerText : '';
-      });
+      }, mainOnly);
     let text = await read();
     if (!PRICE_HINT.test(text)) {
       await page.waitForTimeout(6000);
@@ -110,7 +115,7 @@ async function main() {
       let error = null;
       for (let attempt = 1; attempt <= 3 && !lines; attempt++) {
         try {
-          const text = await fetchPage(browser, pg.url);
+          const text = await fetchPage(browser, pg.url, !pg.expectPrices);
           const norm = normalize(text, pg.ignore, !pg.expectPrices);
           if (norm.length < MIN_LINES || (pg.expectPrices && !PRICE_HINT.test(norm.join('\n'))))
             throw new Error(`page loaded but no prices found (${norm.length} lines) — blocked, empty or redesigned`);
