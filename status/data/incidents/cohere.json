@@ -1,0 +1,284 @@
+{
+  "provider": "cohere",
+  "source": {
+    "type": "statuspage",
+    "url": "https://status.cohere.com/"
+  },
+  "incidents": [
+    {
+      "id": "01M1ET335FBT8KKCYN3NAEVR04",
+      "title": "Multiple Endpoint Disruptions",
+      "url": "https://status.cohere.com/incidents/01M1ET335FBT8KKCYN3NAEVR04",
+      "started_at": "2026-09-01T15:41:03Z",
+      "resolved_at": "2026-09-01T20:03:17Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [],
+      "updated_at": "2026-09-01T20:03:17Z"
+    },
+    {
+      "id": "01KZ9PT7Y2QKNJDK8XC1KAX3WQ",
+      "title": "Documentation Content Loading Issues",
+      "url": "https://status.cohere.com/incidents/01KZ9PT7Y2QKNJDK8XC1KAX3WQ",
+      "started_at": "2026-08-05T19:36:11Z",
+      "resolved_at": "2026-08-05T20:33:38Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [],
+      "updated_at": "2026-08-05T20:35:00Z"
+    },
+    {
+      "id": "01KY8K3GWWJTSJTRC17GHEH08Z",
+      "title": "Dashboard Login Service Disruption",
+      "url": "https://status.cohere.com/incidents/01KY8K3GWWJTSJTRC17GHEH08Z",
+      "started_at": "2026-07-23T22:56:25Z",
+      "resolved_at": "2026-07-23T23:46:56Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [],
+      "updated_at": "2026-07-23T23:46:57Z"
+    },
+    {
+      "id": "01KT1Q9429CJT35B330BY5GGTF",
+      "title": "/audio/transcriptions endpoint returns error for audio files with unexpected sampling rate",
+      "url": "https://status.cohere.com/incidents/01KT1Q9429CJT35B330BY5GGTF",
+      "started_at": "2026-06-01T13:51:54Z",
+      "resolved_at": "2026-06-01T16:46:21Z",
+      "severity": "none",
+      "severity_raw": "none",
+      "components": [],
+      "updated_at": "2026-06-01T16:46:21Z"
+    },
+    {
+      "id": "01KPPFEB2PM2SV9VD1EMYS8X4K",
+      "title": "Docs Platform Degraded Performance",
+      "url": "https://status.cohere.com/incidents/01KPPFEB2PM2SV9VD1EMYS8X4K",
+      "started_at": "2026-04-20T22:16:13Z",
+      "resolved_at": "2026-04-20T22:28:56Z",
+      "severity": "critical",
+      "severity_raw": "critical",
+      "components": [],
+      "updated_at": "2026-04-20T22:28:56Z"
+    },
+    {
+      "id": "01KP45GATY2N5A4TF5Y5KPJ2QG",
+      "title": "Multiple Model Disruptions",
+      "url": "https://status.cohere.com/incidents/01KP45GATY2N5A4TF5Y5KPJ2QG",
+      "started_at": "2026-04-13T19:36:12Z",
+      "resolved_at": "2026-04-13T21:00:44Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [],
+      "updated_at": "2026-04-13T21:00:44Z"
+    },
+    {
+      "id": "01KNYJP2B8E5DPVFBRRNMSFJ54",
+      "title": "Scheduled DB Maintenance: Model authentication and API access momentarily affected",
+      "url": "https://status.cohere.com/incidents/01KNYJP2B8E5DPVFBRRNMSFJ54",
+      "started_at": "2026-04-11T15:31:05Z",
+      "resolved_at": "2026-04-11T15:39:51Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [],
+      "updated_at": "2026-04-11T15:39:51Z"
+    },
+    {
+      "id": "01KHAME29P9J8NX2WEQ71F1SQP",
+      "title": "Some chat models are unresponsive or timing out",
+      "url": "https://status.cohere.com/incidents/01KHAME29P9J8NX2WEQ71F1SQP",
+      "started_at": "2026-02-13T04:34:04Z",
+      "resolved_at": "2026-02-13T05:51:37Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [],
+      "updated_at": "2026-03-12T20:31:38Z"
+    },
+    {
+      "id": "01K7WMKZTGGPADA69MEAE9P4TY",
+      "title": "Chat models return 503 service error when /v1/chat requests omit message and chat_history while providing tool_results",
+      "url": "https://status.cohere.com/incidents/01K7WMKZTGGPADA69MEAE9P4TY",
+      "started_at": "2025-10-18T21:46:40Z",
+      "resolved_at": "2025-10-18T22:23:24Z",
+      "severity": "none",
+      "severity_raw": "none",
+      "components": [],
+      "updated_at": "2026-03-12T20:31:38Z"
+    },
+    {
+      "id": "01K6G7VBZZR86YQT3VENMPQCGW",
+      "title": "logprobs param degeraded for `command-a-03-2025` and `command-a-reasoning-08-2025`",
+      "url": "https://status.cohere.com/incidents/01K6G7VBZZR86YQT3VENMPQCGW",
+      "started_at": "2025-10-01T15:56:55Z",
+      "resolved_at": "2025-10-01T19:46:40Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [],
+      "updated_at": "2026-03-12T20:31:38Z"
+    },
+    {
+      "id": "01K234HMJ9JJ3XVJK8NY803T60",
+      "title": "Command-a-vision-07-2025 degraded performance",
+      "url": "https://status.cohere.com/incidents/01K234HMJ9JJ3XVJK8NY803T60",
+      "started_at": "2025-08-07T20:46:16Z",
+      "resolved_at": "2025-08-07T20:56:17Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [],
+      "updated_at": "2026-03-12T20:31:38Z"
+    },
+    {
+      "id": "01K114PX9SXRAJ12F2GVQV8JN6",
+      "title": "Model serving infrastructure outage",
+      "url": "https://status.cohere.com/incidents/01K114PX9SXRAJ12F2GVQV8JN6",
+      "started_at": "2025-07-25T15:54:58Z",
+      "resolved_at": "2025-07-25T19:52:17Z",
+      "severity": "critical",
+      "severity_raw": "critical",
+      "components": [],
+      "updated_at": "2026-03-12T20:31:38Z"
+    },
+    {
+      "id": "01JXJRAWFF0K09G2DBRQ4CTXJJ",
+      "title": "GCP Outage",
+      "url": "https://status.cohere.com/incidents/01JXJRAWFF0K09G2DBRQ4CTXJJ",
+      "started_at": "2025-06-12T19:02:13Z",
+      "resolved_at": "2025-06-12T22:44:49Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [],
+      "updated_at": "2026-03-12T20:31:38Z"
+    },
+    {
+      "id": "01JVSW87BXBQ3ZZ9DZDPHRVPP6",
+      "title": "Degraded service affecting embed-v4.0",
+      "url": "https://status.cohere.com/incidents/01JVSW87BXBQ3ZZ9DZDPHRVPP6",
+      "started_at": "2025-05-21T16:53:58Z",
+      "resolved_at": "2025-05-21T19:15:54Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [],
+      "updated_at": "2026-03-12T20:31:38Z"
+    },
+    {
+      "id": "01JTR4K9QS3TV3ZDJ7JS98P9WX",
+      "title": "Degraded service affecting embedding models",
+      "url": "https://status.cohere.com/incidents/01JTR4K9QS3TV3ZDJ7JS98P9WX",
+      "started_at": "2025-05-08T14:25:39Z",
+      "resolved_at": "2025-05-13T15:01:35Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [],
+      "updated_at": "2026-03-12T20:31:38Z"
+    },
+    {
+      "id": "01JQYB69N8B5RE3XJ999KXCRJY",
+      "title": "Degraded Performance - Increased Latency - Command-a-03-2025/command-r-plus-08-2024",
+      "url": "https://status.cohere.com/incidents/01JQYB69N8B5RE3XJ999KXCRJY",
+      "started_at": "2025-04-03T17:29:14Z",
+      "resolved_at": "2025-04-04T20:58:27Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [],
+      "updated_at": "2026-03-12T20:31:38Z"
+    },
+    {
+      "id": "01JQW9FQPDCTAZHVX67SG0RAE9",
+      "title": "Degraded Performance: command-a-03-2025 - Increased Latency",
+      "url": "https://status.cohere.com/incidents/01JQW9FQPDCTAZHVX67SG0RAE9",
+      "started_at": "2025-04-02T22:20:57Z",
+      "resolved_at": "2025-04-03T01:49:04Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [],
+      "updated_at": "2026-03-12T20:31:38Z"
+    },
+    {
+      "id": "01JQHMK5GCC5HV5C0MB531WFKX",
+      "title": "High latency",
+      "url": "https://status.cohere.com/incidents/01JQHMK5GCC5HV5C0MB531WFKX",
+      "started_at": "2025-03-29T19:03:25Z",
+      "resolved_at": "2025-03-29T19:14:06Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [],
+      "updated_at": "2026-03-12T20:31:38Z"
+    },
+    {
+      "id": "01JQF7QQWHN61H3BTK3G0J29BG",
+      "title": "Increased Latency",
+      "url": "https://status.cohere.com/incidents/01JQF7QQWHN61H3BTK3G0J29BG",
+      "started_at": "2025-03-28T20:40:14Z",
+      "resolved_at": "2025-03-28T23:58:59Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [],
+      "updated_at": "2026-03-12T20:31:38Z"
+    },
+    {
+      "id": "01JQF312ZPCACX3BGXNMG53KAF",
+      "title": "Increased Latency",
+      "url": "https://status.cohere.com/incidents/01JQF312ZPCACX3BGXNMG53KAF",
+      "started_at": "2025-03-28T19:17:58Z",
+      "resolved_at": "2025-03-28T19:38:38Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [],
+      "updated_at": "2026-03-12T20:31:38Z"
+    },
+    {
+      "id": "01JQCBNG40E8F7DJJ3FXH32RQR",
+      "title": "Elevated Latency",
+      "url": "https://status.cohere.com/incidents/01JQCBNG40E8F7DJJ3FXH32RQR",
+      "started_at": "2025-03-27T17:51:12Z",
+      "resolved_at": "2025-03-27T18:02:51Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [],
+      "updated_at": "2026-03-12T20:31:38Z"
+    },
+    {
+      "id": "01JQ4PWH6B553KSDF3E0CPMJWF",
+      "title": "CommandR / CommandR plus: Elevated Error Rate",
+      "url": "https://status.cohere.com/incidents/01JQ4PWH6B553KSDF3E0CPMJWF",
+      "started_at": "2025-03-24T18:33:21Z",
+      "resolved_at": "2025-03-24T20:26:57Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [],
+      "updated_at": "2026-03-12T20:31:38Z"
+    },
+    {
+      "id": "01JPTBDM80HG9P0FSS2XH2ST6J",
+      "title": "Rerank Endpoint: Degraded Service",
+      "url": "https://status.cohere.com/incidents/01JPTBDM80HG9P0FSS2XH2ST6J",
+      "started_at": "2025-03-20T18:00:34Z",
+      "resolved_at": "2025-03-20T19:29:03Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [],
+      "updated_at": "2026-03-12T20:31:38Z"
+    },
+    {
+      "id": "01JPNZBEAZ6XHSRDH4PNQEHJ96",
+      "title": "Chat Endpoint: Encountering Increased Error rate",
+      "url": "https://status.cohere.com/incidents/01JPNZBEAZ6XHSRDH4PNQEHJ96",
+      "started_at": "2025-03-19T01:12:42Z",
+      "resolved_at": "2025-03-19T11:46:24Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [],
+      "updated_at": "2026-03-12T20:31:38Z"
+    },
+    {
+      "id": "01JN7TNYP36Q0HHE3YN61XTSJQ",
+      "title": "Team has implementing a workaround to restore access to impacted accounts",
+      "url": "https://status.cohere.com/incidents/01JN7TNYP36Q0HHE3YN61XTSJQ",
+      "started_at": "2025-03-01T03:06:00Z",
+      "resolved_at": "2025-03-01T05:51:59Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [],
+      "updated_at": "2026-03-12T20:31:38Z"
+    }
+  ]
+}

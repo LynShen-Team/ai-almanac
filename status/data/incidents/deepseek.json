@@ -1,0 +1,285 @@
+{
+  "provider": "deepseek",
+  "source": {
+    "type": "flashduty",
+    "url": "https://status.deepseek.com/"
+  },
+  "incidents": [
+    {
+      "id": "7297926596703",
+      "title": "DeepSeek API 性能下降（DeepSeek API Degraded Performance）",
+      "url": "https://status.deepseek.com/incidents/7297926596703",
+      "started_at": "2026-11-25T01:10:00Z",
+      "resolved_at": "2026-11-25T01:20:00Z",
+      "severity": "minor",
+      "severity_raw": "degraded",
+      "components": [
+        "DeepSeek V4 Pro API服务(API Service)"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "7252143961119",
+      "title": "DeepSeek 网页/Chat 性能下降（DeepSeek Web/Chat Degraded Performance）",
+      "url": "https://status.deepseek.com/incidents/7252143961119",
+      "started_at": "2026-11-14T16:53:58Z",
+      "resolved_at": "2026-11-14T17:16:04Z",
+      "severity": "minor",
+      "severity_raw": "degraded",
+      "components": [
+        "对话服务(Chat Service) · 对话服务(Chatservice)",
+        "对话服务(Chatservice)"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "7219383236287",
+      "title": "DeepSeek 网页/API 部分中断（DeepSeek Web/API Partially Unavailable）",
+      "url": "https://status.deepseek.com/incidents/7219383236287",
+      "started_at": "2026-11-07T07:11:38Z",
+      "resolved_at": "2026-11-07T07:56:50Z",
+      "severity": "major",
+      "severity_raw": "partial_outage",
+      "components": [
+        "DeepSeek V4 Pro API服务(API Service)",
+        "DeepSeek V4.1 Flash API服务(API Service)",
+        "对话服务(Chat Service) · 对话服务(Chatservice)",
+        "对话服务(Chat Service) · 搜索服务(Search Service)",
+        "对话服务(Chatservice)",
+        "搜索服务(Search Service)"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "7202016104287",
+      "title": "DeepSeek 网页/API 部分中断（DeepSeek Web/API Partially Unavailable）",
+      "url": "https://status.deepseek.com/incidents/7202016104287",
+      "started_at": "2026-11-03T08:58:16Z",
+      "resolved_at": "2026-11-03T10:48:02Z",
+      "severity": "major",
+      "severity_raw": "partial_outage",
+      "components": [
+        "DeepSeek V4.1 Flash API服务(API Service)",
+        "对话服务(Chat Service) · 对话服务(Chatservice)",
+        "DeepSeek V4 Pro API服务(API Service)",
+        "对话服务(Chatservice)"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "7170710513287",
+      "title": "DeepSeek API 性能下降（DeepSeek API Degraded Performance）",
+      "url": "https://status.deepseek.com/incidents/7170710513287",
+      "started_at": "2026-10-27T07:07:39Z",
+      "resolved_at": "2026-10-27T07:21:54Z",
+      "severity": "minor",
+      "severity_raw": "degraded",
+      "components": [
+        "DeepSeek V4 Pro API服务(API Service)"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "7140152117287",
+      "title": "搜索服务异常（Search service error）",
+      "url": "https://status.deepseek.com/incidents/7140152117287",
+      "started_at": "2026-10-20T09:20:15Z",
+      "resolved_at": "2026-10-20T09:28:53Z",
+      "severity": "major",
+      "severity_raw": "partial_outage",
+      "components": [
+        "对话服务(Chat Service) · 搜索服务(Search Service)",
+        "搜索服务(Search Service)"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "7116348214287",
+      "title": "DeepSeek 网页/API 部分中断（DeepSeek Web/API Partially Unavailable）",
+      "url": "https://status.deepseek.com/incidents/7116348214287",
+      "started_at": "2026-10-15T00:11:35Z",
+      "resolved_at": "2026-10-15T05:04:04Z",
+      "severity": "critical",
+      "severity_raw": "full_outage",
+      "components": [
+        "DeepSeek V4.1 Flash API服务(API Service)",
+        "对话服务(Chat Service) · 对话服务(Chatservice)",
+        "DeepSeek V4 Pro API服务(API Service)",
+        "对话服务(Chatservice)"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "7104277696287",
+      "title": "DeepSeek 网页/API 性能下降（DeepSeek Web/API Degraded Performance）",
+      "url": "https://status.deepseek.com/incidents/7104277696287",
+      "started_at": "2026-10-12T06:42:23Z",
+      "resolved_at": "2026-10-12T06:57:54Z",
+      "severity": "minor",
+      "severity_raw": "degraded",
+      "components": [
+        "DeepSeek V4.1 Flash API服务(API Service)",
+        "对话服务(Chat Service) · 对话服务(Chatservice)",
+        "对话服务(Chatservice)"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "7103794822287",
+      "title": "- DeepSeek 网页=部分中断（DeepSeek Web Partially Unavailable）",
+      "url": "https://status.deepseek.com/incidents/7103794822287",
+      "started_at": "2026-10-12T04:05:12Z",
+      "resolved_at": "2026-10-12T04:16:54Z",
+      "severity": "major",
+      "severity_raw": "partial_outage",
+      "components": [
+        "对话服务(Chat Service) · 对话服务(Chatservice)",
+        "对话服务(Chatservice)"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "7086651324287",
+      "title": "DeepSeek 网页/API 性能下降（DeepSeek Web/API Degraded Performance）",
+      "url": "https://status.deepseek.com/incidents/7086651324287",
+      "started_at": "2026-10-08T07:04:38Z",
+      "resolved_at": "2026-10-08T07:08:01Z",
+      "severity": "minor",
+      "severity_raw": "degraded",
+      "components": [
+        "DeepSeek V4.1 Flash API服务(API Service)",
+        "对话服务(Chat Service) · 对话服务(Chatservice)",
+        "对话服务(Chatservice)"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "7058006316287",
+      "title": "DeepSeek 网页/API 性能下降（DeepSeek Web/API Degraded Performance）",
+      "url": "https://status.deepseek.com/incidents/7058006316287",
+      "started_at": "2026-10-01T19:40:05Z",
+      "resolved_at": "2026-10-01T21:34:35Z",
+      "severity": "minor",
+      "severity_raw": "degraded",
+      "components": [
+        "DeepSeek V4.1 Flash API服务(API Service)",
+        "对话服务(Chat Service) · 对话服务(Chatservice)",
+        "DeepSeek V4 Pro API服务(API Service)",
+        "对话服务(Chatservice)"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "7023110499287",
+      "title": "DeepSeek 网页/API 性能下降（DeepSeek Web/API Degraded Performance）",
+      "url": "https://status.deepseek.com/incidents/7023110499287",
+      "started_at": "2026-09-23T22:20:46Z",
+      "resolved_at": "2026-09-23T23:08:50Z",
+      "severity": "major",
+      "severity_raw": "partial_outage",
+      "components": [
+        "DeepSeek V4 Pro API服务(API Service)",
+        "DeepSeek V4.1 Flash API服务(API Service)",
+        "对话服务(Chat Service) · 对话服务(Chatservice)"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "7020391134287",
+      "title": "DeepSeek 网页/API 性能下降（DeepSeek Web/API Degraded Performance）",
+      "url": "https://status.deepseek.com/incidents/7020391134287",
+      "started_at": "2026-09-23T07:35:33Z",
+      "resolved_at": "2026-09-23T07:44:58Z",
+      "severity": "major",
+      "severity_raw": "partial_outage",
+      "components": [
+        "DeepSeek V4.1 Flash API服务(API Service)",
+        "DeepSeek V4 Pro API服务(API Service)",
+        "对话服务(Chat Service) · 对话服务(Chatservice)"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "7007335047287",
+      "title": "DeepSeek 网页/API 性能下降（DeepSeek Web/API Degraded Performance）",
+      "url": "https://status.deepseek.com/incidents/7007335047287",
+      "started_at": "2026-09-20T08:45:32Z",
+      "resolved_at": "2026-09-20T08:58:46Z",
+      "severity": "minor",
+      "severity_raw": "degraded",
+      "components": [
+        "DeepSeek V4.1 Flash API服务(API Service)",
+        "对话服务(Chat Service) · 对话服务(Chatservice)"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "6994064302287",
+      "title": "DeepSeek 网页/API 性能下降（DeepSeek Web/API Degraded Performance）",
+      "url": "https://status.deepseek.com/incidents/6994064302287",
+      "started_at": "2026-09-17T08:45:38Z",
+      "resolved_at": "2026-09-17T08:53:37Z",
+      "severity": "minor",
+      "severity_raw": "degraded",
+      "components": [
+        "DeepSeek V4 Pro API服务(API Service)"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "6985724403287",
+      "title": "DeepSeek 网页/API 性能下降（DeepSeek Web/API Degraded Performance",
+      "url": "https://status.deepseek.com/incidents/6985724403287",
+      "started_at": "2026-09-15T11:30:49Z",
+      "resolved_at": "2026-09-15T11:39:42Z",
+      "severity": "minor",
+      "severity_raw": "degraded",
+      "components": [
+        "对话服务(Chat Service) · 对话服务(Chatservice)",
+        "DeepSeek V4 Pro API服务(API Service)",
+        "DeepSeek V4.1 Flash API服务(API Service)"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "6985247573287",
+      "title": "DeepSeek 网页/API 性能下降（DeepSeek Web/API Degraded Performance）",
+      "url": "https://status.deepseek.com/incidents/6985247573287",
+      "started_at": "2026-09-15T08:55:34Z",
+      "resolved_at": "2026-09-15T09:29:32Z",
+      "severity": "minor",
+      "severity_raw": "degraded",
+      "components": [
+        "DeepSeek V4.1 Flash API服务(API Service)"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "7010698581287",
+      "title": "DeepSeek 网页/API 部分中断（DeepSeek Web/API Partially Unavailable）",
+      "url": "https://status.deepseek.com/incidents/7010698581287",
+      "started_at": "2026-09-14T18:30:00Z",
+      "resolved_at": "2026-09-14T21:30:00Z",
+      "severity": "major",
+      "severity_raw": "partial_outage",
+      "components": [
+        "DeepSeek V4.1 Flash API服务(API Service)",
+        "对话服务(Chat Service) · 对话服务(Chatservice)"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "6927183076287",
+      "title": "DeepSeek 网页/API 部分中断（DeepSeek Web/API partially unavailable)",
+      "url": "https://status.deepseek.com/incidents/6927183076287",
+      "started_at": "2026-09-02T05:54:24Z",
+      "resolved_at": "2026-09-02T06:25:45Z",
+      "severity": "critical",
+      "severity_raw": "full_outage",
+      "components": [
+        "DeepSeek V4 Pro API服务(API Service)"
+      ],
+      "updated_at": null
+    }
+  ]
+}

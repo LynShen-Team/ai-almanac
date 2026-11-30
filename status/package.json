@@ -1,0 +1,19 @@
+{
+  "name": "llm-uptime",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Incidents and uptime of LLM APIs, from each provider's official status page.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "fetch": "node scripts/fetch.mjs",
+    "validate": "node scripts/validate.mjs",
+    "build": "node scripts/build.mjs"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "yaml": "2.9.1"
+  }
+}

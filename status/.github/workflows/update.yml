@@ -1,0 +1,100 @@
+name: Update incidents
+
+on:
+  schedule:
+    # Every 30 minutes. GitHub may start scheduled runs late or skip some when busy.
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Read official status pages
+        id: fetch
+        run: node scripts/fetch.mjs --report "$RUNNER_TEMP/fetch.json"
+
+      - name: Validate
+        run: npm run validate
+
+      - name: Commit changed incident files
+        if: steps.fetch.outputs.changed != '0'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/incidents
+          git commit -m "data: update incidents ($(date -u +%Y-%m-%dT%H:%MZ))"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+
+      - name: Report status pages that could not be read
+        if: always()
+        uses: actions/github-script@v9
+        env:
+          REPORT: ${{ runner.temp }}/fetch.json
+        with:
+          script: |
+            const fs = require('fs');
+            const { owner, repo } = context.repo;
+            const r = fs.existsSync(process.env.REPORT)
+              ? JSON.parse(fs.readFileSync(process.env.REPORT, 'utf8'))
+              : { date: new Date().toISOString(), checked: 0, failed: [{ provider: 'all', url: '(whole run)', error: 'the run stopped before the report was written; see the run log' }] };
+            const label = 'fetch-failure';
+            const run = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            const { data: open } = await github.rest.issues.listForRepo({ owner, repo, state: 'open', labels: label, per_page: 10 });
+            if (r.failed.length) {
+              const names = r.failed.map((f) => f.provider).join(', ');
+              const lines = r.failed.map((f) => `- **${f.provider}** ${f.url}\n  \`${f.error}\``).join('\n');
+              const body = `The update at ${r.date} could not read these official status pages. Their stored incidents are kept but new incidents are missing until this is fixed:\n\n${lines}\n\nRun: ${run}\n\nThe reader for each page type is in \`scripts/adapters.mjs\`. This issue closes itself when every page is read again.`;
+              if (open.length) {
+                // Comment only when the set of failing providers changes, to keep the issue readable.
+                const prev = open[0].title.split(': ').pop();
+                if (prev !== names) {
+                  await github.rest.issues.update({ owner, repo, issue_number: open[0].number, title: `Status pages could not be read: ${names}` });
+                  await github.rest.issues.createComment({ owner, repo, issue_number: open[0].number, body });
+                }
+              } else {
+                await github.rest.issues.create({ owner, repo, title: `Status pages could not be read: ${names}`, body, labels: [label] });
+              }
+              core.warning(`${r.failed.length} status page(s) could not be read: ${names}`);
+            } else {
+              for (const issue of open) {
+                await github.rest.issues.createComment({ owner, repo, issue_number: issue.number, body: `All ${r.checked} status pages were read at ${r.date}. Closing. Run: ${run}` });
+                await github.rest.issues.update({ owner, repo, issue_number: issue.number, state: 'closed' });
+              }
+            }
+
+      - name: Build site and data
+        if: always() && steps.fetch.outcome != 'skipped'
+        run: node scripts/build.mjs --report "$RUNNER_TEMP/fetch.json"
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

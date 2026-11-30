@@ -1,0 +1,1272 @@
+{
+  "provider": "xai",
+  "source": {
+    "type": "xai",
+    "url": "https://status.x.ai/"
+  },
+  "incidents": [
+    {
+      "id": "ps_502521fc26eb22b9",
+      "title": "Elevated errors affecting chat and agent requests",
+      "url": "https://status.x.ai/automations/ps_502521fc26eb22b9",
+      "started_at": "2026-11-27T15:57:55Z",
+      "resolved_at": "2026-11-27T16:30:54Z",
+      "severity": "critical",
+      "severity_raw": "outage",
+      "components": [
+        "Grok Build and Cursor: Automations",
+        "Grok Build and Cursor: Cloud Agents",
+        "Grok Build and Cursor: Desktop"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "ps_665a368941fa8b5a",
+      "title": "API Document Search Outage",
+      "url": "https://status.x.ai/api-global/ps_665a368941fa8b5a",
+      "started_at": "2026-11-27T04:26:05Z",
+      "resolved_at": "2026-11-27T18:21:22Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok API: Chat (Global, api.x.ai)"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "ps_9c3a169909dde9f2",
+      "title": "Degraded Performance Grok Bot",
+      "url": "https://status.x.ai/grok-bot/ps_9c3a169909dde9f2",
+      "started_at": "2026-11-26T10:44:55Z",
+      "resolved_at": "2026-11-26T11:16:47Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Bot"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "ps_107ced4bd129ed66",
+      "title": "Degraded performance — Grok Bot inbound email",
+      "url": "https://status.x.ai/grok-bot/ps_107ced4bd129ed66",
+      "started_at": "2026-11-25T13:57:41Z",
+      "resolved_at": "2026-11-25T15:00:01Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Bot"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "ps_ce2b4247388345bd",
+      "title": "Grok 4.5 Degraded",
+      "url": "https://status.x.ai/cursor-desktop/ps_ce2b4247388345bd",
+      "started_at": "2026-11-23T03:02:19Z",
+      "resolved_at": "2026-11-23T03:36:53Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: Desktop"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "ps_9bc5a5e59f3188cf",
+      "title": "Degraded Performance Agent SDK",
+      "url": "https://status.x.ai/agent-sdk/ps_9bc5a5e59f3188cf",
+      "started_at": "2026-11-20T19:26:13Z",
+      "resolved_at": "2026-11-20T20:06:07Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: Agent SDK"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "ps_c953d2fd3da8691b",
+      "title": "Degraded Gemini 4 Carbon",
+      "url": "https://status.x.ai/third-party-models/ps_c953d2fd3da8691b",
+      "started_at": "2026-11-19T16:01:13Z",
+      "resolved_at": "2026-11-25T22:53:47Z",
+      "severity": "none",
+      "severity_raw": "info",
+      "components": [
+        "Third-party Model Providers"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "ps_94275750e294382d",
+      "title": "Elevated errors for some requests",
+      "url": "https://status.x.ai/cursor-com/ps_94275750e294382d",
+      "started_at": "2026-11-12T20:08:15Z",
+      "resolved_at": "2026-11-12T21:39:26Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: cursor.com",
+        "Grok Bot"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "ps_bf5495b2ac4634a8",
+      "title": "Usage data slow or unavailable for some users.",
+      "url": "https://status.x.ai/grok-com/ps_bf5495b2ac4634a8",
+      "started_at": "2026-11-10T18:32:45Z",
+      "resolved_at": "2026-11-10T19:35:48Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok: grok.com"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "ps_36cccee22d7e0c91",
+      "title": "Elevated errors for OpenAI model requests",
+      "url": "https://status.x.ai/automations/ps_36cccee22d7e0c91",
+      "started_at": "2026-11-09T23:10:16Z",
+      "resolved_at": "2026-11-09T23:44:34Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: Automations",
+        "Grok Build and Cursor: Cloud Agents",
+        "Grok Build and Cursor: CLI",
+        "Grok Build and Cursor: Desktop",
+        "Third-party Model Providers"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "ps_9a160a3b12ec99d1",
+      "title": "Grok Bot is currently degraded",
+      "url": "https://status.x.ai/grok-bot/ps_9a160a3b12ec99d1",
+      "started_at": "2026-11-06T13:57:57Z",
+      "resolved_at": "2026-11-06T15:15:07Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Bot"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "ps_183910c201a91593",
+      "title": "Computer use in Grok Bot fails for users in a few regions.",
+      "url": "https://status.x.ai/grok-bot/ps_183910c201a91593",
+      "started_at": "2026-11-06T11:49:46Z",
+      "resolved_at": "2026-11-06T12:03:16Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Bot"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "ps_78783e1b35b98b43",
+      "title": "composer-2.5 degraded",
+      "url": "https://status.x.ai/automations/ps_78783e1b35b98b43",
+      "started_at": "2026-11-05T15:06:52Z",
+      "resolved_at": "2026-11-05T15:56:32Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: Automations",
+        "Grok Build and Cursor: Cloud Agents",
+        "Grok Build and Cursor: CLI",
+        "Grok Build and Cursor: Desktop",
+        "Grok Build and Cursor: iOS",
+        "Grok Build and Cursor: Review Agents (Bugbot)"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "ps_c0cee9e504398968",
+      "title": "Degraded Performance - Grok Bot",
+      "url": "https://status.x.ai/grok-bot/ps_c0cee9e504398968",
+      "started_at": "2026-11-05T00:34:40Z",
+      "resolved_at": "2026-11-05T01:49:31Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Bot"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "ps_b88ca87004b1d3b9",
+      "title": "3 \"Slow clones from GH due to Github degradation\"",
+      "url": "https://status.x.ai/cloud-agents/ps_b88ca87004b1d3b9",
+      "started_at": "2026-11-03T21:40:43Z",
+      "resolved_at": "2026-11-03T22:53:01Z",
+      "severity": "none",
+      "severity_raw": "info",
+      "components": [
+        "Grok Build and Cursor: Cloud Agents",
+        "Grok Build and Cursor: Review Agents (Bugbot)"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "ps_dece7cc03ecef152",
+      "title": "Issues with source control integrations",
+      "url": "https://status.x.ai/cursor-desktop/ps_dece7cc03ecef152",
+      "started_at": "2026-11-02T09:09:29Z",
+      "resolved_at": "2026-11-02T10:24:48Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: Desktop",
+        "Grok Bot"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "ps_838fe2a3a154acfa",
+      "title": "Service Degradation - Billing and Usage Dashboard",
+      "url": "https://status.x.ai/cursor-com/ps_838fe2a3a154acfa",
+      "started_at": "2026-11-01T05:38:43Z",
+      "resolved_at": "2026-11-01T10:53:33Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: cursor.com",
+        "Grok Build and Cursor: Dashboard"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "ps_061cf14060aff263",
+      "title": "Multiple services degraded",
+      "url": "https://status.x.ai/automations/ps_061cf14060aff263",
+      "started_at": "2026-10-31T06:04:02Z",
+      "resolved_at": "2026-10-31T06:47:33Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: Automations",
+        "Grok Build and Cursor: Cloud Agents",
+        "Grok Build and Cursor: cursor.com",
+        "Grok Bot"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "ps_d1d05831fabe8abf",
+      "title": "Grok Degradation",
+      "url": "https://status.x.ai/android-app/ps_d1d05831fabe8abf",
+      "started_at": "2026-10-30T01:45:19Z",
+      "resolved_at": "2026-10-30T02:48:38Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok: Android",
+        "Grok: grok.com",
+        "Grok: Imagine",
+        "Grok: iOS",
+        "Grok: Voice"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "ps_e5eb22a9954466c4",
+      "title": "Auto Review Degradation",
+      "url": "https://status.x.ai/grok-bot/ps_e5eb22a9954466c4",
+      "started_at": "2026-10-29T23:44:42Z",
+      "resolved_at": "2026-10-30T01:20:15Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Bot"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "ps_35b661ea1cde5cbc",
+      "title": "Cloud Agent Degradation",
+      "url": "https://status.x.ai/automations/ps_35b661ea1cde5cbc",
+      "started_at": "2026-10-29T23:29:27Z",
+      "resolved_at": "2026-10-30T07:11:00Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: Automations",
+        "Grok Build and Cursor: Cloud Agents",
+        "Grok Build and Cursor: Desktop"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "ps_ad31c985bfc193b9",
+      "title": "Investigating Service Degradation with VS Code Extensions",
+      "url": "https://status.x.ai/cursor-desktop/ps_ad31c985bfc193b9",
+      "started_at": "2026-10-29T21:38:10Z",
+      "resolved_at": "2026-10-30T07:12:25Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: Desktop"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "ps_95a4f0b2be913452",
+      "title": "Degraded performance — Origin and Cloud Agents",
+      "url": "https://status.x.ai/automations/ps_95a4f0b2be913452",
+      "started_at": "2026-10-29T09:01:50Z",
+      "resolved_at": "2026-10-29T09:18:22Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: Automations",
+        "Grok Build and Cursor: Cloud Agents",
+        "Grok Bot",
+        "Origin",
+        "Grok Build and Cursor: Review Agents",
+        "Grok Build and Cursor: Review Agents (Bugbot)"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "ps_d25569b21cabd283",
+      "title": "Multiple services degraded",
+      "url": "https://status.x.ai/automations/ps_d25569b21cabd283",
+      "started_at": "2026-10-28T21:15:10Z",
+      "resolved_at": "2026-10-28T23:13:34Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: Automations",
+        "Grok Build and Cursor: Cloud Agents",
+        "Grok Bot",
+        "Origin",
+        "Grok Build and Cursor: Review Agents (Bugbot)"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "ps_45622ec185897742",
+      "title": "Delayed responses in Grok Bot",
+      "url": "https://status.x.ai/grok-bot/ps_45622ec185897742",
+      "started_at": "2026-10-27T20:33:09Z",
+      "resolved_at": "2026-10-27T20:43:04Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Bot"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "ps_7e6bd6bbd3e53c30",
+      "title": "Elevated errors affecting repository integrations",
+      "url": "https://status.x.ai/automations/ps_7e6bd6bbd3e53c30",
+      "started_at": "2026-10-27T07:33:08Z",
+      "resolved_at": "2026-10-27T08:18:40Z",
+      "severity": "none",
+      "severity_raw": "info",
+      "components": [
+        "Grok Build and Cursor: Automations",
+        "Grok Build and Cursor: Cloud Agents",
+        "Origin",
+        "Grok Build and Cursor: Review Agents",
+        "Grok Build and Cursor: Review Agents (Bugbot)"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "ps_3e59314c94d41d47",
+      "title": "Payment System Sync Issues",
+      "url": "https://status.x.ai/cursor-com/ps_3e59314c94d41d47",
+      "started_at": "2026-10-27T00:19:53Z",
+      "resolved_at": "2026-10-27T00:24:28Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: cursor.com"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "ps_67a789782eda77b3",
+      "title": "Degraded agent personalization and codebase sync",
+      "url": "https://status.x.ai/automations/ps_67a789782eda77b3",
+      "started_at": "2026-10-26T22:02:31Z",
+      "resolved_at": "2026-10-27T01:19:29Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: Automations",
+        "Grok Build and Cursor: Cloud Agents",
+        "Grok Build and Cursor: CLI",
+        "Grok Build and Cursor: Desktop"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "tf5vxc32161d",
+      "title": "Elevated errors for Claude Sonnet 5.5",
+      "url": "https://status.x.ai/third-party-models/tf5vxc32161d",
+      "started_at": "2026-10-26T14:02:00Z",
+      "resolved_at": "2026-10-26T15:25:50Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Third-party Model Providers"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "ps_1bf7caceaa5f7a94",
+      "title": "Degraded Model Performance",
+      "url": "https://status.x.ai/api-global/ps_1bf7caceaa5f7a94",
+      "started_at": "2026-10-24T00:03:44Z",
+      "resolved_at": "2026-10-24T00:04:21Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok API: Chat (Global, api.x.ai)",
+        "Grok Build and Cursor: CLI"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "z1rz4fcd48j6",
+      "title": "Investigating service outage - Grok models unavailable",
+      "url": "https://status.x.ai/automations/z1rz4fcd48j6",
+      "started_at": "2026-10-23T23:39:03Z",
+      "resolved_at": "2026-10-24T00:20:24Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: Automations",
+        "Grok Build and Cursor: Cloud Agents",
+        "Grok Build and Cursor: CLI",
+        "Grok Build and Cursor: cursor.com",
+        "Grok Build and Cursor: Desktop",
+        "Grok Build and Cursor: iOS",
+        "Grok Bot"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "691lnxhmwgs6",
+      "title": "Elevated errors for Bitbucket Cloud integrations",
+      "url": "https://status.x.ai/cloud-agents/691lnxhmwgs6",
+      "started_at": "2026-10-21T17:40:17Z",
+      "resolved_at": "2026-10-21T17:53:46Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: Cloud Agents",
+        "Grok Build and Cursor: Review Agents"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "qy67qt0s4n18",
+      "title": "Investigating service degradation",
+      "url": "https://status.x.ai/cursor-com/qy67qt0s4n18",
+      "started_at": "2026-10-21T15:46:15Z",
+      "resolved_at": "2026-10-21T17:40:30Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: cursor.com",
+        "Grok Bot"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "ysjcf4lrs5y0",
+      "title": "Investigating service degradation",
+      "url": "https://status.x.ai/third-party-models/ysjcf4lrs5y0",
+      "started_at": "2026-10-21T10:21:00Z",
+      "resolved_at": "2026-10-21T10:21:00Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Third-party Model Providers"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "c30f94k6rtrp",
+      "title": "Investigating service degradation — Grok Bot",
+      "url": "https://status.x.ai/grok-bot/c30f94k6rtrp",
+      "started_at": "2026-10-19T18:09:57Z",
+      "resolved_at": "2026-10-19T18:28:33Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Bot"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "48bg6xqptq72",
+      "title": "Investigating service degradation — Grok Bot",
+      "url": "https://status.x.ai/grok-bot/48bg6xqptq72",
+      "started_at": "2026-10-19T16:15:04Z",
+      "resolved_at": "2026-10-19T17:21:36Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Bot"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "fhvjq1tr18sl",
+      "title": "Investigating service degradation",
+      "url": "https://status.x.ai/third-party-models/fhvjq1tr18sl",
+      "started_at": "2026-10-19T13:24:52Z",
+      "resolved_at": "2026-10-19T13:52:07Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Third-party Model Providers"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "h76w09vs1vqq",
+      "title": "Elevated errors affecting Grok models",
+      "url": "https://status.x.ai/cloud-agents/h76w09vs1vqq",
+      "started_at": "2026-10-15T22:25:11Z",
+      "resolved_at": "2026-10-16T05:20:54Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: Cloud Agents",
+        "Grok Build and Cursor: CLI",
+        "Grok Build and Cursor: Desktop",
+        "Grok Build and Cursor: iOS"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "6y0yq43mvwg2",
+      "title": "Investigating service degradation — Grok Bot",
+      "url": "https://status.x.ai/grok-bot/6y0yq43mvwg2",
+      "started_at": "2026-10-14T15:46:23Z",
+      "resolved_at": "2026-10-14T21:04:46Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Bot"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "bg1b759jsjqf",
+      "title": "Grok Bot routines not triggering",
+      "url": "https://status.x.ai/grok-bot/bg1b759jsjqf",
+      "started_at": "2026-10-13T20:29:00Z",
+      "resolved_at": "2026-10-13T20:29:00Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Bot"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "8nlyd6t95xjm",
+      "title": "Degraded performance and errors across Cursor services",
+      "url": "https://status.x.ai/automations/8nlyd6t95xjm",
+      "started_at": "2026-10-13T00:22:00Z",
+      "resolved_at": "2026-10-13T03:07:41Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: Automations",
+        "Grok Build and Cursor: Cloud Agents",
+        "Grok Build and Cursor: CLI",
+        "Grok Build and Cursor: cursor.com",
+        "Grok Build and Cursor: Desktop",
+        "Grok Build and Cursor: iOS",
+        "Grok Bot",
+        "Origin",
+        "Grok Build and Cursor: Review Agents"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "gh45ycs0zs0g",
+      "title": "Investigating service degradation — Cloud Agents and Grok Bot",
+      "url": "https://status.x.ai/cloud-agents/gh45ycs0zs0g",
+      "started_at": "2026-10-09T22:37:52Z",
+      "resolved_at": "2026-10-09T23:09:17Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: Cloud Agents",
+        "Grok Bot"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "ktfzb72q01z5",
+      "title": "Investigating service degradation — Cloud Agents",
+      "url": "https://status.x.ai/cloud-agents/ktfzb72q01z5",
+      "started_at": "2026-10-09T21:31:17Z",
+      "resolved_at": "2026-10-09T21:42:56Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: Cloud Agents"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "25l5bm6rdrb6",
+      "title": "Elevated errors affecting Opus 5.5",
+      "url": "https://status.x.ai/third-party-models/25l5bm6rdrb6",
+      "started_at": "2026-10-08T19:52:44Z",
+      "resolved_at": "2026-10-08T20:51:06Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Third-party Model Providers"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "x4mnlflpqc4w",
+      "title": "Opus 5.5 is Experiencing 429s",
+      "url": "https://status.x.ai/third-party-models/x4mnlflpqc4w",
+      "started_at": "2026-10-08T13:54:56Z",
+      "resolved_at": "2026-10-08T15:31:29Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Third-party Model Providers"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "p7fmcg2j968f",
+      "title": "Investigating service degradation — Grok Bot",
+      "url": "https://status.x.ai/grok-bot/p7fmcg2j968f",
+      "started_at": "2026-10-07T15:59:32Z",
+      "resolved_at": "2026-10-07T17:25:18Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Bot"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "ps_d022a635bce02f4a",
+      "title": "grok.com",
+      "url": "https://status.x.ai/grok-com/ps_d022a635bce02f4a",
+      "started_at": "2026-10-07T00:24:33Z",
+      "resolved_at": "2026-10-07T00:30:19Z",
+      "severity": "critical",
+      "severity_raw": "outage",
+      "components": [
+        "Grok: grok.com"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "lft9b2dfmfsy",
+      "title": "Investigating service degradation — Cloud Agents",
+      "url": "https://status.x.ai/cloud-agents/lft9b2dfmfsy",
+      "started_at": "2026-10-06T22:48:00Z",
+      "resolved_at": "2026-10-06T23:04:57Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: Cloud Agents",
+        "Grok Bot"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "bccntkmymws0",
+      "title": "Investigating service degradation — Cloud Agents and Grok Bot",
+      "url": "https://status.x.ai/cloud-agents/bccntkmymws0",
+      "started_at": "2026-10-06T19:27:23Z",
+      "resolved_at": "2026-10-06T22:06:44Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: Cloud Agents",
+        "Grok Bot"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "ps_f64984fa7d669b08",
+      "title": "Enterprise Voice Degraded",
+      "url": "https://status.x.ai/api-voice/ps_f64984fa7d669b08",
+      "started_at": "2026-10-06T19:03:00Z",
+      "resolved_at": "2026-10-06T19:31:00Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok API: Voice"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "xgj4x58k55dx",
+      "title": "Investigating service degradation — Security Reviewer Agents",
+      "url": "https://status.x.ai/review-agents/xgj4x58k55dx",
+      "started_at": "2026-10-06T17:49:30Z",
+      "resolved_at": "2026-10-06T18:56:35Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: Review Agents"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "w865g74p3k6g",
+      "title": "Elevated errors affecting Anthropic models",
+      "url": "https://status.x.ai/third-party-models/w865g74p3k6g",
+      "started_at": "2026-10-06T12:40:51Z",
+      "resolved_at": "2026-10-06T16:00:55Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Third-party Model Providers"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "tjs10pzx9qxg",
+      "title": "Investigating service degradation — Grok Bot and Review Agents",
+      "url": "https://status.x.ai/grok-bot/tjs10pzx9qxg",
+      "started_at": "2026-10-03T06:50:57Z",
+      "resolved_at": "2026-10-03T07:26:51Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Bot",
+        "Grok Build and Cursor: Review Agents"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "dk1g1h4q8yf8",
+      "title": "Investigating service degradation - xAI models",
+      "url": "https://status.x.ai/cloud-agents/dk1g1h4q8yf8",
+      "started_at": "2026-09-29T19:43:08Z",
+      "resolved_at": "2026-09-29T20:18:00Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: Cloud Agents",
+        "Grok Build and Cursor: CLI",
+        "Grok Build and Cursor: Desktop",
+        "Grok Build and Cursor: iOS",
+        "Grok Bot"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "jb59kzth2pwf",
+      "title": "Investigating service degradation — Cloud Agents and Grok Bot",
+      "url": "https://status.x.ai/cloud-agents/jb59kzth2pwf",
+      "started_at": "2026-09-29T14:25:00Z",
+      "resolved_at": "2026-09-29T18:05:31Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: Cloud Agents",
+        "Grok Bot"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "x2g19tzq27sg",
+      "title": "Investigating service degradation — Grok Bot",
+      "url": "https://status.x.ai/grok-bot/x2g19tzq27sg",
+      "started_at": "2026-09-28T20:23:05Z",
+      "resolved_at": "2026-09-28T20:36:19Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Bot"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "bfcck6qks18q",
+      "title": "Investigating service degradation — Grok Bot",
+      "url": "https://status.x.ai/grok-bot/bfcck6qks18q",
+      "started_at": "2026-09-25T23:47:29Z",
+      "resolved_at": "2026-09-26T00:32:45Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Bot"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "n540z31sbqp6",
+      "title": "Investigating service degradation — Grok Bot",
+      "url": "https://status.x.ai/grok-bot/n540z31sbqp6",
+      "started_at": "2026-09-25T05:17:29Z",
+      "resolved_at": "2026-09-25T06:51:32Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Bot"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "wkjw4b51h1yq",
+      "title": "Investigating service degradation - Grok 4.7",
+      "url": "https://status.x.ai/automations/wkjw4b51h1yq",
+      "started_at": "2026-09-23T20:28:02Z",
+      "resolved_at": "2026-09-23T20:36:47Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: Automations",
+        "Grok Build and Cursor: Cloud Agents",
+        "Grok Build and Cursor: CLI",
+        "Grok Build and Cursor: Desktop",
+        "Grok Build and Cursor: iOS"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "lh1fpdkb4kcp",
+      "title": "Investigating — Cloud Agent Dockerfile Builds",
+      "url": "https://status.x.ai/cloud-agents/lh1fpdkb4kcp",
+      "started_at": "2026-09-23T17:14:16Z",
+      "resolved_at": "2026-09-23T18:43:20Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: Cloud Agents"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "0cn36t8pvhfj",
+      "title": "Investigating service degradation — Automations and Cloud Agents w/ Grok 4.7",
+      "url": "https://status.x.ai/automations/0cn36t8pvhfj",
+      "started_at": "2026-09-22T13:02:04Z",
+      "resolved_at": "2026-09-22T13:45:43Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: Automations",
+        "Grok Build and Cursor: Cloud Agents"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "ymdqwbhcc85q",
+      "title": "Investigating service degradation",
+      "url": "https://status.x.ai/automations/ymdqwbhcc85q",
+      "started_at": "2026-09-22T01:07:24Z",
+      "resolved_at": "2026-09-22T01:42:57Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: Automations",
+        "Grok Build and Cursor: Cloud Agents",
+        "Grok Build and Cursor: CLI",
+        "Grok Build and Cursor: Desktop",
+        "Grok Build and Cursor: iOS"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "INC578e0bc8",
+      "title": "Outages across API, Grok.com, and Grok Build",
+      "url": "https://status.x.ai/api-global/INC578e0bc8",
+      "started_at": "2026-09-22T01:02:42Z",
+      "resolved_at": "2026-09-22T01:28:30Z",
+      "severity": "critical",
+      "severity_raw": "outage",
+      "components": [
+        "Grok API: Chat (Global, api.x.ai)",
+        "Grok API: Chat (US, us.api.x.ai)",
+        "Grok (Build)",
+        "Grok: grok.com"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "9lzqc8vy6jjj",
+      "title": "Investigating service degradation",
+      "url": "https://status.x.ai/automations/9lzqc8vy6jjj",
+      "started_at": "2026-09-21T06:39:00Z",
+      "resolved_at": "2026-09-21T07:00:48Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: Automations",
+        "Grok Build and Cursor: Cloud Agents",
+        "Grok Build and Cursor: CLI",
+        "Grok Build and Cursor: Desktop",
+        "Grok Build and Cursor: iOS"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "r44l5qk34kj1",
+      "title": "Sign-in and dashboard errors for some users",
+      "url": "https://status.x.ai/cursor-com/r44l5qk34kj1",
+      "started_at": "2026-09-18T23:02:10Z",
+      "resolved_at": "2026-09-18T23:13:29Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: cursor.com"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "14xbn0wxbpdb",
+      "title": "Investigating service degradation — Grok Bot",
+      "url": "https://status.x.ai/grok-bot/14xbn0wxbpdb",
+      "started_at": "2026-09-18T17:19:03Z",
+      "resolved_at": "2026-09-18T23:02:23Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Bot"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "3slwgs0612sc",
+      "title": "Investigating service degradation — Grok Bot",
+      "url": "https://status.x.ai/grok-bot/3slwgs0612sc",
+      "started_at": "2026-09-18T11:37:50Z",
+      "resolved_at": "2026-09-18T14:33:59Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Bot"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "jdm0j510q78b",
+      "title": "Investigating service degradation — Cloud Agents and Automations",
+      "url": "https://status.x.ai/automations/jdm0j510q78b",
+      "started_at": "2026-09-17T15:20:00Z",
+      "resolved_at": "2026-09-17T20:04:04Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: Automations",
+        "Grok Build and Cursor: Cloud Agents",
+        "Grok Bot",
+        "Grok Build and Cursor: Review Agents"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "lqp75t47dvpm",
+      "title": "Investigating service degradation — Grok Bot",
+      "url": "https://status.x.ai/grok-bot/lqp75t47dvpm",
+      "started_at": "2026-09-17T12:30:56Z",
+      "resolved_at": "2026-09-17T14:34:44Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Bot"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "37hs7jj05wkx",
+      "title": "Investigating service degradation — Grok Bot",
+      "url": "https://status.x.ai/grok-bot/37hs7jj05wkx",
+      "started_at": "2026-09-16T14:27:16Z",
+      "resolved_at": "2026-09-16T20:57:14Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Bot"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "p463n7yf5fq9",
+      "title": "Investigating service degradation",
+      "url": "https://status.x.ai/cursor-cli/p463n7yf5fq9",
+      "started_at": "2026-09-16T08:03:00Z",
+      "resolved_at": "2026-09-16T08:42:49Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: CLI",
+        "Grok Build and Cursor: Desktop",
+        "Grok Build and Cursor: iOS"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "2bw21tcjqzg6",
+      "title": "Investigating service degradation",
+      "url": "https://status.x.ai/automations/2bw21tcjqzg6",
+      "started_at": "2026-09-15T21:26:49Z",
+      "resolved_at": "2026-09-15T22:00:04Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: Automations",
+        "Grok Build and Cursor: Cloud Agents",
+        "Grok Build and Cursor: CLI",
+        "Grok Build and Cursor: Desktop",
+        "Grok Build and Cursor: iOS",
+        "Grok Bot",
+        "Origin",
+        "Grok Build and Cursor: Review Agents"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "bgwm1q5652hy",
+      "title": "Investigating Grok service degradation",
+      "url": "https://status.x.ai/automations/bgwm1q5652hy",
+      "started_at": "2026-09-14T08:14:46Z",
+      "resolved_at": "2026-09-14T09:07:24Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: Automations",
+        "Grok Build and Cursor: Cloud Agents",
+        "Grok Build and Cursor: CLI",
+        "Grok Build and Cursor: Desktop",
+        "Grok Build and Cursor: iOS"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "vgsv8kjxxylh",
+      "title": "Investigating service degradation",
+      "url": "https://status.x.ai/third-party-models/vgsv8kjxxylh",
+      "started_at": "2026-09-11T11:08:41Z",
+      "resolved_at": "2026-09-11T11:36:00Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Third-party Model Providers"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "8mwzyv0n0jyk",
+      "title": "Investigating service degradation — Review Agents and Cloud Agents",
+      "url": "https://status.x.ai/cloud-agents/8mwzyv0n0jyk",
+      "started_at": "2026-09-10T17:07:24Z",
+      "resolved_at": "2026-09-10T17:32:05Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: Cloud Agents",
+        "Grok Build and Cursor: Review Agents"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "INC698e276c",
+      "title": "Enterprise Voice Degraded",
+      "url": "https://status.x.ai/api-voice/INC698e276c",
+      "started_at": "2026-09-10T07:03:52Z",
+      "resolved_at": "2026-09-10T07:15:52Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok API: Voice",
+        "Grok: Voice"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "jw6mzctqkq56",
+      "title": "Grok Bot computers unreachable for some users",
+      "url": "https://status.x.ai/grok-bot/jw6mzctqkq56",
+      "started_at": "2026-09-07T20:32:42Z",
+      "resolved_at": "2026-09-07T21:37:45Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Bot"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "nk7ln2sb6n6q",
+      "title": "Investigating service degradation — CLI, Cloud Agents, and IDE",
+      "url": "https://status.x.ai/cloud-agents/nk7ln2sb6n6q",
+      "started_at": "2026-09-07T13:08:00Z",
+      "resolved_at": "2026-09-07T13:08:00Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: Cloud Agents",
+        "Grok Build and Cursor: CLI",
+        "Grok Build and Cursor: Desktop",
+        "Grok Build and Cursor: iOS"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "kt27kgrd7pf1",
+      "title": "Degraded performance for Grok Bot routine triggers",
+      "url": "https://status.x.ai/grok-bot/kt27kgrd7pf1",
+      "started_at": "2026-09-03T23:42:36Z",
+      "resolved_at": "2026-09-04T00:42:13Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Bot"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "22xs8yq5d2pf",
+      "title": "Degraded performance of Grok 4.6",
+      "url": "https://status.x.ai/cloud-agents/22xs8yq5d2pf",
+      "started_at": "2026-09-03T17:42:36Z",
+      "resolved_at": "2026-09-03T19:21:13Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: Cloud Agents",
+        "Grok Build and Cursor: CLI",
+        "Grok Build and Cursor: Desktop",
+        "Grok Build and Cursor: iOS",
+        "Grok Bot"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "sg98v936964m",
+      "title": "Elevated errors for OpenAI Models",
+      "url": "https://status.x.ai/third-party-models/sg98v936964m",
+      "started_at": "2026-09-03T15:17:05Z",
+      "resolved_at": "2026-09-03T17:05:20Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Third-party Model Providers"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "0h8jlvzfp1jr",
+      "title": "Elevated errors for Anthropic Models",
+      "url": "https://status.x.ai/third-party-models/0h8jlvzfp1jr",
+      "started_at": "2026-09-03T14:17:07Z",
+      "resolved_at": "2026-09-03T16:31:46Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Third-party Model Providers"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "dj4cgfmwgm65",
+      "title": "Investigating service degradation",
+      "url": "https://status.x.ai/automations/dj4cgfmwgm65",
+      "started_at": "2026-09-03T13:41:00Z",
+      "resolved_at": "2026-09-03T17:07:00Z",
+      "severity": "critical",
+      "severity_raw": "outage",
+      "components": [
+        "Grok Build and Cursor: Automations",
+        "Grok Build and Cursor: Cloud Agents",
+        "Grok Build and Cursor: Desktop",
+        "Grok Build and Cursor: iOS",
+        "Grok Bot",
+        "Grok Build and Cursor: Review Agents"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "INC72f6dd00",
+      "title": "Models outage",
+      "url": "https://status.x.ai/android-app/INC72f6dd00",
+      "started_at": "2026-09-03T13:30:00Z",
+      "resolved_at": "2026-09-03T17:09:14Z",
+      "severity": "critical",
+      "severity_raw": "outage",
+      "components": [
+        "Grok: Android",
+        "Grok API: Chat (Global, api.x.ai)",
+        "Grok API: Chat (US, us.api.x.ai)",
+        "Grok (Build)",
+        "Grok: grok.com",
+        "Grok: Grok in X",
+        "Grok: iOS",
+        "Grok (Office/Workspace Plugins)"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "rl1xj0xgtrqx",
+      "title": "Investigating service degradation — Automations, Cloud Agents, Review Agents",
+      "url": "https://status.x.ai/automations/rl1xj0xgtrqx",
+      "started_at": "2026-09-02T14:50:00Z",
+      "resolved_at": "2026-09-02T16:10:18Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: Automations",
+        "Grok Build and Cursor: Cloud Agents",
+        "Grok Build and Cursor: Review Agents"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "mdvngs1cnchd",
+      "title": "Investigating service degradation",
+      "url": "https://status.x.ai/automations/mdvngs1cnchd",
+      "started_at": "2026-09-02T00:48:00Z",
+      "resolved_at": "2026-09-02T03:07:00Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: Automations",
+        "Grok Build and Cursor: Cloud Agents",
+        "Grok Build and Cursor: CLI",
+        "Grok Build and Cursor: Desktop",
+        "Grok Build and Cursor: iOS"
+      ],
+      "updated_at": null
+    },
+    {
+      "id": "j827pshbz93b",
+      "title": "Degraded performance of Grok 4.5",
+      "url": "https://status.x.ai/cloud-agents/j827pshbz93b",
+      "started_at": "2026-09-01T16:42:01Z",
+      "resolved_at": "2026-09-01T18:40:29Z",
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build and Cursor: Cloud Agents",
+        "Grok Build and Cursor: CLI",
+        "Grok Build and Cursor: Desktop",
+        "Grok Build and Cursor: iOS",
+        "Grok Bot"
+      ],
+      "updated_at": null
+    }
+  ]
+}
