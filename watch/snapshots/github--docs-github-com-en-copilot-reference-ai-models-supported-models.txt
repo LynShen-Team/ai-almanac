@@ -1,0 +1,228 @@
+GPT-5.3-Codex OpenAI GA
+GPT-5.4 nano1 OpenAI GA
+GPT-5.6 Luna OpenAI GA
+GPT-5.6 Sol OpenAI GA
+GPT-6 Astra OpenAI GA
+GPT-6 Luna OpenAI GA
+GPT-6 Sol OpenAI GA
+GPT-6.1 Sol OpenAI GA
+GPT-6.1 Terra OpenAI GA
+GPT-6.2 Astra OpenAI GA
+GPT-6.2 Sol OpenAI GA
+Claude Fable 52 Anthropic GA
+Claude Fable 5.12 Anthropic GA
+Claude Fable 5.22 Anthropic GA
+Claude Haiku 4.5 Anthropic GA
+Claude Haiku 5.5 Anthropic GA
+Claude Opus 4.8 Anthropic GA
+Claude Opus 4.8 (fast mode) (preview) Anthropic GA
+Claude Opus 5.5 Anthropic GA
+Claude Sonnet 4.6 Anthropic GA
+Claude Sonnet 5 Anthropic GA
+Claude Sonnet 5.5 Anthropic GA
+Gemini 3.8 Flash Google GA
+Gemini 4 Argon Google GA
+Gemini 4 Carbon Google GA
+Gemini 4 Hydrogen Google GA
+Gemini 4 Neon Google GA
+MAI-Code-1.1-Flash3 Microsoft GA
+MAI Code 23 Microsoft GA
+MAI Code 2 Flash3 Microsoft GA
+Kimi K3 Moonshot AI GA
+Grok 4.5 xAI GA
+Grok 4.6 xAI GA
+Grok 4.7 xAI GA
+This table lists the supported AI models for Auto model selection and Copilot Fusion. Available models may be limited by model policies. As the long term support model, GPT-5.3-Codex will be used in the event no other models are available. See Base and long-term support (LTS) models and About GitHub Copilot auto model selection.
+GPT-5.6 Luna
+GPT-5.6 Sol
+GPT-6 Astra
+GPT-6 Luna
+GPT-6 Sol
+GPT-6.1 Sol
+GPT-6.1 Terra
+GPT-6.2 Astra
+GPT-6.2 Sol
+Claude Haiku 4.5
+Claude Opus 5.5
+Claude Sonnet 5
+Claude Sonnet 5.5
+Gemini 3.8 Flash
+MAI-Code-1.1-Flash
+MAI Code 2
+MAI Code 2 Flash
+1 million token context window: Allows the model to process significantly more content in a single session. This is useful when working across large codebases, long documents, or complex multi-file projects. When you select a supported model, you can choose between the default context size or the extended (1 million token) context.
+The 1 million token context window is available in Visual Studio Code and Copilot CLI only.
+Model 1 million token context window Configurable reasoning
+Claude Sonnet 4.6
+Claude Opus 4.8
+Claude Opus 5.5
+Claude Sonnet 5
+Claude Sonnet 5.5
+Claude Haiku 5.5
+Claude Opus 4.8 (fast mode) (preview)
+Claude Fable 5
+Claude Fable 5.1
+Claude Fable 5.2
+GPT-5.3-Codex
+GPT-5.6 Luna
+GPT-5.6 Sol
+GPT-6 Astra
+GPT-6 Luna
+GPT-6 Sol
+GPT-6.1 Sol
+GPT-6.1 Terra
+GPT-6.2 Astra
+GPT-6.2 Sol
+Kimi K3
+MAI Code 2
+MAI Code 2 Flash
+Claude Haiku 4.5
+Claude Haiku 5.5
+Claude Opus 4.8
+Claude Opus 4.8 (fast mode) (preview)
+Claude Opus 5.5
+Claude Fable 5
+Claude Fable 5.1
+Claude Fable 5.2
+Claude Sonnet 4.6
+Claude Sonnet 5
+Claude Sonnet 5.5
+Gemini 3.8 Flash
+Gemini 4 Argon
+Gemini 4 Carbon
+Gemini 4 Hydrogen
+Gemini 4 Neon
+MAI-Code-1.1-Flash
+MAI Code 2
+MAI Code 2 Flash
+GPT-5.3-Codex
+GPT-5.4 nano1
+GPT-5.6 Luna
+GPT-5.6 Sol
+GPT-6 Astra
+GPT-6 Luna
+GPT-6 Sol
+GPT-6.1 Terra
+GPT-6.2 Astra
+GPT-6.2 Sol
+Grok 4.5
+Grok 4.6
+Grok 4.7
+Kimi K3
+Gemini 3.8 Flash TBD 17.14.22 or 18.1.0 TBD TBD TBD
+Gemini 4 Argon TBD 17.14.22 or 18.1.0 TBD TBD TBD
+Gemini 4 Carbon TBD TBD TBD TBD TBD
+Gemini 4 Hydrogen TBD TBD TBD TBD TBD
+Gemini 4 Neon TBD TBD TBD TBD TBD
+GPT-5.3-Codex v1.104.1 17.14.19 1.5.61 0.45.0 0.13.0
+GPT-5.6 Luna 1.128.0 TBD TBD TBD TBD
+GPT-5.6 Sol 1.128.0 TBD TBD TBD TBD
+GPT-6 Astra 1.136.1 17.14.19 TBD TBD TBD
+GPT-6 Luna TBD 17.14.19 TBD TBD TBD
+GPT-6 Sol TBD 17.14.19 TBD TBD TBD
+GPT-6.1 Sol TBD 17.14.19 TBD TBD TBD
+GPT-6.1 Terra TBD TBD TBD TBD TBD
+GPT-6.2 Astra TBD TBD TBD TBD TBD
+GPT-6.2 Sol TBD TBD TBD TBD TBD
+Claude Opus 5.5 TBD 17.14.6 TBD TBD TBD
+Claude Sonnet 5 v1.124 17.14.6 TBD TBD TBD
+Claude Sonnet 5.5 TBD 17.14.6 TBD TBD TBD
+Claude Haiku 5.5 TBD TBD TBD TBD TBD
+Claude Fable 5 v1.124 17.14.6 TBD TBD TBD
+Claude Fable 5.1 TBD TBD TBD TBD TBD
+Claude Fable 5.2 TBD TBD TBD TBD TBD
+Kimi K3 v1.131 TBD TBD TBD TBD
+MAI Code 1.1 Flash v1.121 TBD TBD TBD TBD
+MAI Code 2 TBD 17.14.6 TBD TBD TBD
+MAI Code 2 Flash TBD 17.14.6 TBD TBD TBD
+Grok 4.5 TBD 17.14.19 TBD TBD TBD
+Grok 4.6 TBD TBD TBD TBD TBD
+Grok 4.7 TBD 17.14.19 TBD TBD TBD
+For GPT-5.3-Codex in Visual Studio Code, v1.108 and later provide improved prompting and response quality.
+Claude Haiku 4.5
+Claude Haiku 5.5
+Claude Opus 4.84
+Claude Opus 4.8 (fast mode) (preview)
+Claude Opus 5.5
+Claude Fable 52
+Claude Fable 5.12
+Claude Fable 5.22
+Claude Sonnet 4.65
+Claude Sonnet 5
+Claude Sonnet 5.5
+Gemini 3.8 Flash
+Gemini 4 Argon
+Gemini 4 Carbon
+Gemini 4 Hydrogen
+Gemini 4 Neon
+GPT-5.3-Codex
+GPT-5.4 nano1
+GPT-5.6 Luna
+GPT-5.6 Sol
+GPT-6 Astra
+GPT-6 Luna
+GPT-6 Sol
+GPT-6.1 Sol
+GPT-6.1 Terra
+GPT-6.2 Astra
+GPT-6.2 Sol
+Grok 4.5
+Grok 4.6
+Grok 4.7
+Kimi K3
+MAI-Code-1.1-Flash
+MAI Code 2
+MAI Code 2 Flash
+Open weight models (DeepSeek, Kimi K3)
+Models that are not covered by GitHub's data retention agreement (Claude Fable 5, Claude Fable 5.1, Claude Fable 5.2)
+Claude Opus 4.86 2026-11-16 Latest Claude Opus model
+Claude Opus 5 2026-11-16 Latest Claude Opus model
+GPT-5.6 Terra 2026-11-16 Latest GPT Terra model
+Gemini 3.7 Flash 2026-10-19 Latest Gemini Flash model
+GPT-5 mini 2026-10-19 Latest GPT Luna model
+GPT-5.4 2026-10-19 Latest GPT Sol model
+GPT-5.4 mini 2026-10-19 Latest GPT Luna model
+GPT-5.5 2026-10-19 Latest GPT Sol model
+Claude Opus 4.7 2026-10-02 Latest Claude Opus model
+Gemini 3.5 Flash 2026-10-02 Latest Gemini Flash model
+Gemini 3.6 Flash 2026-10-02 Latest Gemini Flash model
+Kimi K2.7 Code 2026-10-02 Latest Kimi model
+MAI-Code-1-Flash 2026-09-10 Latest MAI-Code model
+Claude Opus 4.5 2026-09-01 Latest Claude Opus model
+Claude Opus 4.6 2026-09-01 Latest Claude Opus model
+Claude Sonnet 4.5 2026-09-01 Latest Claude Sonnet model
+Claude Sonnet 4.67 2026-09-01 Latest Claude Sonnet model
+Gemini 3.1 Pro 2026-09-01 Latest Gemini Flash model
+Raptor mini 2026-09-01 Latest MAI-Code model
+Gemini 2.5 Pro 2026-07-31 Latest Gemini Flash model
+Gemini 3 Flash 2026-07-31 Latest Gemini Flash model
+Claude Opus 4.6 (fast mode) (preview) 2026-06-29 Latest Claude Opus model in fast mode
+GPT-5.2 2026-06-05 Latest GPT model
+GPT-5.2-Codex 2026-06-05 Latest GPT Codex model
+GPT-4.1 2026-06-01 Latest GPT model
+Grok Code Fast 1 2026-05-15 Latest GPT mini model
+Claude Sonnet 4 2026-05-01 Latest Claude Sonnet model
+GPT-5.1 2026-04-15 Latest GPT Codex model
+GPT-5.1-Codex 2026-04-01 Latest GPT Codex model
+GPT-5.1-Codex-Max 2026-04-01 Latest GPT Codex model
+GPT-5.1-Codex-Mini 2026-04-01 Latest GPT Codex model
+Gemini 3 Pro 2026-03-26 Latest Gemini Flash model
+Claude Opus 4.1 2026-02-17 Latest Claude Opus model
+GPT-5 2026-02-17 Latest GPT model
+GPT-5-Codex 2026-02-17 Latest GPT Codex model
+Claude Sonnet 3.5 2025-11-06 Latest Claude Haiku model
+Claude Opus 4 2025-10-23 Latest Claude Opus model
+Claude Sonnet 3.7 2025-10-23 Latest Claude Sonnet model
+Claude Sonnet 3.7 Thinking 2025-10-23 Latest Claude Sonnet model
+Gemini 2.0 Flash 2025-10-23 Latest Gemini Flash model
+o1-mini 2025-10-23 Latest GPT mini model
+o3 2025-10-23 Latest GPT model
+o3-mini 2025-10-23 Latest GPT mini model
+o4-mini 2025-10-23 Latest GPT mini model
+GPT-5.4 nano is currently only available in the Codex Visual Studio Code extension (Copilot Pro+ only) and is not available in Copilot Chat. ↩ ↩2 ↩3
+When Claude Fable 5, Claude Fable 5.1, or Claude Fable 5.2 is used, Anthropic retains data, including prompts and outputs, by default to operate safety classifiers that detect harmful use. Customers can request to use Claude Fable 5, Claude Fable 5.1, or Claude Fable 5.2 with zero data retention (ZDR) through the end of 2026 under a time-bound exemption while Anthropic rolls out Enterprise Frontie …
+MAI models are continuously improving models. Performance and behavior may evolve over time as new checkpoints are released. ↩ ↩2 ↩3
+Claude Opus 4.8 was retired on November 16, 2026, but remains available to individual Copilot subscribers on annual plans. It is not available to subscribers on monthly plans. ↩
+Claude Sonnet 4.6 was retired on September 1, 2026, but remains available to individual Copilot subscribers on annual Copilot Pro and Copilot Pro+ plans. It is not available to subscribers on monthly plans. ↩
+Claude Opus 4.8 remains available to individual Copilot subscribers on annual plans. The retirement of Claude Opus 4.8 does not apply to these subscribers. ↩
+Claude Sonnet 4.6 remains available to individual Copilot subscribers on annual plans. The retirement of Claude Sonnet 4.6 does not apply to these subscribers. ↩

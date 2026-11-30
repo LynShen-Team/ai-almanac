@@ -1,0 +1,92 @@
+Provides the same feature and model eligibility as Copilot Enterprise, with a $0 seat charge for users with a GitHub Enterprise Cloud license or $10 USD per user per month for Copilot Standalone. Metered usage is billed separately, with no included allowance.
+Copilot Pro $10 USD per month
+(free for some users) Base: 1,000 A selection of models
+Copilot Pro+ $39 USD per month. Base: 3,900 Access to premium models
+Copilot Max $100 USD per month Base: 10,000 Priority access to premium models
+Copilot Business $19 USD per granted seat per month Total per user per month: 1,900 Access to premium models
+Copilot Enterprise $39 USD per granted seat per month Total per user per month: 3,900 Priority access to premium models
+Copilot access $0 for licensed users of GitHub Enterprise Cloud
+$10 USD per user per month for Copilot Standalone (users with no GitHub Enterprise Cloud license) No included allowance Priority access to premium models
+Copilot Pro $10 USD 1,000 500 1,500
+Copilot Pro+ $39 USD 3,900 3,100 7,000
+Copilot Max $100 USD 10,000 10,000 20,000
+Limited to 2000 completions per month on Copilot Free.
+Copilot Chat skills in IDEs.1 (Not available in Copilot Free).
+Claude Haiku 4.5
+Claude Haiku 5.5
+Claude Opus 4.8
+Claude Opus 4.8 (fast mode) (preview)
+Claude Opus 5.5
+Claude Fable 52
+Claude Fable 5.12
+Claude Fable 5.22
+Claude Sonnet 4.6
+Claude Sonnet 5
+Claude Sonnet 5.5
+Gemini 3.8 Flash
+Gemini 4 Argon
+Gemini 4 Carbon
+Gemini 4 Hydrogen
+Gemini 4 Neon
+GPT-5.3-Codex
+GPT-5.4 nano3
+GPT-5.6 Luna
+GPT-5.6 Sol
+GPT-6 Astra
+GPT-6 Luna
+GPT-6 Sol
+GPT-6.1 Sol
+GPT-6.1 Terra
+GPT-6.2 Astra
+GPT-6.2 Sol
+Grok 4.5
+Grok 4.6
+Grok 4.7
+Kimi K3
+MAI-Code-1.1-Flash
+MAI Code 2
+MAI Code 2 Flash
+Through GitHub Enterprise Cloud: Copilot access has a $0 seat cost for users with a GitHub Enterprise Cloud license.
+As Copilot Standalone: Copilot access costs $10 USD per user per month, without requiring a GitHub Enterprise Cloud license for the user.
+Copilot Business $19 USD 1,900
+Copilot Enterprise $39 USD 3,900
+These licenses contribute credits to a shared pool, and usage beyond the pool is charged at $0.01 USD per AI credit.
+These features are unlimited and do not consume credits, including when a user has a $0 USD budget or reaches an enforced spending limit.
+Copilot skills in IDEs1
+Claude Haiku 4.5
+Claude Haiku 5.5
+Claude Opus 4.8
+Claude Opus 4.8 (fast mode) (preview)
+Claude Opus 5.5
+Claude Fable 52
+Claude Fable 5.12
+Claude Fable 5.22
+Claude Sonnet 4.6
+Claude Sonnet 5
+Claude Sonnet 5.5
+Gemini 3.8 Flash
+Gemini 4 Argon
+Gemini 4 Carbon
+Gemini 4 Hydrogen
+Gemini 4 Neon
+GPT-5.3-Codex
+GPT-5.4 nano3
+GPT-5.6 Luna
+GPT-5.6 Sol
+GPT-6 Astra
+GPT-6 Luna
+GPT-6 Sol
+GPT-6.1 Sol
+GPT-6.1 Terra
+GPT-6.2 Astra
+GPT-6.2 Sol
+Grok 4.5
+Grok 4.6
+Grok 4.7
+Kimi K3
+MAI-Code-1.1-Flash
+MAI Code 2
+MAI Code 2 Flash
+Copilot Chat skills in IDEs is available in Visual Studio Code and Visual Studio. ↩ ↩2
+When Claude Fable 5, Claude Fable 5.1, or Claude Fable 5.2 is used, Anthropic retains data, including prompts and outputs, by default to operate safety classifiers that detect harmful use. Customers can request to use Claude Fable 5, Claude Fable 5.1, or Claude Fable 5.2 with zero data retention (ZDR) through the end of 2026 under a time-bound exemption while Anthropic rolls out Enterprise Frontie …
+GPT-5.4 nano is currently only available in the Codex Visual Studio Code extension (Copilot Pro+ only) and is not available in Copilot Chat. ↩ ↩2
