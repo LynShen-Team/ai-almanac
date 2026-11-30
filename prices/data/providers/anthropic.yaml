@@ -1,0 +1,883 @@
+provider:
+  id: anthropic
+  name: Anthropic
+  name_zh: Anthropic
+  region: intl
+  website: https://www.anthropic.com
+  domains: [anthropic.com, claude.com]
+  pricing_pages:
+    - url: https://platform.claude.com/docs/en/about-claude/pricing
+      note: >-
+        Full API price list (model table, batch, fast mode, long context, data residency). Server-rendered and
+        stable between loads; the same page is served as Markdown at the URL + ".md". platform.claude.com returns
+        404 from some networks, so fetch it from a host that can reach it.
+    - url: https://claude.com/pricing
+      note: Marketing price cards for current and legacy API models (5-minute cache write only). Server-rendered.
+    - url: https://platform.claude.com/docs/en/about-claude/models/overview
+      note: Model lineup with context window, max output and base prices; watch for new or removed models.
+
+models:
+  - id: claude-fable-5-2
+    name: Claude Fable 5.2
+    status: active
+    family: fable
+    context_window: 1000000
+    max_output: 128000
+    release_date: 2026-11-09
+    knowledge: 2026-06
+    modalities:
+      input: [text, image, pdf]
+      output: [text]
+    open_weights: false
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 8
+        output: 40
+        cache_write: 10
+        cache_write_ttl: 5m
+        cache_write_long: 16
+        cache_write_long_ttl: 1h
+        cache_read: 0.2
+      - tier: fast
+        currency: USD
+        input: 16
+        output: 80
+        note: Fast mode. Prompt caching and data residency multipliers apply on top; not available with the Batch API.
+      - tier: batch
+        currency: USD
+        input: 4
+        output: 20
+    sources:
+      pricing: https://platform.claude.com/docs/en/about-claude/pricing
+      specs: https://platform.claude.com/docs/en/models/fable-5-2/overview
+    verified: 2026-11-30
+    notes: >-
+      Adaptive thinking is always on. Cache hits cost 0.025x input. US-only inference (inference_geo "us") is
+      billed at 1.1x every token price (input, output, cache writes, cache reads); no separate US price list is
+      published. Requires 30-day data retention.
+
+  - id: claude-mythos-5-2
+    name: Claude Mythos 5.2
+    status: active
+    family: mythos
+    context_window: 1000000
+    max_output: 128000
+    release_date: 2026-11-09
+    knowledge: 2026-06
+    modalities:
+      input: [text, image, pdf]
+      output: [text]
+    open_weights: false
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 8
+        output: 40
+        cache_write: 10
+        cache_write_ttl: 5m
+        cache_write_long: 16
+        cache_write_long_ttl: 1h
+        cache_read: 0.2
+      - tier: fast
+        currency: USD
+        input: 16
+        output: 80
+        note: Fast mode. Prompt caching and data residency multipliers apply on top; not available with the Batch API.
+      - tier: batch
+        currency: USD
+        input: 4
+        output: 20
+    sources:
+      pricing: https://platform.claude.com/docs/en/about-claude/pricing
+      specs: https://platform.claude.com/docs/en/models/mythos-5-2/overview
+    verified: 2026-11-30
+    notes: >-
+      Limited availability: only for organizations verified through Anthropic's verification programs (such as the
+      Cyber Verification Program). Same specs and prices as Claude Fable 5.2. US-only inference (inference_geo "us")
+      is billed at 1.1x every token price.
+
+  - id: claude-fable-5-1
+    name: Claude Fable 5.1
+    status: legacy
+    family: fable
+    context_window: 1000000
+    max_output: 128000
+    release_date: 2026-09-01
+    knowledge: 2026-06
+    modalities:
+      input: [text, image, pdf]
+      output: [text]
+    open_weights: false
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 10
+        output: 50
+        cache_write: 12.5
+        cache_write_ttl: 5m
+        cache_write_long: 20
+        cache_write_long_ttl: 1h
+        cache_read: 0.25
+      - tier: batch
+        currency: USD
+        input: 5
+        output: 25
+    sources:
+      pricing: https://platform.claude.com/docs/en/about-claude/pricing
+      specs: https://platform.claude.com/docs/en/models/fable-5-1/overview
+    verified: 2026-11-30
+    notes: >-
+      Adaptive thinking is always on. Cache hits cost 0.025x input. US-only inference (inference_geo "us") is
+      billed at 1.1x every token price.
+
+  - id: claude-mythos-5-1
+    name: Claude Mythos 5.1
+    status: active
+    family: mythos
+    context_window: 1000000
+    max_output: 128000
+    release_date: 2026-09-01
+    knowledge: 2026-06
+    modalities:
+      input: [text, image, pdf]
+      output: [text]
+    open_weights: false
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 10
+        output: 50
+        cache_write: 12.5
+        cache_write_ttl: 5m
+        cache_write_long: 20
+        cache_write_long_ttl: 1h
+        cache_read: 0.25
+      - tier: batch
+        currency: USD
+        input: 5
+        output: 25
+    sources:
+      pricing: https://platform.claude.com/docs/en/about-claude/pricing
+      specs: https://platform.claude.com/docs/en/models/mythos-5-1/overview
+    verified: 2026-11-30
+    notes: >-
+      Limited availability (verification required). Status on the model page is "Active (verification required)".
+      US-only inference (inference_geo "us") is billed at 1.1x every token price.
+
+  - id: claude-fable-5
+    name: Claude Fable 5
+    status: legacy
+    family: fable
+    context_window: 1000000
+    max_output: 128000
+    release_date: 2026-06-09
+    knowledge: 2026-01
+    modalities:
+      input: [text, image, pdf]
+      output: [text]
+    open_weights: false
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 10
+        output: 50
+        cache_write: 12.5
+        cache_write_ttl: 5m
+        cache_write_long: 20
+        cache_write_long_ttl: 1h
+        cache_read: 1
+      - tier: batch
+        currency: USD
+        input: 5
+        output: 25
+    sources:
+      pricing: https://platform.claude.com/docs/en/about-claude/pricing
+      specs: https://platform.claude.com/docs/en/models/fable-5/overview
+    verified: 2026-11-30
+    notes: >-
+      Adaptive thinking is always on. US-only inference (inference_geo "us") is billed at 1.1x every token price.
+
+  - id: claude-mythos-5
+    name: Claude Mythos 5
+    status: active
+    family: mythos
+    context_window: 1000000
+    max_output: 128000
+    release_date: 2026-06-09
+    knowledge: 2026-01
+    modalities:
+      input: [text, image, pdf]
+      output: [text]
+    open_weights: false
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 10
+        output: 50
+        cache_write: 12.5
+        cache_write_ttl: 5m
+        cache_write_long: 20
+        cache_write_long_ttl: 1h
+        cache_read: 1
+      - tier: batch
+        currency: USD
+        input: 5
+        output: 25
+    sources:
+      pricing: https://platform.claude.com/docs/en/about-claude/pricing
+      specs: https://platform.claude.com/docs/en/models/mythos-5/overview
+    verified: 2026-11-30
+    notes: >-
+      Limited availability (verification required). Status on the model page is "Active (verification required)".
+      US-only inference (inference_geo "us") is billed at 1.1x every token price.
+
+  - id: claude-opus-5-5
+    name: Claude Opus 5.5
+    status: active
+    family: opus
+    context_window: 1000000
+    max_output: 128000
+    release_date: 2026-09-22
+    knowledge: 2026-06
+    modalities:
+      input: [text, image, pdf]
+      output: [text]
+    open_weights: false
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 4
+        output: 20
+        cache_write: 5
+        cache_write_ttl: 5m
+        cache_write_long: 8
+        cache_write_long_ttl: 1h
+        cache_read: 0.2
+      - tier: fast
+        currency: USD
+        input: 8
+        output: 40
+        note: Fast mode. Prompt caching and data residency multipliers apply on top; not available with the Batch API.
+      - tier: batch
+        currency: USD
+        input: 2
+        output: 10
+    sources:
+      pricing: https://platform.claude.com/docs/en/about-claude/pricing
+      specs: https://platform.claude.com/docs/en/models/opus-5-5/overview
+    verified: 2026-11-30
+    notes: >-
+      Adaptive thinking is always on. Cache hits cost 0.05x input. Max output is the synchronous limit; the Batch API
+      allows up to 300k output tokens with the output-300k-2026-03-24 beta header. US-only inference (inference_geo
+      "us") is billed at 1.1x every token price.
+
+  - id: claude-opus-5
+    name: Claude Opus 5
+    status: legacy
+    family: opus
+    context_window: 1000000
+    max_output: 128000
+    release_date: 2026-07-24
+    knowledge: 2026-05
+    modalities:
+      input: [text, image, pdf]
+      output: [text]
+    open_weights: false
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 5
+        output: 25
+        cache_write: 6.25
+        cache_write_ttl: 5m
+        cache_write_long: 10
+        cache_write_long_ttl: 1h
+        cache_read: 0.5
+      - tier: fast
+        currency: USD
+        input: 10
+        output: 50
+        note: Fast mode is in research preview on this model and needs the fast-mode-2026-02-01 beta header.
+      - tier: batch
+        currency: USD
+        input: 2.5
+        output: 12.5
+    sources:
+      pricing: https://platform.claude.com/docs/en/about-claude/pricing
+      specs: https://platform.claude.com/docs/en/models/opus-5/overview
+    verified: 2026-11-30
+    notes: >-
+      Batch API allows up to 300k output tokens with the output-300k-2026-03-24 beta header. US-only inference
+      (inference_geo "us") is billed at 1.1x every token price.
+
+  - id: claude-opus-4-8
+    name: Claude Opus 4.8
+    status: legacy
+    family: opus
+    context_window: 1000000
+    max_output: 128000
+    release_date: 2026-05-28
+    knowledge: 2026-01
+    modalities:
+      input: [text, image, pdf]
+      output: [text]
+    open_weights: false
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 5
+        output: 25
+        cache_write: 6.25
+        cache_write_ttl: 5m
+        cache_write_long: 10
+        cache_write_long_ttl: 1h
+        cache_read: 0.5
+      - tier: fast
+        currency: USD
+        input: 10
+        output: 50
+        until: 2026-11-30
+        note: >-
+          Fast mode is deprecated on this model (beta header fast-mode-2026-02-01); the fast mode page gives
+          November 30, 2026 as the removal date.
+      - tier: batch
+        currency: USD
+        input: 2.5
+        output: 12.5
+    sources:
+      pricing: https://platform.claude.com/docs/en/about-claude/pricing
+      specs: https://platform.claude.com/docs/en/models/opus-4-8/overview
+    verified: 2026-11-30
+    notes: >-
+      Batch API allows up to 300k output tokens with the output-300k-2026-03-24 beta header. US-only inference
+      (inference_geo "us") is billed at 1.1x every token price.
+
+  - id: claude-opus-4-7
+    name: Claude Opus 4.7
+    status: legacy
+    family: opus
+    context_window: 1000000
+    max_output: 128000
+    release_date: 2026-04-16
+    knowledge: 2026-01
+    modalities:
+      input: [text, image, pdf]
+      output: [text]
+    open_weights: false
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 5
+        output: 25
+        cache_write: 6.25
+        cache_write_ttl: 5m
+        cache_write_long: 10
+        cache_write_long_ttl: 1h
+        cache_read: 0.5
+      - tier: batch
+        currency: USD
+        input: 2.5
+        output: 12.5
+    sources:
+      pricing: https://platform.claude.com/docs/en/about-claude/pricing
+      specs: https://platform.claude.com/docs/en/models/opus-4-7/overview
+    verified: 2026-11-30
+    notes: >-
+      US-only inference (inference_geo "us") is billed at 1.1x every token price.
+
+  - id: claude-opus-4-6
+    name: Claude Opus 4.6
+    status: legacy
+    family: opus
+    context_window: 1000000
+    max_output: 128000
+    release_date: 2026-02-05
+    knowledge: 2025-08
+    modalities:
+      input: [text, image, pdf]
+      output: [text]
+    open_weights: false
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 5
+        output: 25
+        cache_write: 6.25
+        cache_write_ttl: 5m
+        cache_write_long: 10
+        cache_write_long_ttl: 1h
+        cache_read: 0.5
+      - tier: batch
+        currency: USD
+        input: 2.5
+        output: 12.5
+    sources:
+      pricing: https://platform.claude.com/docs/en/about-claude/pricing
+      specs: https://platform.claude.com/docs/en/models/opus-4-6/overview
+    verified: 2026-11-30
+    notes: >-
+      US-only inference (inference_geo "us") is billed at 1.1x every token price.
+
+  - id: claude-opus-4-5-20251101
+    name: Claude Opus 4.5
+    aliases: [claude-opus-4-5]
+    status: deprecated
+    family: opus
+    context_window: 200000
+    max_output: 64000
+    release_date: 2025-11-24
+    knowledge: 2025-08
+    modalities:
+      input: [text, image, pdf]
+      output: [text]
+    open_weights: false
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 5
+        output: 25
+        cache_write: 6.25
+        cache_write_ttl: 5m
+        cache_write_long: 10
+        cache_write_long_ttl: 1h
+        cache_read: 0.5
+      - tier: batch
+        currency: USD
+        input: 2.5
+        output: 12.5
+    sources:
+      pricing: https://platform.claude.com/docs/en/about-claude/pricing
+      specs: https://platform.claude.com/docs/en/models/opus-4-5/overview
+    verified: 2026-11-30
+    notes: Deprecated on 2026-11-23; retirement on the Claude API on 2027-01-22 (replacement claude-opus-5-5).
+
+  - id: claude-opus-4-1-20250805
+    name: Claude Opus 4.1
+    status: deprecated
+    family: opus
+    context_window: 200000
+    max_output: 32000
+    release_date: 2025-08-05
+    open_weights: false
+    capabilities:
+      tools: true
+      vision: null
+      reasoning: true
+      prompt_caching: true
+      structured_output: null
+    prices:
+      - currency: USD
+        input: 15
+        output: 75
+        cache_write: 18.75
+        cache_write_ttl: 5m
+        cache_write_long: 30
+        cache_write_long_ttl: 1h
+        cache_read: 1.5
+      - tier: batch
+        currency: USD
+        input: 7.5
+        output: 37.5
+    sources:
+      pricing: https://platform.claude.com/docs/en/about-claude/pricing
+      specs: https://www.anthropic.com/news/claude-opus-4-1
+    verified: 2026-11-30
+    unverified: [vision, knowledge, modalities, structured_output]
+    notes: >-
+      Retired on the Claude API on 2026-08-05. The pricing page still lists it because it remains available on
+      Claude Models on Google Cloud (Google managed) and Amazon Bedrock.
+
+  - id: claude-opus-4-20250514
+    name: Claude Opus 4
+    status: deprecated
+    family: opus
+    context_window: 200000
+    max_output: 32000
+    release_date: 2025-05-22
+    knowledge: 2025-03
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: null
+    prices:
+      - currency: USD
+        input: 15
+        output: 75
+        cache_write: 18.75
+        cache_write_ttl: 5m
+        cache_write_long: 30
+        cache_write_long_ttl: 1h
+        cache_read: 1.5
+      - tier: batch
+        currency: USD
+        input: 7.5
+        output: 37.5
+    sources:
+      pricing: https://platform.claude.com/docs/en/about-claude/pricing
+      specs: https://www.anthropic.com/transparency
+    verified: 2026-11-30
+    unverified: [structured_output]
+    notes: >-
+      Retired on the Claude API on 2026-06-15. The pricing page still lists it because it remains available on
+      Claude Models on Google Cloud (Google managed).
+
+  - id: claude-sonnet-5-5
+    name: Claude Sonnet 5.5
+    status: active
+    family: sonnet
+    context_window: 1000000
+    max_output: 128000
+    release_date: 2026-09-28
+    knowledge: 2026-06
+    modalities:
+      input: [text, image, pdf]
+      output: [text]
+    open_weights: false
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 2
+        output: 10
+        cache_write: 2.5
+        cache_write_ttl: 5m
+        cache_write_long: 4
+        cache_write_long_ttl: 1h
+        cache_read: 0.1
+      - tier: batch
+        currency: USD
+        input: 1
+        output: 5
+    sources:
+      pricing: https://platform.claude.com/docs/en/about-claude/pricing
+      specs: https://platform.claude.com/docs/en/models/sonnet-5-5/overview
+    verified: 2026-11-30
+    notes: >-
+      Cache hits cost 0.05x input. Batch API allows up to 300k output tokens with the output-300k-2026-03-24 beta
+      header. US-only inference (inference_geo "us") is billed at 1.1x every token price.
+
+  - id: claude-sonnet-5
+    name: Claude Sonnet 5
+    status: legacy
+    family: sonnet
+    context_window: 1000000
+    max_output: 128000
+    release_date: 2026-06-30
+    knowledge: 2026-01
+    modalities:
+      input: [text, image, pdf]
+      output: [text]
+    open_weights: false
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 2
+        output: 10
+        cache_write: 2.5
+        cache_write_ttl: 5m
+        cache_write_long: 4
+        cache_write_long_ttl: 1h
+        cache_read: 0.2
+      - tier: batch
+        currency: USD
+        input: 1
+        output: 5
+    sources:
+      pricing: https://platform.claude.com/docs/en/about-claude/pricing
+      specs: https://platform.claude.com/docs/en/models/sonnet-5/overview
+    verified: 2026-11-30
+    notes: >-
+      The $2/$10 launch price (announced as introductory through 2026-08-31) is now the standard price; the planned
+      rise to $3/$15 will not happen. Batch API allows up to 300k output tokens with the output-300k-2026-03-24 beta
+      header. US-only inference (inference_geo "us") is billed at 1.1x every token price.
+
+  - id: claude-sonnet-4-6
+    name: Claude Sonnet 4.6
+    status: legacy
+    family: sonnet
+    context_window: 1000000
+    max_output: 128000
+    release_date: 2026-02-17
+    knowledge: 2026-01
+    modalities:
+      input: [text, image, pdf]
+      output: [text]
+    open_weights: false
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 3
+        output: 15
+        cache_write: 3.75
+        cache_write_ttl: 5m
+        cache_write_long: 6
+        cache_write_long_ttl: 1h
+        cache_read: 0.3
+      - tier: batch
+        currency: USD
+        input: 1.5
+        output: 7.5
+    sources:
+      pricing: https://platform.claude.com/docs/en/about-claude/pricing
+      specs: https://platform.claude.com/docs/en/models/sonnet-4-6/overview
+    verified: 2026-11-30
+    notes: >-
+      Batch API allows up to 300k output tokens with the output-300k-2026-03-24 beta header. US-only inference
+      (inference_geo "us") is billed at 1.1x every token price.
+
+  - id: claude-sonnet-4-5-20250929
+    name: Claude Sonnet 4.5
+    aliases: [claude-sonnet-4-5]
+    status: deprecated
+    family: sonnet
+    context_window: 200000
+    max_output: 64000
+    release_date: 2025-09-29
+    knowledge: 2025-07
+    modalities:
+      input: [text, image, pdf]
+      output: [text]
+    open_weights: false
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 3
+        output: 15
+        cache_write: 3.75
+        cache_write_ttl: 5m
+        cache_write_long: 6
+        cache_write_long_ttl: 1h
+        cache_read: 0.3
+      - tier: batch
+        currency: USD
+        input: 1.5
+        output: 7.5
+    sources:
+      pricing: https://platform.claude.com/docs/en/about-claude/pricing
+      specs: https://platform.claude.com/docs/en/models/sonnet-4-5/overview
+    verified: 2026-11-30
+    notes: Deprecated on 2026-09-30; retirement on the Claude API on 2026-11-30 (replacement claude-sonnet-5-5).
+
+  - id: claude-sonnet-4-20250514
+    name: Claude Sonnet 4
+    status: deprecated
+    family: sonnet
+    context_window: 200000
+    max_output: 64000
+    release_date: 2025-05-22
+    knowledge: 2025-03
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: null
+    prices:
+      - currency: USD
+        input: 3
+        output: 15
+        cache_write: 3.75
+        cache_write_ttl: 5m
+        cache_write_long: 6
+        cache_write_long_ttl: 1h
+        cache_read: 0.3
+      - tier: batch
+        currency: USD
+        input: 1.5
+        output: 7.5
+    sources:
+      pricing: https://platform.claude.com/docs/en/about-claude/pricing
+      specs: https://www.anthropic.com/transparency
+    verified: 2026-11-30
+    unverified: [structured_output]
+    notes: >-
+      Retired on the Claude API on 2026-06-15. The pricing page still lists it because it remains available on
+      Claude Models on Google Cloud (Google managed) and Amazon Bedrock.
+
+  - id: claude-haiku-5-5
+    name: Claude Haiku 5.5
+    status: active
+    family: haiku
+    context_window: 1000000
+    max_output: 128000
+    release_date: 2026-10-07
+    knowledge: 2026-06
+    modalities:
+      input: [text, image, pdf]
+      output: [text]
+    open_weights: false
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 0.1
+        output: 0.5
+        cache_write: 0.125
+        cache_write_ttl: 5m
+        cache_write_long: 0.2
+        cache_write_long_ttl: 1h
+        cache_read: 0.01
+        when:
+          input_tokens_lte: 100000
+      - currency: USD
+        input: 0.5
+        output: 2.5
+        cache_write: 0.625
+        cache_write_ttl: 5m
+        cache_write_long: 1
+        cache_write_long_ttl: 1h
+        cache_read: 0.05
+        when:
+          input_tokens_gt: 100000
+      - tier: batch
+        currency: USD
+        input: 0.05
+        output: 0.25
+        when:
+          input_tokens_lte: 100000
+      - tier: batch
+        currency: USD
+        input: 0.25
+        output: 1.25
+        when:
+          input_tokens_gt: 100000
+    sources:
+      pricing: https://platform.claude.com/docs/en/about-claude/pricing
+      specs: https://platform.claude.com/docs/en/models/haiku-5-5/overview
+    verified: 2026-11-30
+    notes: >-
+      Priced by prompt length: a request whose prompt (including cache reads and writes) is over 100,000 tokens pays
+      the higher prices for the whole request. Batch API allows up to 300k output tokens with the
+      output-300k-2026-03-24 beta header. US-only inference (inference_geo "us") is billed at 1.1x every token price,
+      including the long-prompt prices.
+
+  - id: claude-haiku-4-5-20251001
+    name: Claude Haiku 4.5
+    aliases: [claude-haiku-4-5]
+    status: legacy
+    family: haiku
+    context_window: 200000
+    max_output: 64000
+    release_date: 2025-10-15
+    knowledge: 2025-07
+    modalities:
+      input: [text, image, pdf]
+      output: [text]
+    open_weights: false
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 1
+        output: 5
+        cache_write: 1.25
+        cache_write_ttl: 5m
+        cache_write_long: 2
+        cache_write_long_ttl: 1h
+        cache_read: 0.1
+      - tier: batch
+        currency: USD
+        input: 0.5
+        output: 2.5
+    sources:
+      pricing: https://platform.claude.com/docs/en/about-claude/pricing
+      specs: https://platform.claude.com/docs/en/models/haiku-4-5/overview
+    verified: 2026-11-30

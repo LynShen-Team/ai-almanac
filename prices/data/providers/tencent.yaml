@@ -1,0 +1,365 @@
+provider:
+  id: tencent
+  name: Tencent Hunyuan
+  name_zh: 腾讯混元
+  region: cn
+  kind: maker
+  website: https://hunyuan.tencent.com
+  domains: [cloud.tencent.com, tencent.com]
+  pricing_pages:
+    - url: https://cloud.tencent.com/document/product/1823/130055
+      note: >-
+        TokenHub 模型价格 (CNY). Hunyuan models moved from the old Hunyuan platform (product 1729, closed to new
+        purchases) to TokenHub. Guangzhou and Singapore tabs carry the same CNY prices.
+    - url: https://cloud.tencent.com/document/product/1823/130051
+      note: TokenHub 模型列表 (context window, max input/output, capabilities).
+      expect_prices: false
+
+models:
+  - id: hy4
+    name: Hy4
+    status: active
+    family: hy4
+    context_window: 1000000
+    max_output: 64000
+    modalities:
+      input: [text, image]
+      output: [text]
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: CNY
+        input: 3
+        output: 9
+        cache_read: 0.15
+        until: 2026-12-31
+        note: >-
+          Limited-time 50% discount on the list price until 2026-12-31 23:59:59 Beijing time (page states 50% of
+          the catalog price; values here are half of the list price).
+      - currency: CNY
+        input: 6
+        output: 18
+        cache_read: 0.3
+        from: 2027-01-01
+      - tier: batch
+        currency: CNY
+        input: 3
+        output: 9
+        cache_read: 0.15
+    sources:
+      pricing: https://cloud.tencent.com/document/product/1823/130055
+      specs: https://cloud.tencent.com/document/product/1823/130051
+    verified: 2026-11-30
+    unverified: [release_date, knowledge, open_weights, cache_write]
+    notes: >-
+      Model list: context 1M, max input 960K, max output 64K; deep thinking (preserved thinking), structured
+      output, function calling, cache and image understanding. List price CNY 6 / 18 / 0.3 (input / output / cache
+      hit). No cache write price is published (shown as "-").
+
+  - id: hy4-flash
+    name: Hy4 flash
+    status: active
+    family: hy4
+    context_window: 1000000
+    max_output: 64000
+    modalities:
+      input: [text, image]
+      output: [text]
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: CNY
+        input: 0.5
+        output: 2
+        cache_read: 0.02
+    sources:
+      pricing: https://cloud.tencent.com/document/product/1823/130055
+      specs: https://cloud.tencent.com/document/product/1823/130051
+    verified: 2026-11-30
+    unverified: [release_date, knowledge, open_weights]
+    notes: >-
+      Model list: context 1M, max input 960K, max output 64K. A 50% launch discount ran until 2026-11-30 12:00
+      Beijing time; the list price is shown. No Batch price listed.
+
+  - id: hy4-preview
+    name: Hy4 preview
+    status: deprecated
+    family: hy4
+    context_window: 1000000
+    max_output: 64000
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: CNY
+        input: 6
+        output: 18
+        cache_read: 0.3
+      - tier: batch
+        currency: CNY
+        input: 3
+        output: 9
+        cache_read: 0.15
+    sources:
+      pricing: https://cloud.tencent.com/document/product/1823/130055
+      specs: https://cloud.tencent.com/document/product/1823/130051
+    verified: 2026-11-30
+    unverified: [release_date, knowledge, open_weights]
+    notes: Retires on 2026-12-07 (model list). Context 1M, max input 960K, max output 64K; no image understanding listed.
+
+  - id: hy3
+    name: Hy3
+    status: active
+    family: hy3
+    context_window: 256000
+    max_output: 128000
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: CNY
+        input: 1
+        output: 4
+        cache_read: 0.25
+      - tier: batch
+        currency: CNY
+        input: 0.5
+        output: 2
+        cache_read: 0.125
+    sources:
+      pricing: https://cloud.tencent.com/document/product/1823/130055
+      specs: https://cloud.tencent.com/document/product/1823/130051
+    verified: 2026-11-30
+    unverified: [release_date, knowledge, open_weights]
+    notes: Model list gives context 256K, max input 192K, max output 128K.
+
+  - id: hy-mt3-pro
+    name: Hy-MT3-Pro
+    aliases: [hy-mt2-pro]
+    status: active
+    family: hy-mt
+    context_window: 8000
+    max_output: 4000
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: null
+      vision: false
+      reasoning: null
+      prompt_caching: false
+      structured_output: null
+    prices:
+      - currency: CNY
+        input: 0.5
+        output: 2
+    sources:
+      pricing: https://cloud.tencent.com/document/product/1823/130055
+      specs: https://cloud.tencent.com/document/product/1823/130051
+    verified: 2026-11-30
+    unverified: [tools, reasoning, structured_output, release_date, knowledge, open_weights]
+    notes: Translation model. Context 8K, max input 4K, max output 4K. hy-mt2-pro is listed as a second call id.
+
+  - id: hy-mt3-plus
+    name: Hy-MT3-Plus
+    aliases: [hy-mt2-plus]
+    status: active
+    family: hy-mt
+    context_window: 8000
+    max_output: 4000
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: null
+      vision: false
+      reasoning: null
+      prompt_caching: false
+      structured_output: null
+    prices:
+      - currency: CNY
+        input: 0.5
+        output: 2
+    sources:
+      pricing: https://cloud.tencent.com/document/product/1823/130055
+      specs: https://cloud.tencent.com/document/product/1823/130051
+    verified: 2026-11-30
+    unverified: [tools, reasoning, structured_output, release_date, knowledge, open_weights]
+    notes: Translation model. Context 8K, max input 4K, max output 4K. hy-mt2-plus is listed as a second call id.
+
+  - id: hy-mt3-lite
+    name: Hy-MT3-Lite
+    aliases: [hy-mt2-lite]
+    status: active
+    family: hy-mt
+    context_window: 8000
+    max_output: 4000
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: null
+      vision: false
+      reasoning: null
+      prompt_caching: false
+      structured_output: null
+    prices:
+      - currency: CNY
+        input: 0.3
+        output: 1.2
+    sources:
+      pricing: https://cloud.tencent.com/document/product/1823/130055
+      specs: https://cloud.tencent.com/document/product/1823/130051
+    verified: 2026-11-30
+    unverified: [tools, reasoning, structured_output, release_date, knowledge, open_weights]
+    notes: Translation model. Context 8K, max input 4K, max output 4K. hy-mt2-lite is listed as a second call id.
+
+  - id: hunyuan-role-latest
+    name: Hy-Role-Latest
+    status: active
+    family: hy-role
+    context_window: 32000
+    max_output: 4000
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: null
+      vision: false
+      reasoning: null
+      prompt_caching: false
+      structured_output: null
+    prices:
+      - currency: CNY
+        input: 2.4
+        output: 9.6
+    sources:
+      pricing: https://cloud.tencent.com/document/product/1823/130055
+      specs: https://cloud.tencent.com/document/product/1823/130051
+    verified: 2026-11-30
+    unverified: [tools, reasoning, structured_output, release_date, knowledge, open_weights]
+    notes: Role-play model. Context 32K, max input 28K, max output 4K.
+
+  - id: hy-role
+    name: Hy-Role
+    status: active
+    family: hy-role
+    context_window: 32000
+    max_output: 4000
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: null
+      vision: false
+      reasoning: null
+      prompt_caching: false
+      structured_output: null
+    prices:
+      - currency: CNY
+        input: 2.4
+        output: 9.6
+    sources:
+      pricing: https://cloud.tencent.com/document/product/1823/130055
+      specs: https://cloud.tencent.com/document/product/1823/130051
+    verified: 2026-11-30
+    unverified: [tools, reasoning, structured_output, release_date, knowledge, open_weights]
+    notes: Role-play model. Context 32K, max input 28K, max output 4K.
+
+  - id: hy-vision-2.0-instruct
+    name: HY-Vision-2.0-Instruct
+    status: active
+    family: hy-vision
+    context_window: 44000
+    max_output: 16000
+    modalities:
+      input: [text, image]
+      output: [text]
+    capabilities:
+      tools: null
+      vision: true
+      reasoning: false
+      prompt_caching: null
+      structured_output: null
+    prices:
+      - currency: CNY
+        input: 7.5
+        output: 17.5
+    sources:
+      pricing: https://cloud.tencent.com/document/product/1823/130055
+      specs: https://cloud.tencent.com/document/product/1823/130051
+    verified: 2026-11-30
+    unverified: [tools, prompt_caching, structured_output, release_date, knowledge, open_weights]
+    notes: Image-to-text "fast thinking" model. Context 44K, max input 24K, max output 16K.
+
+  - id: hunyuan-t1-vision-20250916
+    name: HY-Vision-1.5-Thinking
+    status: active
+    family: hy-vision
+    context_window: 40000
+    max_output: 24000
+    modalities:
+      input: [text, image]
+      output: [text]
+    capabilities:
+      tools: null
+      vision: true
+      reasoning: true
+      prompt_caching: null
+      structured_output: null
+    prices:
+      - currency: CNY
+        input: 3
+        output: 9
+    sources:
+      pricing: https://cloud.tencent.com/document/product/1823/130055
+      specs: https://cloud.tencent.com/document/product/1823/130051
+    verified: 2026-11-30
+    unverified: [tools, prompt_caching, structured_output, release_date, knowledge, open_weights]
+    notes: Deep-thinking image understanding model. Context 40K, max input 16K, max output 24K.
+
+  - id: hunyuan-turbos-vision-video-20250728
+    name: HY-Vision-Video
+    status: active
+    family: hy-vision
+    context_window: 32000
+    max_output: 8000
+    modalities:
+      input: [text, video]
+      output: [text]
+    capabilities:
+      tools: null
+      vision: true
+      reasoning: null
+      prompt_caching: null
+      structured_output: null
+    prices:
+      - currency: CNY
+        input: 3
+        output: 9
+    sources:
+      pricing: https://cloud.tencent.com/document/product/1823/130055
+      specs: https://cloud.tencent.com/document/product/1823/130051
+    verified: 2026-11-30
+    unverified: [tools, reasoning, prompt_caching, structured_output, release_date, knowledge, open_weights]
+    notes: Video understanding model (description and Q&A). Context 32K, max input 24K, max output 8K.

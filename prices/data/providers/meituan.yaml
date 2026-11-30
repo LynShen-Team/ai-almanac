@@ -1,0 +1,52 @@
+provider:
+  id: meituan
+  name: Meituan LongCat
+  name_zh: 美团 LongCat
+  region: cn
+  kind: maker
+  website: https://longcat.chat
+  domains: [longcat.chat]
+  pricing_pages:
+    - url: https://longcat.chat/platform/docs/zh/pricing/longcat-2.5
+      note: LongCat-2.5 价格 (CNY and USD tables on the same page; server-rendered VitePress).
+    - url: https://longcat.chat/platform/docs/zh/api-pay-as-you-go
+      note: API 按量付费 page, same price tables.
+
+models:
+  - id: LongCat-2.5
+    name: LongCat-2.5
+    status: active
+    family: longcat
+    context_window: 1048576
+    max_output: 262144
+    release_date: 2026-11-02
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+    prices:
+      - currency: CNY
+        input: 2
+        output: 8
+        cache_read: 0.04
+        note: Limited-time launch discount price (折扣价，限时); no end date or list price published.
+      - region: intl
+        currency: USD
+        input: 0.3
+        output: 1.2
+        cache_read: 0.006
+        note: Limited-time launch discount price; no end date or list price published.
+        source: https://longcat.chat/platform/docs/pricing/longcat-2.5
+    sources:
+      pricing: https://longcat.chat/platform/docs/zh/pricing/longcat-2.5
+      specs: https://longcat.chat/platform/docs/api/model-params
+    verified: 2026-11-30
+    unverified: [knowledge, open_weights, structured_output]
+    notes: >-
+      Only model on pay-as-you-go. Context 1,048,576 tokens, max_tokens 262,144 (model parameters page). Thinking on
+      or off via the thinking parameter (budget fixed at 65,536). Accepts images and videos (visual understanding
+      page). Release date from the change log (LongCat-2.5 上线 2026-11-02). Tool calling per the change log.

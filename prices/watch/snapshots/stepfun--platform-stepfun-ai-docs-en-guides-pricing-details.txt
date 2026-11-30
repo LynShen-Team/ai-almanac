@@ -1,0 +1,35 @@
+step-5-preview 1M tokens $1.00 $0.10 $2.70
+step-3.7-flash 1M tokens $0.20 $0.04 $1.15
+For step-5-preview, the cache-miss input price includes writing new content to the cache. Output tokens include both the model’s reasoning process and final answer. See Prompt caching for details.
+step-3.5-flash 1M tokens $0.10 $0.02 $0.30
+step-3.5-flash-2603 1M tokens $0.10 $0.02 $0.30
+step-1o-turbo-vision 1M tokens $0.36 $0.07 $1.15
+Image input is counted and billed as tokens, just like text input. By default, each image uses 169 input tokens; with detail enabled, the token count is calculated from the image size.
+[Pricing Notice]: Since 12:00:00 PM on November 23, 2026 (UTC+8), StepAudio 3 series models and related services have been billed at the prices listed below, and the limited-time free offer has ended. In addition, due to rising costs of upstream computing resources, we have adjusted the pricing of certain voice models to continue ensuring service stability and inference quality. The adjusted price …
+StepAudio 3 Series
+stepaudio-3-realtime Realtime speech $0.125 / session minute ($7.50 / session hour) Billed by session duration. Both user speaking time and agent speaking time are counted.
+The minimum billing unit is one second. Any partial second is billed as a full second; N seconds plus a partial second is billed as N+1 seconds.
+stepaudio-3-tts Text-to-speech $14.00 / 1M billable input text characters Billed by billable characters of the input text. One English letter counts as 1 character, one Japanese character counts as 2.5 characters, one Chinese character counts as 3 characters, and other characters (including digits, punctuation, and spaces) count as 1 character each.
+stepaudio-3-tts Voice cloning $1.50 / voice Creates a custom voice from reference audio.
+stepaudio-3-tts Voice design $1.50 / voice Creates a new voice from a text description.
+stepaudio-3-gen Audio generation $14.00 / 1M billable input text characters Same as stepaudio-3-tts, billed by billable characters of the input text. One English letter counts as 1 character, one Japanese character counts as 2.5 characters, one Chinese character counts as 3 characters, and other characters (including digits, punctuation, and spaces) count as 1 character each.
+stepaudio-3-music Music generation · Tier 1 (no audio input): Song Creation, Instrumental $2.40 / output audio hour Billed by the duration of the generated audio, in two tiers depending on whether audio input is provided. The minimum billing unit is one second, rounded to the nearest whole second.
+stepaudio-3-music Music generation · Tier 2 (with audio input): Song Adaptation, Vocal Accompaniment $4.80 / output audio hour Billed by the duration of the generated audio, in two tiers depending on whether audio input is provided. The minimum billing unit is one second, rounded to the nearest whole second.
+stepaudio-3-asr-max Speech recognition $0.60 / audio hour Billed by the duration of the input audio.
+Unit: USD / 1M tokens.
+stepaudio-2.5-realtime $1.50 $0.30 $10.00 Usage-based
+stepaudio-2.5-chat $1.50 $0.30 $3.50 Usage-based
+stepaudio-2.5-tts $85.00 / 1M characters
+stepaudio-2.5-tts: one Chinese character counts as one character, two English letters count as one character, and two punctuation marks count as one character.
+stepaudio-2.5-tts Voice cloning, voice design $1.50 / voice; charged when the voice is added to the voice library, and trial calls are charged only for synthesis
+stepaudio-2.5-asr $0.05 / hour
+stepaudio-2.5-asr-stream $0.40 / hour
+step-2x-large and step-image-edit-2 were retired on October 10, 2026. The text-to-image, image-to-image, and image editing APIs have stopped serving requests. See the image model retirement notice.
+Internet search $0.006 / call
+Image search $0.02 / call
+File storage $0.08 / GB / day
+V0 Under $15 5 100 500,000
+V1 $15 to $69 20 400 2,000,000
+V2 $70 to $299 30 600 3,000,000
+V3 $300 to $1,499 40 800 4,000,000
+V4 $1,500 and above 130 2,600 13,000,000

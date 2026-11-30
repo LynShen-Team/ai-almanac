@@ -1,0 +1,217 @@
+provider:
+  id: sensetime
+  name: SenseTime SenseNova
+  name_zh: 商汤日日新
+  region: cn
+  kind: maker
+  website: https://www.sensenova.cn
+  domains: [sensecore.cn, sensenova.cn, sensetime.com]
+  pricing_pages:
+    - url: https://www.sensecore.cn/help/docs/model-as-a-service/nova/pricing/
+      note: >-
+        SenseCore 日日新 模型调用计费, Tokens 按量后付费 (CNY per 1K tokens; converted to per 1M). The newer SenseNova
+        platform (platform.sensenova.cn, SenseNova 6.8 Flash / Flash Lite) is sold only through Token Plan credits
+        and publishes no per-token price, so those models are not listed.
+    - url: https://www.sensecore.cn/help/docs/model-as-a-service/nova/model/fusionllm/FusionLLMs
+      note: SenseCore 模型清单 (context windows).
+      expect_prices: false
+
+models:
+  - id: SenseNova-V6.5-Pro
+    name: SenseNova-V6.5-Pro
+    status: active
+    family: sensenova
+    context_window: 131072
+    release_date: 2025-07-23
+    modalities:
+      input: [text, image]
+      output: [text]
+    capabilities:
+      tools: null
+      vision: true
+      reasoning: true
+      prompt_caching: null
+    prices:
+      - currency: CNY
+        input: 3
+        output: 9
+    sources:
+      pricing: https://www.sensecore.cn/help/docs/model-as-a-service/nova/pricing/
+      specs: https://www.sensecore.cn/help/docs/model-as-a-service/nova/model/fusionllm/FusionLLMs
+    verified: 2026-11-30
+    unverified: [max_output, tools, prompt_caching, knowledge, open_weights]
+    notes: >-
+      Fusion-modal (text and image) model. Page prices are per 1K tokens (0.003 / 0.009), converted to per 1M. Context 128K (131072) per the model list. The 2025-07-23 release note says thinking and non-thinking were trained together. Image input per the model list (图文对话生成).
+
+  - id: SenseNova-V6.5-Turbo
+    name: SenseNova-V6.5-Turbo
+    status: active
+    family: sensenova
+    context_window: 131072
+    release_date: 2025-07-23
+    modalities:
+      input: [text, image]
+      output: [text]
+    capabilities:
+      tools: null
+      vision: true
+      reasoning: true
+      prompt_caching: null
+    prices:
+      - currency: CNY
+        input: 1.5
+        output: 4.5
+    sources:
+      pricing: https://www.sensecore.cn/help/docs/model-as-a-service/nova/pricing/
+      specs: https://www.sensecore.cn/help/docs/model-as-a-service/nova/model/fusionllm/FusionLLMs
+    verified: 2026-11-30
+    unverified: [max_output, tools, prompt_caching, knowledge, open_weights]
+    notes: >-
+      Lightweight fusion-modal model. Page prices are per 1K tokens (0.0015 / 0.0045), converted to per 1M. Context 128K (131072).
+
+  - id: SenseNova-V6-Pro
+    name: SenseNova-V6-Pro
+    status: legacy
+    family: sensenova
+    context_window: 32768
+    release_date: 2025-04-09
+    modalities:
+      input: [text, image]
+      output: [text]
+    capabilities:
+      tools: null
+      vision: true
+      reasoning: null
+      prompt_caching: null
+    prices:
+      - currency: CNY
+        input: 3
+        output: 9
+    sources:
+      pricing: https://www.sensecore.cn/help/docs/model-as-a-service/nova/pricing/
+      specs: https://www.sensecore.cn/help/docs/model-as-a-service/nova/model/fusionllm/FusionLLMs
+    verified: 2026-11-30
+    unverified: [max_output, tools, reasoning, prompt_caching, knowledge, open_weights]
+    notes: >-
+      Previous generation, still listed. Page prices are per 1K tokens (0.003 / 0.009), converted to per 1M. Context 32K; image and text input per the 2025-04-09 release note.
+
+  - id: SenseNova-V6-Turbo
+    name: SenseNova-V6-Turbo
+    status: legacy
+    family: sensenova
+    context_window: 32768
+    release_date: 2025-04-09
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    capabilities:
+      tools: null
+      vision: true
+      reasoning: null
+      prompt_caching: null
+    prices:
+      - currency: CNY
+        input: 1.5
+        output: 4.5
+    sources:
+      pricing: https://www.sensecore.cn/help/docs/model-as-a-service/nova/pricing/
+      specs: https://www.sensecore.cn/help/docs/model-as-a-service/nova/model/fusionllm/FusionLLMs
+    verified: 2026-11-30
+    unverified: [max_output, tools, reasoning, prompt_caching, knowledge, open_weights]
+    notes: >-
+      Previous generation, still listed. Page prices are per 1K tokens (0.0015 / 0.0045), converted to per 1M. Context 32K; image, text and video input per the 2025-04-09 release note.
+
+  - id: SenseNova-V6-Reasoner
+    name: SenseNova-V6-Reasoner
+    status: legacy
+    family: sensenova
+    context_window: 32768
+    release_date: 2025-04-09
+    modalities:
+      input: [text, image]
+      output: [text]
+    capabilities:
+      tools: null
+      vision: true
+      reasoning: true
+      prompt_caching: null
+    prices:
+      - currency: CNY
+        input: 4
+        output: 16
+    sources:
+      pricing: https://www.sensecore.cn/help/docs/model-as-a-service/nova/pricing/
+      specs: https://www.sensecore.cn/help/docs/model-as-a-service/nova/model/fusionllm/FusionLLMs
+    verified: 2026-11-30
+    unverified: [max_output, tools, prompt_caching, knowledge, open_weights]
+    notes: >-
+      Deep-reasoning model, still listed. Page prices are per 1K tokens (0.004 / 0.016), converted to per 1M. Context 32K; image and text input with chain-of-thought output per the release note.
+
+  - id: SenseChat-Vision
+    name: SenseChat-Vision
+    status: legacy
+    family: sensenova
+    modalities:
+      input: [text, image]
+      output: [text]
+    capabilities:
+      tools: null
+      vision: true
+      reasoning: null
+      prompt_caching: null
+    prices:
+      - currency: CNY
+        input: 10
+        output: 60
+    sources:
+      pricing: https://www.sensecore.cn/help/docs/model-as-a-service/nova/pricing/
+    verified: 2026-11-30
+    unverified: [context_window, max_output, tools, reasoning, prompt_caching, release_date, knowledge, open_weights]
+    notes: >-
+      Image-text multimodal model. Page prices are per 1K tokens (0.01 / 0.06), converted to per 1M.
+
+  - id: SenseChat-Character-Pro
+    name: SenseChat-Character-Pro
+    status: legacy
+    family: sensenova
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: null
+      vision: false
+      reasoning: null
+      prompt_caching: null
+    prices:
+      - currency: CNY
+        input: 15
+        output: 15
+    sources:
+      pricing: https://www.sensecore.cn/help/docs/model-as-a-service/nova/pricing/
+    verified: 2026-11-30
+    unverified: [context_window, max_output, tools, reasoning, prompt_caching, release_date, knowledge, open_weights]
+    notes: >-
+      Role-play model. One price for input and output tokens (0.015 per 1K), converted to per 1M.
+
+  - id: SenseChat-Character
+    name: SenseChat-Character
+    status: legacy
+    family: sensenova
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: null
+      vision: false
+      reasoning: null
+      prompt_caching: null
+    prices:
+      - currency: CNY
+        input: 12
+        output: 12
+    sources:
+      pricing: https://www.sensecore.cn/help/docs/model-as-a-service/nova/pricing/
+    verified: 2026-11-30
+    unverified: [context_window, max_output, tools, reasoning, prompt_caching, release_date, knowledge, open_weights]
+    notes: >-
+      Role-play model. One price for input and output tokens (0.012 per 1K), converted to per 1M.

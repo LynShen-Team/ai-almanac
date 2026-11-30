@@ -1,0 +1,40 @@
+print(chat_response.choices[0].message.content)
+Mistral Large 4
+$0.7
+$0.07
+$2.1
+GLM 5.3
+A third-party open weight text model from Z.ai with a 1M-token context window.
+$1.4
+$0.14
+$4.4
+GLM 5.3 Flash
+A third-party multimodal model from Z.ai with a 1M-token context window, optimized for agentic workflows and visual coding.
+$0.15
+$0.03
+$0.5
+DeepSeek V4.1 Flash 1017
+A third-party open weight model from DeepSeek with text and image inputs and a 1M-token context window, optimized for long-context coding and agentic workflows.
+$0.3
+$0.007
+$1.2
+Mistral Medium 3.5
+$1.5
+$7.5
+Mistral Small 4
+$0.15
+$0.6
+Ministral 3 (14B)
+$0.2
+Ministral 3 (8B)
+$0.15
+Ministral 3 (3B)
+$0.1
+MISTRAL LARGE 4
+MISTRAL MEDIUM 3
+MISTRAL SMALL 4
+OCR 4.1
+VOXTRAL MINI TRANSCRIBE 2
+Yes, you can call our regional inference endpoints in the EU or, for supported models, US (api.eu.mistral.ai, api.us.mistral.ai) to process requests for supported models in your preferred region for data residency or lower latency, at a 10% upcharge. Without a regional endpoint, requests use the global endpoint. For production traffic, you can request Priority Tier, which puts your requests ahead  …
+Most models are priced per million tokens, with input (your prompts) and output (responses) counted separately. For example, Mistral Large costs $0.5 /M tokens in and $1.5 /M tokens out. Batch processing, for high-volume work, cuts the price by 50%, and cached input tokens reduce input cost by up to 90% for repeated prompts. A few APIs are priced differently: OCR is per 1,000 pages, speech models  …
+Yes, our open-weight models can run anywhere—download them from Hugging Face and host them on your own hardware. Licenses vary by model, commonly between Apache 2.0 or a modified MIT, and can change. Enterprise customers can deploy our models on-premises or in their own cloud, including hyperscalers like AWS, Azure, and Google Cloud.

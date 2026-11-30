@@ -1,0 +1,123 @@
+provider:
+  id: inception
+  name: Inception
+  region: intl
+  kind: maker
+  website: https://www.inceptionlabs.ai
+  domains: [inceptionlabs.ai]
+  pricing_pages:
+    - url: https://docs.inceptionlabs.ai/get-started/models.md
+      note: Model table with input, cached input and output prices, context window and max output (Markdown docs).
+
+models:
+  - id: mercury-3
+    name: Mercury 3
+    status: active
+    family: mercury
+    context_window: 1000000
+    max_output: 131072
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 0.1
+        output: 0.35
+        cache_read: 0.01
+        note: Launch discount (50% off), no end date announced. Regular price $0.20 input / $0.02 cached / $0.70 output.
+    sources:
+      pricing: https://docs.inceptionlabs.ai/get-started/models.md
+      specs: https://docs.inceptionlabs.ai/api-reference/models/list-chat-models.md
+    verified: 2026-11-30
+    unverified: [release_date, knowledge, open_weights]
+    notes: >-
+      Diffusion LLM. reasoning_effort instant, low (default), medium or high. Mercury Voice (same table, enterprise
+      only, $0.20/$0.02/$0.75 at launch discount) is left out because no API model id is published.
+
+  - id: mercury-2.5
+    name: Mercury 2.5
+    status: legacy
+    family: mercury
+    context_window: 260000
+    max_output: 65536
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 0.2
+        output: 0.75
+        cache_read: 0.02
+    sources:
+      pricing: https://docs.inceptionlabs.ai/get-started/models.md
+      specs: https://docs.inceptionlabs.ai/api-reference/models/list-chat-models.md
+    verified: 2026-11-30
+    unverified: [release_date, knowledge, open_weights]
+    notes: Previous-generation reasoning model. reasoning_effort defaults to medium.
+
+  - id: mercury-2
+    name: Mercury 2
+    status: legacy
+    family: mercury
+    context_window: 128000
+    max_output: 50000
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 0.25
+        output: 0.75
+        cache_read: 0.025
+    sources:
+      pricing: https://docs.inceptionlabs.ai/get-started/models.md
+      specs: https://docs.inceptionlabs.ai/api-reference/models/list-chat-models.md
+    verified: 2026-11-30
+    unverified: [release_date, knowledge, open_weights]
+    notes: Earlier-generation reasoning model. reasoning_effort defaults to medium.
+
+  - id: mercury-edit-2
+    name: Mercury Edit 2
+    status: active
+    family: mercury-edit
+    context_window: 32000
+    max_output: 8192
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: null
+      vision: false
+      reasoning: false
+      prompt_caching: true
+    prices:
+      - currency: USD
+        input: 0.25
+        output: 0.75
+        cache_read: 0.025
+    sources:
+      pricing: https://docs.inceptionlabs.ai/get-started/models.md
+    verified: 2026-11-30
+    unverified: [release_date, knowledge, open_weights, tools]
+    notes: >-
+      Code editing model for autocomplete (v1/fim/completions) and next-edit suggestions (v1/edit/completions); 32K
+      context for both, no chat endpoint. The features column is empty for it; reasoning_effort applies only to the
+      chat models.

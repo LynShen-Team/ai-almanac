@@ -1,0 +1,394 @@
+# Generated from https://docs.fireworks.ai/serverless/pricing.md by gen_fireworks.py.
+provider:
+  id: fireworks
+  name: Fireworks AI
+  region: intl
+  kind: router
+  website: https://fireworks.ai
+  domains: [fireworks.ai]
+  pricing_pages:
+    - url: https://docs.fireworks.ai/serverless/pricing.md
+      note: Serverless pricing docs (markdown), per-model Standard and Priority rates
+    - url: https://fireworks.ai/pricing
+
+models:
+  - id: accounts/fireworks/models/deepseek-v4p1-flash
+    name: DeepSeek V4.1 Flash
+    canonical: deepseek/deepseek-flash
+    status: active
+    prices:
+      - currency: USD
+        input: 0.3
+        output: 1.2
+        cache_read: 0.006
+      - tier: priority
+        currency: USD
+        input: 0.375
+        output: 1.5
+        cache_read: 0.0075
+        note: Priority mode.
+      - region: us
+        currency: USD
+        input: 0.45
+        output: 1.8
+        cache_read: 0.009
+        note: US-only Serverless (us.api.fireworks.ai).
+        source: https://docs.fireworks.ai/serverless/us-only-serverless
+      - tier: priority
+        region: us
+        currency: USD
+        input: 0.5625
+        output: 2.25
+        cache_read: 0.01125
+        note: Priority mode, US-only.
+        source: https://docs.fireworks.ai/serverless/us-only-serverless
+    sources:
+      pricing: https://docs.fireworks.ai/serverless/pricing
+    verified: 2026-11-30
+
+  - id: accounts/fireworks/models/deepseek-v4p1-flash-1017
+    name: DeepSeek V4.1 Flash 1017
+    canonical: deepseek/deepseek-flash
+    status: active
+    prices:
+      - currency: USD
+        input: 0.3
+        output: 1.2
+        cache_read: 0.006
+      - tier: priority
+        currency: USD
+        input: 0.375
+        output: 1.5
+        cache_read: 0.0075
+        note: Priority mode.
+      - tier: flex
+        currency: USD
+        input: 0.15
+        output: 0.6
+        cache_read: 0.003
+        note: Flex mode.
+      - tier: fast
+        currency: USD
+        input: 1.2
+        output: 4.8
+        cache_read: 0.024
+        note: Ultra-fast mode.
+      - region: us
+        currency: USD
+        input: 0.45
+        output: 1.8
+        cache_read: 0.009
+        note: US-only Serverless (us.api.fireworks.ai).
+        source: https://docs.fireworks.ai/serverless/us-only-serverless
+      - tier: priority
+        region: us
+        currency: USD
+        input: 0.5625
+        output: 2.25
+        cache_read: 0.01125
+        note: Priority mode, US-only.
+        source: https://docs.fireworks.ai/serverless/us-only-serverless
+    sources:
+      pricing: https://docs.fireworks.ai/serverless/pricing
+    verified: 2026-11-30
+
+  - id: accounts/fireworks/models/glm-5p3
+    name: GLM 5.3
+    canonical: zhipu/glm-5.3
+    status: active
+    prices:
+      - currency: USD
+        input: 1.4
+        output: 4.4
+        cache_read: 0.26
+      - tier: priority
+        currency: USD
+        input: 1.75
+        output: 5.5
+        cache_read: 0.325
+        note: Priority mode.
+      - tier: flex
+        currency: USD
+        input: 0.7
+        output: 2.2
+        cache_read: 0.13
+        note: Flex mode.
+      - region: us
+        currency: USD
+        input: 2.1
+        output: 6.6
+        cache_read: 0.39
+        note: US-only Serverless (us.api.fireworks.ai).
+        source: https://docs.fireworks.ai/serverless/us-only-serverless
+      - tier: priority
+        region: us
+        currency: USD
+        input: 2.625
+        output: 8.25
+        cache_read: 0.4875
+        note: Priority mode, US-only.
+        source: https://docs.fireworks.ai/serverless/us-only-serverless
+      - tier: fast
+        currency: USD
+        input: 2.1
+        output: 6.6
+        cache_read: 0.39
+        note: Fast mode.
+    sources:
+      pricing: https://docs.fireworks.ai/serverless/pricing
+    verified: 2026-11-30
+    notes: "Spot mode (best-effort capacity) is 50% of Standard."
+
+  - id: accounts/fireworks/models/glm-5p3-flash
+    name: GLM 5.3 Flash
+    canonical: zhipu/glm-5.3-flash
+    status: active
+    prices:
+      - currency: USD
+        input: 0.15
+        output: 0.5
+        cache_read: 0.03
+      - tier: priority
+        currency: USD
+        input: 0.1875
+        output: 0.625
+        cache_read: 0.0375
+        note: Priority mode.
+      - tier: flex
+        currency: USD
+        input: 0.075
+        output: 0.25
+        cache_read: 0.015
+        note: Flex mode.
+      - region: us
+        currency: USD
+        input: 0.225
+        output: 0.75
+        cache_read: 0.045
+        note: US-only Serverless (us.api.fireworks.ai).
+        source: https://docs.fireworks.ai/serverless/us-only-serverless
+      - tier: priority
+        region: us
+        currency: USD
+        input: 0.28125
+        output: 0.9375
+        cache_read: 0.05625
+        note: Priority mode, US-only.
+        source: https://docs.fireworks.ai/serverless/us-only-serverless
+    sources:
+      pricing: https://docs.fireworks.ai/serverless/pricing
+    verified: 2026-11-30
+
+  - id: accounts/fireworks/models/hy4-flash
+    name: HY4 Flash
+    canonical: tencent/hy4-flash
+    status: active
+    prices:
+      - currency: USD
+        input: 0.07
+        output: 0.281
+        cache_read: 0.003
+      - tier: priority
+        currency: USD
+        input: 0.0875
+        output: 0.35125
+        cache_read: 0.00375
+        note: Priority mode.
+    sources:
+      pricing: https://docs.fireworks.ai/serverless/pricing
+    verified: 2026-11-30
+
+  - id: accounts/fireworks/models/kimi-k3
+    name: Kimi K3
+    canonical: moonshot/kimi-k3
+    status: active
+    prices:
+      - currency: USD
+        input: 3
+        output: 15
+        cache_read: 0.3
+      - tier: priority
+        currency: USD
+        input: 3.75
+        output: 18.75
+        cache_read: 0.375
+        note: Priority mode.
+      - tier: fast
+        currency: USD
+        input: 4.5
+        output: 22.5
+        cache_read: 0.45
+        note: Fast mode.
+      - region: us
+        currency: USD
+        input: 4.5
+        output: 22.5
+        cache_read: 0.45
+        note: US-only Serverless (us.api.fireworks.ai).
+        source: https://docs.fireworks.ai/serverless/us-only-serverless
+      - tier: priority
+        region: us
+        currency: USD
+        input: 5.625
+        output: 28.125
+        cache_read: 0.5625
+        note: Priority mode, US-only.
+        source: https://docs.fireworks.ai/serverless/us-only-serverless
+    sources:
+      pricing: https://docs.fireworks.ai/serverless/pricing
+    verified: 2026-11-30
+
+  - id: accounts/fireworks/models/kimi-k3p1-pro
+    name: Kimi K3.1 Pro
+    canonical: moonshot/kimi-k3.1-pro
+    status: active
+    prices:
+      - currency: USD
+        input: 2
+        output: 10
+        cache_read: 0.2
+      - tier: priority
+        currency: USD
+        input: 3
+        output: 15
+        cache_read: 0.3
+        note: Priority mode.
+      - region: us
+        currency: USD
+        input: 2.5
+        output: 12.5
+        cache_read: 0.25
+        note: US-only Serverless (us.api.fireworks.ai).
+        source: https://docs.fireworks.ai/serverless/us-only-serverless
+      - tier: priority
+        region: us
+        currency: USD
+        input: 3.75
+        output: 18.75
+        cache_read: 0.375
+        note: Priority mode, US-only.
+        source: https://docs.fireworks.ai/serverless/us-only-serverless
+      - tier: fast
+        currency: USD
+        input: 5
+        output: 25
+        cache_read: 0.5
+        note: Ultra-fast mode (preview).
+    sources:
+      pricing: https://docs.fireworks.ai/serverless/pricing
+    verified: 2026-11-30
+
+  - id: accounts/fireworks/models/minimax-m3
+    name: MiniMax M3
+    canonical: minimax/MiniMax-M3
+    status: active
+    prices:
+      - currency: USD
+        input: 0.3
+        output: 1.2
+        cache_read: 0.06
+      - tier: priority
+        currency: USD
+        input: 0.45
+        output: 1.8
+        cache_read: 0.09
+        note: Priority mode.
+    sources:
+      pricing: https://docs.fireworks.ai/serverless/pricing
+    verified: 2026-11-30
+
+  - id: accounts/fireworks/models/muse-spark-open
+    name: Muse Spark Open
+    canonical: meta/muse-spark-open
+    status: active
+    prices:
+      - currency: USD
+        input: 1.25
+        output: 4.25
+        cache_read: 0.15
+      - tier: priority
+        currency: USD
+        input: 1.875
+        output: 6.375
+        cache_read: 0.225
+        note: Priority mode.
+    sources:
+      pricing: https://docs.fireworks.ai/serverless/pricing
+    verified: 2026-11-30
+    notes: Runs on US-only capacity; the US premium is waived.
+
+  - id: accounts/fireworks/models/nemotron-3-ultra-nvfp4
+    name: NVIDIA Nemotron 3 Ultra (Preview)
+    canonical: nvidia/nemotron-3-ultra-550b-a55b
+    status: preview
+    prices:
+      - currency: USD
+        input: 0.6
+        output: 2.4
+        cache_read: 0.12
+      - tier: priority
+        currency: USD
+        input: 0.75
+        output: 3
+        cache_read: 0.15
+        note: Priority mode.
+    sources:
+      pricing: https://docs.fireworks.ai/serverless/pricing
+    verified: 2026-11-30
+
+  - id: accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b
+    name: NVIDIA Nemotron 3.5 Lightning 30B A3B
+    canonical: nvidia/nemotron-3.5-lightning
+    status: active
+    prices:
+      - currency: USD
+        input: 0.05
+        output: 0.2
+        cache_read: 0.01
+      - tier: priority
+        currency: USD
+        input: 0.0625
+        output: 0.25
+        cache_read: 0.0125
+        note: Priority mode.
+    sources:
+      pricing: https://docs.fireworks.ai/serverless/pricing
+    verified: 2026-11-30
+
+  - id: accounts/fireworks/models/qwen3p8-max
+    name: Qwen 3.8 Max
+    canonical: alibaba/qwen3.8-max
+    status: active
+    prices:
+      - currency: USD
+        input: 2
+        output: 6
+        cache_read: 0.25
+      - tier: priority
+        currency: USD
+        input: 3
+        output: 9
+        cache_read: 0.375
+        note: Priority mode.
+    sources:
+      pricing: https://docs.fireworks.ai/serverless/pricing
+    verified: 2026-11-30
+
+  - id: accounts/fireworks/models/qwen4-max
+    name: Qwen 4 Max
+    canonical: alibaba/qwen4-max
+    status: active
+    prices:
+      - currency: USD
+        input: 1.5
+        output: 4.5
+        cache_read: 0.075
+      - tier: priority
+        currency: USD
+        input: 1.875
+        output: 5.625
+        cache_read: 0.09375
+        note: Priority mode.
+    sources:
+      pricing: https://docs.fireworks.ai/serverless/pricing
+    verified: 2026-11-30

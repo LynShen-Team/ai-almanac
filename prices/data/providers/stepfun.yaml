@@ -1,0 +1,189 @@
+provider:
+  id: stepfun
+  name: StepFun
+  name_zh: 阶跃星辰
+  region: cn
+  website: https://www.stepfun.com
+  domains: [stepfun.com, stepfun.ai, huggingface.co]
+  pricing_pages:
+    - url: https://platform.stepfun.com/docs/zh/guides/pricing/details
+      note: China site, CNY. Server-rendered Mintlify page.
+    - url: https://platform.stepfun.ai/docs/en/guides/pricing/details
+      note: International site, USD. Server-rendered Mintlify page.
+
+models:
+  - id: step-5-preview
+    name: Step 5 Preview
+    status: preview
+    family: step-5
+    context_window: 1000000
+    max_output: 64000
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    open_weights: true
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: CNY
+        input: 7
+        output: 20
+        cache_read: 0.7
+        note: >-
+          Cache-hit price rose from 0.35 to 0.70 on 2026-10-14 00:30 UTC+8; users who had called Step 5 Preview
+          through pay-as-you-go before then keep 0.35.
+      - region: intl
+        currency: USD
+        input: 1
+        output: 2.7
+        cache_read: 0.1
+        note: Cache-miss input price includes writing new content to the cache.
+        source: https://platform.stepfun.ai/docs/en/guides/pricing/details
+    sources:
+      pricing: https://platform.stepfun.com/docs/zh/guides/pricing/details
+      specs: https://platform.stepfun.com/docs/zh/guides/models/step-5-preview
+    verified: 2026-11-30
+    unverified: [release_date, knowledge]
+    notes: >-
+      Open weights: https://huggingface.co/stepfun-ai/Step-5-Preview (StepFun's official org, custom licence). JSON Mode and strict JSON Schema output (https://platform.stepfun.com/docs/zh/guides/developer/json-mode).
+      Text, image and video input. Reasoning effort low/medium/high. Page lists context as 1M tokens and max output
+      as 64k tokens. Prompt caching is automatic (256-token minimum); no separate cache-write charge.
+
+  - id: step-3.7-flash
+    name: Step 3.7 Flash
+    status: active
+    family: step-3.7
+    context_window: 256000
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    open_weights: true
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: CNY
+        input: 1.35
+        output: 8.1
+        cache_read: 0.27
+      - region: intl
+        currency: USD
+        input: 0.2
+        output: 1.15
+        cache_read: 0.04
+        source: https://platform.stepfun.ai/docs/en/guides/pricing/details
+    sources:
+      pricing: https://platform.stepfun.com/docs/zh/guides/pricing/details
+      specs: https://platform.stepfun.com/docs/zh/guides/models/step-3.7-flash
+    verified: 2026-11-30
+    unverified: [max_output, release_date, knowledge]
+    notes: >-
+      Open weights (Apache-2.0): https://huggingface.co/stepfun-ai/Step-3.7-Flash. Strict JSON Schema output per https://platform.stepfun.com/docs/zh/guides/developer/json-mode. Native image and video input. Reasoning effort low/medium/high (default medium). Page lists context as 256K tokens.
+
+  - id: step-3.5-flash
+    name: Step 3.5 Flash
+    status: active
+    family: step-3.5
+    context_window: 256000
+    modalities:
+      input: [text]
+      output: [text]
+    open_weights: true
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: CNY
+        input: 0.7
+        output: 2.1
+        cache_read: 0.14
+      - region: intl
+        currency: USD
+        input: 0.1
+        output: 0.3
+        cache_read: 0.02
+        source: https://platform.stepfun.ai/docs/en/guides/pricing/details
+    sources:
+      pricing: https://platform.stepfun.com/docs/zh/guides/pricing/details
+      specs: https://platform.stepfun.com/docs/zh/guides/models/step-3.5-flash
+    verified: 2026-11-30
+    unverified: [max_output, release_date, knowledge]
+    notes: >-
+      Open weights (Apache-2.0): https://huggingface.co/stepfun-ai/Step-3.5-Flash. Strict JSON Schema output per https://platform.stepfun.com/docs/zh/guides/developer/json-mode. Text-only reasoning model. Page lists context as 256K tokens.
+
+  - id: step-3.5-flash-2603
+    name: Step 3.5 Flash 2603
+    status: active
+    family: step-3.5
+    context_window: 256000
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: CNY
+        input: 0.7
+        output: 2.1
+        cache_read: 0.14
+      - region: intl
+        currency: USD
+        input: 0.1
+        output: 0.3
+        cache_read: 0.02
+        source: https://platform.stepfun.ai/docs/en/guides/pricing/details
+    sources:
+      pricing: https://platform.stepfun.com/docs/zh/guides/pricing/details
+      specs: https://platform.stepfun.com/docs/zh/guides/models/step-3.5-flash
+    verified: 2026-11-30
+    unverified: [max_output, release_date, knowledge, open_weights]
+    notes: >-
+      No separate open-weights card for the 2603 variant. Strict JSON Schema output per https://platform.stepfun.com/docs/zh/guides/developer/json-mode.
+      Agent-optimised variant of step-3.5-flash (separate model id, same price), with a low-reasoning mode
+      (reasoning_effort low/high). Page lists context as 256K tokens.
+
+  - id: step-1o-turbo-vision
+    name: Step-1o Turbo Vision
+    status: active
+    family: step-1o
+    context_window: 32000
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    capabilities:
+      tools: null
+      vision: true
+      reasoning: null
+      prompt_caching: true
+      structured_output: null
+    prices:
+      - currency: CNY
+        input: 2.5
+        output: 8
+        cache_read: 0.5
+      - region: intl
+        currency: USD
+        input: 0.36
+        output: 1.15
+        cache_read: 0.07
+        source: https://platform.stepfun.ai/docs/en/guides/pricing/details
+    sources:
+      pricing: https://platform.stepfun.com/docs/zh/guides/pricing/details
+      specs: https://platform.stepfun.com/docs/zh/guides/models/vision
+    verified: 2026-11-30
+    unverified: [max_output, tools, reasoning, release_date, knowledge, open_weights, structured_output]
+    notes: Text, image and video input, text output. Page lists context as 32K. Up to 60 images per request.

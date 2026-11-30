@@ -1,0 +1,2426 @@
+# OpenAI API prices. Source: developers.openai.com (official). Prices per 1M tokens, USD.
+provider:
+  id: openai
+  name: OpenAI
+  name_zh: OpenAI
+  region: intl
+  website: https://openai.com
+  domains: [openai.com]
+  pricing_pages:
+    - url: https://developers.openai.com/api/docs/pricing.md
+      note: "Markdown export of the API pricing page: every tier (Standard, Batch, Flex, Fast, Ultrafast) with short (<=272K) and long (>272K) context columns in plain tables. Server-rendered, small, byte-identical between loads."
+    - url: https://developers.openai.com/api/docs/pricing
+      note: "HTML pricing page (platform.openai.com/docs/pricing redirects here). Server-rendered; the docs sidebar/nav text is part of the page and changes when the docs navigation changes."
+    - url: https://developers.openai.com/api/docs/models/all.md
+      expect_prices: false
+      note: "Model catalog with Deprecated / Shut down labels; watch for lineup and status changes."
+models:
+  - id: gpt-6.2-astra
+    name: "GPT-6.2 Astra"
+    status: active
+    family: gpt-6.2
+    release_date: 2026-11-17
+    knowledge: 2026-05-18
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
+    context_window: 1050000
+    max_output: 128000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 8
+        output: 40
+        cache_write: 10
+        cache_write_ttl: "30m"
+        cache_write_long: 20
+        cache_write_long_ttl: "12h"
+        cache_read: 0.4
+        when:
+          input_tokens_lte: 272000
+      - currency: USD
+        input: 16
+        output: 60
+        cache_write: 20
+        cache_write_ttl: "30m"
+        cache_write_long: 40
+        cache_write_long_ttl: "12h"
+        cache_read: 0.8
+        when:
+          input_tokens_gt: 272000
+      - tier: batch
+        currency: USD
+        input: 4
+        output: 20
+        cache_write: 5
+        cache_write_ttl: "30m"
+        cache_write_long: 10
+        cache_write_long_ttl: "12h"
+        cache_read: 0.2
+        when:
+          input_tokens_lte: 272000
+      - tier: batch
+        currency: USD
+        input: 8
+        output: 30
+        cache_write: 10
+        cache_write_ttl: "30m"
+        cache_write_long: 20
+        cache_write_long_ttl: "12h"
+        cache_read: 0.4
+        when:
+          input_tokens_gt: 272000
+      - tier: fast
+        currency: USD
+        input: 16
+        output: 80
+        cache_write: 20
+        cache_write_ttl: "30m"
+        cache_write_long: 40
+        cache_write_long_ttl: "12h"
+        cache_read: 0.8
+        when:
+          input_tokens_lte: 272000
+      - tier: fast
+        currency: USD
+        input: 32
+        output: 120
+        cache_write: 40
+        cache_write_ttl: "30m"
+        cache_write_long: 80
+        cache_write_long_ttl: "12h"
+        cache_read: 1.6
+        when:
+          input_tokens_gt: 272000
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+      specs: https://developers.openai.com/api/docs/models/gpt-6.2-astra
+    verified: 2026-11-30
+    notes: "Max input 922,000 tokens. Ultrafast tier (not in schema): 3x Standard through 2027-02-28 (short context: $24 in / $120 out / $1.2 cached / $30 30m write / $60 12h write; long context: $48 in / $180 out / $2.4 cached / $60 30m write / $120 12h write), 6x Standard from 2027-03-01 Pacific time (short context: $48 in / $240 out / $2.4 cached / $60 30m write / $120 12h write; long context: $96 in / $360 out / $4.8 cached / $120 30m write / $240 12h write). Background completion windows (Responses API beta): token rates 30% below Standard for the 2-hour window, 40% below for the 8-hour window. No Flex. Regional processing (data residency) endpoints +10% (models released on or after 2026-03-05); FedRAMP endpoints also +10%. Fast mode replaced Priority processing on 2026-07-30 (requests tagged priority use Fast)."
+  - id: gpt-6.2-sol
+    name: "GPT-6.2 Sol"
+    status: active
+    family: gpt-6.2
+    release_date: 2026-11-17
+    knowledge: 2026-06-01
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
+    context_window: 1050000
+    max_output: 128000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 2
+        output: 10
+        cache_write: 2.5
+        cache_write_ttl: "30m"
+        cache_write_long: 5
+        cache_write_long_ttl: "12h"
+        cache_read: 0.1
+        when:
+          input_tokens_lte: 272000
+      - currency: USD
+        input: 4
+        output: 15
+        cache_write: 5
+        cache_write_ttl: "30m"
+        cache_write_long: 10
+        cache_write_long_ttl: "12h"
+        cache_read: 0.2
+        when:
+          input_tokens_gt: 272000
+      - tier: batch
+        currency: USD
+        input: 1
+        output: 5
+        cache_write: 1.25
+        cache_write_ttl: "30m"
+        cache_write_long: 2.5
+        cache_write_long_ttl: "12h"
+        cache_read: 0.05
+        when:
+          input_tokens_lte: 272000
+      - tier: batch
+        currency: USD
+        input: 2
+        output: 7.5
+        cache_write: 2.5
+        cache_write_ttl: "30m"
+        cache_write_long: 5
+        cache_write_long_ttl: "12h"
+        cache_read: 0.1
+        when:
+          input_tokens_gt: 272000
+      - tier: fast
+        currency: USD
+        input: 4
+        output: 20
+        cache_write: 5
+        cache_write_ttl: "30m"
+        cache_write_long: 10
+        cache_write_long_ttl: "12h"
+        cache_read: 0.2
+        when:
+          input_tokens_lte: 272000
+      - tier: fast
+        currency: USD
+        input: 8
+        output: 30
+        cache_write: 10
+        cache_write_ttl: "30m"
+        cache_write_long: 20
+        cache_write_long_ttl: "12h"
+        cache_read: 0.4
+        when:
+          input_tokens_gt: 272000
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+      specs: https://developers.openai.com/api/docs/models/gpt-6.2-sol
+    verified: 2026-11-30
+    notes: "Max input 922,000 tokens. Ultrafast tier (not in schema): 3x Standard through 2027-02-28 (short context: $6 in / $30 out / $0.3 cached / $7.5 30m write / $15 12h write; long context: $12 in / $45 out / $0.6 cached / $15 30m write / $30 12h write), 6x Standard from 2027-03-01 Pacific time (short context: $12 in / $60 out / $0.6 cached / $15 30m write / $30 12h write; long context: $24 in / $90 out / $1.2 cached / $30 30m write / $60 12h write). Background completion windows (Responses API beta): token rates 30% below Standard for the 2-hour window, 40% below for the 8-hour window. No Flex. Regional processing (data residency) endpoints +10% (models released on or after 2026-03-05); FedRAMP endpoints also +10%. Fast mode replaced Priority processing on 2026-07-30 (requests tagged priority use Fast)."
+  - id: gpt-6-astra
+    name: "GPT-6 Astra"
+    status: active
+    family: gpt-6
+    release_date: 2026-09-03
+    knowledge: 2026-04-30
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
+    context_window: 1050000
+    max_output: 128000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 10
+        output: 50
+        cache_write: 12.5
+        cache_write_ttl: "30m"
+        cache_write_long: 25
+        cache_write_long_ttl: "12h"
+        cache_read: 1
+        when:
+          input_tokens_lte: 272000
+      - currency: USD
+        input: 20
+        output: 75
+        cache_write: 25
+        cache_write_ttl: "30m"
+        cache_write_long: 50
+        cache_write_long_ttl: "12h"
+        cache_read: 2
+        when:
+          input_tokens_gt: 272000
+      - tier: batch
+        currency: USD
+        input: 5
+        output: 25
+        cache_write: 6.25
+        cache_write_ttl: "30m"
+        cache_write_long: 12.5
+        cache_write_long_ttl: "12h"
+        cache_read: 0.5
+        when:
+          input_tokens_lte: 272000
+      - tier: batch
+        currency: USD
+        input: 10
+        output: 37.5
+        cache_write: 12.5
+        cache_write_ttl: "30m"
+        cache_write_long: 25
+        cache_write_long_ttl: "12h"
+        cache_read: 1
+        when:
+          input_tokens_gt: 272000
+      - tier: flex
+        currency: USD
+        input: 5
+        output: 25
+        cache_write: 6.25
+        cache_write_ttl: "30m"
+        cache_write_long: 12.5
+        cache_write_long_ttl: "12h"
+        cache_read: 0.5
+        when:
+          input_tokens_lte: 272000
+      - tier: flex
+        currency: USD
+        input: 10
+        output: 37.5
+        cache_write: 12.5
+        cache_write_ttl: "30m"
+        cache_write_long: 25
+        cache_write_long_ttl: "12h"
+        cache_read: 1
+        when:
+          input_tokens_gt: 272000
+      - tier: fast
+        currency: USD
+        input: 20
+        output: 100
+        cache_write: 25
+        cache_write_ttl: "30m"
+        cache_write_long: 50
+        cache_write_long_ttl: "12h"
+        cache_read: 2
+        when:
+          input_tokens_lte: 272000
+      - tier: fast
+        currency: USD
+        input: 40
+        output: 150
+        cache_write: 50
+        cache_write_ttl: "30m"
+        cache_write_long: 100
+        cache_write_long_ttl: "12h"
+        cache_read: 4
+        when:
+          input_tokens_gt: 272000
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+      specs: https://developers.openai.com/api/docs/models/gpt-6-astra
+    verified: 2026-11-30
+    notes: "Max input 922,000 tokens. Ultrafast tier (not in schema), 6x Standard: short context: $60 in / $300 out / $6 cached / $75 30m write / $150 12h write; long context: $120 in / $450 out / $12 cached / $150 30m write / $300 12h write. Flex is a beta being wound down. Regional processing (data residency) endpoints +10% (models released on or after 2026-03-05); FedRAMP endpoints also +10%. Fast mode replaced Priority processing on 2026-07-30 (requests tagged priority use Fast)."
+  - id: gpt-6.1-sol
+    name: "GPT-6.1 Sol"
+    status: active
+    family: gpt-6.1
+    release_date: 2026-09-29
+    knowledge: 2026-04-30
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
+    context_window: 1050000
+    max_output: 128000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 2
+        output: 10
+        cache_write: 2.5
+        cache_write_ttl: "30m"
+        cache_write_long: 5
+        cache_write_long_ttl: "12h"
+        cache_read: 0.1
+        when:
+          input_tokens_lte: 272000
+      - currency: USD
+        input: 4
+        output: 15
+        cache_write: 5
+        cache_write_ttl: "30m"
+        cache_write_long: 10
+        cache_write_long_ttl: "12h"
+        cache_read: 0.2
+        when:
+          input_tokens_gt: 272000
+      - tier: batch
+        currency: USD
+        input: 1
+        output: 5
+        cache_write: 1.25
+        cache_write_ttl: "30m"
+        cache_write_long: 2.5
+        cache_write_long_ttl: "12h"
+        cache_read: 0.05
+        when:
+          input_tokens_lte: 272000
+      - tier: batch
+        currency: USD
+        input: 2
+        output: 7.5
+        cache_write: 2.5
+        cache_write_ttl: "30m"
+        cache_write_long: 5
+        cache_write_long_ttl: "12h"
+        cache_read: 0.1
+        when:
+          input_tokens_gt: 272000
+      - tier: flex
+        currency: USD
+        input: 1
+        output: 5
+        cache_write: 1.25
+        cache_write_ttl: "30m"
+        cache_write_long: 2.5
+        cache_write_long_ttl: "12h"
+        cache_read: 0.05
+        when:
+          input_tokens_lte: 272000
+      - tier: flex
+        currency: USD
+        input: 2
+        output: 7.5
+        cache_write: 2.5
+        cache_write_ttl: "30m"
+        cache_write_long: 5
+        cache_write_long_ttl: "12h"
+        cache_read: 0.1
+        when:
+          input_tokens_gt: 272000
+      - tier: fast
+        currency: USD
+        input: 4
+        output: 20
+        cache_write: 5
+        cache_write_ttl: "30m"
+        cache_write_long: 10
+        cache_write_long_ttl: "12h"
+        cache_read: 0.2
+        when:
+          input_tokens_lte: 272000
+      - tier: fast
+        currency: USD
+        input: 8
+        output: 30
+        cache_write: 10
+        cache_write_ttl: "30m"
+        cache_write_long: 20
+        cache_write_long_ttl: "12h"
+        cache_read: 0.4
+        when:
+          input_tokens_gt: 272000
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+      specs: https://developers.openai.com/api/docs/models/gpt-6.1-sol
+    verified: 2026-11-30
+    notes: "Max input 922,000 tokens. Ultrafast tier (not in schema), 6x Standard: short context: $12 in / $60 out / $0.6 cached / $15 30m write / $30 12h write; long context: $24 in / $90 out / $1.2 cached / $30 30m write / $60 12h write. Flex is a beta being wound down. Regional processing (data residency) endpoints +10% (models released on or after 2026-03-05); FedRAMP endpoints also +10%. Fast mode replaced Priority processing on 2026-07-30 (requests tagged priority use Fast)."
+  - id: gpt-6.1-terra
+    name: "GPT-6.1 Terra"
+    status: active
+    family: gpt-6.1
+    release_date: 2026-10-26
+    knowledge: 2026-06-01
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
+    context_window: 1050000
+    max_output: 128000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 1
+        output: 5
+        cache_write: 1.25
+        cache_write_ttl: "30m"
+        cache_write_long: 2.5
+        cache_write_long_ttl: "12h"
+        cache_read: 0.05
+        when:
+          input_tokens_lte: 272000
+      - currency: USD
+        input: 2
+        output: 7.5
+        cache_write: 2.5
+        cache_write_ttl: "30m"
+        cache_write_long: 5
+        cache_write_long_ttl: "12h"
+        cache_read: 0.1
+        when:
+          input_tokens_gt: 272000
+      - tier: batch
+        currency: USD
+        input: 0.5
+        output: 2.5
+        cache_write: 0.625
+        cache_write_ttl: "30m"
+        cache_write_long: 1.25
+        cache_write_long_ttl: "12h"
+        cache_read: 0.025
+        when:
+          input_tokens_lte: 272000
+      - tier: batch
+        currency: USD
+        input: 1
+        output: 3.75
+        cache_write: 1.25
+        cache_write_ttl: "30m"
+        cache_write_long: 2.5
+        cache_write_long_ttl: "12h"
+        cache_read: 0.05
+        when:
+          input_tokens_gt: 272000
+      - tier: flex
+        currency: USD
+        input: 0.5
+        output: 2.5
+        cache_write: 0.625
+        cache_write_ttl: "30m"
+        cache_write_long: 1.25
+        cache_write_long_ttl: "12h"
+        cache_read: 0.025
+        when:
+          input_tokens_lte: 272000
+      - tier: flex
+        currency: USD
+        input: 1
+        output: 3.75
+        cache_write: 1.25
+        cache_write_ttl: "30m"
+        cache_write_long: 2.5
+        cache_write_long_ttl: "12h"
+        cache_read: 0.05
+        when:
+          input_tokens_gt: 272000
+      - tier: fast
+        currency: USD
+        input: 2
+        output: 10
+        cache_write: 2.5
+        cache_write_ttl: "30m"
+        cache_write_long: 5
+        cache_write_long_ttl: "12h"
+        cache_read: 0.1
+        when:
+          input_tokens_lte: 272000
+      - tier: fast
+        currency: USD
+        input: 4
+        output: 15
+        cache_write: 5
+        cache_write_ttl: "30m"
+        cache_write_long: 10
+        cache_write_long_ttl: "12h"
+        cache_read: 0.2
+        when:
+          input_tokens_gt: 272000
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+      specs: https://developers.openai.com/api/docs/models/gpt-6.1-terra
+    verified: 2026-11-30
+    notes: "Max input 922,000 tokens. Background completion windows (Responses API beta): token rates 30% below Standard for the 2-hour window, 40% below for the 8-hour window. Flex is a beta being wound down. Regional processing (data residency) endpoints +10% (models released on or after 2026-03-05); FedRAMP endpoints also +10%. Fast mode replaced Priority processing on 2026-07-30 (requests tagged priority use Fast)."
+  - id: gpt-6-luna
+    name: "GPT-6 Luna"
+    status: active
+    family: gpt-6
+    release_date: 2026-09-22
+    knowledge: 2026-05-18
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
+    context_window: 1050000
+    max_output: 128000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 0.1
+        output: 0.5
+        cache_write: 0.125
+        cache_write_ttl: "30m"
+        cache_write_long: 0.25
+        cache_write_long_ttl: "12h"
+        cache_read: 0.01
+        when:
+          input_tokens_lte: 272000
+      - currency: USD
+        input: 0.2
+        output: 0.75
+        cache_write: 0.25
+        cache_write_ttl: "30m"
+        cache_write_long: 0.5
+        cache_write_long_ttl: "12h"
+        cache_read: 0.02
+        when:
+          input_tokens_gt: 272000
+      - tier: batch
+        currency: USD
+        input: 0.05
+        output: 0.25
+        cache_write: 0.0625
+        cache_write_ttl: "30m"
+        cache_write_long: 0.125
+        cache_write_long_ttl: "12h"
+        cache_read: 0.005
+        when:
+          input_tokens_lte: 272000
+      - tier: batch
+        currency: USD
+        input: 0.1
+        output: 0.375
+        cache_write: 0.125
+        cache_write_ttl: "30m"
+        cache_write_long: 0.25
+        cache_write_long_ttl: "12h"
+        cache_read: 0.01
+        when:
+          input_tokens_gt: 272000
+      - tier: flex
+        currency: USD
+        input: 0.05
+        output: 0.25
+        cache_write: 0.0625
+        cache_write_ttl: "30m"
+        cache_write_long: 0.125
+        cache_write_long_ttl: "12h"
+        cache_read: 0.005
+        when:
+          input_tokens_lte: 272000
+      - tier: flex
+        currency: USD
+        input: 0.1
+        output: 0.375
+        cache_write: 0.125
+        cache_write_ttl: "30m"
+        cache_write_long: 0.25
+        cache_write_long_ttl: "12h"
+        cache_read: 0.01
+        when:
+          input_tokens_gt: 272000
+      - tier: fast
+        currency: USD
+        input: 0.2
+        output: 1
+        cache_write: 0.25
+        cache_write_ttl: "30m"
+        cache_write_long: 0.5
+        cache_write_long_ttl: "12h"
+        cache_read: 0.02
+        when:
+          input_tokens_lte: 272000
+      - tier: fast
+        currency: USD
+        input: 0.4
+        output: 1.5
+        cache_write: 0.5
+        cache_write_ttl: "30m"
+        cache_write_long: 1
+        cache_write_long_ttl: "12h"
+        cache_read: 0.04
+        when:
+          input_tokens_gt: 272000
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+      specs: https://developers.openai.com/api/docs/models/gpt-6-luna
+    verified: 2026-11-30
+    notes: "Max input 922,000 tokens. Background completion windows (Responses API beta): token rates 30% below Standard for the 2-hour window, 40% below for the 8-hour window. Flex is a beta being wound down. EU data residency available with Standard, Fast, Flex and Batch. Regional processing (data residency) endpoints +10% (models released on or after 2026-03-05); FedRAMP endpoints also +10%. Fast mode replaced Priority processing on 2026-07-30 (requests tagged priority use Fast)."
+  - id: gpt-6-sol
+    name: "GPT-6 Sol"
+    status: active
+    family: gpt-6
+    release_date: 2026-09-22
+    knowledge: 2026-04-20
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
+    context_window: 1050000
+    max_output: 128000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 2
+        output: 10
+        cache_write: 2.5
+        cache_write_ttl: "30m"
+        cache_write_long: 5
+        cache_write_long_ttl: "12h"
+        cache_read: 0.2
+        when:
+          input_tokens_lte: 272000
+      - currency: USD
+        input: 4
+        output: 15
+        cache_write: 5
+        cache_write_ttl: "30m"
+        cache_write_long: 10
+        cache_write_long_ttl: "12h"
+        cache_read: 0.4
+        when:
+          input_tokens_gt: 272000
+      - tier: batch
+        currency: USD
+        input: 1
+        output: 5
+        cache_write: 1.25
+        cache_write_ttl: "30m"
+        cache_write_long: 2.5
+        cache_write_long_ttl: "12h"
+        cache_read: 0.1
+        when:
+          input_tokens_lte: 272000
+      - tier: batch
+        currency: USD
+        input: 2
+        output: 7.5
+        cache_write: 2.5
+        cache_write_ttl: "30m"
+        cache_write_long: 5
+        cache_write_long_ttl: "12h"
+        cache_read: 0.2
+        when:
+          input_tokens_gt: 272000
+      - tier: flex
+        currency: USD
+        input: 1
+        output: 5
+        cache_write: 1.25
+        cache_write_ttl: "30m"
+        cache_write_long: 2.5
+        cache_write_long_ttl: "12h"
+        cache_read: 0.1
+        when:
+          input_tokens_lte: 272000
+      - tier: flex
+        currency: USD
+        input: 2
+        output: 7.5
+        cache_write: 2.5
+        cache_write_ttl: "30m"
+        cache_write_long: 5
+        cache_write_long_ttl: "12h"
+        cache_read: 0.2
+        when:
+          input_tokens_gt: 272000
+      - tier: fast
+        currency: USD
+        input: 4
+        output: 20
+        cache_write: 5
+        cache_write_ttl: "30m"
+        cache_write_long: 10
+        cache_write_long_ttl: "12h"
+        cache_read: 0.4
+        when:
+          input_tokens_lte: 272000
+      - tier: fast
+        currency: USD
+        input: 8
+        output: 30
+        cache_write: 10
+        cache_write_ttl: "30m"
+        cache_write_long: 20
+        cache_write_long_ttl: "12h"
+        cache_read: 0.8
+        when:
+          input_tokens_gt: 272000
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+      specs: https://developers.openai.com/api/docs/models/gpt-6-sol
+    verified: 2026-11-30
+    notes: "Max input 922,000 tokens. Flex is a beta being wound down. EU data residency not available with Fast. Regional processing (data residency) endpoints +10% (models released on or after 2026-03-05); FedRAMP endpoints also +10%. Fast mode replaced Priority processing on 2026-07-30 (requests tagged priority use Fast)."
+  - id: gpt-5.6-sol
+    name: "GPT-5.6 Sol"
+    aliases: [gpt-5.6, gpt-daybreak-blue-latest]
+    status: legacy
+    family: gpt-5.6
+    release_date: 2026-07-09
+    knowledge: 2026-02-16
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
+    context_window: 1050000
+    max_output: 128000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 4
+        output: 20
+        cache_write: 5
+        cache_write_ttl: "30m"
+        cache_write_long: 10
+        cache_write_long_ttl: "12h"
+        cache_read: 0.4
+        when:
+          input_tokens_lte: 272000
+        note: "Promotional price; the pricing page says the promotion is available until 2026-11-30."
+      - currency: USD
+        input: 8
+        output: 30
+        cache_write: 10
+        cache_write_ttl: "30m"
+        cache_write_long: 20
+        cache_write_long_ttl: "12h"
+        cache_read: 0.8
+        when:
+          input_tokens_gt: 272000
+      - tier: batch
+        currency: USD
+        input: 2
+        output: 10
+        cache_write: 2.5
+        cache_write_ttl: "30m"
+        cache_write_long: 5
+        cache_write_long_ttl: "12h"
+        cache_read: 0.2
+        when:
+          input_tokens_lte: 272000
+      - tier: batch
+        currency: USD
+        input: 4
+        output: 15
+        cache_write: 5
+        cache_write_ttl: "30m"
+        cache_write_long: 10
+        cache_write_long_ttl: "12h"
+        cache_read: 0.4
+        when:
+          input_tokens_gt: 272000
+      - tier: flex
+        currency: USD
+        input: 2
+        output: 10
+        cache_write: 2.5
+        cache_write_ttl: "30m"
+        cache_write_long: 5
+        cache_write_long_ttl: "12h"
+        cache_read: 0.2
+        when:
+          input_tokens_lte: 272000
+      - tier: flex
+        currency: USD
+        input: 4
+        output: 15
+        cache_write: 5
+        cache_write_ttl: "30m"
+        cache_write_long: 10
+        cache_write_long_ttl: "12h"
+        cache_read: 0.4
+        when:
+          input_tokens_gt: 272000
+      - tier: fast
+        currency: USD
+        input: 8
+        output: 40
+        cache_write: 10
+        cache_write_ttl: "30m"
+        cache_write_long: 20
+        cache_write_long_ttl: "12h"
+        cache_read: 0.8
+        when:
+          input_tokens_lte: 272000
+      - tier: fast
+        currency: USD
+        input: 16
+        output: 60
+        cache_write: 20
+        cache_write_ttl: "30m"
+        cache_write_long: 40
+        cache_write_long_ttl: "12h"
+        cache_read: 1.6
+        when:
+          input_tokens_gt: 272000
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+      specs: https://developers.openai.com/api/docs/models/gpt-5.6-sol
+    verified: 2026-11-30
+    notes: "Promotional price: the pricing page says GPT-5.6 Sol promotional pricing is available until 2026-11-30; the price after that is not stated. Max input 922,000 tokens. gpt-daybreak-blue-latest is a deprecated alias whose snapshot is gpt-5.6-sol. Regional processing (data residency) endpoints +10% (models released on or after 2026-03-05); FedRAMP endpoints also +10%. Fast mode replaced Priority processing on 2026-07-30 (requests tagged priority use Fast)."
+  - id: gpt-5.6-terra
+    name: "GPT-5.6 Terra"
+    status: legacy
+    family: gpt-5.6
+    release_date: 2026-07-09
+    knowledge: 2026-02-16
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
+    context_window: 1050000
+    max_output: 128000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 2
+        output: 12
+        cache_write: 2.5
+        cache_write_ttl: "30m"
+        cache_write_long: 5
+        cache_write_long_ttl: "12h"
+        cache_read: 0.2
+        when:
+          input_tokens_lte: 272000
+      - currency: USD
+        input: 4
+        output: 18
+        cache_write: 5
+        cache_write_ttl: "30m"
+        cache_write_long: 10
+        cache_write_long_ttl: "12h"
+        cache_read: 0.4
+        when:
+          input_tokens_gt: 272000
+      - tier: batch
+        currency: USD
+        input: 1
+        output: 6
+        cache_write: 1.25
+        cache_write_ttl: "30m"
+        cache_write_long: 2.5
+        cache_write_long_ttl: "12h"
+        cache_read: 0.1
+        when:
+          input_tokens_lte: 272000
+      - tier: batch
+        currency: USD
+        input: 2
+        output: 9
+        cache_write: 2.5
+        cache_write_ttl: "30m"
+        cache_write_long: 5
+        cache_write_long_ttl: "12h"
+        cache_read: 0.2
+        when:
+          input_tokens_gt: 272000
+      - tier: flex
+        currency: USD
+        input: 1
+        output: 6
+        cache_write: 1.25
+        cache_write_ttl: "30m"
+        cache_write_long: 2.5
+        cache_write_long_ttl: "12h"
+        cache_read: 0.1
+        when:
+          input_tokens_lte: 272000
+      - tier: flex
+        currency: USD
+        input: 2
+        output: 9
+        cache_write: 2.5
+        cache_write_ttl: "30m"
+        cache_write_long: 5
+        cache_write_long_ttl: "12h"
+        cache_read: 0.2
+        when:
+          input_tokens_gt: 272000
+      - tier: fast
+        currency: USD
+        input: 4
+        output: 24
+        cache_write: 5
+        cache_write_ttl: "30m"
+        cache_write_long: 10
+        cache_write_long_ttl: "12h"
+        cache_read: 0.4
+        when:
+          input_tokens_lte: 272000
+      - tier: fast
+        currency: USD
+        input: 8
+        output: 36
+        cache_write: 10
+        cache_write_ttl: "30m"
+        cache_write_long: 20
+        cache_write_long_ttl: "12h"
+        cache_read: 0.8
+        when:
+          input_tokens_gt: 272000
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+      specs: https://developers.openai.com/api/docs/models/gpt-5.6-terra
+    verified: 2026-11-30
+    notes: "Max input 922,000 tokens. Regional processing (data residency) endpoints +10% (models released on or after 2026-03-05); FedRAMP endpoints also +10%. Fast mode replaced Priority processing on 2026-07-30 (requests tagged priority use Fast)."
+  - id: gpt-5.6-luna
+    name: "GPT-5.6 Luna"
+    status: legacy
+    family: gpt-5.6
+    release_date: 2026-07-09
+    knowledge: 2026-02-16
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
+    context_window: 1050000
+    max_output: 128000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 0.2
+        output: 1.2
+        cache_write: 0.25
+        cache_write_ttl: "30m"
+        cache_write_long: 0.5
+        cache_write_long_ttl: "12h"
+        cache_read: 0.02
+        when:
+          input_tokens_lte: 272000
+      - currency: USD
+        input: 0.4
+        output: 1.8
+        cache_write: 0.5
+        cache_write_ttl: "30m"
+        cache_write_long: 1
+        cache_write_long_ttl: "12h"
+        cache_read: 0.04
+        when:
+          input_tokens_gt: 272000
+      - tier: batch
+        currency: USD
+        input: 0.1
+        output: 0.6
+        cache_write: 0.125
+        cache_write_ttl: "30m"
+        cache_write_long: 0.25
+        cache_write_long_ttl: "12h"
+        cache_read: 0.01
+        when:
+          input_tokens_lte: 272000
+      - tier: batch
+        currency: USD
+        input: 0.2
+        output: 0.9
+        cache_write: 0.25
+        cache_write_ttl: "30m"
+        cache_write_long: 0.5
+        cache_write_long_ttl: "12h"
+        cache_read: 0.02
+        when:
+          input_tokens_gt: 272000
+      - tier: flex
+        currency: USD
+        input: 0.1
+        output: 0.6
+        cache_write: 0.125
+        cache_write_ttl: "30m"
+        cache_write_long: 0.25
+        cache_write_long_ttl: "12h"
+        cache_read: 0.01
+        when:
+          input_tokens_lte: 272000
+      - tier: flex
+        currency: USD
+        input: 0.2
+        output: 0.9
+        cache_write: 0.25
+        cache_write_ttl: "30m"
+        cache_write_long: 0.5
+        cache_write_long_ttl: "12h"
+        cache_read: 0.02
+        when:
+          input_tokens_gt: 272000
+      - tier: fast
+        currency: USD
+        input: 0.4
+        output: 2.4
+        cache_write: 0.5
+        cache_write_ttl: "30m"
+        cache_write_long: 1
+        cache_write_long_ttl: "12h"
+        cache_read: 0.04
+        when:
+          input_tokens_lte: 272000
+      - tier: fast
+        currency: USD
+        input: 0.8
+        output: 3.6
+        cache_write: 1
+        cache_write_ttl: "30m"
+        cache_write_long: 2
+        cache_write_long_ttl: "12h"
+        cache_read: 0.08
+        when:
+          input_tokens_gt: 272000
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+      specs: https://developers.openai.com/api/docs/models/gpt-5.6-luna
+    verified: 2026-11-30
+    notes: "Max input 922,000 tokens. Regional processing (data residency) endpoints +10% (models released on or after 2026-03-05); FedRAMP endpoints also +10%. Fast mode replaced Priority processing on 2026-07-30 (requests tagged priority use Fast)."
+  - id: gpt-5.5
+    name: GPT-5.5
+    aliases: [gpt-5.5-2026-04-23]
+    status: legacy
+    family: gpt-5.5
+    release_date: 2026-04-24
+    knowledge: 2025-12-01
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
+    context_window: 1050000
+    max_output: 128000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 5
+        output: 30
+        cache_read: 0.5
+        when:
+          input_tokens_lte: 272000
+      - currency: USD
+        input: 10
+        output: 45
+        cache_read: 1
+        when:
+          input_tokens_gt: 272000
+      - tier: batch
+        currency: USD
+        input: 2.5
+        output: 15
+        cache_read: 0.25
+        when:
+          input_tokens_lte: 272000
+      - tier: batch
+        currency: USD
+        input: 5
+        output: 22.5
+        cache_read: 0.5
+        when:
+          input_tokens_gt: 272000
+      - tier: flex
+        currency: USD
+        input: 2.5
+        output: 15
+        cache_read: 0.25
+        when:
+          input_tokens_lte: 272000
+      - tier: flex
+        currency: USD
+        input: 5
+        output: 22.5
+        cache_read: 0.5
+        when:
+          input_tokens_gt: 272000
+      - tier: fast
+        currency: USD
+        input: 12.5
+        output: 75
+        cache_read: 1.25
+        when:
+          input_tokens_lte: 272000
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+      specs: https://developers.openai.com/api/docs/models/gpt-5.5
+    verified: 2026-11-30
+    notes: "Fast mode is listed for prompts up to 272K input tokens only. Regional processing (data residency) endpoints +10% for GPT-5.5. Fast mode replaced Priority processing on 2026-07-30 (requests tagged priority use Fast)."
+  - id: gpt-5.5-pro
+    name: "GPT-5.5 Pro"
+    aliases: [gpt-5.5-pro-2026-04-23]
+    status: legacy
+    family: gpt-5.5
+    release_date: 2026-04-24
+    knowledge: 2025-12-01
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
+    context_window: 1050000
+    max_output: 128000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: false
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 30
+        output: 180
+        when:
+          input_tokens_lte: 272000
+      - currency: USD
+        input: 60
+        output: 270
+        when:
+          input_tokens_gt: 272000
+      - tier: batch
+        currency: USD
+        input: 15
+        output: 90
+        when:
+          input_tokens_lte: 272000
+      - tier: flex
+        currency: USD
+        input: 15
+        output: 90
+        when:
+          input_tokens_lte: 272000
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+      specs: https://developers.openai.com/api/docs/models/gpt-5.5-pro
+    verified: 2026-11-30
+    notes: "No cached input discount. Batch and Flex are listed for prompts up to 272K input tokens only. Regional processing (data residency) endpoints +10% for GPT-5.5 Pro."
+  - id: gpt-5.4
+    name: GPT-5.4
+    aliases: [gpt-5.4-2026-03-05]
+    status: legacy
+    family: gpt-5.4
+    release_date: 2026-03-05
+    knowledge: 2025-08-31
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
+    context_window: 1050000
+    max_output: 128000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 2.5
+        output: 15
+        cache_read: 0.25
+        when:
+          input_tokens_lte: 272000
+      - currency: USD
+        input: 5
+        output: 22.5
+        cache_read: 0.5
+        when:
+          input_tokens_gt: 272000
+      - tier: batch
+        currency: USD
+        input: 1.25
+        output: 7.5
+        cache_read: 0.13
+        when:
+          input_tokens_lte: 272000
+      - tier: batch
+        currency: USD
+        input: 2.5
+        output: 11.25
+        cache_read: 0.25
+        when:
+          input_tokens_gt: 272000
+      - tier: flex
+        currency: USD
+        input: 1.25
+        output: 7.5
+        cache_read: 0.13
+        when:
+          input_tokens_lte: 272000
+      - tier: flex
+        currency: USD
+        input: 2.5
+        output: 11.25
+        cache_read: 0.25
+        when:
+          input_tokens_gt: 272000
+      - tier: fast
+        currency: USD
+        input: 5
+        output: 30
+        cache_read: 0.5
+        when:
+          input_tokens_lte: 272000
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+      specs: https://developers.openai.com/api/docs/models/gpt-5.4
+    verified: 2026-11-30
+    notes: "Fast mode is listed for prompts up to 272K input tokens only. Regional processing (data residency) endpoints +10%. EU data residency with Fast/Priority is deprecated (shutdown 2027-01-11). Fast mode replaced Priority processing on 2026-07-30 (requests tagged priority use Fast)."
+  - id: gpt-5.4-pro
+    name: "GPT-5.4 Pro"
+    aliases: [gpt-5.4-pro-2026-03-05]
+    status: legacy
+    family: gpt-5.4
+    release_date: 2026-03-05
+    knowledge: 2025-08-31
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
+    context_window: 1050000
+    max_output: 128000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: false
+      structured_output: null
+    prices:
+      - currency: USD
+        input: 30
+        output: 180
+        when:
+          input_tokens_lte: 272000
+      - currency: USD
+        input: 60
+        output: 270
+        when:
+          input_tokens_gt: 272000
+      - tier: batch
+        currency: USD
+        input: 15
+        output: 90
+        when:
+          input_tokens_lte: 272000
+      - tier: batch
+        currency: USD
+        input: 30
+        output: 135
+        when:
+          input_tokens_gt: 272000
+      - tier: flex
+        currency: USD
+        input: 15
+        output: 90
+        when:
+          input_tokens_lte: 272000
+      - tier: flex
+        currency: USD
+        input: 30
+        output: 135
+        when:
+          input_tokens_gt: 272000
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+      specs: https://developers.openai.com/api/docs/models/gpt-5.4-pro
+    verified: 2026-11-30
+    unverified: [structured_output]
+    notes: "Responses API only. No cached input price listed. Regional processing (data residency) endpoints +10%."
+  - id: gpt-5.4-mini
+    name: "GPT-5.4 mini"
+    aliases: [gpt-5.4-mini-2026-03-17]
+    status: legacy
+    family: gpt-5.4
+    release_date: 2026-03-17
+    knowledge: 2025-08-31
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
+    context_window: 400000
+    max_output: 128000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 0.75
+        output: 4.5
+        cache_read: 0.075
+      - tier: batch
+        currency: USD
+        input: 0.375
+        output: 2.25
+        cache_read: 0.0375
+      - tier: flex
+        currency: USD
+        input: 0.375
+        output: 2.25
+        cache_read: 0.0375
+      - tier: fast
+        currency: USD
+        input: 1.5
+        output: 9
+        cache_read: 0.15
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+      specs: https://developers.openai.com/api/docs/models/gpt-5.4-mini
+    verified: 2026-11-30
+    notes: "Max input 272,000 tokens. Regional processing (data residency) endpoints +10%. EU data residency with Fast/Priority is deprecated (shutdown 2027-01-11). Fast mode replaced Priority processing on 2026-07-30 (requests tagged priority use Fast)."
+  - id: gpt-5.4-nano
+    name: "GPT-5.4 nano"
+    aliases: [gpt-5.4-nano-2026-03-17]
+    status: deprecated
+    family: gpt-5.4
+    release_date: 2026-03-17
+    knowledge: 2025-08-31
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
+    context_window: 400000
+    max_output: 128000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 0.2
+        output: 1.25
+        cache_read: 0.02
+      - tier: batch
+        currency: USD
+        input: 0.1
+        output: 0.625
+        cache_read: 0.01
+      - tier: flex
+        currency: USD
+        input: 0.1
+        output: 0.625
+        cache_read: 0.01
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+      specs: https://developers.openai.com/api/docs/models/gpt-5.4-nano
+    verified: 2026-11-30
+    notes: "Deprecated; shutdown 2027-04-01 (replacement gpt-6-luna). Max input 272,000 tokens. Regional processing (data residency) endpoints +10%."
+  - id: gpt-5.2
+    name: GPT-5.2
+    aliases: [gpt-5.2-2025-12-11]
+    status: legacy
+    family: gpt-5.2
+    release_date: 2025-12-11
+    knowledge: 2025-08-31
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
+    context_window: 400000
+    max_output: 128000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 1.75
+        output: 14
+        cache_read: 0.175
+      - tier: batch
+        currency: USD
+        input: 0.875
+        output: 7
+        cache_read: 0.0875
+      - tier: flex
+        currency: USD
+        input: 0.875
+        output: 7
+        cache_read: 0.0875
+      - tier: fast
+        currency: USD
+        input: 3.5
+        output: 28
+        cache_read: 0.35
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+      specs: https://developers.openai.com/api/docs/models/gpt-5.2
+    verified: 2026-11-30
+    notes: "EU data residency with Fast/Priority is deprecated (shutdown 2027-01-11). Fast mode replaced Priority processing on 2026-07-30 (requests tagged priority use Fast)."
+  - id: gpt-5.2-pro
+    name: "GPT-5.2 Pro"
+    aliases: [gpt-5.2-pro-2025-12-11]
+    status: legacy
+    family: gpt-5.2
+    release_date: 2025-12-11
+    knowledge: 2025-08-31
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
+    context_window: 400000
+    max_output: 128000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: false
+      structured_output: null
+    prices:
+      - currency: USD
+        input: 21
+        output: 168
+      - tier: batch
+        currency: USD
+        input: 10.5
+        output: 84
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+      specs: https://developers.openai.com/api/docs/models/gpt-5.2-pro
+    verified: 2026-11-30
+    unverified: [structured_output]
+    notes: "Responses API only. No cached input price listed."
+  - id: gpt-5.1
+    name: GPT-5.1
+    aliases: [gpt-5.1-2025-11-13]
+    status: deprecated
+    family: gpt-5.1
+    release_date: 2025-11-13
+    knowledge: 2024-09-30
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
+    context_window: 400000
+    max_output: 128000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 1.25
+        output: 10
+        cache_read: 0.125
+      - tier: batch
+        currency: USD
+        input: 0.625
+        output: 5
+        cache_read: 0.0625
+      - tier: flex
+        currency: USD
+        input: 0.625
+        output: 5
+        cache_read: 0.0625
+      - tier: fast
+        currency: USD
+        input: 2.5
+        output: 20
+        cache_read: 0.25
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+      specs: https://developers.openai.com/api/docs/models/gpt-5.1
+    verified: 2026-11-30
+    notes: "Deprecated; shutdown 2027-04-01 (replacement gpt-6-sol)."
+  - id: gpt-5
+    name: GPT-5
+    aliases: [gpt-5-2025-08-07]
+    status: deprecated
+    family: gpt-5
+    release_date: 2025-08-07
+    knowledge: 2024-09-30
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
+    context_window: 400000
+    max_output: 128000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 1.25
+        output: 10
+        cache_read: 0.125
+      - tier: batch
+        currency: USD
+        input: 0.625
+        output: 5
+        cache_read: 0.0625
+      - tier: flex
+        currency: USD
+        input: 0.625
+        output: 5
+        cache_read: 0.0625
+      - tier: fast
+        currency: USD
+        input: 2.5
+        output: 20
+        cache_read: 0.25
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+      specs: https://developers.openai.com/api/docs/models/gpt-5
+    verified: 2026-11-30
+    notes: "Deprecated; shutdown 2026-12-11 (replacement gpt-6.1-sol). Max input 272,000 tokens."
+  - id: gpt-5-mini
+    name: "GPT-5 mini"
+    aliases: [gpt-5-mini-2025-08-07]
+    status: deprecated
+    family: gpt-5
+    release_date: 2025-08-07
+    knowledge: 2024-05-31
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
+    context_window: 400000
+    max_output: 128000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 0.25
+        output: 2
+        cache_read: 0.025
+      - tier: batch
+        currency: USD
+        input: 0.125
+        output: 1
+        cache_read: 0.0125
+      - tier: flex
+        currency: USD
+        input: 0.125
+        output: 1
+        cache_read: 0.0125
+      - tier: fast
+        currency: USD
+        input: 0.45
+        output: 3.6
+        cache_read: 0.045
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+      specs: https://developers.openai.com/api/docs/models/gpt-5-mini
+    verified: 2026-11-30
+    notes: "Deprecated; shutdown 2026-12-11 (replacement gpt-6.1-terra). Max input 272,000 tokens."
+  - id: gpt-5-nano
+    name: "GPT-5 nano"
+    aliases: [gpt-5-nano-2025-08-07]
+    status: deprecated
+    family: gpt-5
+    release_date: 2025-08-07
+    knowledge: 2024-05-31
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
+    context_window: 400000
+    max_output: 128000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 0.05
+        output: 0.4
+        cache_read: 0.005
+      - tier: batch
+        currency: USD
+        input: 0.025
+        output: 0.2
+        cache_read: 0.0025
+      - tier: flex
+        currency: USD
+        input: 0.025
+        output: 0.2
+        cache_read: 0.0025
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+      specs: https://developers.openai.com/api/docs/models/gpt-5-nano
+    verified: 2026-11-30
+    notes: "Deprecated; shutdown 2026-12-11 (replacement gpt-6-luna). Max input 272,000 tokens."
+  - id: gpt-5-pro
+    name: "GPT-5 pro"
+    aliases: [gpt-5-pro-2025-10-06]
+    status: deprecated
+    family: gpt-5
+    release_date: 2025-10-06
+    knowledge: 2024-09-30
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
+    context_window: 400000
+    max_output: 272000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: false
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 15
+        output: 120
+      - tier: batch
+        currency: USD
+        input: 7.5
+        output: 60
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+      specs: https://developers.openai.com/api/docs/models/gpt-5-pro
+    verified: 2026-11-30
+    notes: "Deprecated; shutdown 2026-12-11 (replacement gpt-6.1-sol with reasoning.mode pro). Responses API only. No cached input price listed."
+  - id: gpt-4.1
+    name: GPT-4.1
+    aliases: [gpt-4.1-2025-04-14]
+    status: deprecated
+    family: gpt-4.1
+    release_date: 2025-04-14
+    knowledge: 2024-06-01
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
+    context_window: 1047576
+    max_output: 32768
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: false
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 2
+        output: 8
+        cache_read: 0.5
+      - tier: batch
+        currency: USD
+        input: 1
+        output: 4
+      - tier: fast
+        currency: USD
+        input: 3.5
+        output: 14
+        cache_read: 0.875
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+      specs: https://developers.openai.com/api/docs/models/gpt-4.1
+    verified: 2026-11-30
+    notes: "Deprecated; shutdown 2027-01-14 (replacement gpt-6-luna). No Flex."
+  - id: gpt-4.1-mini
+    name: "GPT-4.1 mini"
+    aliases: [gpt-4.1-mini-2025-04-14]
+    status: deprecated
+    family: gpt-4.1
+    release_date: 2025-04-14
+    knowledge: 2024-06-01
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
+    context_window: 1047576
+    max_output: 32768
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: false
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 0.4
+        output: 1.6
+        cache_read: 0.1
+      - tier: batch
+        currency: USD
+        input: 0.2
+        output: 0.8
+      - tier: fast
+        currency: USD
+        input: 0.7
+        output: 2.8
+        cache_read: 0.175
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+      specs: https://developers.openai.com/api/docs/models/gpt-4.1-mini
+    verified: 2026-11-30
+    notes: "Deprecated; shutdown 2027-01-14 (replacement gpt-6-luna). No Flex."
+  - id: gpt-4o
+    name: GPT-4o
+    aliases: [gpt-4o-2024-11-20, gpt-4o-2024-08-06]
+    status: deprecated
+    family: gpt-4
+    release_date: 2024-05-13
+    knowledge: 2023-10-01
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
+    context_window: 128000
+    max_output: 16384
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: null
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 2.5
+        output: 10
+        cache_read: 1.25
+      - tier: batch
+        currency: USD
+        input: 1.25
+        output: 5
+      - tier: fast
+        currency: USD
+        input: 4.25
+        output: 17
+        cache_read: 2.125
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+      specs: https://developers.openai.com/api/docs/models/gpt-4o
+    verified: 2026-11-30
+    unverified: [reasoning]
+    notes: "Deprecated; shutdown 2027-01-14 (replacement gpt-6-luna). No Flex."
+  - id: gpt-4o-mini
+    name: "GPT-4o mini"
+    aliases: [gpt-4o-mini-2024-07-18]
+    status: deprecated
+    family: gpt-4
+    release_date: 2024-07-18
+    knowledge: 2023-10-01
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
+    context_window: 128000
+    max_output: 16384
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: null
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 0.15
+        output: 0.6
+        cache_read: 0.075
+      - tier: batch
+        currency: USD
+        input: 0.075
+        output: 0.3
+      - tier: fast
+        currency: USD
+        input: 0.25
+        output: 1
+        cache_read: 0.125
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+      specs: https://developers.openai.com/api/docs/models/gpt-4o-mini
+    verified: 2026-11-30
+    unverified: [reasoning]
+    notes: "Deprecated; shutdown 2027-01-14 (replacement gpt-6-luna). No Flex."
+  - id: o3-pro
+    name: o3-pro
+    aliases: [o3-pro-2025-06-10]
+    status: deprecated
+    family: o3
+    release_date: 2025-06-10
+    knowledge: 2024-06-01
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
+    context_window: 200000
+    max_output: 100000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: false
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 20
+        output: 80
+      - tier: batch
+        currency: USD
+        input: 10
+        output: 40
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+      specs: https://developers.openai.com/api/docs/models/o3-pro
+    verified: 2026-11-30
+    notes: "Deprecated; shutdown 2026-12-11 (replacement gpt-6.1-sol with reasoning.mode pro). Responses API only. No cached input price listed."
+  - id: o3
+    name: o3
+    aliases: [o3-2025-04-16]
+    status: deprecated
+    family: o3
+    release_date: 2025-04-16
+    knowledge: 2024-06-01
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
+    context_window: 200000
+    max_output: 100000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 2
+        output: 8
+        cache_read: 0.5
+      - tier: batch
+        currency: USD
+        input: 1
+        output: 4
+      - tier: flex
+        currency: USD
+        input: 1
+        output: 4
+        cache_read: 0.25
+      - tier: fast
+        currency: USD
+        input: 3.5
+        output: 14
+        cache_read: 0.875
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+      specs: https://developers.openai.com/api/docs/models/o3
+    verified: 2026-11-30
+    notes: "Deprecated; shutdown 2026-12-11 (replacement gpt-6.1-sol)."
+  - id: gpt-6-cyber
+    name: "GPT-6 Cyber"
+    status: active
+    release_date: 2026-11-05
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
+    context_window: 1050000
+    max_output: 128000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 20
+        output: 100
+        cache_write: 25
+        cache_write_ttl: "30m"
+        cache_write_long: 50
+        cache_write_long_ttl: "12h"
+        cache_read: 2
+        when:
+          input_tokens_lte: 272000
+      - currency: USD
+        input: 40
+        output: 150
+        cache_read: 4
+        when:
+          input_tokens_gt: 272000
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+      specs: https://developers.openai.com/api/docs/models/gpt-6-cyber
+    verified: 2026-11-30
+    unverified: [knowledge]
+    notes: "Trusted access only: requires Daybreak Red access and approval. Max input 922,000 tokens. Batch not supported. Long-context row has no cache-write price listed. Regional processing (data residency) endpoints +10% for models released on or after 2026-03-05."
+  - id: gpt-5.6-cyber
+    name: "GPT-5.6 Cyber"
+    aliases: [gpt-daybreak-red-latest]
+    status: active
+    release_date: 2026-08-07
+    knowledge: 2026-02-16
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
+    context_window: 400000
+    max_output: 128000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 12.5
+        output: 75
+        cache_write: 15.625
+        cache_write_ttl: "30m"
+        cache_write_long: 31.25
+        cache_write_long_ttl: "12h"
+        cache_read: 1.25
+        when:
+          input_tokens_lte: 272000
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+      specs: https://developers.openai.com/api/docs/models/gpt-5.6-cyber
+    verified: 2026-11-30
+    notes: "Trusted access only: available to Daybreak Red customers. Max input 272,000 tokens (pricing page shows no long-context price). Responses API only; Batch not supported. gpt-daybreak-red-latest is a deprecated alias whose snapshot is gpt-5.6-cyber. Regional processing (data residency) endpoints +10% for models released on or after 2026-03-05."
+  - id: gpt-5.5-cyber-preview
+    name: gpt-5.5-cyber-preview
+    status: deprecated
+    open_weights: false
+    capabilities:
+      tools: null
+      vision: null
+      reasoning: null
+      prompt_caching: true
+      structured_output: null
+    prices:
+      - currency: USD
+        input: 12.5
+        output: 75
+        cache_read: 1.25
+        when:
+          input_tokens_lte: 272000
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+    verified: 2026-11-30
+    unverified: [context_window, max_output, tools, vision, reasoning, structured_output, release_date, knowledge, modalities]
+    notes: "Trusted access only (Daybreak). Deprecated; shutdown 2027-02-01. No model page; specs not published. Pricing page lists only a short-context (up to 272K input) price. Regional processing (data residency) endpoints +10% for models released on or after 2026-03-05."
+  - id: gpt-6-rosalind
+    name: "GPT-6 Rosalind"
+    status: active
+    release_date: 2026-10-30
+    open_weights: false
+    capabilities:
+      tools: null
+      vision: null
+      reasoning: null
+      prompt_caching: true
+      structured_output: null
+    prices:
+      - currency: USD
+        input: 10
+        output: 50
+        cache_write: 12.5
+        cache_write_ttl: "30m"
+        cache_write_long: 25
+        cache_write_long_ttl: "12h"
+        cache_read: 1
+        when:
+          input_tokens_lte: 272000
+      - currency: USD
+        input: 20
+        output: 75
+        cache_write: 25
+        cache_write_ttl: "30m"
+        cache_write_long: 50
+        cache_write_long_ttl: "12h"
+        cache_read: 2
+        when:
+          input_tokens_gt: 272000
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+    verified: 2026-11-30
+    unverified: [context_window, max_output, tools, vision, reasoning, structured_output, knowledge, modalities]
+    notes: "Trusted access only (Rosalind, life sciences). Promotional pricing available at least through 2026-12-31; regular price not stated. Standalone FedRAMP endpoints: rates 10% above global rates. Regional processing (data residency) endpoints +10% for models released on or after 2026-03-05. No model page; specs not published."
+  - id: gpt-rosalind-research
+    name: GPT-Rosalind
+    status: active
+    open_weights: false
+    capabilities:
+      tools: null
+      vision: null
+      reasoning: null
+      prompt_caching: true
+      structured_output: null
+    prices:
+      - currency: USD
+        input: 5
+        output: 25
+        cache_read: 0.5
+        when:
+          input_tokens_lte: 272000
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+    verified: 2026-11-30
+    unverified: [context_window, max_output, tools, vision, reasoning, structured_output, release_date, knowledge, modalities]
+    notes: "Trusted access only (Rosalind, life sciences). Pricing page lists only a short-context (up to 272K input) price. No model page; specs not published. Regional processing (data residency) endpoints +10% for models released on or after 2026-03-05."
+  - id: gpt-rosalind-discovery
+    name: gpt-rosalind-discovery
+    status: active
+    open_weights: false
+    capabilities:
+      tools: null
+      vision: null
+      reasoning: null
+      prompt_caching: true
+      structured_output: null
+    prices:
+      - currency: USD
+        input: 5
+        output: 25
+        cache_read: 0.5
+        when:
+          input_tokens_lte: 272000
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+    verified: 2026-11-30
+    unverified: [context_window, max_output, tools, vision, reasoning, structured_output, release_date, knowledge, modalities]
+    notes: "Trusted access only (Rosalind, life sciences). Pricing page lists only a short-context (up to 272K input) price. No model page; specs not published. Regional processing (data residency) endpoints +10% for models released on or after 2026-03-05."
+  - id: gpt-6.2-astra-law
+    name: "GPT-6.2 Astra for Law"
+    status: active
+    open_weights: false
+    capabilities:
+      tools: null
+      vision: null
+      reasoning: null
+      prompt_caching: true
+      structured_output: null
+    prices:
+      - currency: USD
+        input: 8
+        output: 40
+        cache_write: 10
+        cache_write_ttl: "30m"
+        cache_write_long: 20
+        cache_write_long_ttl: "12h"
+        cache_read: 0.4
+        when:
+          input_tokens_lte: 272000
+      - currency: USD
+        input: 16
+        output: 60
+        cache_write: 20
+        cache_write_ttl: "30m"
+        cache_write_long: 40
+        cache_write_long_ttl: "12h"
+        cache_read: 0.8
+        when:
+          input_tokens_gt: 272000
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+    verified: 2026-11-30
+    unverified: [context_window, max_output, tools, vision, reasoning, structured_output, release_date, knowledge, modalities]
+    notes: "Legal model configuration. Promotional pricing available at least through 2026-12-31; regular price not stated. Regional processing (data residency) endpoints +10% for models released on or after 2026-03-05. No model page; specs not published."
+  - id: gpt-6-astra-law
+    name: "GPT-6 Astra for Law"
+    status: active
+    open_weights: false
+    capabilities:
+      tools: null
+      vision: null
+      reasoning: null
+      prompt_caching: true
+      structured_output: null
+    prices:
+      - currency: USD
+        input: 10
+        output: 50
+        cache_read: 1
+        when:
+          input_tokens_lte: 272000
+      - currency: USD
+        input: 20
+        output: 75
+        cache_read: 2
+        when:
+          input_tokens_gt: 272000
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+    verified: 2026-11-30
+    unverified: [context_window, max_output, tools, vision, reasoning, structured_output, release_date, knowledge, modalities]
+    notes: "Legal model configuration. Promotional pricing available at least through 2026-12-31; regular price not stated. Regional processing (data residency) endpoints +10% for models released on or after 2026-03-05. No model page; specs not published."
+  - id: gpt-6.2-astra-healthcare
+    name: "GPT-6.2 Astra Healthcare"
+    status: active
+    release_date: 2026-11-24
+    open_weights: false
+    capabilities:
+      tools: null
+      vision: null
+      reasoning: null
+      prompt_caching: true
+      structured_output: null
+    prices:
+      - currency: USD
+        input: 8
+        output: 40
+        cache_write: 10
+        cache_write_ttl: "30m"
+        cache_write_long: 20
+        cache_write_long_ttl: "12h"
+        cache_read: 0.4
+        when:
+          input_tokens_lte: 272000
+      - currency: USD
+        input: 16
+        output: 60
+        cache_write: 20
+        cache_write_ttl: "30m"
+        cache_write_long: 40
+        cache_write_long_ttl: "12h"
+        cache_read: 0.8
+        when:
+          input_tokens_gt: 272000
+      - tier: fast
+        currency: USD
+        input: 16
+        output: 80
+        cache_read: 0.8
+        when:
+          input_tokens_lte: 272000
+      - tier: fast
+        currency: USD
+        input: 32
+        output: 120
+        cache_read: 1.6
+        when:
+          input_tokens_gt: 272000
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+    verified: 2026-11-30
+    unverified: [context_window, max_output, tools, vision, reasoning, structured_output, knowledge, modalities]
+    notes: "Healthcare model configuration (Responses API; pairs the model with a harness for clinical questions). Promotional pricing available at least through 2026-12-31; regular price not stated. Regional processing (data residency) endpoints +10% for models released on or after 2026-03-05. No model page; specs not published."
+  - id: gpt-6.2-sol-healthcare
+    name: "GPT-6.2 Sol Healthcare"
+    status: active
+    release_date: 2026-11-24
+    open_weights: false
+    capabilities:
+      tools: null
+      vision: null
+      reasoning: null
+      prompt_caching: true
+      structured_output: null
+    prices:
+      - currency: USD
+        input: 2
+        output: 10
+        cache_write: 2.5
+        cache_write_ttl: "30m"
+        cache_write_long: 5
+        cache_write_long_ttl: "12h"
+        cache_read: 0.1
+        when:
+          input_tokens_lte: 272000
+      - currency: USD
+        input: 4
+        output: 15
+        cache_write: 5
+        cache_write_ttl: "30m"
+        cache_write_long: 10
+        cache_write_long_ttl: "12h"
+        cache_read: 0.2
+        when:
+          input_tokens_gt: 272000
+      - tier: fast
+        currency: USD
+        input: 4
+        output: 20
+        cache_read: 0.2
+        when:
+          input_tokens_lte: 272000
+      - tier: fast
+        currency: USD
+        input: 8
+        output: 30
+        cache_read: 0.4
+        when:
+          input_tokens_gt: 272000
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+    verified: 2026-11-30
+    unverified: [context_window, max_output, tools, vision, reasoning, structured_output, knowledge, modalities]
+    notes: "Healthcare model configuration (Responses API; pairs the model with a harness for clinical questions). Promotional pricing available at least through 2026-12-31; regular price not stated. Regional processing (data residency) endpoints +10% for models released on or after 2026-03-05. No model page; specs not published."
+  - id: gpt-6-astra-healthcare
+    name: "GPT-6 Astra Healthcare"
+    status: active
+    release_date: 2026-11-24
+    open_weights: false
+    capabilities:
+      tools: null
+      vision: null
+      reasoning: null
+      prompt_caching: true
+      structured_output: null
+    prices:
+      - currency: USD
+        input: 10
+        output: 50
+        cache_read: 1
+        when:
+          input_tokens_lte: 272000
+      - currency: USD
+        input: 20
+        output: 75
+        cache_read: 2
+        when:
+          input_tokens_gt: 272000
+      - tier: fast
+        currency: USD
+        input: 20
+        output: 100
+        cache_read: 2
+        when:
+          input_tokens_lte: 272000
+      - tier: fast
+        currency: USD
+        input: 40
+        output: 150
+        cache_read: 4
+        when:
+          input_tokens_gt: 272000
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+    verified: 2026-11-30
+    unverified: [context_window, max_output, tools, vision, reasoning, structured_output, knowledge, modalities]
+    notes: "Healthcare model configuration (Responses API; pairs the model with a harness for clinical questions). Promotional pricing available at least through 2026-12-31; regular price not stated. Regional processing (data residency) endpoints +10% for models released on or after 2026-03-05. No model page; specs not published."
+  - id: gpt-6.1-sol-healthcare
+    name: "GPT-6.1 Sol Healthcare"
+    status: active
+    release_date: 2026-11-24
+    open_weights: false
+    capabilities:
+      tools: null
+      vision: null
+      reasoning: null
+      prompt_caching: true
+      structured_output: null
+    prices:
+      - currency: USD
+        input: 2
+        output: 10
+        cache_read: 0.1
+        when:
+          input_tokens_lte: 272000
+      - currency: USD
+        input: 4
+        output: 15
+        cache_read: 0.2
+        when:
+          input_tokens_gt: 272000
+      - tier: fast
+        currency: USD
+        input: 4
+        output: 20
+        cache_read: 0.2
+        when:
+          input_tokens_lte: 272000
+      - tier: fast
+        currency: USD
+        input: 8
+        output: 30
+        cache_read: 0.4
+        when:
+          input_tokens_gt: 272000
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+    verified: 2026-11-30
+    unverified: [context_window, max_output, tools, vision, reasoning, structured_output, knowledge, modalities]
+    notes: "Healthcare model configuration (Responses API; pairs the model with a harness for clinical questions). Promotional pricing available at least through 2026-12-31; regular price not stated. Regional processing (data residency) endpoints +10% for models released on or after 2026-03-05. No model page; specs not published."
+  - id: chat-latest
+    name: "Chat Latest"
+    status: active
+    release_date: 2026-05-05
+    knowledge: 2026-04-20
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
+    context_window: 400000
+    max_output: 128000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: null
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 5
+        output: 30
+        cache_read: 0.5
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+      specs: https://developers.openai.com/api/docs/models/chat-latest
+    verified: 2026-11-30
+    unverified: [reasoning]
+    notes: "Points to the latest Instant model used in ChatGPT; the snapshot changes over time and OpenAI does not recommend it for production API use. Max input 272,000 tokens. Batch not supported. Regional processing (data residency) endpoints +10% for models released on or after 2026-03-05."
+  - id: gpt-5.3-codex
+    name: GPT-5.3-Codex
+    status: deprecated
+    release_date: 2026-02-24
+    knowledge: 2025-08-31
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
+    context_window: 400000
+    max_output: 128000
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 1.75
+        output: 14
+        cache_read: 0.175
+      - tier: fast
+        currency: USD
+        input: 3.5
+        output: 28
+        cache_read: 0.35
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+      specs: https://developers.openai.com/api/docs/models/gpt-5.3-codex
+    verified: 2026-11-30
+    notes: "Deprecated; shutdown 2027-04-01 (replacement gpt-6-sol). Responses API only; Batch not supported. Max input 272,000 tokens."
+  - id: gpt-5-search-api
+    name: gpt-5-search-api
+    status: active
+    open_weights: false
+    capabilities:
+      tools: null
+      vision: null
+      reasoning: null
+      prompt_caching: true
+      structured_output: null
+    prices:
+      - currency: USD
+        input: 1.25
+        output: 10
+        cache_read: 0.125
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+    verified: 2026-11-30
+    unverified: [context_window, max_output, tools, vision, reasoning, structured_output, release_date, knowledge, modalities]
+    notes: "Search model listed under Specialized models. No model page; specs not published. Regional processing (data residency) endpoints +10% for models released on or after 2026-03-05."

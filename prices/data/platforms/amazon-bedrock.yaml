@@ -1,0 +1,2021 @@
+# Amazon Bedrock on-demand prices (reference prices; the makers' own prices are in data/providers/).
+# Default row = Global cross-Region inference, Standard tier, as shown for US East (N. Virginia).
+# region: geo = Geo cross-Region inference profiles and In-Region calls (usually 10% above Global);
+# region: us-gov = AWS GovCloud (US). Per-Region price lists for other commercial Regions (mostly Amazon Nova, Mistral,
+# NVIDIA, Z.AI, Meta) are not copied; see the pricing page. Provisioned throughput and Reserved tiers are not recorded.
+# Models whose maker is covered in data/providers/ but whose exact version is not listed there (Claude 3 Haiku,
+# gpt-oss, Gemma, Qwen3, DeepSeek V3.x/R1, MiniMax M2.x, Kimi K2.x, Mistral Large 3 / Devstral / Magistral / Pixtral /
+# older Mistral, Cohere Command R / R+ v1, AI21 Jamba 1.5) are left out. Claude Sonnet 4 (past end of life) is no longer on the pricing page.
+provider:
+  id: amazon-bedrock
+  name: Amazon Bedrock
+  name_zh: 亚马逊 Bedrock
+  kind: cloud
+  region: intl
+  website: "https://aws.amazon.com/bedrock/"
+  domains: [amazon.com, amazonaws.com]
+  pricing_pages:
+    - url: https://aws.amazon.com/bedrock/pricing/
+      note: Main price page. Tables are filled in by script from the AWS price files (b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/bedrock and .../bedrockfoundationmodels); xAI and OpenAI frontier prices are on the linked model cards.
+    - url: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json
+      note: "AWS Price List API (Marketplace-billed third-party models, e.g. Anthropic, OpenAI). Large JSON; also AmazonBedrock and AmazonBedrockService offers."
+    - url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.html
+      note: "Models at a glance: current model list with links to each model card (model ids, per-model price tables)."
+      expect_prices: false
+
+models:
+  - id: anthropic.claude-fable-5-2
+    name: Claude Fable 5.2
+    canonical: anthropic/claude-fable-5-2
+    status: active
+    prices:
+      - currency: USD
+        input: 8
+        output: 40
+        cache_write: 10
+        cache_write_ttl: 5m
+        cache_write_long: 16
+        cache_write_long_ttl: 1h
+        cache_read: 0.2
+        note: Global cross-Region inference (global. profile).
+      - region: geo
+        currency: USD
+        input: 8.8
+        output: 44
+        cache_write: 11
+        cache_write_ttl: 5m
+        cache_write_long: 17.6
+        cache_write_long_ttl: 1h
+        cache_read: 0.22
+        note: "Geo cross-Region inference profiles (us./eu./au./jp. etc.) and In-Region calls, as published for US East (N. Virginia)."
+      - region: us-gov
+        currency: USD
+        input: 9.6
+        output: 48
+        cache_write: 12
+        cache_write_ttl: 5m
+        cache_write_long: 19.2
+        cache_write_long_ttl: 1h
+        cache_read: 0.24
+        note: AWS GovCloud (US) Regions.
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-fable-5-2.html
+    verified: 2026-11-30
+
+  - id: anthropic.claude-mythos-5-2
+    name: Claude Mythos 5.2
+    canonical: anthropic/claude-mythos-5-2
+    status: active
+    prices:
+      - currency: USD
+        input: 8
+        output: 40
+        cache_write: 10
+        cache_write_ttl: 5m
+        cache_write_long: 16
+        cache_write_long_ttl: 1h
+        cache_read: 0.2
+        note: Global cross-Region inference (global. profile).
+      - region: geo
+        currency: USD
+        input: 8.8
+        output: 44
+        cache_write: 11
+        cache_write_ttl: 5m
+        cache_write_long: 17.6
+        cache_write_long_ttl: 1h
+        cache_read: 0.22
+        note: "Geo cross-Region inference profiles (us./eu./au./jp. etc.) and In-Region calls, as published for US East (N. Virginia)."
+      - region: us-gov
+        currency: USD
+        input: 9.6
+        output: 48
+        cache_write: 12
+        cache_write_ttl: 5m
+        cache_write_long: 19.2
+        cache_write_long_ttl: 1h
+        cache_read: 0.24
+        note: AWS GovCloud (US) Regions.
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-mythos-5-2.html
+    verified: 2026-11-30
+    notes: Access is gated and requires approval (Bedrock pricing page).
+
+  - id: anthropic.claude-haiku-5-5
+    name: Claude Haiku 5.5
+    canonical: anthropic/claude-haiku-5-5
+    status: active
+    prices:
+      - currency: USD
+        input: 0.1
+        output: 0.5
+        cache_write: 0.125
+        cache_write_ttl: 5m
+        cache_write_long: 0.2
+        cache_write_long_ttl: 1h
+        cache_read: 0.01
+        note: Global cross-Region inference (global. profile).
+      - currency: USD
+        input: 0.5
+        output: 2.5
+        cache_write: 0.625
+        cache_write_ttl: 5m
+        cache_write_long: 1
+        cache_write_long_ttl: 1h
+        cache_read: 0.05
+        when:
+          input_tokens_gt: 100000
+        note: "Global cross-Region inference, prompts over 100K tokens."
+      - region: geo
+        currency: USD
+        input: 0.11
+        output: 0.55
+        cache_write: 0.1375
+        cache_write_ttl: 5m
+        cache_write_long: 0.22
+        cache_write_long_ttl: 1h
+        cache_read: 0.011
+        note: "Geo cross-Region inference profiles (us./eu./au./jp. etc.) and In-Region calls, as published for US East (N. Virginia)."
+      - region: geo
+        currency: USD
+        input: 0.55
+        output: 2.75
+        cache_write: 0.6875
+        cache_write_ttl: 5m
+        cache_write_long: 1.1
+        cache_write_long_ttl: 1h
+        cache_read: 0.055
+        when:
+          input_tokens_gt: 100000
+        note: "Geo cross-Region inference profiles (us./eu./au./jp. etc.) and In-Region calls, as published for US East (N. Virginia). Prompts over 100K tokens."
+      - region: us-gov
+        currency: USD
+        input: 0.12
+        output: 0.6
+        cache_write: 0.15
+        cache_write_ttl: 5m
+        cache_write_long: 0.24
+        cache_write_long_ttl: 1h
+        cache_read: 0.012
+        note: AWS GovCloud (US) Regions.
+      - region: us-gov
+        currency: USD
+        input: 0.6
+        output: 3
+        cache_write: 0.75
+        cache_write_ttl: 5m
+        cache_write_long: 1.2
+        cache_write_long_ttl: 1h
+        cache_read: 0.06
+        when:
+          input_tokens_gt: 100000
+        note: AWS GovCloud (US) Regions. Prompts over 100K tokens.
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-haiku-5-5.html
+    verified: 2026-11-30
+    notes: "Prompts over 100,000 tokens are billed at the long-context rates for all token types."
+
+  - id: anthropic.claude-sonnet-5-5
+    name: Claude Sonnet 5.5
+    canonical: anthropic/claude-sonnet-5-5
+    status: active
+    prices:
+      - currency: USD
+        input: 2
+        output: 10
+        cache_write: 2.5
+        cache_write_ttl: 5m
+        cache_write_long: 4
+        cache_write_long_ttl: 1h
+        cache_read: 0.1
+        note: Global cross-Region inference (global. profile).
+      - region: geo
+        currency: USD
+        input: 2.2
+        output: 11
+        cache_write: 2.75
+        cache_write_ttl: 5m
+        cache_write_long: 4.4
+        cache_write_long_ttl: 1h
+        cache_read: 0.11
+        note: "Geo cross-Region inference profiles (us./eu./au./jp. etc.) and In-Region calls, as published for US East (N. Virginia)."
+      - region: us-gov
+        currency: USD
+        input: 2.4
+        output: 12
+        cache_write: 3
+        cache_write_ttl: 5m
+        cache_write_long: 4.8
+        cache_write_long_ttl: 1h
+        cache_read: 0.12
+        note: AWS GovCloud (US) Regions.
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-5-5.html
+    verified: 2026-11-30
+    notes: "Cache read price was cut 50% from 2026-10-07 (Bedrock pricing page); the earlier rate is not recorded."
+
+  - id: anthropic.claude-opus-5-5
+    name: Claude Opus 5.5
+    canonical: anthropic/claude-opus-5-5
+    status: active
+    prices:
+      - currency: USD
+        input: 4
+        output: 20
+        cache_write: 5
+        cache_write_ttl: 5m
+        cache_write_long: 8
+        cache_write_long_ttl: 1h
+        cache_read: 0.2
+        note: Global cross-Region inference (global. profile).
+      - region: geo
+        currency: USD
+        input: 4.4
+        output: 22
+        cache_write: 5.5
+        cache_write_ttl: 5m
+        cache_write_long: 8.8
+        cache_write_long_ttl: 1h
+        cache_read: 0.22
+        note: "Geo cross-Region inference profiles (us./eu./au./jp. etc.) and In-Region calls, as published for US East (N. Virginia)."
+      - region: us-gov
+        currency: USD
+        input: 4.8
+        output: 24
+        cache_write: 6
+        cache_write_ttl: 5m
+        cache_write_long: 9.6
+        cache_write_long_ttl: 1h
+        cache_read: 0.24
+        note: AWS GovCloud (US) Regions.
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-5-5.html
+    verified: 2026-11-30
+
+  - id: anthropic.claude-fable-5-1
+    name: Claude Fable 5.1
+    canonical: anthropic/claude-fable-5-1
+    status: active
+    prices:
+      - currency: USD
+        input: 10
+        output: 50
+        cache_write: 12.5
+        cache_write_ttl: 5m
+        cache_write_long: 20
+        cache_write_long_ttl: 1h
+        cache_read: 0.25
+        note: Global cross-Region inference (global. profile).
+      - region: geo
+        currency: USD
+        input: 11
+        output: 55
+        cache_write: 13.75
+        cache_write_ttl: 5m
+        cache_write_long: 22
+        cache_write_long_ttl: 1h
+        cache_read: 0.275
+        note: "Geo cross-Region inference profiles (us./eu./au./jp. etc.) and In-Region calls, as published for US East (N. Virginia)."
+      - region: us-gov
+        currency: USD
+        input: 12
+        output: 60
+        cache_write: 15
+        cache_write_ttl: 5m
+        cache_write_long: 24
+        cache_write_long_ttl: 1h
+        cache_read: 0.3
+        note: AWS GovCloud (US) Regions.
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-fable-5-1.html
+    verified: 2026-11-30
+
+  - id: anthropic.claude-mythos-5-1
+    name: Claude Mythos 5.1
+    canonical: anthropic/claude-mythos-5-1
+    status: active
+    prices:
+      - currency: USD
+        input: 10
+        output: 50
+        cache_write: 12.5
+        cache_write_ttl: 5m
+        cache_write_long: 20
+        cache_write_long_ttl: 1h
+        cache_read: 0.25
+        note: Global cross-Region inference (global. profile).
+      - region: geo
+        currency: USD
+        input: 11
+        output: 55
+        cache_write: 13.75
+        cache_write_ttl: 5m
+        cache_write_long: 22
+        cache_write_long_ttl: 1h
+        cache_read: 0.275
+        note: "Geo cross-Region inference profiles (us./eu./au./jp. etc.) and In-Region calls, as published for US East (N. Virginia)."
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-mythos-5-1.html
+    verified: 2026-11-30
+    notes: Access is gated and requires approval (Bedrock pricing page).
+
+  - id: anthropic.claude-opus-5
+    name: Claude Opus 5
+    canonical: anthropic/claude-opus-5
+    status: active
+    prices:
+      - currency: USD
+        input: 5
+        output: 25
+        cache_write: 6.25
+        cache_write_ttl: 5m
+        cache_write_long: 10
+        cache_write_long_ttl: 1h
+        cache_read: 0.5
+        note: Global cross-Region inference (global. profile).
+      - tier: batch
+        currency: USD
+        input: 2.5
+        output: 12.5
+        note: Global cross-Region inference.
+      - region: geo
+        currency: USD
+        input: 5.5
+        output: 27.5
+        cache_write: 6.875
+        cache_write_ttl: 5m
+        cache_write_long: 11
+        cache_write_long_ttl: 1h
+        cache_read: 0.55
+        note: "Geo cross-Region inference profiles (us./eu./au./jp. etc.) and In-Region calls, as published for US East (N. Virginia)."
+      - region: us-gov
+        currency: USD
+        input: 6
+        output: 30
+        cache_write: 7.5
+        cache_write_ttl: 5m
+        cache_write_long: 12
+        cache_write_long_ttl: 1h
+        cache_read: 0.6
+        note: AWS GovCloud (US) Regions.
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-5.html
+    verified: 2026-11-30
+
+  - id: anthropic.claude-sonnet-5
+    name: Claude Sonnet 5
+    canonical: anthropic/claude-sonnet-5
+    status: active
+    prices:
+      - currency: USD
+        input: 2
+        output: 10
+        cache_write: 2.5
+        cache_write_ttl: 5m
+        cache_write_long: 4
+        cache_write_long_ttl: 1h
+        cache_read: 0.2
+        note: Global cross-Region inference (global. profile).
+      - region: geo
+        currency: USD
+        input: 2.2
+        output: 11
+        cache_write: 2.75
+        cache_write_ttl: 5m
+        cache_write_long: 4.4
+        cache_write_long_ttl: 1h
+        cache_read: 0.22
+        note: "Geo cross-Region inference profiles (us./eu./au./jp. etc.) and In-Region calls, as published for US East (N. Virginia)."
+      - region: us-gov
+        currency: USD
+        input: 2.4
+        output: 12
+        cache_write: 3
+        cache_write_ttl: 5m
+        cache_write_long: 4.8
+        cache_write_long_ttl: 1h
+        cache_read: 0.24
+        note: AWS GovCloud (US) Regions.
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-5.html
+    verified: 2026-11-30
+
+  - id: anthropic.claude-fable-5
+    name: Claude Fable 5
+    canonical: anthropic/claude-fable-5
+    status: active
+    prices:
+      - currency: USD
+        input: 10
+        output: 50
+        cache_write: 12.5
+        cache_write_ttl: 5m
+        cache_write_long: 20
+        cache_write_long_ttl: 1h
+        cache_read: 1
+        note: Global cross-Region inference (global. profile).
+      - region: geo
+        currency: USD
+        input: 11
+        output: 55
+        cache_write: 13.75
+        cache_write_ttl: 5m
+        cache_write_long: 22
+        cache_write_long_ttl: 1h
+        cache_read: 1.1
+        note: "Geo cross-Region inference profiles (us./eu./au./jp. etc.) and In-Region calls, as published for US East (N. Virginia)."
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-fable-5.html
+    verified: 2026-11-30
+
+  - id: anthropic.claude-mythos-5
+    name: Claude Mythos 5
+    canonical: anthropic/claude-mythos-5
+    status: active
+    prices:
+      - currency: USD
+        input: 11
+        output: 55
+        cache_write: 13.75
+        cache_write_ttl: 5m
+        cache_write_long: 22
+        cache_write_long_ttl: 1h
+        cache_read: 1.1
+        note: "Geo cross-Region inference profiles (us./eu./au./jp. etc.) and In-Region calls, as published for US East (N. Virginia)."
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-mythos-5.html
+    verified: 2026-11-30
+    notes: Listed only for In-Region / Geo inference (US East (N. Virginia)); served on the bedrock-mantle endpoint. Access is gated and requires approval.
+
+  - id: anthropic.claude-opus-4-8
+    name: Claude Opus 4.8
+    canonical: anthropic/claude-opus-4-8
+    status: active
+    prices:
+      - currency: USD
+        input: 5
+        output: 25
+        cache_write: 6.25
+        cache_write_ttl: 5m
+        cache_write_long: 10
+        cache_write_long_ttl: 1h
+        cache_read: 0.5
+        note: Global cross-Region inference (global. profile).
+      - region: geo
+        currency: USD
+        input: 5.5
+        output: 27.5
+        cache_write: 6.875
+        cache_write_ttl: 5m
+        cache_write_long: 11
+        cache_write_long_ttl: 1h
+        cache_read: 0.55
+        note: "Geo cross-Region inference profiles (us./eu./au./jp. etc.) and In-Region calls, as published for US East (N. Virginia)."
+      - region: us-gov
+        currency: USD
+        input: 6
+        output: 30
+        cache_write: 7.5
+        cache_write_ttl: 5m
+        cache_write_long: 12
+        cache_write_long_ttl: 1h
+        cache_read: 0.6
+        note: AWS GovCloud (US) Regions.
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-4-8.html
+    verified: 2026-11-30
+
+  - id: anthropic.claude-opus-4-7
+    name: Claude Opus 4.7
+    canonical: anthropic/claude-opus-4-7
+    status: active
+    prices:
+      - currency: USD
+        input: 5
+        output: 25
+        cache_write: 6.25
+        cache_write_ttl: 5m
+        cache_write_long: 10
+        cache_write_long_ttl: 1h
+        cache_read: 0.5
+        note: Global cross-Region inference (global. profile).
+      - region: geo
+        currency: USD
+        input: 5.5
+        output: 27.5
+        cache_write: 6.875
+        cache_write_ttl: 5m
+        cache_write_long: 11
+        cache_write_long_ttl: 1h
+        cache_read: 0.55
+        note: "Geo cross-Region inference profiles (us./eu./au./jp. etc.) and In-Region calls, as published for US East (N. Virginia)."
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-4-7.html
+    verified: 2026-11-30
+
+  - id: anthropic.claude-sonnet-4-6
+    name: Claude Sonnet 4.6
+    canonical: anthropic/claude-sonnet-4-6
+    status: active
+    prices:
+      - currency: USD
+        input: 3
+        output: 15
+        cache_write: 3.75
+        cache_write_ttl: 5m
+        cache_write_long: 6
+        cache_write_long_ttl: 1h
+        cache_read: 0.3
+        note: Global cross-Region inference (global. profile).
+      - tier: batch
+        currency: USD
+        input: 1.5
+        output: 7.5
+        note: Global cross-Region inference.
+      - region: geo
+        currency: USD
+        input: 3.3
+        output: 16.5
+        cache_write: 4.125
+        cache_write_ttl: 5m
+        cache_write_long: 6.6
+        cache_write_long_ttl: 1h
+        cache_read: 0.33
+        note: "Geo cross-Region inference profiles (us./eu./au./jp. etc.) and In-Region calls, as published for US East (N. Virginia)."
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-4-6.html
+    verified: 2026-11-30
+
+  - id: anthropic.claude-opus-4-6-v1
+    name: Claude Opus 4.6
+    canonical: anthropic/claude-opus-4-6
+    status: active
+    prices:
+      - currency: USD
+        input: 5
+        output: 25
+        cache_write: 6.25
+        cache_write_ttl: 5m
+        cache_write_long: 10
+        cache_write_long_ttl: 1h
+        cache_read: 0.5
+        note: Global cross-Region inference (global. profile).
+      - tier: batch
+        currency: USD
+        input: 2.5
+        output: 12.5
+        note: Global cross-Region inference.
+      - region: geo
+        currency: USD
+        input: 5.5
+        output: 27.5
+        cache_write: 6.875
+        cache_write_ttl: 5m
+        cache_write_long: 11
+        cache_write_long_ttl: 1h
+        cache_read: 0.55
+        note: "Geo cross-Region inference profiles (us./eu./au./jp. etc.) and In-Region calls, as published for US East (N. Virginia)."
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-4-6.html
+    verified: 2026-11-30
+
+  - id: "anthropic.claude-opus-4-5-20251101-v1:0"
+    name: Claude Opus 4.5
+    canonical: anthropic/claude-opus-4-5-20251101
+    status: legacy
+    prices:
+      - currency: USD
+        input: 5
+        output: 25
+        cache_write: 6.25
+        cache_write_ttl: 5m
+        cache_write_long: 10
+        cache_write_long_ttl: 1h
+        cache_read: 0.5
+        note: Global cross-Region inference (global. profile).
+      - tier: batch
+        currency: USD
+        input: 2.5
+        output: 12.5
+        note: Global cross-Region inference.
+      - region: geo
+        currency: USD
+        input: 5.5
+        output: 27.5
+        cache_write: 6.875
+        cache_write_ttl: 5m
+        cache_write_long: 11
+        cache_write_long_ttl: 1h
+        cache_read: 0.55
+        note: "Geo cross-Region inference profiles (us./eu./au./jp. etc.) and In-Region calls, as published for US East (N. Virginia)."
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-4-5.html
+    verified: 2026-11-30
+
+  - id: "anthropic.claude-haiku-4-5-20251001-v1:0"
+    name: Claude Haiku 4.5
+    canonical: anthropic/claude-haiku-4-5-20251001
+    aliases: [anthropic.claude-haiku-4-5]
+    status: active
+    prices:
+      - currency: USD
+        input: 1
+        output: 5
+        cache_write: 1.25
+        cache_write_ttl: 5m
+        cache_write_long: 2
+        cache_write_long_ttl: 1h
+        cache_read: 0.1
+        note: Global cross-Region inference (global. profile).
+      - tier: batch
+        currency: USD
+        input: 0.5
+        output: 2.5
+        note: Global cross-Region inference.
+      - region: geo
+        currency: USD
+        input: 1.1
+        output: 5.5
+        cache_write: 1.375
+        cache_write_ttl: 5m
+        cache_write_long: 2.2
+        cache_write_long_ttl: 1h
+        cache_read: 0.11
+        note: "Geo cross-Region inference profiles (us./eu./au./jp. etc.) and In-Region calls, as published for US East (N. Virginia)."
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-haiku-4-5.html
+    verified: 2026-11-30
+    notes: On bedrock-runtime only through inference profiles (us./eu./au./jp./in./global. prefixes); the bedrock-mantle model id is anthropic.claude-haiku-4-5.
+
+  - id: "anthropic.claude-sonnet-4-5-20250929-v1:0"
+    name: Claude Sonnet 4.5
+    canonical: anthropic/claude-sonnet-4-5-20250929
+    status: legacy
+    prices:
+      - currency: USD
+        input: 3
+        output: 15
+        cache_write: 3.75
+        cache_write_ttl: 5m
+        cache_write_long: 6
+        cache_write_long_ttl: 1h
+        cache_read: 0.3
+        note: Global cross-Region inference (global. profile).
+      - tier: batch
+        currency: USD
+        input: 1.5
+        output: 7.5
+        note: Global cross-Region inference.
+      - region: geo
+        currency: USD
+        input: 3.3
+        output: 16.5
+        cache_write: 4.125
+        cache_write_ttl: 5m
+        cache_write_long: 6.6
+        cache_write_long_ttl: 1h
+        cache_read: 0.33
+        note: "Geo cross-Region inference profiles (us./eu./au./jp. etc.) and In-Region calls, as published for US East (N. Virginia)."
+      - region: us-gov
+        currency: USD
+        input: 3.6
+        output: 18
+        cache_write: 4.5
+        cache_write_ttl: 5m
+        cache_write_long: 7.2
+        cache_write_long_ttl: 1h
+        cache_read: 0.36
+        note: AWS GovCloud (US) Regions.
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-4-5.html
+    verified: 2026-11-30
+
+  - id: "anthropic.claude-opus-4-1-20250805-v1:0"
+    name: Claude Opus 4.1
+    canonical: anthropic/claude-opus-4-1-20250805
+    status: legacy
+    prices:
+      - currency: USD
+        input: 15
+        output: 75
+        cache_write: 18.75
+        cache_write_ttl: 5m
+        cache_read: 1.5
+        note: "Geo / In-Region inference; listed for US East (N. Virginia), US East (Ohio) and US West (Oregon). No global profile and no 1-hour cache price."
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-4-1.html
+    verified: 2026-11-30
+
+  - id: openai.gpt-6.2-astra
+    name: GPT-6.2 Astra
+    canonical: openai/gpt-6.2-astra
+    status: active
+    prices:
+      - currency: USD
+        input: 8
+        output: 40
+        cache_write: 10
+        cache_write_ttl: 30m
+        cache_read: 0.4
+        when:
+          input_tokens_lte: 272000
+        note: Global cross-Region inference (global. profile).
+      - region: geo
+        currency: USD
+        input: 8.8
+        output: 44
+        cache_write: 11
+        cache_write_ttl: 30m
+        cache_read: 0.44
+        when:
+          input_tokens_lte: 272000
+        note: "In-Region (bedrock-mantle) and US Geo cross-Region inference; 10% above Global."
+      - currency: USD
+        input: 16
+        output: 60
+        cache_write: 20
+        cache_write_ttl: 30m
+        cache_read: 0.8
+        when:
+          input_tokens_gt: 272000
+        note: Global cross-Region inference (global. profile). Over 272K input tokens (applies to the whole request).
+      - region: geo
+        currency: USD
+        input: 17.6
+        output: 66
+        cache_write: 22
+        cache_write_ttl: 30m
+        cache_read: 0.88
+        when:
+          input_tokens_gt: 272000
+        note: "In-Region (bedrock-mantle) and US Geo cross-Region inference; 10% above Global. Over 272K input tokens (applies to the whole request)."
+      - tier: fast
+        currency: USD
+        input: 24
+        output: 120
+        cache_write: 30
+        cache_write_ttl: 30m
+        cache_read: 1.2
+        when:
+          input_tokens_lte: 272000
+        until: 2027-02-28
+        note: "Ultrafast mode, Global CRIS, promotional 3x Standard through 2027-02-28."
+      - tier: fast
+        currency: USD
+        input: 48
+        output: 180
+        cache_write: 60
+        cache_write_ttl: 30m
+        cache_read: 2.4
+        when:
+          input_tokens_gt: 272000
+        until: 2027-02-28
+        note: "Ultrafast mode, Global CRIS, over 272K input tokens, promotional 3x Standard through 2027-02-28."
+    sources:
+      pricing: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-2-astra.html
+    verified: 2026-11-30
+    notes: Ultrafast moves from 3x to 6x the Standard rate on 2027-03-01 (stated on the model card; 6x rows not listed as prices).
+
+  - id: openai.gpt-6.2-sol
+    name: GPT-6.2 Sol
+    canonical: openai/gpt-6.2-sol
+    status: active
+    prices:
+      - currency: USD
+        input: 2
+        output: 10
+        cache_write: 2.5
+        cache_write_ttl: 30m
+        cache_read: 0.1
+        when:
+          input_tokens_lte: 272000
+        note: Global cross-Region inference (global. profile).
+      - region: geo
+        currency: USD
+        input: 2.2
+        output: 11
+        cache_write: 2.75
+        cache_write_ttl: 30m
+        cache_read: 0.11
+        when:
+          input_tokens_lte: 272000
+        note: "In-Region (bedrock-mantle) and US Geo cross-Region inference; 10% above Global."
+      - currency: USD
+        input: 4
+        output: 15
+        cache_write: 5
+        cache_write_ttl: 30m
+        cache_read: 0.2
+        when:
+          input_tokens_gt: 272000
+        note: Global cross-Region inference (global. profile). Over 272K input tokens (applies to the whole request).
+      - region: geo
+        currency: USD
+        input: 4.4
+        output: 16.5
+        cache_write: 5.5
+        cache_write_ttl: 30m
+        cache_read: 0.22
+        when:
+          input_tokens_gt: 272000
+        note: "In-Region (bedrock-mantle) and US Geo cross-Region inference; 10% above Global. Over 272K input tokens (applies to the whole request)."
+    sources:
+      pricing: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-2-sol.html
+    verified: 2026-11-30
+
+  - id: openai.gpt-6-astra
+    name: GPT-6 Astra
+    canonical: openai/gpt-6-astra
+    status: active
+    prices:
+      - currency: USD
+        input: 10
+        output: 50
+        cache_write: 12.5
+        cache_write_ttl: 30m
+        cache_read: 1
+        when:
+          input_tokens_lte: 272000
+        note: Global cross-Region inference (global. profile).
+      - region: geo
+        currency: USD
+        input: 11
+        output: 55
+        cache_write: 13.75
+        cache_write_ttl: 30m
+        cache_read: 1.1
+        when:
+          input_tokens_lte: 272000
+        note: "In-Region (bedrock-mantle) and US Geo cross-Region inference; 10% above Global."
+      - currency: USD
+        input: 20
+        output: 75
+        cache_write: 25
+        cache_write_ttl: 30m
+        cache_read: 2
+        when:
+          input_tokens_gt: 272000
+        note: Global cross-Region inference (global. profile). Over 272K input tokens (applies to the whole request).
+      - region: geo
+        currency: USD
+        input: 22
+        output: 82.5
+        cache_write: 27.5
+        cache_write_ttl: 30m
+        cache_read: 2.2
+        when:
+          input_tokens_gt: 272000
+        note: "In-Region (bedrock-mantle) and US Geo cross-Region inference; 10% above Global. Over 272K input tokens (applies to the whole request)."
+      - tier: fast
+        currency: USD
+        input: 60
+        output: 300
+        cache_write: 75
+        cache_write_ttl: 30m
+        cache_read: 6
+        when:
+          input_tokens_lte: 272000
+        note: "Ultrafast (6x Standard), Global CRIS."
+      - tier: fast
+        currency: USD
+        input: 120
+        output: 450
+        cache_write: 150
+        cache_write_ttl: 30m
+        cache_read: 12
+        when:
+          input_tokens_gt: 272000
+        note: "Ultrafast (6x Standard), Global CRIS, over 272K input tokens."
+    sources:
+      pricing: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-astra.html
+    verified: 2026-11-30
+
+  - id: openai.gpt-6.1-sol
+    name: GPT-6.1 Sol
+    canonical: openai/gpt-6.1-sol
+    status: active
+    prices:
+      - currency: USD
+        input: 2
+        output: 10
+        cache_write: 2.5
+        cache_write_ttl: 30m
+        cache_read: 0.1
+        when:
+          input_tokens_lte: 272000
+        note: Global cross-Region inference (global. profile).
+      - region: geo
+        currency: USD
+        input: 2.2
+        output: 11
+        cache_write: 2.75
+        cache_write_ttl: 30m
+        cache_read: 0.11
+        when:
+          input_tokens_lte: 272000
+        note: "In-Region (bedrock-mantle) and US Geo cross-Region inference; 10% above Global."
+      - currency: USD
+        input: 4
+        output: 15
+        cache_write: 5
+        cache_write_ttl: 30m
+        cache_read: 0.2
+        when:
+          input_tokens_gt: 272000
+        note: Global cross-Region inference (global. profile). Over 272K input tokens (applies to the whole request).
+      - region: geo
+        currency: USD
+        input: 4.4
+        output: 16.5
+        cache_write: 5.5
+        cache_write_ttl: 30m
+        cache_read: 0.22
+        when:
+          input_tokens_gt: 272000
+        note: "In-Region (bedrock-mantle) and US Geo cross-Region inference; 10% above Global. Over 272K input tokens (applies to the whole request)."
+      - tier: fast
+        currency: USD
+        input: 12
+        output: 60
+        cache_write: 15
+        cache_write_ttl: 30m
+        cache_read: 0.6
+        when:
+          input_tokens_lte: 272000
+        note: "Ultrafast (6x Standard), Global CRIS."
+      - tier: fast
+        currency: USD
+        input: 24
+        output: 90
+        cache_write: 30
+        cache_write_ttl: 30m
+        cache_read: 1.2
+        when:
+          input_tokens_gt: 272000
+        note: "Ultrafast (6x Standard), Global CRIS, over 272K input tokens."
+    sources:
+      pricing: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-1-sol.html
+    verified: 2026-11-30
+
+  - id: openai.gpt-6.1-terra
+    name: GPT-6.1 Terra
+    canonical: openai/gpt-6.1-terra
+    status: active
+    prices:
+      - currency: USD
+        input: 1
+        output: 5
+        cache_write: 1.25
+        cache_write_ttl: 30m
+        cache_read: 0.05
+        when:
+          input_tokens_lte: 272000
+        note: Global cross-Region inference (global. profile).
+      - region: geo
+        currency: USD
+        input: 1.1
+        output: 5.5
+        cache_write: 1.375
+        cache_write_ttl: 30m
+        cache_read: 0.055
+        when:
+          input_tokens_lte: 272000
+        note: "In-Region (bedrock-mantle) and US Geo cross-Region inference; 10% above Global."
+      - currency: USD
+        input: 2
+        output: 7.5
+        cache_write: 2.5
+        cache_write_ttl: 30m
+        cache_read: 0.1
+        when:
+          input_tokens_gt: 272000
+        note: Global cross-Region inference (global. profile). Over 272K input tokens (applies to the whole request).
+      - region: geo
+        currency: USD
+        input: 2.2
+        output: 8.25
+        cache_write: 2.75
+        cache_write_ttl: 30m
+        cache_read: 0.11
+        when:
+          input_tokens_gt: 272000
+        note: "In-Region (bedrock-mantle) and US Geo cross-Region inference; 10% above Global. Over 272K input tokens (applies to the whole request)."
+    sources:
+      pricing: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-1-terra.html
+    verified: 2026-11-30
+
+  - id: openai.gpt-6-sol
+    name: GPT-6 Sol
+    canonical: openai/gpt-6-sol
+    status: active
+    prices:
+      - currency: USD
+        input: 2
+        output: 10
+        cache_write: 2.5
+        cache_write_ttl: 30m
+        cache_read: 0.2
+        when:
+          input_tokens_lte: 272000
+        note: Global cross-Region inference (global. profile).
+      - region: geo
+        currency: USD
+        input: 2.2
+        output: 11
+        cache_write: 2.75
+        cache_write_ttl: 30m
+        cache_read: 0.22
+        when:
+          input_tokens_lte: 272000
+        note: "In-Region (bedrock-mantle) and US Geo cross-Region inference; 10% above Global."
+      - currency: USD
+        input: 4
+        output: 15
+        cache_write: 5
+        cache_write_ttl: 30m
+        cache_read: 0.4
+        when:
+          input_tokens_gt: 272000
+        note: Global cross-Region inference (global. profile). Over 272K input tokens (applies to the whole request).
+      - region: geo
+        currency: USD
+        input: 4.4
+        output: 16.5
+        cache_write: 5.5
+        cache_write_ttl: 30m
+        cache_read: 0.44
+        when:
+          input_tokens_gt: 272000
+        note: "In-Region (bedrock-mantle) and US Geo cross-Region inference; 10% above Global. Over 272K input tokens (applies to the whole request)."
+    sources:
+      pricing: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-sol.html
+    verified: 2026-11-30
+
+  - id: openai.gpt-6-luna
+    name: GPT-6 Luna
+    canonical: openai/gpt-6-luna
+    status: active
+    prices:
+      - currency: USD
+        input: 0.1
+        output: 0.5
+        cache_write: 0.125
+        cache_write_ttl: 30m
+        cache_read: 0.01
+        when:
+          input_tokens_lte: 272000
+        note: Global cross-Region inference (global. profile).
+      - region: geo
+        currency: USD
+        input: 0.11
+        output: 0.55
+        cache_write: 0.1375
+        cache_write_ttl: 30m
+        cache_read: 0.011
+        when:
+          input_tokens_lte: 272000
+        note: "In-Region (bedrock-mantle) and US Geo cross-Region inference; 10% above Global."
+      - currency: USD
+        input: 0.2
+        output: 0.75
+        cache_write: 0.25
+        cache_write_ttl: 30m
+        cache_read: 0.02
+        when:
+          input_tokens_gt: 272000
+        note: Global cross-Region inference (global. profile). Over 272K input tokens (applies to the whole request).
+      - region: geo
+        currency: USD
+        input: 0.22
+        output: 0.825
+        cache_write: 0.275
+        cache_write_ttl: 30m
+        cache_read: 0.022
+        when:
+          input_tokens_gt: 272000
+        note: "In-Region (bedrock-mantle) and US Geo cross-Region inference; 10% above Global. Over 272K input tokens (applies to the whole request)."
+    sources:
+      pricing: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-luna.html
+    verified: 2026-11-30
+
+  - id: openai.gpt-5.6-sol
+    name: GPT-5.6 Sol
+    canonical: openai/gpt-5.6-sol
+    status: legacy
+    prices:
+      - currency: USD
+        input: 4
+        output: 20
+        cache_write: 5
+        cache_write_ttl: 30m
+        cache_read: 0.4
+        when:
+          input_tokens_lte: 272000
+        note: Global cross-Region inference (global. profile).
+      - region: geo
+        currency: USD
+        input: 4.4
+        output: 22
+        cache_write: 5.5
+        cache_write_ttl: 30m
+        cache_read: 0.44
+        when:
+          input_tokens_lte: 272000
+        note: "In-Region (bedrock-mantle) and US Geo cross-Region inference; 10% above Global."
+      - currency: USD
+        input: 8
+        output: 30
+        cache_write: 10
+        cache_write_ttl: 30m
+        cache_read: 0.8
+        when:
+          input_tokens_gt: 272000
+        note: Global cross-Region inference (global. profile). Over 272K input tokens (applies to the whole request).
+      - region: geo
+        currency: USD
+        input: 8.8
+        output: 33
+        cache_write: 11
+        cache_write_ttl: 30m
+        cache_read: 0.88
+        when:
+          input_tokens_gt: 272000
+        note: "In-Region (bedrock-mantle) and US Geo cross-Region inference; 10% above Global. Over 272K input tokens (applies to the whole request)."
+    sources:
+      pricing: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-56-sol.html
+    verified: 2026-11-30
+    notes: "Bedrock pricing page: GPT-5.6 Sol is at promotional pricing through 2026-11-30 and returns to non-promotional rates on 2026-12-01; the non-promotional rates are not published, so the rows shown are the current (promotional) card prices."
+
+  - id: openai.gpt-5.6-terra
+    name: GPT-5.6 Terra
+    canonical: openai/gpt-5.6-terra
+    status: legacy
+    prices:
+      - currency: USD
+        input: 2
+        output: 12
+        cache_write: 2.5
+        cache_write_ttl: 30m
+        cache_read: 0.2
+        when:
+          input_tokens_lte: 272000
+        note: Global cross-Region inference (global. profile).
+      - region: geo
+        currency: USD
+        input: 2.2
+        output: 13.2
+        cache_write: 2.75
+        cache_write_ttl: 30m
+        cache_read: 0.22
+        when:
+          input_tokens_lte: 272000
+        note: "In-Region (bedrock-mantle) and US Geo cross-Region inference; 10% above Global."
+      - region: us-gov
+        currency: USD
+        input: 2.7
+        output: 16.2
+        cache_write: 3.375
+        cache_write_ttl: 30m
+        cache_read: 0.27
+        when:
+          input_tokens_lte: 272000
+        note: AWS GovCloud (US) Regions.
+      - currency: USD
+        input: 4
+        output: 18
+        cache_write: 5
+        cache_write_ttl: 30m
+        cache_read: 0.4
+        when:
+          input_tokens_gt: 272000
+        note: Global cross-Region inference (global. profile). Over 272K input tokens (applies to the whole request).
+      - region: geo
+        currency: USD
+        input: 4.4
+        output: 19.8
+        cache_write: 5.5
+        cache_write_ttl: 30m
+        cache_read: 0.44
+        when:
+          input_tokens_gt: 272000
+        note: "In-Region (bedrock-mantle) and US Geo cross-Region inference; 10% above Global. Over 272K input tokens (applies to the whole request)."
+      - region: us-gov
+        currency: USD
+        input: 5.4
+        output: 24.3
+        cache_write: 6.75
+        cache_write_ttl: 30m
+        cache_read: 0.54
+        when:
+          input_tokens_gt: 272000
+        note: AWS GovCloud (US) Regions. Over 272K input tokens (applies to the whole request).
+    sources:
+      pricing: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-56-terra.html
+    verified: 2026-11-30
+
+  - id: openai.gpt-5.6-luna
+    name: GPT-5.6 Luna
+    canonical: openai/gpt-5.6-luna
+    status: legacy
+    prices:
+      - currency: USD
+        input: 0.2
+        output: 1.2
+        cache_write: 0.25
+        cache_write_ttl: 30m
+        cache_read: 0.02
+        when:
+          input_tokens_lte: 272000
+        note: Global cross-Region inference (global. profile).
+      - region: geo
+        currency: USD
+        input: 0.22
+        output: 1.32
+        cache_write: 0.275
+        cache_write_ttl: 30m
+        cache_read: 0.022
+        when:
+          input_tokens_lte: 272000
+        note: "In-Region (bedrock-mantle) and US Geo cross-Region inference; 10% above Global."
+      - region: us-gov
+        currency: USD
+        input: 0.27
+        output: 1.62
+        cache_write: 0.3375
+        cache_write_ttl: 30m
+        cache_read: 0.027
+        when:
+          input_tokens_lte: 272000
+        note: AWS GovCloud (US) Regions.
+      - currency: USD
+        input: 0.4
+        output: 1.8
+        cache_write: 0.5
+        cache_write_ttl: 30m
+        cache_read: 0.04
+        when:
+          input_tokens_gt: 272000
+        note: Global cross-Region inference (global. profile). Over 272K input tokens (applies to the whole request).
+      - region: geo
+        currency: USD
+        input: 0.44
+        output: 1.98
+        cache_write: 0.55
+        cache_write_ttl: 30m
+        cache_read: 0.044
+        when:
+          input_tokens_gt: 272000
+        note: "In-Region (bedrock-mantle) and US Geo cross-Region inference; 10% above Global. Over 272K input tokens (applies to the whole request)."
+      - region: us-gov
+        currency: USD
+        input: 0.54
+        output: 2.43
+        cache_write: 0.675
+        cache_write_ttl: 30m
+        cache_read: 0.054
+        when:
+          input_tokens_gt: 272000
+        note: AWS GovCloud (US) Regions. Over 272K input tokens (applies to the whole request).
+    sources:
+      pricing: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-56-luna.html
+    verified: 2026-11-30
+
+  - id: openai.gpt-daybreak-blue-5.6-sol
+    name: "Daybreak Blue: GPT-5.6 Sol"
+    canonical: openai/gpt-5.6-sol
+    status: legacy
+    prices:
+      - currency: USD
+        input: 4.4
+        output: 22
+        cache_write: 5.5
+        cache_write_ttl: 30m
+        cache_read: 0.44
+        when:
+          input_tokens_lte: 272000
+        note: "In-Region; includes the 10% fee over OpenAI rates. No Global price published."
+      - currency: USD
+        input: 8.8
+        output: 33
+        cache_write: 11
+        cache_write_ttl: 30m
+        cache_read: 0.88
+        when:
+          input_tokens_gt: 272000
+        note: "In-Region; includes the 10% fee over OpenAI rates. No Global price published. Over 272K input tokens (applies to the whole request)."
+    sources:
+      pricing: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-daybreak-blue-56-sol.html
+    verified: 2026-11-30
+
+  - id: openai.gpt-5.6-cyber
+    name: "Daybreak Red: GPT-5.6 Cyber"
+    canonical: openai/gpt-5.6-cyber
+    status: active
+    prices:
+      - currency: USD
+        input: 13.75
+        output: 82.5
+        cache_write: 17.1875
+        cache_write_ttl: 30m
+        cache_read: 1.375
+        note: "In-Region; includes the 10% fee over OpenAI rates. No Global price published."
+      - region: us-gov
+        currency: USD
+        input: 16.875
+        output: 101.25
+        cache_write: 21.09375
+        cache_write_ttl: 30m
+        cache_read: 1.6875
+        note: AWS GovCloud (US) Regions.
+    sources:
+      pricing: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-56-cyber.html
+    verified: 2026-11-30
+
+  - id: openai.gpt-5.5
+    name: GPT-5.5
+    canonical: openai/gpt-5.5
+    status: legacy
+    prices:
+      - currency: USD
+        input: 5.5
+        output: 33
+        cache_read: 0.55
+        when:
+          input_tokens_lte: 272000
+        note: "In-Region; includes the 10% fee over OpenAI rates. No Global price published."
+      - currency: USD
+        input: 11
+        output: 49.5
+        cache_read: 1.1
+        when:
+          input_tokens_gt: 272000
+        note: "In-Region; includes the 10% fee over OpenAI rates. No Global price published. Over 272K input tokens (applies to the whole request)."
+    sources:
+      pricing: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-55.html
+    verified: 2026-11-30
+
+  - id: openai.gpt-5.4
+    name: GPT-5.4
+    canonical: openai/gpt-5.4
+    status: legacy
+    prices:
+      - currency: USD
+        input: 2.75
+        output: 16.5
+        cache_read: 0.275
+        when:
+          input_tokens_lte: 272000
+        note: "In-Region; includes the 10% fee over OpenAI rates. No Global price published."
+      - region: us-gov
+        currency: USD
+        input: 3.375
+        output: 20.25
+        cache_read: 0.3375
+        when:
+          input_tokens_lte: 272000
+        note: AWS GovCloud (US) Regions.
+      - currency: USD
+        input: 5.5
+        output: 24.75
+        cache_read: 0.55
+        when:
+          input_tokens_gt: 272000
+        note: "In-Region; includes the 10% fee over OpenAI rates. No Global price published. Over 272K input tokens (applies to the whole request)."
+    sources:
+      pricing: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-54.html
+    verified: 2026-11-30
+
+  - id: xai.grok-4.7
+    name: Grok 4.7
+    canonical: xai/grok-4.7
+    status: active
+    prices:
+      - currency: USD
+        input: 2
+        output: 6
+        cache_read: 0.5
+        note: Global cross-Region inference.
+      - region: geo
+        currency: USD
+        input: 2.2
+        output: 6.6
+        cache_read: 0.55
+        note: Geo cross-Region inference.
+      - region: us-gov
+        currency: USD
+        input: 2.64
+        output: 7.92
+        cache_read: 0.66
+        note: "AWS GovCloud (US), Geo cross-Region inference."
+    sources:
+      pricing: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-xai-grok-4-7.html
+    verified: 2026-11-30
+    notes: Priority (1.75x) and Flex (0.5x) tiers are also offered.
+
+  - id: xai.grok-4.6
+    name: Grok 4.6
+    canonical: xai/grok-4.6
+    status: active
+    prices:
+      - currency: USD
+        input: 2
+        output: 6
+        cache_read: 0.5
+        note: Global cross-Region inference.
+      - region: geo
+        currency: USD
+        input: 2.2
+        output: 6.6
+        cache_read: 0.55
+        note: In-Region and Geo cross-Region inference.
+    sources:
+      pricing: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-xai-grok-4-6.html
+    verified: 2026-11-30
+    notes: Priority (1.75x) and Flex (0.5x) tiers are also offered.
+
+  - id: xai.grok-4.3
+    name: Grok 4.3
+    canonical: xai/grok-4.3
+    status: active
+    prices:
+      - currency: USD
+        input: 1.25
+        output: 2.5
+        cache_read: 0.2
+        note: In-Region inference only.
+      - region: us-gov
+        currency: USD
+        input: 1.5
+        output: 3
+        cache_read: 0.24
+        note: AWS GovCloud (US-West).
+    sources:
+      pricing: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-xai-grok-4-3.html
+    verified: 2026-11-30
+    notes: Served on the bedrock-mantle endpoint. Priority (1.75x) and Flex (0.5x) tiers are also offered.
+
+  - id: moonshotai.kimi-k3.1
+    name: Kimi K3.1 Pro - Highspeed
+    canonical: moonshot/kimi-k3.1-pro-highspeed
+    status: active
+    prices:
+      - currency: USD
+        input: 4
+        output: 20
+        cache_write: 5
+        cache_write_ttl: 30m
+        cache_read: 0.2
+        note: Global cross-Region inference.
+      - region: geo
+        currency: USD
+        input: 4.4
+        output: 22
+        cache_write: 5.5
+        cache_write_ttl: 30m
+        cache_read: 0.22
+        note: US and IN Geo cross-Region inference.
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-1-highspeed.html
+    verified: 2026-11-30
+    notes: Priority (1.75x) and Flex (0.5x) tiers are also offered.
+
+  - id: moonshotai.kimi-k3
+    name: Kimi K3
+    canonical: moonshot/kimi-k3
+    status: active
+    prices:
+      - currency: USD
+        input: 3
+        output: 15
+        cache_write: 3.75
+        cache_write_ttl: 30m
+        cache_read: 0.3
+        note: Global cross-Region inference.
+      - region: geo
+        currency: USD
+        input: 3.3
+        output: 16.5
+        cache_write: 4.125
+        cache_write_ttl: 30m
+        cache_read: 0.33
+        note: US and IN Geo cross-Region inference.
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3.html
+    verified: 2026-11-30
+    notes: Priority (1.75x) and Flex (0.5x) tiers are also offered.
+
+  - id: zai.glm-5.3
+    name: GLM 5.3
+    canonical: zhipu/glm-5.3
+    status: active
+    prices:
+      - currency: USD
+        input: 1.68
+        output: 5.28
+        cache_write: 2.1
+        cache_write_ttl: 30m
+        cache_read: 0.312
+        note: Global cross-Region inference.
+      - region: geo
+        currency: USD
+        input: 1.848
+        output: 5.808
+        cache_write: 2.31
+        cache_write_ttl: 30m
+        cache_read: 0.3432
+        note: US Geo cross-Region inference.
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-zai-glm-5-3.html
+    verified: 2026-11-30
+    notes: Priority is 1.75x Standard; Flex and Batch are 0.5x.
+
+  - id: zai.glm-5
+    name: GLM 5
+    canonical: zhipu/glm-5
+    status: active
+    prices:
+      - currency: USD
+        input: 1
+        output: 3.2
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-zai-glm-5.html
+    verified: 2026-11-30
+    notes: "Prices for US East (N. Virginia), US East (Ohio) and US West (Oregon); other Regions are priced higher on the pricing page."
+
+  - id: zai.glm-4.7
+    name: GLM 4.7
+    canonical: zhipu/glm-4.7
+    status: legacy
+    prices:
+      - currency: USD
+        input: 0.6
+        output: 2.2
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-zai-glm-4-7.html
+    verified: 2026-11-30
+    notes: "Prices for US East (N. Virginia), US East (Ohio) and US West (Oregon); other Regions are priced higher on the pricing page."
+
+  - id: zai.glm-4.7-flash
+    name: GLM 4.7 Flash
+    canonical: zhipu/glm-4.7-flash
+    status: legacy
+    prices:
+      - currency: USD
+        input: 0.07
+        output: 0.4
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-zai-glm-4-7-flash.html
+    verified: 2026-11-30
+    notes: "Prices for US East (N. Virginia), US East (Ohio) and US West (Oregon); other Regions are priced higher on the pricing page."
+
+  - id: mistral.ministral-3-14b-instruct
+    name: Ministral 14B 3.0
+    canonical: mistral/ministral-14b-2512
+    status: active
+    prices:
+      - currency: USD
+        input: 0.2
+        output: 0.2
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-mistral-ai-ministral-14b-3-0.html
+    verified: 2026-11-30
+    notes: "Prices for US East (N. Virginia), US East (Ohio) and US West (Oregon); other Regions are priced higher on the pricing page. Priority is 1.75x Standard; Flex is 0.5x."
+
+  - id: mistral.ministral-3-8b-instruct
+    name: Ministral 3 8B
+    canonical: mistral/ministral-8b-2512
+    status: active
+    prices:
+      - currency: USD
+        input: 0.15
+        output: 0.15
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-mistral-ai-ministral-3-8b.html
+    verified: 2026-11-30
+    notes: "Prices for US East (N. Virginia), US East (Ohio) and US West (Oregon); other Regions are priced higher on the pricing page. Priority is 1.75x Standard; Flex is 0.5x."
+
+  - id: mistral.ministral-3-3b-instruct
+    name: Ministral 3B
+    canonical: mistral/ministral-3b-2512
+    status: active
+    prices:
+      - currency: USD
+        input: 0.1
+        output: 0.1
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-mistral-ai-ministral-3b.html
+    verified: 2026-11-30
+    notes: "Prices for US East (N. Virginia), US East (Ohio) and US West (Oregon); other Regions are priced higher on the pricing page. Priority is 1.75x Standard; Flex is 0.5x."
+
+  - id: "amazon.nova-2-lite-v1:0"
+    name: Amazon Nova 2 Lite
+    canonical: "amazon/amazon.nova-2-lite-v1:0"
+    status: active
+    prices:
+      - currency: USD
+        input: 0.3
+        output: 2.5
+        cache_read: 0.075
+        note: "Global cross-Region inference, Standard tier (US East (N. Virginia))."
+      - tier: priority
+        currency: USD
+        input: 0.525
+        output: 4.375
+        note: Global cross-Region inference.
+      - tier: flex
+        currency: USD
+        input: 0.15
+        output: 1.25
+        note: Global cross-Region inference.
+      - tier: batch
+        currency: USD
+        input: 0.15
+        output: 1.25
+        note: Global cross-Region inference.
+      - region: geo
+        currency: USD
+        input: 0.33
+        output: 2.75
+        note: "Geo cross-Region inference and In-Region, US East (N. Virginia)."
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-lite.html
+    verified: 2026-11-30
+    notes: "Cache reads are 75% below the input price. Other Regions are priced differently (per-Region prices on the pricing page)."
+
+  - id: "amazon.nova-pro-v1:0"
+    name: Amazon Nova Pro
+    canonical: "amazon/amazon.nova-pro-v1:0"
+    status: active
+    prices:
+      - currency: USD
+        input: 0.8
+        output: 3.2
+        cache_read: 0.2
+        note: "Geo cross-Region inference and In-Region, US East (N. Virginia)."
+      - tier: priority
+        currency: USD
+        input: 1.4
+        output: 5.6
+      - tier: flex
+        currency: USD
+        input: 0.4
+        output: 1.6
+      - tier: batch
+        currency: USD
+        input: 0.4
+        output: 1.6
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-pro.html
+    verified: 2026-11-30
+    notes: "Cache reads are 75% below the input price. Other Regions are priced differently (per-Region prices on the pricing page)."
+
+  - id: "amazon.nova-lite-v1:0"
+    name: Amazon Nova Lite
+    canonical: "amazon/amazon.nova-lite-v1:0"
+    status: active
+    prices:
+      - currency: USD
+        input: 0.06
+        output: 0.24
+        cache_read: 0.015
+        note: "Geo cross-Region inference and In-Region, US East (N. Virginia)."
+      - tier: batch
+        currency: USD
+        input: 0.03
+        output: 0.12
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-lite.html
+    verified: 2026-11-30
+    notes: "Cache reads are 75% below the input price. Other Regions are priced differently (per-Region prices on the pricing page)."
+
+  - id: "amazon.nova-micro-v1:0"
+    name: Amazon Nova Micro
+    canonical: "amazon/amazon.nova-micro-v1:0"
+    status: active
+    prices:
+      - currency: USD
+        input: 0.035
+        output: 0.14
+        cache_read: 0.00875
+        note: "Geo cross-Region inference and In-Region, US East (N. Virginia)."
+      - tier: batch
+        currency: USD
+        input: 0.0175
+        output: 0.07
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-micro.html
+    verified: 2026-11-30
+    notes: "Cache reads are 75% below the input price. Other Regions are priced differently (per-Region prices on the pricing page)."
+
+  - id: "meta.llama4-maverick-17b-instruct-v1:0"
+    name: Llama 4 Maverick 17B Instruct
+    canonical: meta/llama-4-maverick-17b-128e-instruct
+    status: legacy
+    prices:
+      - currency: USD
+        input: 0.24
+        output: 0.97
+      - tier: batch
+        currency: USD
+        input: 0.12
+        output: 0.485
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-meta-llama-4-maverick-17b-instruct.html
+    verified: 2026-11-30
+
+  - id: "meta.llama4-scout-17b-instruct-v1:0"
+    name: Llama 4 Scout 17B Instruct
+    canonical: meta/llama-4-scout-17b-16e-instruct
+    status: legacy
+    prices:
+      - currency: USD
+        input: 0.17
+        output: 0.66
+      - tier: batch
+        currency: USD
+        input: 0.085
+        output: 0.33
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-meta-llama-4-scout-17b-instruct.html
+    verified: 2026-11-30
+
+  - id: "meta.llama3-3-70b-instruct-v1:0"
+    name: Llama 3.3 70B Instruct
+    canonical: meta/llama-3.3-70b-instruct
+    status: legacy
+    prices:
+      - currency: USD
+        input: 0.72
+        output: 0.72
+      - tier: batch
+        currency: USD
+        input: 0.36
+        output: 0.36
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-meta-llama-3-3-70b-instruct.html
+    verified: 2026-11-30
+
+  - id: "meta.llama3-2-90b-instruct-v1:0"
+    name: Llama 3.2 90B Instruct
+    canonical: meta/llama-3.2-90b-vision-instruct
+    status: deprecated
+    prices:
+      - currency: USD
+        input: 0.72
+        output: 0.72
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-meta-llama-3-2-90b-instruct.html
+    verified: 2026-11-30
+
+  - id: "meta.llama3-2-11b-instruct-v1:0"
+    name: Llama 3.2 11B Instruct
+    canonical: meta/llama-3.2-11b-vision-instruct
+    status: deprecated
+    prices:
+      - currency: USD
+        input: 0.16
+        output: 0.16
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-meta-llama-3-2-11b-instruct.html
+    verified: 2026-11-30
+
+  - id: "meta.llama3-2-3b-instruct-v1:0"
+    name: Llama 3.2 3B Instruct
+    canonical: meta/llama-3.2-3b-instruct
+    status: deprecated
+    prices:
+      - currency: USD
+        input: 0.15
+        output: 0.15
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-meta-llama-3-2-3b-instruct.html
+    verified: 2026-11-30
+
+  - id: "meta.llama3-2-1b-instruct-v1:0"
+    name: Llama 3.2 1B Instruct
+    canonical: meta/llama-3.2-1b-instruct
+    status: deprecated
+    prices:
+      - currency: USD
+        input: 0.1
+        output: 0.1
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-meta-llama-3-2-1b-instruct.html
+    verified: 2026-11-30
+
+  - id: "meta.llama3-1-405b-instruct-v1:0"
+    name: Llama 3.1 405B Instruct
+    canonical: meta/llama-3.1-405b-instruct
+    status: deprecated
+    prices:
+      - currency: USD
+        input: 2.4
+        output: 2.4
+      - tier: batch
+        currency: USD
+        input: 1.2
+        output: 1.2
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-meta-llama-3-1-405b-instruct.html
+    verified: 2026-11-30
+    notes: On-demand price shown for US East (Ohio) and US West (Oregon); not offered on demand in US East (N. Virginia).
+
+  - id: "meta.llama3-1-70b-instruct-v1:0"
+    name: Llama 3.1 70B Instruct
+    canonical: meta/llama-3.1-70b-instruct
+    status: legacy
+    prices:
+      - currency: USD
+        input: 0.72
+        output: 0.72
+      - tier: batch
+        currency: USD
+        input: 0.36
+        output: 0.36
+      - tier: fast
+        currency: USD
+        input: 0.9
+        output: 0.9
+        note: Latency-optimized inference.
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-meta-llama-3-1-70b-instruct.html
+    verified: 2026-11-30
+
+  - id: "meta.llama3-1-8b-instruct-v1:0"
+    name: Llama 3.1 8B Instruct
+    canonical: meta/llama-3.1-8b-instruct
+    status: legacy
+    prices:
+      - currency: USD
+        input: 0.22
+        output: 0.22
+      - tier: batch
+        currency: USD
+        input: 0.11
+        output: 0.11
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-meta-llama-3-1-8b-instruct.html
+    verified: 2026-11-30
+
+  - id: "meta.llama3-70b-instruct-v1:0"
+    name: Llama 3 70B Instruct
+    canonical: meta/llama-3-70b-instruct
+    status: legacy
+    prices:
+      - currency: USD
+        input: 2.65
+        output: 3.5
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-meta-llama-3-70b-instruct.html
+    verified: 2026-11-30
+
+  - id: "meta.llama3-8b-instruct-v1:0"
+    name: Llama 3 8B Instruct
+    canonical: meta/llama-3-8b-instruct
+    status: legacy
+    prices:
+      - currency: USD
+        input: 0.3
+        output: 0.6
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-meta-llama-3-8b-instruct.html
+    verified: 2026-11-30
+
+  - id: "writer.palmyra-x5-v1:0"
+    name: Palmyra X5
+    canonical: writer/palmyra-x5
+    status: legacy
+    prices:
+      - currency: USD
+        input: 0.6
+        output: 6
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-writer-palmyra-x5.html
+    verified: 2026-11-30
+
+  - id: "writer.palmyra-x4-v1:0"
+    name: Palmyra X4
+    canonical: writer/palmyra-x4
+    status: legacy
+    prices:
+      - currency: USD
+        input: 2.5
+        output: 10
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-writer-palmyra-x4.html
+    verified: 2026-11-30
+
+  - id: writer.palmyra-vision-7b
+    name: Palmyra Vision 7B
+    canonical: writer/palmyra-vision-7b
+    status: active
+    prices:
+      - currency: USD
+        input: 0.15
+        output: 0.6
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-writer-palmyra-vision-7b.html
+    verified: 2026-11-30
+
+  - id: nvidia.nemotron-super-3-120b
+    name: NVIDIA Nemotron 3 Super 120B A12B
+    canonical: nvidia/nemotron-3-super-120b-a12b
+    status: active
+    prices:
+      - currency: USD
+        input: 0.15
+        output: 0.65
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-nvidia-nemotron-super-3-120b.html
+    verified: 2026-11-30
+    notes: "Prices for US East (N. Virginia), US East (Ohio) and US West (Oregon); other Regions are priced higher on the pricing page. Priority is 1.75x Standard; Flex and Batch are 0.5x."
+
+  - id: nvidia.nemotron-nano-3-30b
+    name: NVIDIA Nemotron 3 Nano 30B A3B
+    canonical: nvidia/nemotron-3-nano-30b-a3b
+    status: active
+    prices:
+      - currency: USD
+        input: 0.06
+        output: 0.24
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-nvidia-nemotron-nano-3-30b.html
+    verified: 2026-11-30
+    notes: "Prices for US East (N. Virginia), US East (Ohio) and US West (Oregon); other Regions are priced higher on the pricing page. Priority is 1.75x Standard; Flex and Batch are 0.5x."
+
+  - id: nvidia.nemotron-nano-12b-v2
+    name: NVIDIA Nemotron Nano 12B v2 VL
+    canonical: nvidia/nvidia-nemotron-nano-12b-v2-vl
+    status: legacy
+    prices:
+      - currency: USD
+        input: 0.2
+        output: 0.6
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-nvidia-nvidia-nemotron-nano-12b-v2-vl-bf16.html
+    verified: 2026-11-30
+    notes: "Prices for US East (N. Virginia), US East (Ohio) and US West (Oregon); other Regions are priced higher on the pricing page. Priority is 1.75x Standard; Flex and Batch are 0.5x."
+
+  - id: nvidia.nemotron-nano-9b-v2
+    name: NVIDIA Nemotron Nano 9B v2
+    canonical: nvidia/nvidia-nemotron-nano-9b-v2
+    status: legacy
+    prices:
+      - currency: USD
+        input: 0.06
+        output: 0.23
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-nvidia-nvidia-nemotron-nano-9b-v2.html
+    verified: 2026-11-30
+    notes: "Prices for US East (N. Virginia), US East (Ohio) and US West (Oregon); other Regions are priced higher on the pricing page. Priority is 1.75x Standard; Flex and Batch are 0.5x."

@@ -1,0 +1,27 @@
+name: Price correction
+description: A price, limit or capability is wrong, missing or out of date.
+title: "Correction: <provider> <model>"
+labels: [correction]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Provider and model
+      placeholder: "openai / gpt-x"
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong
+      description: The value on the site, and the correct value.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source
+      description: A link to the provider's own pricing page or docs. Other sources cannot be used.
+      placeholder: https://
+    validations:
+      required: true

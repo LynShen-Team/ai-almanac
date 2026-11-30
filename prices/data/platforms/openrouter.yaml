@@ -1,0 +1,4004 @@
+# Generated from https://openrouter.ai/api/v1/models by gen_openrouter.py. Covered makers: every text model;
+# uncovered makers: well-known ones only (Meta, NVIDIA, Cohere, Amazon, Microsoft, Tencent, Xiaomi, Baidu).
+provider:
+  id: openrouter
+  name: OpenRouter
+  region: intl
+  kind: router
+  website: https://openrouter.ai
+  domains: [openrouter.ai]
+  pricing_pages:
+    - url: https://openrouter.ai/api/v1/models
+      note: Official JSON models API; pricing fields are USD per token
+
+models:
+  - id: anthropic/claude-fable-5
+    name: Claude Fable 5
+    canonical: anthropic/claude-fable-5
+    status: active
+    context_window: 1000000
+    max_output: 128000
+    modalities:
+      input: [text, image, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 10
+        output: 50
+        cache_write: 12.5
+        cache_write_long: 20
+        cache_write_long_ttl: 1h
+        cache_read: 1
+      - tier: batch
+        currency: USD
+        input: 5
+        output: 25
+        cache_write: 6.25
+        cache_write_long: 10
+        cache_write_long_ttl: 1h
+        cache_read: 0.5
+        note: Batch variant anthropic/claude-fable-5:batch.
+    sources:
+      pricing: https://openrouter.ai/anthropic/claude-fable-5
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens). cache_write_long = 1-hour cache write.
+
+  - id: anthropic/claude-fable-5.1
+    name: Claude Fable 5.1
+    canonical: anthropic/claude-fable-5-1
+    status: active
+    context_window: 1000000
+    max_output: 128000
+    modalities:
+      input: [text, image, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 10
+        output: 50
+        cache_write: 12.5
+        cache_write_long: 20
+        cache_write_long_ttl: 1h
+        cache_read: 0.25
+      - tier: batch
+        currency: USD
+        input: 5
+        output: 25
+        cache_write: 6.25
+        cache_write_long: 10
+        cache_write_long_ttl: 1h
+        cache_read: 0.125
+        note: Batch variant anthropic/claude-fable-5.1:batch.
+    sources:
+      pricing: https://openrouter.ai/anthropic/claude-fable-5.1
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens). cache_write_long = 1-hour cache write.
+
+  - id: anthropic/claude-fable-5.2
+    name: Claude Fable 5.2
+    canonical: anthropic/claude-fable-5-2
+    status: active
+    context_window: 1000000
+    max_output: 128000
+    modalities:
+      input: [text, image, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 8
+        output: 40
+        cache_write: 10
+        cache_write_long: 16
+        cache_write_long_ttl: 1h
+        cache_read: 0.2
+      - tier: batch
+        currency: USD
+        input: 4
+        output: 20
+        cache_write: 5
+        cache_write_long: 8
+        cache_write_long_ttl: 1h
+        cache_read: 0.1
+        note: Batch variant anthropic/claude-fable-5.2:batch.
+    sources:
+      pricing: https://openrouter.ai/anthropic/claude-fable-5.2
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens). cache_write_long = 1-hour cache write.
+
+  - id: anthropic/claude-haiku-4.5
+    name: Claude Haiku 4.5
+    canonical: anthropic/claude-haiku-4-5
+    status: active
+    context_window: 200000
+    max_output: 64000
+    modalities:
+      input: [text, image, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 1
+        output: 5
+        cache_write: 1.25
+        cache_write_long: 2
+        cache_write_long_ttl: 1h
+        cache_read: 0.1
+      - tier: batch
+        currency: USD
+        input: 0.5
+        output: 2.5
+        cache_write: 0.625
+        cache_write_long: 1
+        cache_write_long_ttl: 1h
+        cache_read: 0.05
+        note: Batch variant anthropic/claude-haiku-4.5:batch.
+    sources:
+      pricing: https://openrouter.ai/anthropic/claude-haiku-4.5
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens). cache_write_long = 1-hour cache write.
+
+  - id: anthropic/claude-haiku-5.5
+    name: Claude Haiku 5.5
+    canonical: anthropic/claude-haiku-5-5
+    status: active
+    context_window: 1000000
+    max_output: 128000
+    modalities:
+      input: [text, image, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.1
+        output: 0.5
+        cache_write: 0.125
+        cache_write_long: 0.2
+        cache_write_long_ttl: 1h
+        cache_read: 0.01
+        when:
+          input_tokens_lte: 100000
+      - currency: USD
+        input: 0.5
+        output: 2.5
+        cache_write: 0.625
+        cache_write_long: 1
+        cache_write_long_ttl: 1h
+        cache_read: 0.05
+        when:
+          input_tokens_gt: 100000
+      - tier: batch
+        currency: USD
+        input: 0.05
+        output: 0.25
+        cache_write: 0.0625
+        cache_write_long: 0.1
+        cache_write_long_ttl: 1h
+        cache_read: 0.005
+        when:
+          input_tokens_lte: 100000
+        note: Batch variant anthropic/claude-haiku-5.5:batch.
+      - tier: batch
+        currency: USD
+        input: 0.25
+        output: 1.25
+        cache_write: 0.3125
+        cache_write_long: 0.5
+        cache_write_long_ttl: 1h
+        cache_read: 0.025
+        when:
+          input_tokens_gt: 100000
+        note: Batch variant anthropic/claude-haiku-5.5:batch.
+    sources:
+      pricing: https://openrouter.ai/anthropic/claude-haiku-5.5
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens). cache_write_long = 1-hour cache write.
+
+  - id: anthropic/claude-opus-4.1
+    name: Claude Opus 4.1
+    canonical: anthropic/claude-opus-4-1-20250805
+    status: active
+    context_window: 200000
+    max_output: 32000
+    modalities:
+      input: [image, text, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 15
+        output: 75
+        cache_write: 18.75
+        cache_write_long: 30
+        cache_write_long_ttl: 1h
+        cache_read: 1.5
+      - tier: batch
+        currency: USD
+        input: 7.5
+        output: 37.5
+        cache_write: 9.375
+        cache_write_long: 15
+        cache_write_long_ttl: 1h
+        cache_read: 0.75
+        note: Batch variant anthropic/claude-opus-4.1:batch.
+    sources:
+      pricing: https://openrouter.ai/anthropic/claude-opus-4.1
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens). cache_write_long = 1-hour cache write.
+
+  - id: anthropic/claude-opus-4.5
+    name: Claude Opus 4.5
+    canonical: anthropic/claude-opus-4-5
+    status: active
+    context_window: 200000
+    max_output: 64000
+    modalities:
+      input: [file, image, text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 5
+        output: 25
+        cache_write: 6.25
+        cache_write_long: 10
+        cache_write_long_ttl: 1h
+        cache_read: 0.5
+      - tier: batch
+        currency: USD
+        input: 2.5
+        output: 12.5
+        cache_write: 3.125
+        cache_write_long: 5
+        cache_write_long_ttl: 1h
+        cache_read: 0.25
+        note: Batch variant anthropic/claude-opus-4.5:batch.
+    sources:
+      pricing: https://openrouter.ai/anthropic/claude-opus-4.5
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens). cache_write_long = 1-hour cache write.
+
+  - id: anthropic/claude-opus-4.6
+    name: Claude Opus 4.6
+    canonical: anthropic/claude-opus-4-6
+    status: active
+    context_window: 1000000
+    max_output: 128000
+    modalities:
+      input: [text, image, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 5
+        output: 25
+        cache_write: 6.25
+        cache_write_long: 10
+        cache_write_long_ttl: 1h
+        cache_read: 0.5
+      - tier: batch
+        currency: USD
+        input: 2.5
+        output: 12.5
+        cache_write: 3.125
+        cache_write_long: 5
+        cache_write_long_ttl: 1h
+        cache_read: 0.25
+        note: Batch variant anthropic/claude-opus-4.6:batch.
+    sources:
+      pricing: https://openrouter.ai/anthropic/claude-opus-4.6
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens). cache_write_long = 1-hour cache write.
+
+  - id: anthropic/claude-opus-4.7
+    name: Claude Opus 4.7
+    canonical: anthropic/claude-opus-4-7
+    status: active
+    context_window: 1000000
+    max_output: 128000
+    modalities:
+      input: [text, image, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 5
+        output: 25
+        cache_write: 6.25
+        cache_write_long: 10
+        cache_write_long_ttl: 1h
+        cache_read: 0.5
+      - tier: batch
+        currency: USD
+        input: 2.5
+        output: 12.5
+        cache_write: 3.125
+        cache_write_long: 5
+        cache_write_long_ttl: 1h
+        cache_read: 0.25
+        note: Batch variant anthropic/claude-opus-4.7:batch.
+    sources:
+      pricing: https://openrouter.ai/anthropic/claude-opus-4.7
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens). cache_write_long = 1-hour cache write.
+
+  - id: anthropic/claude-opus-4.8
+    name: Claude Opus 4.8
+    canonical: anthropic/claude-opus-4-8
+    status: active
+    context_window: 1000000
+    max_output: 128000
+    modalities:
+      input: [text, image, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 5
+        output: 25
+        cache_write: 6.25
+        cache_write_long: 10
+        cache_write_long_ttl: 1h
+        cache_read: 0.5
+      - tier: batch
+        currency: USD
+        input: 2.5
+        output: 12.5
+        cache_write: 3.125
+        cache_write_long: 5
+        cache_write_long_ttl: 1h
+        cache_read: 0.25
+        note: Batch variant anthropic/claude-opus-4.8:batch.
+    sources:
+      pricing: https://openrouter.ai/anthropic/claude-opus-4.8
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens). cache_write_long = 1-hour cache write.
+
+  - id: anthropic/claude-opus-5
+    name: Claude Opus 5
+    canonical: anthropic/claude-opus-5
+    status: active
+    context_window: 1000000
+    max_output: 128000
+    modalities:
+      input: [text, image, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 5
+        output: 25
+        cache_write: 6.25
+        cache_write_long: 10
+        cache_write_long_ttl: 1h
+        cache_read: 0.5
+      - tier: batch
+        currency: USD
+        input: 2.5
+        output: 12.5
+        cache_write: 3.125
+        cache_write_long: 5
+        cache_write_long_ttl: 1h
+        cache_read: 0.25
+        note: Batch variant anthropic/claude-opus-5:batch.
+    sources:
+      pricing: https://openrouter.ai/anthropic/claude-opus-5
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens). cache_write_long = 1-hour cache write.
+
+  - id: anthropic/claude-opus-5.5
+    name: Claude Opus 5.5
+    canonical: anthropic/claude-opus-5-5
+    status: active
+    context_window: 1000000
+    max_output: 128000
+    modalities:
+      input: [text, image, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 4
+        output: 20
+        cache_write: 5
+        cache_write_long: 8
+        cache_write_long_ttl: 1h
+        cache_read: 0.2
+      - tier: batch
+        currency: USD
+        input: 2
+        output: 10
+        cache_write: 2.5
+        cache_write_long: 4
+        cache_write_long_ttl: 1h
+        cache_read: 0.1
+        note: Batch variant anthropic/claude-opus-5.5:batch.
+    sources:
+      pricing: https://openrouter.ai/anthropic/claude-opus-5.5
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens). cache_write_long = 1-hour cache write.
+
+  - id: anthropic/claude-sonnet-4.5
+    name: Claude Sonnet 4.5
+    canonical: anthropic/claude-sonnet-4-5
+    status: active
+    context_window: 1000000
+    max_output: 64000
+    modalities:
+      input: [text, image, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 3
+        output: 15
+        cache_write: 3.75
+        cache_write_long: 6
+        cache_write_long_ttl: 1h
+        cache_read: 0.3
+        when:
+          input_tokens_lte: 200000
+      - currency: USD
+        input: 6
+        output: 22.5
+        cache_write: 7.5
+        cache_write_long: 12
+        cache_write_long_ttl: 1h
+        cache_read: 0.6
+        when:
+          input_tokens_gt: 200000
+      - tier: batch
+        currency: USD
+        input: 1.5
+        output: 7.5
+        cache_write: 1.875
+        cache_write_long: 3
+        cache_write_long_ttl: 1h
+        cache_read: 0.15
+        when:
+          input_tokens_lte: 200000
+        note: Batch variant anthropic/claude-sonnet-4.5:batch.
+      - tier: batch
+        currency: USD
+        input: 3
+        output: 11.25
+        cache_write: 3.75
+        cache_write_long: 6
+        cache_write_long_ttl: 1h
+        cache_read: 0.3
+        when:
+          input_tokens_gt: 200000
+        note: Batch variant anthropic/claude-sonnet-4.5:batch.
+    sources:
+      pricing: https://openrouter.ai/anthropic/claude-sonnet-4.5
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens). cache_write_long = 1-hour cache write.
+
+  - id: anthropic/claude-sonnet-4.6
+    name: Claude Sonnet 4.6
+    canonical: anthropic/claude-sonnet-4-6
+    status: active
+    context_window: 1000000
+    max_output: 128000
+    modalities:
+      input: [text, image, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 3
+        output: 15
+        cache_write: 3.75
+        cache_write_long: 6
+        cache_write_long_ttl: 1h
+        cache_read: 0.3
+      - tier: batch
+        currency: USD
+        input: 1.5
+        output: 7.5
+        cache_write: 1.875
+        cache_write_long: 3
+        cache_write_long_ttl: 1h
+        cache_read: 0.15
+        note: Batch variant anthropic/claude-sonnet-4.6:batch.
+    sources:
+      pricing: https://openrouter.ai/anthropic/claude-sonnet-4.6
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens). cache_write_long = 1-hour cache write.
+
+  - id: anthropic/claude-sonnet-5
+    name: Claude Sonnet 5
+    canonical: anthropic/claude-sonnet-5
+    status: active
+    context_window: 1000000
+    max_output: 128000
+    modalities:
+      input: [text, image, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 2
+        output: 10
+        cache_write: 2.5
+        cache_write_long: 4
+        cache_write_long_ttl: 1h
+        cache_read: 0.2
+      - tier: batch
+        currency: USD
+        input: 1
+        output: 5
+        cache_write: 1.25
+        cache_write_long: 2
+        cache_write_long_ttl: 1h
+        cache_read: 0.1
+        note: Batch variant anthropic/claude-sonnet-5:batch.
+    sources:
+      pricing: https://openrouter.ai/anthropic/claude-sonnet-5
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens). cache_write_long = 1-hour cache write.
+
+  - id: anthropic/claude-sonnet-5.5
+    name: Claude Sonnet 5.5
+    canonical: anthropic/claude-sonnet-5-5
+    status: active
+    context_window: 1000000
+    max_output: 128000
+    modalities:
+      input: [text, image, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 2
+        output: 10
+        cache_write: 2.5
+        cache_write_long: 4
+        cache_write_long_ttl: 1h
+        cache_read: 0.1
+      - tier: batch
+        currency: USD
+        input: 1
+        output: 5
+        cache_write: 1.25
+        cache_write_long: 2
+        cache_write_long_ttl: 1h
+        cache_read: 0.05
+        note: Batch variant anthropic/claude-sonnet-5.5:batch.
+    sources:
+      pricing: https://openrouter.ai/anthropic/claude-sonnet-5.5
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens). cache_write_long = 1-hour cache write.
+
+  - id: bytedance-seed/seed-2-1-turbo
+    name: Seed 2.1 Turbo
+    canonical: bytedance/doubao-seed-2-1-turbo-260628
+    status: active
+    context_window: 262144
+    max_output: 235929
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.5
+        output: 2.5
+    sources:
+      pricing: https://openrouter.ai/bytedance-seed/seed-2-1-turbo
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: bytedance-seed/seed-2.0-lite
+    name: Seed-2.0-Lite
+    canonical: bytedance/doubao-seed-2-0-lite-260428
+    status: active
+    context_window: 262144
+    max_output: 131072
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.25
+        output: 2
+        when:
+          input_tokens_lte: 128000
+      - currency: USD
+        input: 0.5
+        output: 4
+        when:
+          input_tokens_gt: 128000
+    sources:
+      pricing: https://openrouter.ai/bytedance-seed/seed-2.0-lite
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: bytedance-seed/seed-2.0-mini
+    name: Seed-2.0-Mini
+    canonical: bytedance/doubao-seed-2-0-mini-260428
+    status: active
+    context_window: 262144
+    max_output: 131072
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.1
+        output: 0.4
+        when:
+          input_tokens_lte: 128000
+      - currency: USD
+        input: 0.2
+        output: 0.8
+        when:
+          input_tokens_gt: 128000
+    sources:
+      pricing: https://openrouter.ai/bytedance-seed/seed-2.0-mini
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: cohere/command-r-plus-08-2024
+    name: Command R+ (08-2024)
+    canonical: cohere/command-r-plus-08-2024
+    status: active
+    context_window: 128000
+    max_output: 4000
+    modalities:
+      input: [text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 2.5
+        output: 10
+    sources:
+      pricing: https://openrouter.ai/cohere/command-r-plus-08-2024
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: deepseek/deepseek-v4-flash-vision-exp
+    name: DeepSeek V4 Flash Vision Exp
+    canonical: deepseek/deepseek-v4-flash-vision-exp
+    status: active
+    context_window: 1048576
+    max_output: 262144
+    modalities:
+      input: [text, image]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.2156
+        output: 0.6468
+        cache_read: 0.00686
+    sources:
+      pricing: https://openrouter.ai/deepseek/deepseek-v4-flash-vision-exp
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: deepseek/deepseek-v4-pro
+    name: DeepSeek V4 Pro 0423
+    canonical: deepseek/deepseek-v4-pro
+    status: active
+    context_window: 1048576
+    max_output: 393216
+    modalities:
+      input: [text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.888188
+        output: 1.5069
+        cache_read: 0.2
+    sources:
+      pricing: https://openrouter.ai/deepseek/deepseek-v4-pro
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: deepseek/deepseek-v4-pro-0813
+    name: DeepSeek V4 Pro 0813
+    canonical: deepseek/deepseek-v4-pro
+    status: active
+    context_window: 1048576
+    max_output: 393216
+    modalities:
+      input: [text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.0999
+        output: 5
+        cache_read: 0.0999
+    sources:
+      pricing: https://openrouter.ai/deepseek/deepseek-v4-pro-0813
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: deepseek/deepseek-v4.1-flash
+    name: DeepSeek V4.1 Flash
+    canonical: deepseek/deepseek-flash
+    status: active
+    context_window: 1048576
+    max_output: 943718
+    modalities:
+      input: [text, image]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.051
+        output: 0.567
+        cache_read: 0.018
+      - tier: batch
+        currency: USD
+        input: 0.05
+        output: 0.15
+        cache_read: 0.004
+        note: Batch variant deepseek/deepseek-v4.1-flash:batch.
+    sources:
+      pricing: https://openrouter.ai/deepseek/deepseek-v4.1-flash
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: deepseek/deepseek-v4.1-flash-1017
+    name: DeepSeek V4.1 Flash 1017
+    canonical: deepseek/deepseek-flash
+    status: active
+    context_window: 1048576
+    max_output: 393216
+    modalities:
+      input: [text, image]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.15
+        output: 0.6
+        cache_read: 0.003
+        when:
+          time: UTC Sat-Sun all day; Mon-Fri 00:00-01:00; Mon-Fri 04:00-06:00; Mon-Fri 10:00-24:00
+      - currency: USD
+        input: 0.3
+        output: 1.2
+        cache_read: 0.006
+        when:
+          time: UTC Mon-Fri 01:00-04:00; Mon-Fri 06:00-10:00
+      - tier: batch
+        currency: USD
+        input: 0.035
+        output: 0.149
+        cache_read: 0.0029
+        note: Batch variant deepseek/deepseek-v4.1-flash-1017:batch.
+    sources:
+      pricing: https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens). Time-of-day prices as published in the API (UTC windows).
+
+  - id: google/gemini-2.5-flash
+    name: Gemini 2.5 Flash
+    canonical: google/gemini-2.5-flash
+    status: deprecated
+    context_window: 1048576
+    max_output: 65535
+    modalities:
+      input: [file, image, text, audio, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.3
+        output: 2.5
+        cache_write: 0.0833333333
+        cache_read: 0.03
+    sources:
+      pricing: https://openrouter.ai/google/gemini-2.5-flash
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens). OpenRouter lists expiration date 2026-12-01.
+
+  - id: google/gemini-2.5-flash-lite
+    name: Gemini 2.5 Flash Lite
+    canonical: google/gemini-2.5-flash-lite
+    status: active
+    context_window: 1048576
+    max_output: 65535
+    modalities:
+      input: [text, image, file, audio, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.1
+        output: 0.4
+        cache_write: 0.0833333333
+        cache_read: 0.01
+    sources:
+      pricing: https://openrouter.ai/google/gemini-2.5-flash-lite
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: google/gemini-2.5-pro
+    name: Gemini 2.5 Pro
+    canonical: google/gemini-2.5-pro
+    status: deprecated
+    context_window: 1048576
+    max_output: 65536
+    modalities:
+      input: [text, image, file, audio, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 1.25
+        output: 10
+        cache_write: 0.375
+        cache_read: 0.125
+        when:
+          input_tokens_lte: 200000
+      - currency: USD
+        input: 2.5
+        output: 15
+        cache_read: 0.25
+        when:
+          input_tokens_gt: 200000
+    sources:
+      pricing: https://openrouter.ai/google/gemini-2.5-pro
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens). OpenRouter lists expiration date 2026-12-01.
+
+  - id: google/gemini-3-flash-preview
+    name: Gemini 3 Flash Preview
+    canonical: google/gemini-3-flash-preview
+    status: preview
+    context_window: 1048576
+    max_output: 65536
+    modalities:
+      input: [text, image, file, audio, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.5
+        output: 3
+        cache_write: 0.0833333333
+        cache_read: 0.05
+      - tier: batch
+        currency: USD
+        input: 0.25
+        output: 1.5
+        note: Batch variant google/gemini-3-flash-preview:batch.
+    sources:
+      pricing: https://openrouter.ai/google/gemini-3-flash-preview
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: google/gemini-3.1-flash-lite
+    name: Gemini 3.1 Flash Lite
+    canonical: google/gemini-3.1-flash-lite
+    status: active
+    context_window: 1048576
+    max_output: 65536
+    modalities:
+      input: [text, image, video, file, audio]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.25
+        output: 1.5
+        cache_write: 0.0833333333
+        cache_read: 0.025
+      - tier: batch
+        currency: USD
+        input: 0.125
+        output: 0.75
+        cache_read: 0.0125
+        note: Batch variant google/gemini-3.1-flash-lite:batch.
+    sources:
+      pricing: https://openrouter.ai/google/gemini-3.1-flash-lite
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: google/gemini-3.1-pro-preview
+    name: Gemini 3.1 Pro Preview
+    canonical: google/gemini-3.1-pro-preview
+    status: preview
+    context_window: 1048576
+    max_output: 65536
+    modalities:
+      input: [audio, file, image, text, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 2
+        output: 12
+        cache_write: 0.375
+        cache_read: 0.2
+        when:
+          input_tokens_lte: 200000
+      - currency: USD
+        input: 4
+        output: 18
+        cache_read: 0.4
+        when:
+          input_tokens_gt: 200000
+      - tier: batch
+        currency: USD
+        input: 1
+        output: 6
+        when:
+          input_tokens_lte: 200000
+        note: Batch variant google/gemini-3.1-pro-preview:batch.
+      - tier: batch
+        currency: USD
+        input: 2
+        output: 9
+        when:
+          input_tokens_gt: 200000
+        note: Batch variant google/gemini-3.1-pro-preview:batch.
+    sources:
+      pricing: https://openrouter.ai/google/gemini-3.1-pro-preview
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: google/gemini-3.5-flash-lite
+    name: Gemini 3.5 Flash Lite
+    canonical: google/gemini-3.5-flash-lite
+    status: active
+    context_window: 1048576
+    max_output: 65536
+    modalities:
+      input: [text, image, video, file, audio]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.3
+        output: 2.5
+        cache_write: 0.0833333333
+        cache_read: 0.03
+      - tier: batch
+        currency: USD
+        input: 0.15
+        output: 1.25
+        cache_read: 0.015
+        note: Batch variant google/gemini-3.5-flash-lite:batch.
+    sources:
+      pricing: https://openrouter.ai/google/gemini-3.5-flash-lite
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: google/gemini-3.6-flash
+    name: Gemini 3.6 Flash
+    canonical: google/gemini-3.6-flash
+    status: active
+    context_window: 1048576
+    max_output: 65536
+    modalities:
+      input: [text, image, video, file, audio]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.75
+        output: 3.75
+        cache_write: 0.0416666667
+        cache_read: 0.075
+      - tier: batch
+        currency: USD
+        input: 0.375
+        output: 1.875
+        cache_write: 0.0416666667
+        cache_read: 0.0375
+        note: Batch variant google/gemini-3.6-flash:batch.
+    sources:
+      pricing: https://openrouter.ai/google/gemini-3.6-flash
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: google/gemini-3.8-flash
+    name: Gemini 3.8 Flash
+    canonical: google/gemini-3.8-flash
+    status: active
+    context_window: 1048576
+    max_output: 65536
+    modalities:
+      input: [text, image, video, file, audio]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.825
+        output: 4.125
+        cache_write: 0.0416666667
+        cache_read: 0.0825
+      - tier: batch
+        currency: USD
+        input: 0.375
+        output: 1.875
+        cache_write: 0.0416666667
+        cache_read: 0.0375
+        note: Batch variant google/gemini-3.8-flash:batch.
+    sources:
+      pricing: https://openrouter.ai/google/gemini-3.8-flash
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: google/gemini-4-argon
+    name: Gemini 4 Argon
+    canonical: google/gemini-4-argon
+    status: active
+    context_window: 1048576
+    max_output: 943718
+    modalities:
+      input: [audio, file, image, text, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 2
+        output: 10
+        cache_write: 0.1875
+        cache_read: 0.1
+      - tier: batch
+        currency: USD
+        input: 1
+        output: 5
+        cache_write: 0.1875
+        cache_read: 0.05
+        note: Batch variant google/gemini-4-argon:batch.
+    sources:
+      pricing: https://openrouter.ai/google/gemini-4-argon
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: google/gemini-4-carbon
+    name: Gemini 4 Carbon
+    canonical: google/gemini-4-carbon
+    status: active
+    context_window: 1048576
+    max_output: 943718
+    modalities:
+      input: [audio, file, image, text, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 2
+        output: 10
+        cache_write: 0.1875
+        cache_read: 0.1
+      - tier: batch
+        currency: USD
+        input: 1
+        output: 5
+        cache_write: 0.1875
+        cache_read: 0.05
+        note: Batch variant google/gemini-4-carbon:batch.
+    sources:
+      pricing: https://openrouter.ai/google/gemini-4-carbon
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: google/gemini-4-hydrogen
+    name: Gemini 4 Hydrogen
+    canonical: google/gemini-4-hydrogen
+    status: active
+    context_window: 1048576
+    max_output: 943718
+    modalities:
+      input: [audio, file, image, text, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 1.5
+        output: 7.5
+        cache_write: 0.0833333333
+        cache_read: 0.075
+      - tier: batch
+        currency: USD
+        input: 0.75
+        output: 3.75
+        cache_write: 0.0833333333
+        cache_read: 0.0375
+        note: Batch variant google/gemini-4-hydrogen:batch.
+    sources:
+      pricing: https://openrouter.ai/google/gemini-4-hydrogen
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: google/gemini-4-neon
+    name: Gemini 4 Neon
+    canonical: google/gemini-4-neon
+    status: active
+    context_window: 1048576
+    max_output: 943718
+    modalities:
+      input: [audio, file, image, text, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 3
+        output: 15
+        cache_write: 0.0833333333
+        cache_read: 0.15
+      - tier: batch
+        currency: USD
+        input: 1.5
+        output: 7.5
+        cache_write: 0.0833333333
+        cache_read: 0.075
+        note: Batch variant google/gemini-4-neon:batch.
+    sources:
+      pricing: https://openrouter.ai/google/gemini-4-neon
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: inclusionai/ling-3.0-flash
+    name: Ling 3.0 Flash
+    canonical: ant/Ling-3.0-flash
+    status: active
+    context_window: 262144
+    max_output: 32768
+    modalities:
+      input: [text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.021
+        output: 0.063
+        cache_read: 0.0042
+    sources:
+      pricing: https://openrouter.ai/inclusionai/ling-3.0-flash
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: inclusionai/ling-3.0-flash-vl
+    name: Ling 3.0 Flash VL
+    canonical: ant/Ling-3.0-flash-VL
+    status: active
+    context_window: 131072
+    max_output: 32768
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.06
+        output: 0.18
+        cache_read: 0.012
+    sources:
+      pricing: https://openrouter.ai/inclusionai/ling-3.0-flash-vl
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: inclusionai/ling-3.1-flash
+    name: Ling 3.1 Flash
+    canonical: ant/Ling-3.1-flash
+    status: active
+    context_window: 1048576
+    max_output: 262144
+    modalities:
+      input: [text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.075
+        output: 0.225
+        cache_read: 0.015
+    sources:
+      pricing: https://openrouter.ai/inclusionai/ling-3.1-flash
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: inclusionai/ling-3.2-flash
+    name: Ling 3.2 Flash
+    canonical: ant/Ling-3.2-flash
+    status: active
+    context_window: 1048576
+    max_output: 262144
+    modalities:
+      input: [text, image]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.3
+        output: 0.9
+        cache_read: 0.06
+    sources:
+      pricing: https://openrouter.ai/inclusionai/ling-3.2-flash
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: meta/muse-spark-1.1
+    name: Muse Spark 1.1
+    canonical: meta/muse-spark-1.1
+    status: active
+    context_window: 1048576
+    max_output: 943718
+    modalities:
+      input: [text, image, video, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 1.25
+        output: 4.25
+        cache_read: 0.15
+    sources:
+      pricing: https://openrouter.ai/meta/muse-spark-1.1
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: meta/muse-spark-1.2
+    name: Muse Spark 1.2
+    canonical: meta/muse-spark-1.2
+    status: active
+    context_window: 1048576
+    max_output: 943718
+    modalities:
+      input: [text, image, video, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 1.25
+        output: 4.25
+        cache_read: 0.15
+    sources:
+      pricing: https://openrouter.ai/meta/muse-spark-1.2
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: meta/muse-spark-1.2-contributor
+    name: Muse Spark 1.2 Contributor
+    canonical: meta/muse-spark-1.2-contributor
+    status: active
+    context_window: 1048576
+    max_output: 943718
+    modalities:
+      input: [text, image, video, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.1
+        output: 0.2
+        cache_read: 0.002
+    sources:
+      pricing: https://openrouter.ai/meta/muse-spark-1.2-contributor
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: meta/muse-spark-1.3
+    name: Muse Spark 1.3
+    canonical: meta/muse-spark-1.3
+    status: active
+    context_window: 1048576
+    max_output: 943718
+    modalities:
+      input: [text, image, video, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 1.25
+        output: 4.25
+        cache_read: 0.15
+    sources:
+      pricing: https://openrouter.ai/meta/muse-spark-1.3
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: meta/muse-spark-1.3-contributor
+    name: Muse Spark 1.3 Contributor
+    canonical: meta/muse-spark-1.3-contributor
+    status: active
+    context_window: 1048576
+    max_output: 943718
+    modalities:
+      input: [text, image, video, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.1
+        output: 0.2
+        cache_read: 0.002
+    sources:
+      pricing: https://openrouter.ai/meta/muse-spark-1.3-contributor
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: microsoft/phi-4
+    name: Phi 4
+    canonical: microsoft/phi-4
+    status: active
+    context_window: 16384
+    max_output: 14745
+    modalities:
+      input: [text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.07
+        output: 0.14
+    sources:
+      pricing: https://openrouter.ai/microsoft/phi-4
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: minimax/minimax-m3
+    name: MiniMax M3
+    canonical: minimax/MiniMax-M3
+    status: active
+    context_window: 1048576
+    max_output: 512000
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.3
+        output: 1.2
+        cache_read: 0.06
+      - tier: batch
+        currency: USD
+        input: 0.224
+        output: 0.88
+        cache_read: 0.0448
+        note: Batch variant minimax/minimax-m3:batch.
+    sources:
+      pricing: https://openrouter.ai/minimax/minimax-m3
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: minimax/minimax-m3.1-flash
+    name: MiniMax M3.1 Flash
+    canonical: minimax/MiniMax-M3.1-Flash
+    status: active
+    context_window: 1048576
+    max_output: 524288
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.075
+        output: 0.3
+        cache_read: 0.0075
+        when:
+          time: UTC 15:00-01:00
+      - currency: USD
+        input: 0.15
+        output: 0.6
+        cache_read: 0.015
+        when:
+          time: UTC 01:00-15:00
+    sources:
+      pricing: https://openrouter.ai/minimax/minimax-m3.1-flash
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens). Time-of-day prices as published in the API (UTC windows).
+
+  - id: mistralai/codestral-2508
+    name: Codestral 2508
+    canonical: mistral/codestral-2508
+    status: active
+    context_window: 256000
+    max_output: 204800
+    modalities:
+      input: [text, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.3
+        output: 0.9
+        cache_read: 0.03
+      - tier: batch
+        currency: USD
+        input: 0.15
+        output: 0.45
+        cache_read: 0.015
+        note: Batch variant mistralai/codestral-2508:batch.
+    sources:
+      pricing: https://openrouter.ai/mistralai/codestral-2508
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: mistralai/ministral-14b-2512
+    name: Ministral 3 14B 2512
+    canonical: mistral/ministral-14b-2512
+    status: active
+    context_window: 262144
+    max_output: 209715
+    modalities:
+      input: [text, image]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.2
+        output: 0.2
+        cache_read: 0.02
+    sources:
+      pricing: https://openrouter.ai/mistralai/ministral-14b-2512
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: mistralai/ministral-3b-2512
+    name: Ministral 3 3B 2512
+    canonical: mistral/ministral-3b-2512
+    status: active
+    context_window: 131072
+    max_output: 104857
+    modalities:
+      input: [text, image]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.1
+        output: 0.1
+        cache_read: 0.01
+    sources:
+      pricing: https://openrouter.ai/mistralai/ministral-3b-2512
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: mistralai/ministral-8b-2512
+    name: Ministral 3 8B 2512
+    canonical: mistral/ministral-8b-2512
+    status: active
+    context_window: 262144
+    max_output: 209715
+    modalities:
+      input: [text, image]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.15
+        output: 0.15
+        cache_read: 0.015
+      - tier: batch
+        currency: USD
+        input: 0.075
+        output: 0.075
+        cache_read: 0.0075
+        note: Batch variant mistralai/ministral-8b-2512:batch.
+    sources:
+      pricing: https://openrouter.ai/mistralai/ministral-8b-2512
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: mistralai/mistral-large-4-0
+    name: Mistral Large 4
+    canonical: mistral/mistral-large-4-0
+    status: active
+    context_window: 1048576
+    max_output: 262144
+    modalities:
+      input: [text, image]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.7
+        output: 2.1
+        cache_read: 0.07
+    sources:
+      pricing: https://openrouter.ai/mistralai/mistral-large-4-0
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: mistralai/mistral-medium-3-5
+    name: Mistral Medium 3.5
+    canonical: mistral/mistral-medium-3-5
+    status: deprecated
+    context_window: 262144
+    max_output: 209715
+    modalities:
+      input: [text, image, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 1.5
+        output: 7.5
+      - tier: batch
+        currency: USD
+        input: 0.75
+        output: 3.75
+        note: Batch variant mistralai/mistral-medium-3-5:batch.
+    sources:
+      pricing: https://openrouter.ai/mistralai/mistral-medium-3-5
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens). OpenRouter lists expiration date 2027-01-31.
+
+  - id: mistralai/mistral-small-2603
+    name: Mistral Small 4
+    canonical: mistral/mistral-small-2603
+    status: active
+    context_window: 262144
+    max_output: 209715
+    modalities:
+      input: [text, image]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.15
+        output: 0.6
+        cache_read: 0.015
+      - tier: batch
+        currency: USD
+        input: 0.075
+        output: 0.3
+        cache_read: 0.0075
+        note: Batch variant mistralai/mistral-small-2603:batch.
+    sources:
+      pricing: https://openrouter.ai/mistralai/mistral-small-2603
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: moonshotai/kimi-k2.6
+    name: Kimi K2.6
+    canonical: moonshot/kimi-k2.6
+    status: active
+    context_window: 262144
+    max_output: 235929
+    modalities:
+      input: [text, image]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.65
+        output: 3.41
+        cache_read: 0.15
+    sources:
+      pricing: https://openrouter.ai/moonshotai/kimi-k2.6
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: moonshotai/kimi-k2.7-code
+    name: Kimi K2.7 Code
+    canonical: moonshot/kimi-k2.7-code
+    status: active
+    context_window: 262144
+    max_output: 235929
+    modalities:
+      input: [text, image]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.6
+        output: 3
+        cache_read: 0.12
+    sources:
+      pricing: https://openrouter.ai/moonshotai/kimi-k2.7-code
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: moonshotai/kimi-k3
+    name: Kimi K3
+    canonical: moonshot/kimi-k3
+    status: active
+    context_window: 1048576
+    max_output: 943718
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.192
+        output: 16
+        cache_read: 0.182
+      - tier: batch
+        currency: USD
+        input: 2.28
+        output: 11.4
+        cache_read: 0.228
+        note: Batch variant moonshotai/kimi-k3:batch.
+    sources:
+      pricing: https://openrouter.ai/moonshotai/kimi-k3
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: moonshotai/kimi-k3.1-pro
+    name: Kimi K3.1 Pro
+    canonical: moonshot/kimi-k3.1-pro
+    status: active
+    context_window: 1048576
+    max_output: 943718
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.253
+        output: 8.8
+        cache_read: 0.18
+      - tier: batch
+        currency: USD
+        input: 0.372
+        output: 5.583
+        cache_read: 0.1
+        note: Batch variant moonshotai/kimi-k3.1-pro:batch.
+    sources:
+      pricing: https://openrouter.ai/moonshotai/kimi-k3.1-pro
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: nvidia/nemotron-3-nano-30b-a3b
+    name: Nemotron 3 Nano 30B A3B
+    canonical: nvidia/nemotron-3-nano-30b-a3b
+    status: active
+    context_window: 262144
+    max_output: 235929
+    modalities:
+      input: [text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.06
+        output: 0.24
+        cache_read: 0.012
+    sources:
+      pricing: https://openrouter.ai/nvidia/nemotron-3-nano-30b-a3b
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: nvidia/nemotron-3-super-120b-a12b
+    name: Nemotron 3 Super
+    canonical: nvidia/nemotron-3-super-120b-a12b
+    status: active
+    context_window: 262144
+    max_output: 16384
+    modalities:
+      input: [text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.075
+        output: 0.4
+    sources:
+      pricing: https://openrouter.ai/nvidia/nemotron-3-super-120b-a12b
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: nvidia/nemotron-3-ultra-550b-a55b
+    name: Nemotron 3 Ultra
+    canonical: nvidia/nemotron-3-ultra-550b-a55b
+    status: active
+    context_window: 262144
+    max_output: 235929
+    modalities:
+      input: [text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.5
+        output: 2.15
+        cache_read: 0.1
+    sources:
+      pricing: https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens). A free variant nvidia/nemotron-3-ultra-550b-a55b:free is also listed.
+
+  - id: nvidia/nemotron-3.5-lightning
+    name: Nemotron 3.5 Lightning
+    canonical: nvidia/nemotron-3.5-lightning
+    status: active
+    context_window: 1048576
+    max_output: 235929
+    modalities:
+      input: [text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.07
+        output: 0.2
+        cache_read: 0.04
+    sources:
+      pricing: https://openrouter.ai/nvidia/nemotron-3.5-lightning
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens). A free variant nvidia/nemotron-3.5-lightning:free is also listed.
+
+  - id: nvidia/nemotron-3.5-super-vl
+    name: Nemotron 3.5 Super VL
+    canonical: nvidia/nemotron-3.5-super-vl
+    status: active
+    context_window: 1048576
+    max_output: 131072
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.15
+        output: 0.45
+        cache_read: 0.02
+    sources:
+      pricing: https://openrouter.ai/nvidia/nemotron-3.5-super-vl
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens). A free variant nvidia/nemotron-3.5-super-vl:free is also listed.
+
+  - id: openai/gpt-4.1
+    name: GPT-4.1
+    canonical: openai/gpt-4.1
+    status: active
+    context_window: 1047576
+    max_output: 32768
+    modalities:
+      input: [image, text, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 2
+        output: 8
+        cache_read: 0.5
+      - tier: batch
+        currency: USD
+        input: 1
+        output: 4
+        cache_read: 0.25
+        note: Batch variant openai/gpt-4.1:batch.
+    sources:
+      pricing: https://openrouter.ai/openai/gpt-4.1
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: openai/gpt-4.1-mini
+    name: GPT-4.1 Mini
+    canonical: openai/gpt-4.1-mini
+    status: active
+    context_window: 1047576
+    max_output: 32768
+    modalities:
+      input: [image, text, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.4
+        output: 1.6
+        cache_read: 0.1
+      - tier: batch
+        currency: USD
+        input: 0.2
+        output: 0.8
+        cache_read: 0.05
+        note: Batch variant openai/gpt-4.1-mini:batch.
+    sources:
+      pricing: https://openrouter.ai/openai/gpt-4.1-mini
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: openai/gpt-4o
+    name: GPT-4o
+    canonical: openai/gpt-4o
+    status: active
+    context_window: 128000
+    max_output: 16384
+    modalities:
+      input: [text, image, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 2.5
+        output: 10
+        cache_read: 1.25
+      - tier: batch
+        currency: USD
+        input: 1.25
+        output: 5
+        cache_read: 0.625
+        note: Batch variant openai/gpt-4o:batch.
+    sources:
+      pricing: https://openrouter.ai/openai/gpt-4o
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: openai/gpt-4o-2024-08-06
+    name: GPT-4o (2024-08-06)
+    canonical: openai/gpt-4o-2024-08-06
+    status: active
+    context_window: 128000
+    max_output: 16384
+    modalities:
+      input: [text, image, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 2.5
+        output: 10
+        cache_read: 1.25
+    sources:
+      pricing: https://openrouter.ai/openai/gpt-4o-2024-08-06
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: openai/gpt-4o-2024-11-20
+    name: GPT-4o (2024-11-20)
+    canonical: openai/gpt-4o-2024-11-20
+    status: active
+    context_window: 128000
+    max_output: 16384
+    modalities:
+      input: [text, image, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 2.5
+        output: 10
+        cache_read: 1.25
+    sources:
+      pricing: https://openrouter.ai/openai/gpt-4o-2024-11-20
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: openai/gpt-4o-mini
+    name: GPT-4o-mini
+    canonical: openai/gpt-4o-mini
+    status: active
+    context_window: 128000
+    max_output: 16384
+    modalities:
+      input: [text, image, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.15
+        output: 0.6
+        cache_read: 0.075
+      - tier: batch
+        currency: USD
+        input: 0.075
+        output: 0.3
+        cache_read: 0.0375
+        note: Batch variant openai/gpt-4o-mini:batch.
+    sources:
+      pricing: https://openrouter.ai/openai/gpt-4o-mini
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: openai/gpt-4o-mini-2024-07-18
+    name: GPT-4o-mini (2024-07-18)
+    canonical: openai/gpt-4o-mini-2024-07-18
+    status: active
+    context_window: 128000
+    max_output: 16384
+    modalities:
+      input: [text, image, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.15
+        output: 0.6
+        cache_read: 0.075
+    sources:
+      pricing: https://openrouter.ai/openai/gpt-4o-mini-2024-07-18
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: openai/gpt-5
+    name: GPT-5
+    canonical: openai/gpt-5
+    status: deprecated
+    context_window: 400000
+    max_output: 128000
+    modalities:
+      input: [text, image, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 1.25
+        output: 10
+        cache_read: 0.125
+      - tier: batch
+        currency: USD
+        input: 0.625
+        output: 5
+        cache_read: 0.0625
+        note: Batch variant openai/gpt-5:batch.
+    sources:
+      pricing: https://openrouter.ai/openai/gpt-5
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens). OpenRouter lists expiration date 2026-12-11.
+
+  - id: openai/gpt-5-mini
+    name: GPT-5 Mini
+    canonical: openai/gpt-5-mini
+    status: deprecated
+    context_window: 400000
+    max_output: 128000
+    modalities:
+      input: [text, image, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.25
+        output: 2
+        cache_read: 0.025
+      - tier: batch
+        currency: USD
+        input: 0.125
+        output: 1
+        cache_read: 0.0125
+        note: Batch variant openai/gpt-5-mini:batch.
+    sources:
+      pricing: https://openrouter.ai/openai/gpt-5-mini
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens). OpenRouter lists expiration date 2026-12-11.
+
+  - id: openai/gpt-5-nano
+    name: GPT-5 Nano
+    canonical: openai/gpt-5-nano
+    status: deprecated
+    context_window: 400000
+    max_output: 128000
+    modalities:
+      input: [text, image, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.05
+        output: 0.4
+        cache_read: 0.005
+      - tier: batch
+        currency: USD
+        input: 0.025
+        output: 0.2
+        cache_read: 0.0025
+        note: Batch variant openai/gpt-5-nano:batch.
+    sources:
+      pricing: https://openrouter.ai/openai/gpt-5-nano
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens). OpenRouter lists expiration date 2026-12-11.
+
+  - id: openai/gpt-5-pro
+    name: GPT-5 Pro
+    canonical: openai/gpt-5-pro
+    status: deprecated
+    context_window: 400000
+    max_output: 128000
+    modalities:
+      input: [image, text, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 15
+        output: 120
+      - tier: batch
+        currency: USD
+        input: 7.5
+        output: 60
+        note: Batch variant openai/gpt-5-pro:batch.
+    sources:
+      pricing: https://openrouter.ai/openai/gpt-5-pro
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens). OpenRouter lists expiration date 2026-12-11.
+
+  - id: openai/gpt-5.1
+    name: GPT-5.1
+    canonical: openai/gpt-5.1
+    status: active
+    context_window: 400000
+    max_output: 128000
+    modalities:
+      input: [image, text, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 1.25
+        output: 10
+        cache_read: 0.125
+      - tier: batch
+        currency: USD
+        input: 0.625
+        output: 5
+        cache_read: 0.0625
+        note: Batch variant openai/gpt-5.1:batch.
+    sources:
+      pricing: https://openrouter.ai/openai/gpt-5.1
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: openai/gpt-5.2
+    name: GPT-5.2
+    canonical: openai/gpt-5.2
+    status: active
+    context_window: 400000
+    max_output: 128000
+    modalities:
+      input: [file, image, text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 1.75
+        output: 14
+        cache_read: 0.175
+      - tier: batch
+        currency: USD
+        input: 0.875
+        output: 7
+        cache_read: 0.0875
+        note: Batch variant openai/gpt-5.2:batch.
+    sources:
+      pricing: https://openrouter.ai/openai/gpt-5.2
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: openai/gpt-5.2-pro
+    name: GPT-5.2 Pro
+    canonical: openai/gpt-5.2-pro
+    status: active
+    context_window: 400000
+    max_output: 128000
+    modalities:
+      input: [image, text, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 21
+        output: 168
+      - tier: batch
+        currency: USD
+        input: 10.5
+        output: 84
+        note: Batch variant openai/gpt-5.2-pro:batch.
+    sources:
+      pricing: https://openrouter.ai/openai/gpt-5.2-pro
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: openai/gpt-5.3-codex
+    name: GPT-5.3-Codex
+    canonical: openai/gpt-5.3-codex
+    status: active
+    context_window: 400000
+    max_output: 128000
+    modalities:
+      input: [text, image, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 1.75
+        output: 14
+        cache_read: 0.175
+    sources:
+      pricing: https://openrouter.ai/openai/gpt-5.3-codex
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: openai/gpt-5.4
+    name: GPT-5.4
+    canonical: openai/gpt-5.4
+    status: active
+    context_window: 1050000
+    max_output: 128000
+    modalities:
+      input: [text, image, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 2.5
+        output: 15
+        cache_read: 0.25
+        when:
+          input_tokens_lte: 272000
+      - currency: USD
+        input: 5
+        output: 22.5
+        cache_read: 0.5
+        when:
+          input_tokens_gt: 272000
+      - tier: batch
+        currency: USD
+        input: 1.25
+        output: 7.5
+        cache_read: 0.125
+        when:
+          input_tokens_lte: 272000
+        note: Batch variant openai/gpt-5.4:batch.
+      - tier: batch
+        currency: USD
+        input: 2.5
+        output: 11.25
+        cache_read: 0.25
+        when:
+          input_tokens_gt: 272000
+        note: Batch variant openai/gpt-5.4:batch.
+    sources:
+      pricing: https://openrouter.ai/openai/gpt-5.4
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: openai/gpt-5.4-mini
+    name: GPT-5.4 Mini
+    canonical: openai/gpt-5.4-mini
+    status: active
+    context_window: 400000
+    max_output: 128000
+    modalities:
+      input: [file, image, text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.75
+        output: 4.5
+        cache_read: 0.075
+      - tier: batch
+        currency: USD
+        input: 0.375
+        output: 2.25
+        cache_read: 0.0375
+        note: Batch variant openai/gpt-5.4-mini:batch.
+    sources:
+      pricing: https://openrouter.ai/openai/gpt-5.4-mini
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: openai/gpt-5.4-nano
+    name: GPT-5.4 Nano
+    canonical: openai/gpt-5.4-nano
+    status: active
+    context_window: 400000
+    max_output: 128000
+    modalities:
+      input: [file, image, text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.2
+        output: 1.25
+        cache_read: 0.02
+      - tier: batch
+        currency: USD
+        input: 0.1
+        output: 0.625
+        cache_read: 0.01
+        note: Batch variant openai/gpt-5.4-nano:batch.
+    sources:
+      pricing: https://openrouter.ai/openai/gpt-5.4-nano
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: openai/gpt-5.4-pro
+    name: GPT-5.4 Pro
+    canonical: openai/gpt-5.4-pro
+    status: active
+    context_window: 1050000
+    max_output: 128000
+    modalities:
+      input: [text, image, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 30
+        output: 180
+        when:
+          input_tokens_lte: 272000
+      - currency: USD
+        input: 60
+        output: 270
+        when:
+          input_tokens_gt: 272000
+      - tier: batch
+        currency: USD
+        input: 15
+        output: 90
+        when:
+          input_tokens_lte: 272000
+        note: Batch variant openai/gpt-5.4-pro:batch.
+      - tier: batch
+        currency: USD
+        input: 30
+        output: 135
+        when:
+          input_tokens_gt: 272000
+        note: Batch variant openai/gpt-5.4-pro:batch.
+    sources:
+      pricing: https://openrouter.ai/openai/gpt-5.4-pro
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: openai/gpt-5.5
+    name: GPT-5.5
+    canonical: openai/gpt-5.5
+    status: active
+    context_window: 1050000
+    max_output: 128000
+    modalities:
+      input: [file, image, text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 5
+        output: 30
+        cache_read: 0.5
+        when:
+          input_tokens_lte: 272000
+      - currency: USD
+        input: 10
+        output: 45
+        cache_read: 1
+        when:
+          input_tokens_gt: 272000
+      - tier: batch
+        currency: USD
+        input: 2.5
+        output: 15
+        cache_read: 0.25
+        when:
+          input_tokens_lte: 272000
+        note: Batch variant openai/gpt-5.5:batch.
+      - tier: batch
+        currency: USD
+        input: 5
+        output: 22.5
+        cache_read: 0.5
+        when:
+          input_tokens_gt: 272000
+        note: Batch variant openai/gpt-5.5:batch.
+    sources:
+      pricing: https://openrouter.ai/openai/gpt-5.5
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: openai/gpt-5.5-pro
+    name: GPT-5.5 Pro
+    canonical: openai/gpt-5.5-pro
+    status: active
+    context_window: 1050000
+    max_output: 128000
+    modalities:
+      input: [file, image, text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 30
+        output: 180
+        when:
+          input_tokens_lte: 272000
+      - currency: USD
+        input: 60
+        output: 270
+        when:
+          input_tokens_gt: 272000
+      - tier: batch
+        currency: USD
+        input: 15
+        output: 90
+        when:
+          input_tokens_lte: 272000
+        note: Batch variant openai/gpt-5.5-pro:batch.
+      - tier: batch
+        currency: USD
+        input: 30
+        output: 135
+        when:
+          input_tokens_gt: 272000
+        note: Batch variant openai/gpt-5.5-pro:batch.
+    sources:
+      pricing: https://openrouter.ai/openai/gpt-5.5-pro
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: openai/gpt-5.6-luna
+    name: GPT-5.6 Luna
+    canonical: openai/gpt-5.6-luna
+    status: active
+    context_window: 1050000
+    max_output: 128000
+    modalities:
+      input: [file, image, text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.2
+        output: 1.2
+        cache_write: 0.25
+        cache_read: 0.02
+        when:
+          input_tokens_lte: 272000
+      - currency: USD
+        input: 0.4
+        output: 1.8
+        cache_write: 0.5
+        cache_read: 0.04
+        when:
+          input_tokens_gt: 272000
+      - tier: batch
+        currency: USD
+        input: 0.1
+        output: 0.6
+        cache_read: 0.01
+        when:
+          input_tokens_lte: 272000
+        note: Batch variant openai/gpt-5.6-luna:batch.
+      - tier: batch
+        currency: USD
+        input: 0.2
+        output: 0.9
+        cache_read: 0.02
+        when:
+          input_tokens_gt: 272000
+        note: Batch variant openai/gpt-5.6-luna:batch.
+    sources:
+      pricing: https://openrouter.ai/openai/gpt-5.6-luna
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: openai/gpt-5.6-sol
+    name: GPT-5.6 Sol
+    canonical: openai/gpt-5.6-sol
+    status: active
+    context_window: 1050000
+    max_output: 128000
+    modalities:
+      input: [file, image, text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 4
+        output: 20
+        cache_write: 5
+        cache_read: 0.4
+        when:
+          input_tokens_lte: 272000
+      - currency: USD
+        input: 8
+        output: 30
+        cache_write: 10
+        cache_read: 0.8
+        when:
+          input_tokens_gt: 272000
+      - tier: batch
+        currency: USD
+        input: 2
+        output: 10
+        cache_write: 2.5
+        cache_read: 0.2
+        when:
+          input_tokens_lte: 272000
+        note: Batch variant openai/gpt-5.6-sol:batch.
+      - tier: batch
+        currency: USD
+        input: 4
+        output: 15
+        cache_write: 5
+        cache_read: 0.4
+        when:
+          input_tokens_gt: 272000
+        note: Batch variant openai/gpt-5.6-sol:batch.
+    sources:
+      pricing: https://openrouter.ai/openai/gpt-5.6-sol
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: openai/gpt-5.6-terra
+    name: GPT-5.6 Terra
+    canonical: openai/gpt-5.6-terra
+    status: active
+    context_window: 1050000
+    max_output: 128000
+    modalities:
+      input: [file, image, text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 2
+        output: 12
+        cache_write: 2.5
+        cache_read: 0.2
+        when:
+          input_tokens_lte: 272000
+      - currency: USD
+        input: 4
+        output: 18
+        cache_write: 5
+        cache_read: 0.4
+        when:
+          input_tokens_gt: 272000
+      - tier: batch
+        currency: USD
+        input: 1
+        output: 6
+        cache_read: 0.1
+        when:
+          input_tokens_lte: 272000
+        note: Batch variant openai/gpt-5.6-terra:batch.
+      - tier: batch
+        currency: USD
+        input: 2
+        output: 9
+        cache_read: 0.2
+        when:
+          input_tokens_gt: 272000
+        note: Batch variant openai/gpt-5.6-terra:batch.
+    sources:
+      pricing: https://openrouter.ai/openai/gpt-5.6-terra
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: openai/gpt-6-astra
+    name: GPT-6 Astra
+    canonical: openai/gpt-6-astra
+    status: active
+    context_window: 1050000
+    max_output: 128000
+    modalities:
+      input: [file, image, text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 10
+        output: 50
+        cache_write: 12.5
+        cache_read: 1
+        when:
+          input_tokens_lte: 272000
+      - currency: USD
+        input: 20
+        output: 75
+        cache_write: 25
+        cache_read: 2
+        when:
+          input_tokens_gt: 272000
+      - tier: batch
+        currency: USD
+        input: 5
+        output: 25
+        cache_write: 6.25
+        cache_read: 0.5
+        when:
+          input_tokens_lte: 272000
+        note: Batch variant openai/gpt-6-astra:batch.
+      - tier: batch
+        currency: USD
+        input: 10
+        output: 37.5
+        cache_write: 12.5
+        cache_read: 1
+        when:
+          input_tokens_gt: 272000
+        note: Batch variant openai/gpt-6-astra:batch.
+    sources:
+      pricing: https://openrouter.ai/openai/gpt-6-astra
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: openai/gpt-6-luna
+    name: GPT-6 Luna
+    canonical: openai/gpt-6-luna
+    status: active
+    context_window: 1050000
+    max_output: 128000
+    modalities:
+      input: [file, image, text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.1
+        output: 0.5
+        cache_write: 0.125
+        cache_read: 0.01
+        when:
+          input_tokens_lte: 272000
+      - currency: USD
+        input: 0.2
+        output: 0.75
+        cache_write: 0.25
+        cache_read: 0.02
+        when:
+          input_tokens_gt: 272000
+      - tier: batch
+        currency: USD
+        input: 0.05
+        output: 0.25
+        cache_write: 0.0625
+        cache_read: 0.005
+        when:
+          input_tokens_lte: 272000
+        note: Batch variant openai/gpt-6-luna:batch.
+      - tier: batch
+        currency: USD
+        input: 0.1
+        output: 0.375
+        cache_write: 0.125
+        cache_read: 0.01
+        when:
+          input_tokens_gt: 272000
+        note: Batch variant openai/gpt-6-luna:batch.
+    sources:
+      pricing: https://openrouter.ai/openai/gpt-6-luna
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: openai/gpt-6-sol
+    name: GPT-6 Sol
+    canonical: openai/gpt-6-sol
+    status: active
+    context_window: 1050000
+    max_output: 128000
+    modalities:
+      input: [file, image, text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 2
+        output: 10
+        cache_write: 2.5
+        cache_read: 0.2
+        when:
+          input_tokens_lte: 272000
+      - currency: USD
+        input: 4
+        output: 15
+        cache_write: 5
+        cache_read: 0.4
+        when:
+          input_tokens_gt: 272000
+      - tier: batch
+        currency: USD
+        input: 1
+        output: 5
+        cache_write: 1.25
+        cache_read: 0.1
+        when:
+          input_tokens_lte: 272000
+        note: Batch variant openai/gpt-6-sol:batch.
+      - tier: batch
+        currency: USD
+        input: 2
+        output: 7.5
+        cache_write: 2.5
+        cache_read: 0.2
+        when:
+          input_tokens_gt: 272000
+        note: Batch variant openai/gpt-6-sol:batch.
+    sources:
+      pricing: https://openrouter.ai/openai/gpt-6-sol
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: openai/gpt-6.1-sol
+    name: GPT-6.1 Sol
+    canonical: openai/gpt-6.1-sol
+    status: active
+    context_window: 1050000
+    max_output: 128000
+    modalities:
+      input: [file, image, text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 2
+        output: 10
+        cache_write: 2.5
+        cache_read: 0.1
+        when:
+          input_tokens_lte: 272000
+      - currency: USD
+        input: 4
+        output: 15
+        cache_write: 5
+        cache_read: 0.2
+        when:
+          input_tokens_gt: 272000
+      - tier: batch
+        currency: USD
+        input: 1
+        output: 5
+        cache_write: 1.25
+        cache_read: 0.05
+        when:
+          input_tokens_lte: 272000
+        note: Batch variant openai/gpt-6.1-sol:batch.
+      - tier: batch
+        currency: USD
+        input: 2
+        output: 7.5
+        cache_write: 2.5
+        cache_read: 0.1
+        when:
+          input_tokens_gt: 272000
+        note: Batch variant openai/gpt-6.1-sol:batch.
+    sources:
+      pricing: https://openrouter.ai/openai/gpt-6.1-sol
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: openai/gpt-6.1-terra
+    name: GPT-6.1 Terra
+    canonical: openai/gpt-6.1-terra
+    status: active
+    context_window: 1050000
+    max_output: 128000
+    modalities:
+      input: [file, image, text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 1
+        output: 5
+        cache_write: 1.25
+        cache_read: 0.05
+        when:
+          input_tokens_lte: 272000
+      - currency: USD
+        input: 2
+        output: 7.5
+        cache_write: 2.5
+        cache_read: 0.1
+        when:
+          input_tokens_gt: 272000
+      - tier: batch
+        currency: USD
+        input: 0.5
+        output: 2.5
+        cache_write: 0.625
+        cache_read: 0.025
+        when:
+          input_tokens_lte: 272000
+        note: Batch variant openai/gpt-6.1-terra:batch.
+      - tier: batch
+        currency: USD
+        input: 1
+        output: 3.75
+        cache_write: 1.25
+        cache_read: 0.05
+        when:
+          input_tokens_gt: 272000
+        note: Batch variant openai/gpt-6.1-terra:batch.
+    sources:
+      pricing: https://openrouter.ai/openai/gpt-6.1-terra
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: openai/gpt-6.2-astra
+    name: GPT-6.2 Astra
+    canonical: openai/gpt-6.2-astra
+    status: active
+    context_window: 1050000
+    max_output: 128000
+    modalities:
+      input: [file, image, text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 8
+        output: 40
+        cache_write: 10
+        cache_read: 0.4
+        when:
+          input_tokens_lte: 272000
+      - currency: USD
+        input: 16
+        output: 60
+        cache_write: 20
+        cache_read: 0.8
+        when:
+          input_tokens_gt: 272000
+      - tier: batch
+        currency: USD
+        input: 4
+        output: 20
+        cache_write: 5
+        cache_read: 0.2
+        when:
+          input_tokens_lte: 272000
+        note: Batch variant openai/gpt-6.2-astra:batch.
+      - tier: batch
+        currency: USD
+        input: 8
+        output: 30
+        cache_write: 10
+        cache_read: 0.4
+        when:
+          input_tokens_gt: 272000
+        note: Batch variant openai/gpt-6.2-astra:batch.
+    sources:
+      pricing: https://openrouter.ai/openai/gpt-6.2-astra
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: openai/gpt-6.2-sol
+    name: GPT-6.2 Sol
+    canonical: openai/gpt-6.2-sol
+    status: active
+    context_window: 1050000
+    max_output: 128000
+    modalities:
+      input: [file, image, text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 2
+        output: 10
+        cache_write: 2.5
+        cache_read: 0.1
+        when:
+          input_tokens_lte: 272000
+      - currency: USD
+        input: 4
+        output: 15
+        cache_write: 5
+        cache_read: 0.2
+        when:
+          input_tokens_gt: 272000
+      - tier: batch
+        currency: USD
+        input: 1
+        output: 5
+        cache_write: 1.25
+        cache_read: 0.05
+        when:
+          input_tokens_lte: 272000
+        note: Batch variant openai/gpt-6.2-sol:batch.
+      - tier: batch
+        currency: USD
+        input: 2
+        output: 7.5
+        cache_write: 2.5
+        cache_read: 0.1
+        when:
+          input_tokens_gt: 272000
+        note: Batch variant openai/gpt-6.2-sol:batch.
+    sources:
+      pricing: https://openrouter.ai/openai/gpt-6.2-sol
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: openai/gpt-chat-latest
+    name: GPT Chat Latest
+    canonical: openai/chat-latest
+    status: active
+    context_window: 400000
+    max_output: 128000
+    modalities:
+      input: [text, image, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 5
+        output: 30
+        cache_read: 0.5
+    sources:
+      pricing: https://openrouter.ai/openai/gpt-chat-latest
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: openai/o3
+    name: o3
+    canonical: openai/o3
+    status: deprecated
+    context_window: 200000
+    max_output: 100000
+    modalities:
+      input: [image, text, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 2
+        output: 8
+        cache_read: 0.5
+      - tier: batch
+        currency: USD
+        input: 1
+        output: 4
+        cache_read: 0.25
+        note: Batch variant openai/o3:batch.
+    sources:
+      pricing: https://openrouter.ai/openai/o3
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens). OpenRouter lists expiration date 2026-12-11.
+
+  - id: openai/o3-pro
+    name: o3 Pro
+    canonical: openai/o3-pro
+    status: deprecated
+    context_window: 200000
+    max_output: 100000
+    modalities:
+      input: [text, file, image]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 20
+        output: 80
+    sources:
+      pricing: https://openrouter.ai/openai/o3-pro
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens). OpenRouter lists expiration date 2026-12-11.
+
+  - id: qwen/qwen-plus
+    name: Qwen-Plus
+    canonical: alibaba/qwen-plus
+    status: active
+    context_window: 1000000
+    max_output: 32768
+    modalities:
+      input: [text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.26
+        output: 0.78
+        cache_write: 0.325
+        cache_read: 0.052
+        when:
+          input_tokens_lte: 256000
+      - currency: USD
+        input: 0.78
+        output: 2.34
+        cache_write: 0.975
+        cache_read: 0.156
+        when:
+          input_tokens_gt: 256000
+    sources:
+      pricing: https://openrouter.ai/qwen/qwen-plus
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: qwen/qwen3-coder-flash
+    name: Qwen3 Coder Flash
+    canonical: alibaba/qwen3-coder-flash
+    status: active
+    context_window: 1000000
+    max_output: 65536
+    modalities:
+      input: [text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.195
+        output: 0.975
+        cache_write: 0.24375
+        cache_read: 0.039
+        when:
+          input_tokens_lte: 32000
+      - currency: USD
+        input: 0.325
+        output: 1.625
+        cache_write: 0.40625
+        cache_read: 0.065
+        when:
+          input_tokens_gt: 32000
+          input_tokens_lte: 128000
+      - currency: USD
+        input: 0.52
+        output: 2.6
+        cache_write: 0.65
+        cache_read: 0.104
+        when:
+          input_tokens_gt: 128000
+    sources:
+      pricing: https://openrouter.ai/qwen/qwen3-coder-flash
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: qwen/qwen3.5-122b-a10b
+    name: Qwen3.5-122B-A10B
+    canonical: alibaba/qwen3.5-122b-a10b
+    status: active
+    context_window: 262144
+    max_output: 65536
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.26
+        output: 2.08
+    sources:
+      pricing: https://openrouter.ai/qwen/qwen3.5-122b-a10b
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: qwen/qwen3.5-27b
+    name: Qwen3.5-27B
+    canonical: alibaba/qwen3.5-27b
+    status: active
+    context_window: 262144
+    max_output: 81920
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.26
+        output: 2.6
+    sources:
+      pricing: https://openrouter.ai/qwen/qwen3.5-27b
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: qwen/qwen3.5-35b-a3b
+    name: Qwen3.5-35B-A3B
+    canonical: alibaba/qwen3.5-35b-a3b
+    status: active
+    context_window: 262144
+    max_output: 81920
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.14
+        output: 1
+        cache_read: 0.05
+    sources:
+      pricing: https://openrouter.ai/qwen/qwen3.5-35b-a3b
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: qwen/qwen3.5-397b-a17b
+    name: Qwen3.5 397B A17B
+    canonical: alibaba/qwen3.5-397b-a17b
+    status: active
+    context_window: 262144
+    max_output: 235929
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.5
+        output: 3.6
+        cache_read: 0.3
+    sources:
+      pricing: https://openrouter.ai/qwen/qwen3.5-397b-a17b
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: qwen/qwen3.5-flash-02-23
+    name: Qwen3.5-Flash
+    canonical: alibaba/qwen3.5-flash-2026-02-23
+    status: active
+    context_window: 1000000
+    max_output: 65536
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.065
+        output: 0.26
+    sources:
+      pricing: https://openrouter.ai/qwen/qwen3.5-flash-02-23
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: qwen/qwen3.5-plus-02-15
+    name: Qwen3.5 Plus 2026-02-15
+    canonical: alibaba/qwen3.5-plus-2026-02-15
+    status: active
+    context_window: 1000000
+    max_output: 65536
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.26
+        output: 1.56
+        when:
+          input_tokens_lte: 256000
+      - currency: USD
+        input: 0.325
+        output: 1.95
+        when:
+          input_tokens_gt: 256000
+    sources:
+      pricing: https://openrouter.ai/qwen/qwen3.5-plus-02-15
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: qwen/qwen3.5-plus-20260420
+    name: Qwen3.5 Plus 2026-04-20
+    canonical: alibaba/qwen3.5-plus-2026-04-20
+    status: active
+    context_window: 1000000
+    max_output: 65536
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.3
+        output: 1.8
+        cache_write: 0.375
+        when:
+          input_tokens_lte: 256000
+      - currency: USD
+        input: 0.375
+        output: 2.25
+        cache_write: 0.46875
+        when:
+          input_tokens_gt: 256000
+    sources:
+      pricing: https://openrouter.ai/qwen/qwen3.5-plus-20260420
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: qwen/qwen3.6-27b
+    name: Qwen3.6 27B
+    canonical: alibaba/qwen3.6-27b
+    status: active
+    context_window: 262144
+    max_output: 81920
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.32
+        output: 3.2
+    sources:
+      pricing: https://openrouter.ai/qwen/qwen3.6-27b
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: qwen/qwen3.6-35b-a3b
+    name: Qwen3.6 35B A3B
+    canonical: alibaba/qwen3.6-35b-a3b
+    status: active
+    context_window: 262144
+    max_output: 235929
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.1
+        output: 0.89
+        cache_read: 0.035
+    sources:
+      pricing: https://openrouter.ai/qwen/qwen3.6-35b-a3b
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: qwen/qwen3.6-flash
+    name: Qwen3.6 Flash
+    canonical: alibaba/qwen3.6-flash
+    status: active
+    context_window: 1000000
+    max_output: 65536
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.1875
+        output: 1.125
+        cache_write: 0.234375
+        when:
+          input_tokens_lte: 256000
+      - currency: USD
+        input: 0.75
+        output: 3
+        cache_write: 0.9375
+        when:
+          input_tokens_gt: 256000
+    sources:
+      pricing: https://openrouter.ai/qwen/qwen3.6-flash
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: qwen/qwen3.6-plus
+    name: Qwen3.6 Plus
+    canonical: alibaba/qwen3.6-plus
+    status: active
+    context_window: 1000000
+    max_output: 65536
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.325
+        output: 1.95
+        cache_write: 0.40625
+        when:
+          input_tokens_lte: 256000
+      - currency: USD
+        input: 1.3
+        output: 3.9
+        cache_write: 1.625
+        when:
+          input_tokens_gt: 256000
+    sources:
+      pricing: https://openrouter.ai/qwen/qwen3.6-plus
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: qwen/qwen3.7-flash
+    name: Qwen3.7 Flash
+    canonical: alibaba/qwen3.7-flash
+    status: active
+    context_window: 1000000
+    max_output: 65536
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.03
+        output: 0.13
+        cache_write: 0.038
+        cache_read: 0.006
+        when:
+          input_tokens_lte: 32000
+      - currency: USD
+        input: 0.1
+        output: 0.4
+        cache_write: 0.125
+        cache_read: 0.02
+        when:
+          input_tokens_gt: 32000
+          input_tokens_lte: 256000
+      - currency: USD
+        input: 0.2
+        output: 0.8
+        cache_write: 0.25
+        cache_read: 0.04
+        when:
+          input_tokens_gt: 256000
+    sources:
+      pricing: https://openrouter.ai/qwen/qwen3.7-flash
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: qwen/qwen3.7-max
+    name: Qwen3.7 Max
+    canonical: alibaba/qwen3.7-max
+    status: active
+    context_window: 1000000
+    max_output: 131072
+    modalities:
+      input: [text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 1.475
+        output: 4.425
+        cache_write: 1.84375
+        cache_read: 0.295
+    sources:
+      pricing: https://openrouter.ai/qwen/qwen3.7-max
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: qwen/qwen3.7-plus
+    name: Qwen3.7 Plus
+    canonical: alibaba/qwen3.7-plus
+    status: active
+    context_window: 1000000
+    max_output: 131072
+    modalities:
+      input: [text, image]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.32
+        output: 1.28
+        cache_write: 0.4
+        cache_read: 0.064
+        when:
+          input_tokens_lte: 256000
+      - currency: USD
+        input: 0.96
+        output: 3.84
+        cache_write: 1.2
+        cache_read: 0.192
+        when:
+          input_tokens_gt: 256000
+      - tier: batch
+        currency: USD
+        input: 0.23
+        output: 0.92
+        note: Batch variant qwen/qwen3.7-plus:batch.
+    sources:
+      pricing: https://openrouter.ai/qwen/qwen3.7-plus
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: qwen/qwen3.8-2.4t-a95b
+    name: Qwen3.8 2.4T A95B
+    canonical: alibaba/qwen3.8-2.4t-a95b
+    status: active
+    context_window: 1000000
+    max_output: 900000
+    modalities:
+      input: [text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 2
+        output: 6
+        cache_read: 0.25
+    sources:
+      pricing: https://openrouter.ai/qwen/qwen3.8-2.4t-a95b
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: qwen/qwen3.8-27b
+    name: Qwen3.8 27B
+    canonical: alibaba/qwen3.8-27b
+    status: active
+    context_window: 1024000
+    max_output: 235929
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.06
+        output: 1.96
+        cache_read: 0.059
+      - tier: batch
+        currency: USD
+        input: 0.16
+        output: 2
+        cache_read: 0.04
+        note: Batch variant qwen/qwen3.8-27b:batch.
+    sources:
+      pricing: https://openrouter.ai/qwen/qwen3.8-27b
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: qwen/qwen3.8-flash
+    name: Qwen3.8 Flash
+    canonical: alibaba/qwen3.8-flash
+    status: active
+    context_window: 1000000
+    max_output: 131072
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.15
+        output: 0.47
+        cache_read: 0.016
+    sources:
+      pricing: https://openrouter.ai/qwen/qwen3.8-flash
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: qwen/qwen3.8-max-0902
+    name: Qwen3.8 Max (0902)
+    canonical: alibaba/qwen3.8-max-0902
+    status: active
+    context_window: 1000000
+    max_output: 131072
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 2
+        output: 6
+        cache_read: 0.25
+      - tier: batch
+        currency: USD
+        input: 1.15
+        output: 3.45
+        note: Batch variant qwen/qwen3.8-max-0902:batch.
+    sources:
+      pricing: https://openrouter.ai/qwen/qwen3.8-max-0902
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: qwen/qwen3.8-omni-flash
+    name: Qwen3.8 Omni Flash
+    canonical: alibaba/qwen3.8-omni-flash
+    status: active
+    context_window: 1000000
+    max_output: 131072
+    modalities:
+      input: [text, image, audio, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.15
+        output: 0.47
+        cache_read: 0.016
+    sources:
+      pricing: https://openrouter.ai/qwen/qwen3.8-omni-flash
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: qwen/qwen4-max
+    name: Qwen4 Max
+    canonical: alibaba/qwen4-max
+    status: active
+    context_window: 1000000
+    max_output: 131072
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 1.425
+        output: 4.275
+        cache_write: 1.78125
+        cache_read: 0.07125
+    sources:
+      pricing: https://openrouter.ai/qwen/qwen4-max
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: stepfun/step-3.7-flash
+    name: Step 3.7 Flash
+    canonical: stepfun/step-3.7-flash
+    status: active
+    context_window: 256000
+    max_output: 230400
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.2
+        output: 1.15
+        cache_read: 0.04
+    sources:
+      pricing: https://openrouter.ai/stepfun/step-3.7-flash
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: stepfun/step-5-preview
+    name: Step 5 Preview
+    canonical: stepfun/step-5-preview
+    status: preview
+    context_window: 1000000
+    max_output: 64000
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 1
+        output: 2.7
+        cache_read: 0.1
+    sources:
+      pricing: https://openrouter.ai/stepfun/step-5-preview
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: tencent/hy3
+    name: Hy3
+    canonical: tencent/hy3
+    status: active
+    context_window: 262144
+    max_output: 128000
+    modalities:
+      input: [text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.0825
+        output: 0.33
+        cache_read: 0.020625
+        when:
+          time: UTC 16:00-24:00
+      - currency: USD
+        input: 0.132
+        output: 0.528
+        cache_read: 0.033
+        when:
+          time: UTC 00:00-16:00
+    sources:
+      pricing: https://openrouter.ai/tencent/hy3
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens). Time-of-day prices as published in the API (UTC windows).
+
+  - id: tencent/hy4
+    name: Hy4
+    canonical: tencent/hy4
+    status: active
+    context_window: 1048576
+    max_output: 65536
+    modalities:
+      input: [text, image]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.417
+        output: 1.2505
+        cache_read: 0.021
+    sources:
+      pricing: https://openrouter.ai/tencent/hy4
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: tencent/hy4-flash
+    name: Hy4 flash
+    canonical: tencent/hy4-flash
+    status: active
+    context_window: 1048576
+    max_output: 65536
+    modalities:
+      input: [text, image]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.035
+        output: 0.1405
+        cache_read: 0.0015
+    sources:
+      pricing: https://openrouter.ai/tencent/hy4-flash
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: tencent/hy4-preview
+    name: Hy4 preview
+    canonical: tencent/hy4-preview
+    status: preview
+    context_window: 1048576
+    max_output: 64000
+    modalities:
+      input: [text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.7506
+        output: 2.2509
+        cache_read: 0.0378
+        when:
+          time: UTC 16:00-24:00
+      - currency: USD
+        input: 0.834
+        output: 2.501
+        cache_read: 0.042
+        when:
+          time: UTC 00:00-16:00
+    sources:
+      pricing: https://openrouter.ai/tencent/hy4-preview
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens). Time-of-day prices as published in the API (UTC windows).
+
+  - id: x-ai/grok-4.20
+    name: Grok 4.20
+    canonical: xai/grok-4.20
+    status: active
+    context_window: 2000000
+    max_output: 1800000
+    modalities:
+      input: [text, image, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 1.25
+        output: 2.5
+        cache_read: 0.2
+        when:
+          input_tokens_lte: 200000
+      - currency: USD
+        input: 2.5
+        output: 5
+        cache_read: 0.4
+        when:
+          input_tokens_gt: 200000
+    sources:
+      pricing: https://openrouter.ai/x-ai/grok-4.20
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: x-ai/grok-4.20-multi-agent
+    name: Grok 4.20 Multi-Agent
+    canonical: xai/grok-4.20-multi-agent
+    status: active
+    context_window: 2000000
+    max_output: 1800000
+    modalities:
+      input: [text, image, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 1.25
+        output: 2.5
+        cache_read: 0.2
+        when:
+          input_tokens_lte: 200000
+      - currency: USD
+        input: 2.5
+        output: 5
+        cache_read: 0.4
+        when:
+          input_tokens_gt: 200000
+    sources:
+      pricing: https://openrouter.ai/x-ai/grok-4.20-multi-agent
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: x-ai/grok-4.3
+    name: Grok 4.3
+    canonical: xai/grok-4.3
+    status: active
+    context_window: 1000000
+    max_output: 900000
+    modalities:
+      input: [text, image, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 1.25
+        output: 2.5
+        cache_read: 0.2
+        when:
+          input_tokens_lte: 200000
+      - currency: USD
+        input: 2.5
+        output: 5
+        cache_read: 0.4
+        when:
+          input_tokens_gt: 200000
+      - tier: batch
+        currency: USD
+        input: 1
+        output: 2
+        cache_read: 0.16
+        when:
+          input_tokens_lte: 200000
+        note: Batch variant x-ai/grok-4.3:batch.
+      - tier: batch
+        currency: USD
+        input: 2
+        output: 4
+        cache_read: 0.32
+        when:
+          input_tokens_gt: 200000
+        note: Batch variant x-ai/grok-4.3:batch.
+    sources:
+      pricing: https://openrouter.ai/x-ai/grok-4.3
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: x-ai/grok-4.5
+    name: Grok 4.5
+    canonical: xai/grok-4.5
+    status: active
+    context_window: 500000
+    max_output: 450000
+    modalities:
+      input: [text, image, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 2
+        output: 6
+        cache_read: 0.3
+        when:
+          input_tokens_lte: 200000
+      - currency: USD
+        input: 4
+        output: 12
+        cache_read: 0.6
+        when:
+          input_tokens_gt: 200000
+    sources:
+      pricing: https://openrouter.ai/x-ai/grok-4.5
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: x-ai/grok-4.6
+    name: Grok 4.6
+    canonical: xai/grok-4.6
+    status: active
+    context_window: 500000
+    max_output: 450000
+    modalities:
+      input: [text, image, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 2
+        output: 6
+        cache_read: 0.5
+        when:
+          input_tokens_lte: 200000
+      - currency: USD
+        input: 4
+        output: 12
+        cache_read: 1
+        when:
+          input_tokens_gt: 200000
+      - tier: batch
+        currency: USD
+        input: 1.6
+        output: 4.8
+        cache_read: 0.4
+        when:
+          input_tokens_lte: 200000
+        note: Batch variant x-ai/grok-4.6:batch.
+      - tier: batch
+        currency: USD
+        input: 3.2
+        output: 9.6
+        cache_read: 0.8
+        when:
+          input_tokens_gt: 200000
+        note: Batch variant x-ai/grok-4.6:batch.
+    sources:
+      pricing: https://openrouter.ai/x-ai/grok-4.6
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: x-ai/grok-4.7
+    name: Grok 4.7
+    canonical: xai/grok-4.7
+    status: active
+    context_window: 500000
+    max_output: 450000
+    modalities:
+      input: [text, image, file]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 2
+        output: 6
+        cache_read: 0.5
+        when:
+          input_tokens_lte: 200000
+      - currency: USD
+        input: 4
+        output: 12
+        cache_read: 1
+        when:
+          input_tokens_gt: 200000
+      - tier: batch
+        currency: USD
+        input: 1.6
+        output: 4.8
+        cache_read: 0.4
+        when:
+          input_tokens_lte: 200000
+        note: Batch variant x-ai/grok-4.7:batch.
+      - tier: batch
+        currency: USD
+        input: 3.2
+        output: 9.6
+        cache_read: 0.8
+        when:
+          input_tokens_gt: 200000
+        note: Batch variant x-ai/grok-4.7:batch.
+    sources:
+      pricing: https://openrouter.ai/x-ai/grok-4.7
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: xiaomi/mimo-v2.6-flash
+    name: MiMo-V2.6-Flash
+    canonical: xiaomi/mimo-v2.6-flash
+    status: active
+    context_window: 1048576
+    max_output: 131072
+    modalities:
+      input: [text, image, video, audio]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.14
+        output: 0.28
+        cache_read: 0.0028
+    sources:
+      pricing: https://openrouter.ai/xiaomi/mimo-v2.6-flash
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: xiaomi/mimo-v2.6-pro
+    name: MiMo-V2.6-Pro
+    canonical: xiaomi/mimo-v2.6-pro
+    status: active
+    context_window: 1048576
+    max_output: 131072
+    modalities:
+      input: [text, image, video, audio]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.435
+        output: 0.87
+        cache_read: 0.0036
+    sources:
+      pricing: https://openrouter.ai/xiaomi/mimo-v2.6-pro
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: xiaomi/mimo-v2.6-pro-ultraspeed
+    name: MiMo-V2.6-Pro-UltraSpeed
+    canonical: xiaomi/mimo-v2.6-pro-ultraspeed
+    status: active
+    context_window: 1048576
+    max_output: 131072
+    modalities:
+      input: [text, image, video, audio]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 4.35
+        output: 8.7
+        cache_read: 0.036
+    sources:
+      pricing: https://openrouter.ai/xiaomi/mimo-v2.6-pro-ultraspeed
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: z-ai/glm-4.5
+    name: GLM 4.5
+    canonical: zhipu/glm-4.5
+    status: deprecated
+    context_window: 131072
+    max_output: 98304
+    modalities:
+      input: [text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.6
+        output: 2.2
+        cache_read: 0.11
+    sources:
+      pricing: https://openrouter.ai/z-ai/glm-4.5
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens). OpenRouter lists expiration date 2026-12-31.
+
+  - id: z-ai/glm-4.5-air
+    name: GLM 4.5 Air
+    canonical: zhipu/glm-4.5-air
+    status: active
+    context_window: 131072
+    max_output: 98304
+    modalities:
+      input: [text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.2
+        output: 1.1
+        cache_read: 0.03
+    sources:
+      pricing: https://openrouter.ai/z-ai/glm-4.5-air
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: z-ai/glm-4.5v
+    name: GLM 4.5V
+    canonical: zhipu/glm-4.5v
+    status: deprecated
+    context_window: 65536
+    max_output: 16384
+    modalities:
+      input: [text, image]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.6
+        output: 1.8
+        cache_read: 0.11
+    sources:
+      pricing: https://openrouter.ai/z-ai/glm-4.5v
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens). OpenRouter lists expiration date 2026-12-31.
+
+  - id: z-ai/glm-4.6
+    name: GLM 4.6
+    canonical: zhipu/glm-4.6
+    status: active
+    context_window: 202752
+    max_output: 131072
+    modalities:
+      input: [text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.5
+        output: 2
+        cache_read: 0.1
+    sources:
+      pricing: https://openrouter.ai/z-ai/glm-4.6
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: z-ai/glm-4.6v
+    name: GLM 4.6V
+    canonical: zhipu/glm-4.6v
+    status: active
+    context_window: 131072
+    max_output: 32768
+    modalities:
+      input: [image, text, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.3
+        output: 0.9
+        cache_read: 0.05
+    sources:
+      pricing: https://openrouter.ai/z-ai/glm-4.6v
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: z-ai/glm-4.7
+    name: GLM 4.7
+    canonical: zhipu/glm-4.7
+    status: active
+    context_window: 204800
+    max_output: 131072
+    modalities:
+      input: [text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.4
+        output: 1.75
+        cache_read: 0.08
+    sources:
+      pricing: https://openrouter.ai/z-ai/glm-4.7
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: z-ai/glm-4.7-flash
+    name: GLM 4.7 Flash
+    canonical: zhipu/glm-4.7-flash
+    status: active
+    context_window: 131072
+    max_output: 117964
+    modalities:
+      input: [text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.0605
+        output: 0.4
+    sources:
+      pricing: https://openrouter.ai/z-ai/glm-4.7-flash
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: z-ai/glm-5
+    name: GLM 5
+    canonical: zhipu/glm-5
+    status: active
+    context_window: 204800
+    max_output: 131072
+    modalities:
+      input: [text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 1
+        output: 3.2
+        cache_read: 0.2
+    sources:
+      pricing: https://openrouter.ai/z-ai/glm-5
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: z-ai/glm-5-turbo
+    name: GLM 5 Turbo
+    canonical: zhipu/glm-5-turbo
+    status: active
+    context_window: 202752
+    max_output: 131072
+    modalities:
+      input: [text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 1.2
+        output: 4
+        cache_read: 0.24
+    sources:
+      pricing: https://openrouter.ai/z-ai/glm-5-turbo
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: z-ai/glm-5.1
+    name: GLM 5.1
+    canonical: zhipu/glm-5.1
+    status: active
+    context_window: 204800
+    max_output: 131072
+    modalities:
+      input: [text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 1.4
+        output: 4.4
+        cache_read: 0.26
+    sources:
+      pricing: https://openrouter.ai/z-ai/glm-5.1
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: z-ai/glm-5.2
+    name: GLM 5.2
+    canonical: zhipu/glm-5.2
+    status: active
+    context_window: 1048576
+    max_output: 943718
+    modalities:
+      input: [text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.007
+        output: 6.8
+        cache_read: 0.006
+    sources:
+      pricing: https://openrouter.ai/z-ai/glm-5.2
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: z-ai/glm-5.3
+    name: GLM 5.3
+    canonical: zhipu/glm-5.3
+    status: active
+    context_window: 1048576
+    max_output: 943718
+    modalities:
+      input: [text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.0699
+        output: 1.4
+        cache_read: 0.0689
+      - tier: batch
+        currency: USD
+        input: 0.28
+        output: 1.249
+        cache_read: 0.061
+        note: Batch variant z-ai/glm-5.3:batch.
+    sources:
+      pricing: https://openrouter.ai/z-ai/glm-5.3
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: z-ai/glm-5.3-flash
+    name: GLM 5.3 Flash
+    canonical: zhipu/glm-5.3-flash
+    status: active
+    context_window: 1048576
+    max_output: 131072
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.0356
+        output: 0.0815
+        cache_read: 0.03
+      - tier: batch
+        currency: USD
+        input: 0.023
+        output: 0.068
+        cache_read: 0.009
+        note: Batch variant z-ai/glm-5.3-flash:batch.
+    sources:
+      pricing: https://openrouter.ai/z-ai/glm-5.3-flash
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: z-ai/glm-5.3-flashx
+    name: GLM 5.3 FlashX
+    canonical: zhipu/glm-5.3-flashx
+    status: active
+    context_window: 1048576
+    max_output: 131072
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.37
+        output: 1.25
+        cache_read: 0.075
+    sources:
+      pricing: https://openrouter.ai/z-ai/glm-5.3-flashx
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: z-ai/glm-5.3-flashx-legal
+    name: GLM 5.3 FlashX Legal
+    canonical: zhipu/glm-5.3-flashx-legal
+    status: active
+    context_window: 1048576
+    max_output: 131072
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.37
+        output: 1.25
+        cache_read: 0.075
+    sources:
+      pricing: https://openrouter.ai/z-ai/glm-5.3-flashx-legal
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: z-ai/glm-5v-turbo
+    name: GLM 5V Turbo
+    canonical: zhipu/glm-5v-turbo
+    status: active
+    context_window: 202752
+    max_output: 131072
+    modalities:
+      input: [image, text, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 1.2
+        output: 4
+        cache_read: 0.24
+    sources:
+      pricing: https://openrouter.ai/z-ai/glm-5v-turbo
+    verified: 2026-11-30
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).

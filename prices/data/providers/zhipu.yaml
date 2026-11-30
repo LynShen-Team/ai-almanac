@@ -1,0 +1,1425 @@
+provider:
+  id: zhipu
+  name: Zhipu AI
+  name_zh: 智谱
+  region: cn
+  website: https://www.zhipuai.cn
+  domains: [bigmodel.cn, z.ai, zhipuai.cn, huggingface.co]
+  pricing_pages:
+    - url: https://docs.bigmodel.cn/cn/guide/start/pricing
+      note: >-
+        China full price list, CNY (server-rendered Mintlify). bigmodel.cn/pricing is a JS app that shows only a few
+        flagship cards and links here for the full list.
+    - url: https://docs.z.ai/guides/overview/pricing
+      note: International site, USD (server-rendered Mintlify).
+
+# Conventions for this file:
+# - status: models in the main tables of the China/international price pages are active; models that only appear
+#   under the "更多文本模型 / 更多视觉模型 / Other Pricing" accordions are legacy; models the docs say are offline are deprecated.
+# - Cache storage is "限时免费 / Limited-time Free" on both sites; recorded as cache_storage_per_hour: 0. The pages do
+#   not publish the price after the free period.
+# - Length bands: the page writes [0, 32K) and ≥32K, with K = 1,000 tokens (pricing FAQ). Recorded as lte 32000 / gt 32000.
+
+# - release_date: launch dates from the release notes https://docs.bigmodel.cn/cn/update/new-releases and
+#   https://docs.z.ai/release-notes/new-released (earliest date if the two differ). A "series" launch is applied to
+#   every model of that series. Zhipu does not publish training-data cutoffs, so knowledge is unverified everywhere.
+# - modalities: the 输入模态/输出模态 cards on each model page (文件 = file).
+# - structured_output: true where the model page lists 结构化输出 / Structured Output under 能力支持; null otherwise.
+# - open_weights: true only where an official huggingface.co/zai-org card exists for that model; otherwise unverified.
+models:
+  - id: glm-5.3
+    name: GLM-5.3
+    status: active
+    context_window: 1000000
+    max_output: 128000
+    family: glm-5.3
+    release_date: 2026-08-18
+    modalities:
+      input: [text]
+      output: [text]
+    open_weights: true
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: CNY
+        input: 8
+        output: 28
+        cache_read: 2
+        cache_storage_per_hour: 0
+        note: Cache storage limited-time free.
+      - region: intl
+        currency: USD
+        input: 1.4
+        output: 4.4
+        cache_read: 0.26
+        cache_storage_per_hour: 0
+        note: Cache storage limited-time free.
+        source: https://docs.z.ai/guides/overview/pricing
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+      specs: https://docs.bigmodel.cn/cn/guide/models/text/glm-5.3
+    verified: 2026-11-30
+    unverified: [knowledge]
+    notes: Text only. Thinking is always on (reasoning_effort low/high/max); cannot be disabled. Open weights on the official Hugging Face card https://huggingface.co/zai-org/GLM-5.3
+
+  - id: glm-5.3-flash
+    name: GLM-5.3-Flash
+    status: active
+    context_window: 1000000
+    max_output: 128000
+    family: glm-5.3
+    release_date: 2026-08-26
+    modalities:
+      input: [text, image, video, file]
+      output: [text]
+    open_weights: true
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: CNY
+        input: 0.8
+        output: 2.8
+        cache_read: 0.23
+        cache_storage_per_hour: 0
+        note: Cache storage limited-time free.
+      - region: intl
+        currency: USD
+        input: 0.15
+        output: 0.5
+        cache_read: 0.03
+        cache_storage_per_hour: 0
+        note: Cache storage limited-time free.
+        source: https://docs.z.ai/guides/overview/pricing
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+      specs: https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5.3-flash
+    verified: 2026-11-30
+    unverified: [knowledge]
+    notes: >-
+      Image, video, file and text input; thinking only (cannot be disabled). The price tables show the standard
+      price recorded here. The FAQ on bigmodel.cn/pricing also mentions a limited-time 50% discount (input 0.4,
+      cache hit 0.115, output 1.4) with no end date, and the model page says "限时折扣内为 GLM-5.3 的 1/20"; not
+      recorded because the price tables do not show it.
+      Open weights on the official Hugging Face card https://huggingface.co/zai-org/GLM-5.3-Flash
+
+  - id: glm-5.3-flashx
+    name: GLM-5.3-FlashX
+    status: active
+    context_window: 1000000
+    max_output: 128000
+    family: glm-5.3
+    modalities:
+      input: [text, image, video, file]
+      output: [text]
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: CNY
+        input: 2
+        output: 7
+        cache_read: 0.57
+        cache_storage_per_hour: 0
+        note: Cache storage limited-time free.
+      - region: intl
+        currency: USD
+        input: 0.37
+        output: 1.25
+        cache_read: 0.075
+        cache_storage_per_hour: 0
+        note: Cache storage limited-time free.
+        source: https://docs.z.ai/guides/overview/pricing
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+      specs: https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5.3-flash
+    verified: 2026-11-30
+    unverified: [release_date, knowledge, open_weights]
+    notes: Faster GLM-5.3-Flash (about 200 tokens/s). Image, video, file and text input; thinking only.
+
+  - id: glm-5.3-flashx-legal
+    name: GLM-5.3-FlashX-Legal
+    status: active
+    context_window: 1000000
+    max_output: 128000
+    family: glm-5.3
+    modalities:
+      input: [text, image, video, file]
+      output: [text]
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: CNY
+        input: 2
+        output: 7
+        cache_read: 0.57
+        cache_storage_per_hour: 0
+        note: Cache storage limited-time free.
+      - region: intl
+        currency: USD
+        input: 0.37
+        output: 1.25
+        cache_read: 0.075
+        cache_storage_per_hour: 0
+        note: Cache storage limited-time free.
+        source: https://docs.z.ai/guides/overview/pricing
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+      specs: https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5.3-flash
+    verified: 2026-11-30
+    unverified: [release_date, knowledge, open_weights]
+    notes: >-
+      Legal-domain model. The model page documents it together with glm-5.3-flash / glm-5.3-flashx (same usage,
+      image input, thinking only); context and max output from the model overview.
+
+  - id: glm-5.2
+    name: GLM-5.2
+    status: active
+    context_window: 1000000
+    max_output: 128000
+    family: glm-5.2
+    release_date: 2026-06-16
+    modalities:
+      input: [text]
+      output: [text]
+    open_weights: true
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: CNY
+        input: 8
+        output: 28
+        cache_read: 2
+        cache_storage_per_hour: 0
+        note: Cache storage limited-time free.
+      - region: intl
+        currency: USD
+        input: 1.4
+        output: 4.4
+        cache_read: 0.26
+        cache_storage_per_hour: 0
+        note: Cache storage limited-time free.
+        source: https://docs.z.ai/guides/overview/pricing
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+      specs: https://docs.bigmodel.cn/cn/guide/models/text/glm-5.2
+    verified: 2026-11-30
+    unverified: [knowledge]
+    notes: Open weights on the official Hugging Face card https://huggingface.co/zai-org/GLM-5.2
+
+  - id: glm-5.1
+    name: GLM-5.1
+    status: active
+    context_window: 200000
+    max_output: 128000
+    family: glm-5.1
+    release_date: 2026-04-07
+    modalities:
+      input: [text]
+      output: [text]
+    open_weights: true
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: CNY
+        input: 6
+        output: 24
+        cache_read: 1.3
+        cache_storage_per_hour: 0
+        when:
+          input_tokens_lte: 32000
+        note: Input length [0, 32K). Cache storage limited-time free.
+      - currency: CNY
+        input: 8
+        output: 28
+        cache_read: 2
+        cache_storage_per_hour: 0
+        when:
+          input_tokens_gt: 32000
+        note: Input length ≥32K. Cache storage limited-time free.
+      - region: intl
+        currency: USD
+        input: 1.4
+        output: 4.4
+        cache_read: 0.26
+        cache_storage_per_hour: 0
+        note: International price is not banded. Cache storage limited-time free.
+        source: https://docs.z.ai/guides/overview/pricing
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+      specs: https://docs.bigmodel.cn/cn/guide/models/text/glm-5.1
+    verified: 2026-11-30
+    unverified: [knowledge]
+    notes: Open weights on the official Hugging Face card https://huggingface.co/zai-org/GLM-5.1
+
+  - id: glm-5-turbo
+    name: GLM-5-Turbo
+    status: active
+    context_window: 200000
+    max_output: 128000
+    family: glm-5
+    release_date: 2026-03-15
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: CNY
+        input: 5
+        output: 22
+        cache_read: 1.2
+        cache_storage_per_hour: 0
+        when:
+          input_tokens_lte: 32000
+        note: Input length [0, 32K). Cache storage limited-time free.
+      - currency: CNY
+        input: 7
+        output: 26
+        cache_read: 1.8
+        cache_storage_per_hour: 0
+        when:
+          input_tokens_gt: 32000
+        note: Input length ≥32K. Cache storage limited-time free.
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+      specs: https://docs.bigmodel.cn/cn/guide/models/text/glm-5-turbo
+    verified: 2026-11-30
+    unverified: [knowledge, open_weights]
+    notes: Not listed on the international price page.
+
+  - id: glm-5
+    name: GLM-5
+    status: active
+    context_window: 200000
+    max_output: 128000
+    family: glm-5
+    release_date: 2026-02-12
+    modalities:
+      input: [text]
+      output: [text]
+    open_weights: true
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: CNY
+        input: 4
+        output: 18
+        cache_read: 1
+        cache_storage_per_hour: 0
+        when:
+          input_tokens_lte: 32000
+        note: Input length [0, 32K). Cache storage limited-time free.
+      - currency: CNY
+        input: 6
+        output: 22
+        cache_read: 1.5
+        cache_storage_per_hour: 0
+        when:
+          input_tokens_gt: 32000
+        note: Input length ≥32K. Cache storage limited-time free.
+      - region: intl
+        currency: USD
+        input: 1
+        output: 3.2
+        cache_read: 0.2
+        cache_storage_per_hour: 0
+        note: International price is not banded. Cache storage limited-time free.
+        source: https://docs.z.ai/guides/overview/pricing
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+      specs: https://docs.bigmodel.cn/cn/guide/models/text/glm-5
+    verified: 2026-11-30
+    unverified: [knowledge]
+    notes: Open weights on the official Hugging Face card https://huggingface.co/zai-org/GLM-5
+
+  - id: glm-5v-turbo
+    name: GLM-5V-Turbo
+    status: active
+    context_window: 200000
+    max_output: 128000
+    family: glm-5v
+    release_date: 2026-04-02
+    modalities:
+      input: [text, image, video, file]
+      output: [text]
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: null
+    prices:
+      - currency: CNY
+        input: 5
+        output: 22
+        cache_read: 1.2
+        cache_storage_per_hour: 0
+        when:
+          input_tokens_lte: 32000
+        note: Input length [0, 32K). Cache storage limited-time free.
+      - currency: CNY
+        input: 7
+        output: 26
+        cache_read: 1.8
+        cache_storage_per_hour: 0
+        when:
+          input_tokens_gt: 32000
+        note: Input length ≥32K. Cache storage limited-time free.
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+      specs: https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5v-turbo
+    verified: 2026-11-30
+    unverified: [structured_output, knowledge, open_weights]
+    notes: Multimodal coding model (video, image, text, file input). Thinking can be switched on or off. Not listed on the international price page.
+
+  - id: glm-4.7
+    name: GLM-4.7
+    status: active
+    context_window: 200000
+    max_output: 128000
+    family: glm-4.7
+    release_date: 2025-12-22
+    modalities:
+      input: [text]
+      output: [text]
+    open_weights: true
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: CNY
+        input: 2
+        output: 8
+        cache_read: 0.4
+        cache_storage_per_hour: 0
+        when:
+          input_tokens_lte: 32000
+          output_tokens_lte: 200
+        note: Input [0, 32K) and output [0, 0.2K). Cache storage limited-time free.
+      - currency: CNY
+        input: 3
+        output: 14
+        cache_read: 0.6
+        cache_storage_per_hour: 0
+        when:
+          input_tokens_lte: 32000
+          output_tokens_gt: 200
+        note: Input [0, 32K) and output ≥0.2K. Cache storage limited-time free.
+      - currency: CNY
+        input: 4
+        output: 16
+        cache_read: 0.8
+        cache_storage_per_hour: 0
+        when:
+          input_tokens_gt: 32000
+          input_tokens_lte: 200000
+        note: Input [32K, 200K). Cache storage limited-time free.
+      - region: intl
+        currency: USD
+        input: 0.6
+        output: 2.2
+        cache_read: 0.11
+        cache_storage_per_hour: 0
+        note: International price is not banded. Cache storage limited-time free.
+        source: https://docs.z.ai/guides/overview/pricing
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+      specs: https://docs.bigmodel.cn/cn/guide/models/text/glm-4.7
+    verified: 2026-11-30
+    unverified: [knowledge]
+    notes: China price list shows it under "更多文本模型"; the international page lists it in its main text-model table. Open weights on the official Hugging Face card https://huggingface.co/zai-org/GLM-4.7
+
+  - id: glm-4.7-flashx
+    name: GLM-4.7-FlashX
+    status: legacy
+    context_window: 200000
+    max_output: 128000
+    family: glm-4.7
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: CNY
+        input: 0.5
+        output: 3
+        cache_read: 0.1
+        cache_storage_per_hour: 0
+        note: Cache storage limited-time free.
+      - region: intl
+        currency: USD
+        input: 0.07
+        output: 0.4
+        cache_read: 0.01
+        cache_storage_per_hour: 0
+        note: Cache storage limited-time free.
+        source: https://docs.z.ai/guides/overview/pricing
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+      specs: https://docs.bigmodel.cn/cn/guide/models/text/glm-4.7
+    verified: 2026-11-30
+    unverified: [release_date, knowledge, open_weights]
+
+  - id: glm-4.7-flash
+    name: GLM-4.7-Flash
+    status: legacy
+    context_window: 200000
+    max_output: 128000
+    family: glm-4.7
+    release_date: 2026-01-19
+    modalities:
+      input: [text]
+      output: [text]
+    open_weights: true
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: CNY
+        input: 0
+        output: 0
+        cache_read: 0
+        cache_storage_per_hour: 0
+        note: Free model (input, output and cache free).
+      - region: intl
+        currency: USD
+        input: 0
+        output: 0
+        cache_read: 0
+        cache_storage_per_hour: 0
+        note: Free model.
+        source: https://docs.z.ai/guides/overview/pricing
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+      specs: https://docs.bigmodel.cn/cn/guide/models/free/glm-4.7-flash
+    verified: 2026-11-30
+    unverified: [knowledge]
+    notes: Open weights on the official Hugging Face card https://huggingface.co/zai-org/GLM-4.7-Flash
+
+  - id: glm-4.6
+    name: GLM-4.6
+    status: active
+    context_window: 200000
+    max_output: 128000
+    family: glm-4.6
+    release_date: 2025-09-30
+    modalities:
+      input: [text]
+      output: [text]
+    open_weights: true
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 0.6
+        output: 2.2
+        cache_read: 0.11
+        cache_storage_per_hour: 0
+        note: Cache storage limited-time free.
+    sources:
+      pricing: https://docs.z.ai/guides/overview/pricing
+      specs: https://docs.bigmodel.cn/cn/guide/models/text/glm-4.6
+    verified: 2026-11-30
+    unverified: [knowledge]
+    notes: >-
+      Priced only on the international site (z.ai); the China price list does not include it, although the China
+      model overview still lists the model.
+      Open weights on the official Hugging Face card https://huggingface.co/zai-org/GLM-4.6
+
+  - id: glm-4.5
+    name: GLM-4.5
+    status: legacy
+    context_window: 128000
+    max_output: 96000
+    family: glm-4.5
+    release_date: 2025-07-28
+    modalities:
+      input: [text]
+      output: [text]
+    open_weights: true
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 0.6
+        output: 2.2
+        cache_read: 0.11
+        cache_storage_per_hour: 0
+        note: Cache storage limited-time free.
+    sources:
+      pricing: https://docs.z.ai/guides/overview/pricing
+      specs: https://docs.z.ai/guides/llm/glm-4.5
+    verified: 2026-11-30
+    unverified: [knowledge]
+    notes: Priced only on the international site (z.ai). China docs say GLM-4.5 and GLM-4.5-X will be retired soon. Open weights on the official Hugging Face card https://huggingface.co/zai-org/GLM-4.5
+
+  - id: glm-4.5-x
+    name: GLM-4.5-X
+    status: legacy
+    context_window: 128000
+    max_output: 96000
+    family: glm-4.5
+    release_date: 2025-07-28
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 2.2
+        output: 8.9
+        cache_read: 0.45
+        cache_storage_per_hour: 0
+        note: Cache storage limited-time free.
+    sources:
+      pricing: https://docs.z.ai/guides/overview/pricing
+      specs: https://docs.z.ai/guides/llm/glm-4.5
+    verified: 2026-11-30
+    unverified: [knowledge, open_weights]
+    notes: Priced only on the international site (z.ai). China docs say GLM-4.5 and GLM-4.5-X will be retired soon.
+
+  - id: glm-4.5-air
+    name: GLM-4.5-Air
+    status: legacy
+    context_window: 128000
+    max_output: 96000
+    family: glm-4.5
+    release_date: 2025-07-28
+    modalities:
+      input: [text]
+      output: [text]
+    open_weights: true
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: CNY
+        input: 0.8
+        output: 2
+        cache_read: 0.16
+        cache_storage_per_hour: 0
+        when:
+          input_tokens_lte: 32000
+          output_tokens_lte: 200
+        note: Input [0, 32K) and output [0, 0.2K). Cache storage limited-time free.
+      - currency: CNY
+        input: 0.8
+        output: 6
+        cache_read: 0.16
+        cache_storage_per_hour: 0
+        when:
+          input_tokens_lte: 32000
+          output_tokens_gt: 200
+        note: Input [0, 32K) and output ≥0.2K. Cache storage limited-time free.
+      - currency: CNY
+        input: 1.2
+        output: 8
+        cache_read: 0.24
+        cache_storage_per_hour: 0
+        when:
+          input_tokens_gt: 32000
+          input_tokens_lte: 128000
+        note: Input [32K, 128K). Cache storage limited-time free.
+      - region: intl
+        currency: USD
+        input: 0.2
+        output: 1.1
+        cache_read: 0.03
+        cache_storage_per_hour: 0
+        note: International price is not banded. Cache storage limited-time free.
+        source: https://docs.z.ai/guides/overview/pricing
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+      specs: https://docs.bigmodel.cn/cn/guide/models/text/glm-4.5
+    verified: 2026-11-30
+    unverified: [knowledge]
+    notes: Open weights on the official Hugging Face card https://huggingface.co/zai-org/GLM-4.5-Air
+
+  - id: glm-4.5-airx
+    name: GLM-4.5-AirX
+    status: legacy
+    context_window: 128000
+    max_output: 96000
+    family: glm-4.5
+    release_date: 2025-07-28
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 1.1
+        output: 4.5
+        cache_read: 0.22
+        cache_storage_per_hour: 0
+        note: Cache storage limited-time free.
+    sources:
+      pricing: https://docs.z.ai/guides/overview/pricing
+      specs: https://docs.z.ai/guides/llm/glm-4.5
+    verified: 2026-11-30
+    unverified: [knowledge, open_weights]
+    notes: Priced only on the international site (z.ai); the China price list does not include it.
+
+  - id: glm-4.5-flash
+    name: GLM-4.5-Flash
+    status: legacy
+    context_window: 128000
+    max_output: 96000
+    family: glm-4.5
+    release_date: 2025-07-28
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 0
+        output: 0
+        cache_read: 0
+        cache_storage_per_hour: 0
+        note: Free model.
+    sources:
+      pricing: https://docs.z.ai/guides/overview/pricing
+      specs: https://docs.z.ai/guides/llm/glm-4.5
+    verified: 2026-11-30
+    unverified: [knowledge, open_weights]
+    notes: Priced (free) only on the international site (z.ai); the China price list does not include it.
+
+  - id: glm-4-32b-0414-128k
+    name: GLM-4-32B-0414-128K
+    status: legacy
+    context_window: 128000
+    max_output: 16000
+    family: glm-4
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: null
+      prompt_caching: false
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 0.1
+        output: 0.1
+    sources:
+      pricing: https://docs.z.ai/guides/overview/pricing
+      specs: https://docs.z.ai/guides/llm/glm-4-32b-0414-128k
+    verified: 2026-11-30
+    unverified: [reasoning, release_date, knowledge, open_weights]
+    notes: Priced only on the international site (z.ai); no cached-input price offered.
+
+  - id: glm-4-plus
+    name: GLM-4-Plus
+    status: legacy
+    context_window: 128000
+    max_output: 4000
+    family: glm-4
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: null
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: CNY
+        input: 5
+        output: 5
+        cache_read: 2.5
+        cache_storage_per_hour: 0
+        note: Cache storage limited-time free.
+      - tier: batch
+        currency: CNY
+        input: 2.5
+        output: 2.5
+        note: Batch API is billed at 50% of the standard price (Batch API docs); computed from that rule.
+        source: https://docs.bigmodel.cn/cn/guide/tools/batch
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+      specs: https://docs.bigmodel.cn/cn/guide/models/text/glm-4
+    verified: 2026-11-30
+    unverified: [reasoning, release_date, knowledge, open_weights]
+
+  - id: glm-4-air-250414
+    name: GLM-4-Air-250414
+    status: legacy
+    context_window: 128000
+    max_output: 16000
+    family: glm-4
+    release_date: 2025-04-14
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: null
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: CNY
+        input: 0.5
+        output: 0.5
+        cache_read: 0.25
+        cache_storage_per_hour: 0
+        note: Cache storage limited-time free.
+      - tier: batch
+        currency: CNY
+        input: 0.25
+        output: 0.25
+        note: Batch API is billed at 50% of the standard price (Batch API docs); computed from that rule.
+        source: https://docs.bigmodel.cn/cn/guide/tools/batch
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+      specs: https://docs.bigmodel.cn/cn/guide/models/text/glm-4
+    verified: 2026-11-30
+    unverified: [reasoning, knowledge, open_weights]
+
+  - id: glm-4-airx
+    name: GLM-4-AirX
+    status: legacy
+    context_window: 8000
+    max_output: 4000
+    family: glm-4
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: null
+      prompt_caching: false
+      structured_output: true
+    prices:
+      - currency: CNY
+        input: 10
+        output: 10
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+      specs: https://docs.bigmodel.cn/cn/guide/models/text/glm-4
+    verified: 2026-11-30
+    unverified: [reasoning, release_date, knowledge, open_weights]
+    notes: Cache hit marked 不支持 (not supported) on the price list.
+
+  - id: glm-4-long
+    name: GLM-4-Long
+    status: legacy
+    context_window: 1000000
+    max_output: 4000
+    family: glm-4
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: null
+      vision: false
+      reasoning: null
+      prompt_caching: true
+      structured_output: null
+    prices:
+      - currency: CNY
+        input: 1
+        output: 1
+        cache_read: 0.5
+        cache_storage_per_hour: 0
+        note: Cache storage limited-time free.
+      - tier: batch
+        currency: CNY
+        input: 0.5
+        output: 0.5
+        note: Batch API is billed at 50% of the standard price (Batch API docs); computed from that rule.
+        source: https://docs.bigmodel.cn/cn/guide/tools/batch
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+      specs: https://docs.bigmodel.cn/cn/guide/models/text/glm-4-long
+    verified: 2026-11-30
+    unverified: [tools, reasoning, structured_output, release_date, knowledge, open_weights]
+
+  - id: glm-4-assistant
+    name: GLM-4-Assistant
+    status: legacy
+    context_window: 128000
+    family: glm-4
+    capabilities:
+      tools: null
+      vision: null
+      reasoning: null
+      prompt_caching: false
+      structured_output: null
+    prices:
+      - currency: CNY
+        input: 5
+        output: 5
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+    verified: 2026-11-30
+    unverified: [max_output, tools, vision, reasoning, structured_output, release_date, knowledge, modalities, open_weights]
+    notes: Listed on the price list only (no model page found). Cache hit marked 不支持.
+
+  - id: glm-4-flashx-250414
+    name: GLM-4-FlashX-250414
+    status: legacy
+    context_window: 128000
+    max_output: 16000
+    family: glm-4
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: null
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: CNY
+        input: 0.1
+        output: 0.1
+        cache_read: 0.05
+        cache_storage_per_hour: 0
+        note: Cache storage limited-time free.
+      - tier: batch
+        currency: CNY
+        input: 0.05
+        output: 0.05
+        note: Batch API is billed at 50% of the standard price (Batch API docs); computed from that rule.
+        source: https://docs.bigmodel.cn/cn/guide/tools/batch
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+      specs: https://docs.bigmodel.cn/cn/guide/models/text/glm-4
+    verified: 2026-11-30
+    unverified: [reasoning, release_date, knowledge, open_weights]
+
+  - id: glm-4-flash-250414
+    name: GLM-4-Flash-250414
+    status: legacy
+    context_window: 128000
+    max_output: 16000
+    family: glm-4
+    release_date: 2025-04-14
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: null
+      prompt_caching: false
+      structured_output: true
+    prices:
+      - currency: CNY
+        input: 0
+        output: 0
+        note: Free model.
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+      specs: https://docs.bigmodel.cn/cn/guide/models/text/glm-4
+    verified: 2026-11-30
+    unverified: [reasoning, knowledge, open_weights]
+    notes: Cache hit marked 不支持 on the price list.
+
+  - id: glm-z1-air
+    name: GLM-Z1-Air
+    status: deprecated
+    context_window: 128000
+    max_output: 32000
+    family: glm-z1
+    release_date: 2025-04-14
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: true
+      prompt_caching: false
+      structured_output: true
+    prices:
+      - currency: CNY
+        input: 0.5
+        output: 0.5
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+      specs: https://docs.bigmodel.cn/cn/guide/models/text/glm-z1
+    verified: 2026-11-30
+    unverified: [knowledge, open_weights]
+    notes: Model docs say the GLM-Z1 series is offline (已下线); the price list still shows it. Cache hit not supported.
+
+  - id: glm-z1-airx
+    name: GLM-Z1-AirX
+    status: deprecated
+    context_window: 32000
+    max_output: 30000
+    family: glm-z1
+    release_date: 2025-04-14
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: true
+      prompt_caching: false
+      structured_output: true
+    prices:
+      - currency: CNY
+        input: 5
+        output: 5
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+      specs: https://docs.bigmodel.cn/cn/guide/models/text/glm-z1
+    verified: 2026-11-30
+    unverified: [knowledge, open_weights]
+    notes: Model docs say the GLM-Z1 series is offline (已下线); the price list still shows it. Cache hit not supported.
+
+  - id: glm-z1-flashx
+    name: GLM-Z1-FlashX
+    status: deprecated
+    context_window: 128000
+    max_output: 32000
+    family: glm-z1
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: true
+      prompt_caching: false
+      structured_output: true
+    prices:
+      - currency: CNY
+        input: 0.1
+        output: 0.1
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+      specs: https://docs.bigmodel.cn/cn/guide/models/text/glm-z1
+    verified: 2026-11-30
+    unverified: [release_date, knowledge, open_weights]
+    notes: Model docs say the GLM-Z1 series is offline (已下线); the price list still shows it. Cache hit not supported.
+
+  - id: glm-z1-flash
+    name: GLM-Z1-Flash
+    status: deprecated
+    context_window: 128000
+    max_output: 32000
+    family: glm-z1
+    release_date: 2025-04-14
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: true
+      prompt_caching: false
+      structured_output: true
+    prices:
+      - currency: CNY
+        input: 0
+        output: 0
+        note: Free model.
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+      specs: https://docs.bigmodel.cn/cn/guide/models/text/glm-z1
+    verified: 2026-11-30
+    unverified: [knowledge, open_weights]
+    notes: Model docs say the GLM-Z1 series is offline (已下线); the price list still shows it. Cache hit not supported.
+
+  - id: glm-4.6v
+    name: GLM-4.6V
+    status: legacy
+    context_window: 128000
+    max_output: 32000
+    family: glm-4.6v
+    release_date: 2025-12-08
+    modalities:
+      input: [text, image, video, file]
+      output: [text]
+    open_weights: true
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: null
+    prices:
+      - currency: CNY
+        input: 1
+        output: 3
+        cache_read: 0.2
+        cache_storage_per_hour: 0
+        when:
+          input_tokens_lte: 32000
+        note: Input length [0, 32K). Cache storage limited-time free.
+      - currency: CNY
+        input: 2
+        output: 6
+        cache_read: 0.4
+        cache_storage_per_hour: 0
+        when:
+          input_tokens_gt: 32000
+          input_tokens_lte: 128000
+        note: Input length [32K, 128K). Cache storage limited-time free.
+      - region: intl
+        currency: USD
+        input: 0.3
+        output: 0.9
+        cache_read: 0.05
+        cache_storage_per_hour: 0
+        note: International price is not banded. Cache storage limited-time free.
+        source: https://docs.z.ai/guides/overview/pricing
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+      specs: https://docs.bigmodel.cn/cn/guide/models/vlm/glm-4.6v
+    verified: 2026-11-30
+    unverified: [structured_output, knowledge]
+    notes: Max output (32K) is from the model overview and the chat API reference. Open weights on the official Hugging Face card https://huggingface.co/zai-org/GLM-4.6V
+
+  - id: glm-4.6v-flashx
+    name: GLM-4.6V-FlashX
+    status: legacy
+    context_window: 128000
+    family: glm-4.6v
+    modalities:
+      input: [text, image, video, file]
+      output: [text]
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: null
+    prices:
+      - currency: CNY
+        input: 0.15
+        output: 1.5
+        cache_read: 0.03
+        cache_storage_per_hour: 0
+        when:
+          input_tokens_lte: 32000
+        note: Input length [0, 32K). Cache storage limited-time free.
+      - currency: CNY
+        input: 0.3
+        output: 3
+        cache_read: 0.03
+        cache_storage_per_hour: 0
+        when:
+          input_tokens_gt: 32000
+          input_tokens_lte: 128000
+        note: Input length [32K, 128K). Cache storage limited-time free.
+      - region: intl
+        currency: USD
+        input: 0.04
+        output: 0.4
+        cache_read: 0.004
+        cache_storage_per_hour: 0
+        note: International price is not banded. Cache storage limited-time free.
+        source: https://docs.z.ai/guides/overview/pricing
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+      specs: https://docs.bigmodel.cn/cn/guide/models/vlm/glm-4.6v
+    verified: 2026-11-30
+    unverified: [max_output, structured_output, release_date, knowledge, open_weights]
+
+  - id: glm-4.6v-flash
+    name: GLM-4.6V-Flash
+    status: legacy
+    context_window: 128000
+    max_output: 32000
+    family: glm-4.6v
+    modalities:
+      input: [text, image, video, file]
+      output: [text]
+    open_weights: true
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: null
+    prices:
+      - currency: CNY
+        input: 0
+        output: 0
+        cache_read: 0
+        cache_storage_per_hour: 0
+        note: Free model (input, output and cache free).
+      - region: intl
+        currency: USD
+        input: 0
+        output: 0
+        cache_read: 0
+        cache_storage_per_hour: 0
+        note: Free model.
+        source: https://docs.z.ai/guides/overview/pricing
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+      specs: https://docs.bigmodel.cn/cn/guide/models/free/glm-4.6v-flash
+    verified: 2026-11-30
+    unverified: [structured_output, release_date, knowledge]
+    notes: Max output (32K) is from the model overview. Open weights on the official Hugging Face card https://huggingface.co/zai-org/GLM-4.6V-Flash
+
+  - id: glm-4.5v
+    name: GLM-4.5V
+    status: legacy
+    context_window: 64000
+    max_output: 16000
+    family: glm-4.5v
+    release_date: 2025-08-11
+    modalities:
+      input: [text, image, video, file]
+      output: [text]
+    open_weights: true
+    capabilities:
+      tools: null
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: null
+    prices:
+      - currency: CNY
+        input: 2
+        output: 6
+        cache_read: 0.4
+        cache_storage_per_hour: 0
+        when:
+          input_tokens_lte: 32000
+        note: Input length [0, 32K). Cache storage limited-time free.
+      - currency: CNY
+        input: 4
+        output: 12
+        cache_read: 0.8
+        cache_storage_per_hour: 0
+        when:
+          input_tokens_gt: 32000
+          input_tokens_lte: 64000
+        note: Input length [32K, 64K). Cache storage limited-time free.
+      - region: intl
+        currency: USD
+        input: 0.6
+        output: 1.8
+        cache_read: 0.11
+        cache_storage_per_hour: 0
+        note: International price is not banded. Cache storage limited-time free.
+        source: https://docs.z.ai/guides/overview/pricing
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+      specs: https://docs.bigmodel.cn/cn/guide/models/vlm/glm-4.5v
+    verified: 2026-11-30
+    unverified: [tools, structured_output, knowledge]
+    notes: Max output (16K) is from the chat API reference. Open weights on the official Hugging Face card https://huggingface.co/zai-org/GLM-4.5V
+
+  - id: glm-4v-plus-0111
+    name: GLM-4V-Plus-0111
+    status: legacy
+    context_window: 16000
+    family: glm-4v
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    capabilities:
+      tools: null
+      vision: true
+      reasoning: null
+      prompt_caching: true
+      structured_output: null
+    prices:
+      - currency: CNY
+        input: 4
+        output: 4
+        cache_read: 2
+        cache_storage_per_hour: 0
+        note: Cache storage limited-time free.
+      - tier: batch
+        currency: CNY
+        input: 2
+        output: 2
+        note: Batch API is billed at 50% of the standard price (Batch API docs); computed from that rule.
+        source: https://docs.bigmodel.cn/cn/guide/tools/batch
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+      specs: https://docs.bigmodel.cn/cn/guide/models/vlm/glm-4v-plus-0111
+    verified: 2026-11-30
+    unverified: [max_output, tools, reasoning, structured_output, release_date, knowledge, open_weights]
+    notes: Max output is described as dynamic (context minus input).
+
+  - id: glm-4v-flash
+    name: GLM-4V-Flash
+    status: legacy
+    context_window: 4000
+    family: glm-4v
+    modalities:
+      input: [text, image]
+      output: [text]
+    capabilities:
+      tools: null
+      vision: true
+      reasoning: null
+      prompt_caching: false
+      structured_output: null
+    prices:
+      - currency: CNY
+        input: 0
+        output: 0
+        note: Free model.
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+      specs: https://docs.bigmodel.cn/cn/guide/models/free/glm-4v-flash
+    verified: 2026-11-30
+    unverified: [max_output, tools, reasoning, structured_output, release_date, knowledge, open_weights]
+    notes: Context (4K) is from the price list. Cache hit marked 不支持.
+
+  - id: glm-4.1v-thinking-flashx
+    name: GLM-4.1V-Thinking-FlashX
+    status: legacy
+    context_window: 64000
+    max_output: 16000
+    family: glm-4.1v-thinking
+    release_date: 2025-07-02
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    open_weights: true
+    capabilities:
+      tools: null
+      vision: true
+      reasoning: true
+      prompt_caching: false
+      structured_output: null
+    prices:
+      - currency: CNY
+        input: 2
+        output: 2
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+      specs: https://docs.bigmodel.cn/cn/guide/models/vlm/glm-4.1v-thinking
+    verified: 2026-11-30
+    unverified: [tools, structured_output, knowledge]
+    notes: Max output (16K) is from the model overview. Cache hit marked 不支持. Open weights on the official Hugging Face card https://huggingface.co/zai-org/GLM-4.1V-9B-Thinking
+
+  - id: glm-4.1v-thinking-flash
+    name: GLM-4.1V-Thinking-Flash
+    status: legacy
+    context_window: 64000
+    max_output: 16000
+    family: glm-4.1v-thinking
+    release_date: 2025-07-02
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    open_weights: true
+    capabilities:
+      tools: null
+      vision: true
+      reasoning: true
+      prompt_caching: false
+      structured_output: null
+    prices:
+      - currency: CNY
+        input: 0
+        output: 0
+        note: Free model.
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+      specs: https://docs.bigmodel.cn/cn/guide/models/free/glm-4.1v-thinking-flash
+    verified: 2026-11-30
+    unverified: [tools, structured_output, knowledge]
+    notes: Context and max output are from the model overview. Cache hit marked 不支持. Open weights on the official Hugging Face card https://huggingface.co/zai-org/GLM-4.1V-9B-Thinking
+
+  - id: codegeex-4
+    name: CodeGeeX-4
+    status: active
+    context_window: 128000
+    max_output: 32000
+    family: codegeex
+    capabilities:
+      tools: null
+      vision: null
+      reasoning: null
+      prompt_caching: null
+      structured_output: null
+    prices:
+      - currency: CNY
+        input: 0.1
+        output: 0.1
+        note: The price list gives one unit price (0.1 元/百万 Tokens) for CodeGeeX-4; recorded as both input and output.
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+      specs: https://docs.bigmodel.cn/cn/guide/start/model-overview
+    verified: 2026-11-30
+    unverified: [tools, vision, reasoning, prompt_caching, structured_output, release_date, knowledge, modalities, open_weights]
+    notes: Code completion model, listed under "其他模型" on the price list.

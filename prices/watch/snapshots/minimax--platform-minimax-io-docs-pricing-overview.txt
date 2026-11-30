@@ -1,0 +1,103 @@
+The next-generation image model MiniMax H3 Image is now available! View docs →
+MiniMax-M3.1-Flash $0.15 $0.60 $0.015
+MiniMax-M3
+≤ 512k input tokens
+Permanent 50% off $0.60 $0.30 $2.40 $1.20 $0.12 $0.06
+MiniMax-M3
+> 512k input tokens*
+Permanent 50% off $1.20 $0.60 $4.80 $2.40 $0.24 $0.12
+Token to English word ratio (estimate): approximately 750 English words consume 1000 tokens
+H3 Series Flagship Models
+MiniMax-H3
+Quality first, for high-quality video creation. 2K $0.13 $0.13 $0.04
+768P $0.08 $0.08 $0.04
+MiniMax-H3-Highspeed
+Balances quality and speed, for everyday content creation. 768P $0.06 $0.06 $0.03
+480P $0.04 $0.04 $0.03
+MiniMax-H3-Lite
+Lower cost, for creative exploration and batch generation. 768P $0.04 $0.04 $0.02
+480P $0.025 $0.025 $0.02
+Image input: The first 5 images per task are free; additional images are billed per image. The unit price does not vary with image or output video resolution.
+H3 Series Extended Models
+MiniMax-H3-Max
+Provider: fal 768P All $0.08 $0.143 $0.074
+first 2 free
+480P All $0.05 $0.0553
+MiniMax-H3-Max-Turbo
+Provider: fal 768P t2v / i2v $0.04 — $0.06
+first 2 free
+reference $0.08 $0.12
+480P t2v / i2v $0.025 —
+reference $0.05 $0.04
+MiniMax-H3-MG
+Provider: MachGen 2K t2v / i2v $0.10 — Free
+reference $0.12 $0.12
+768P t2v / i2v $0.04 —
+reference $0.06 $0.06
+MiniMax-H3-NC
+Provider: Nunchux AI 768P All $0.03 $0.03 $0.015
+first 5 free
+480P All $0.022 $0.022 $0.011
+first 5 free
+MiniMax-H3-RH
+Provider: RunningHub 480P All $0.038 $0.038 $0.04
+first 5 free
+MiniMax-H3-RH: Request with model=MiniMax-H3 and resolution=480P; there is no separate model name.
+Regenerate a 768P video produced by MiniMax-H3 into 2K.
+MiniMax-H3-Regeneration
+768P → 2K $0.05 $0.05 $0.025
+Input materials from the original task are billed again: the first 5 images are free and additional images are billed per image; video is billed by the original input duration; audio is free.
+MiniMax-H3-Context-IR
+$0.90 $3.60
+Limited-Time Offer: 50% Off 4K Image Generation: Enjoy 50% off the total request cost for MiniMax-H3-Image and MiniMax-H3-Image-Highspeed when the final delivered image has at least 16,600,000 pixels (width × height).
+MiniMax-H3-Image
+Standard $2.30 $1.50 $3.80
+MiniMax-H3-Image-Highspeed
+Highspeed $2.30 $3.00 $7.60
+Model: MiniMax-H3-Image
+Text-to-image None 1K (1024 × 1024) $0.02179
+Text-to-image None 2K (2048 × 2048) $0.02333
+Text-to-image None 4K (4096 × 4096) $0.06879 $0.03439
+Limited-time 50% off
+Image editing (1 reference image) 1K (1024 × 1024) 1K (1024 × 1024) $0.02654
+Image editing (1 reference image) 1K (1024 × 1024) 2K (2048 × 2048) $0.02658
+Image editing (1 reference image) 1K (1024 × 1024) 4K (4096 × 4096) $0.07312 $0.03656
+Limited-time 50% off
+Image editing (3 reference images) 1K (1024 × 1024) 1K (1024 × 1024) $0.03563
+Image editing (3 reference images) 1K (1024 × 1024) 2K (2048 × 2048) $0.04177
+Image editing (3 reference images) 1K (1024 × 1024) 4K (4096 × 4096) $0.07914 $0.03957
+Limited-time 50% off
+H3-Image-Context-IR (Prompt Enhancement)
+H3-Image-Context-IR $2.30
+Speech Recognition Speech-to-Text Audio-to-text transcription with streaming, speaker diarization, and subtitle (srt/vtt) export. $0.38 / hour
+T2A (Sync) speech-2.8-hd Real-time synthesis with volume/pitch/speed/mixing controls and bitrate/sample-rate options. Best for short-form conversational audio. $100 / M characters
+T2A (Sync) speech-2.8-turbo Same capabilities as hd, optimized for speed and cost. $60 / M characters
+T2A Async speech-2.8-hd Asynchronous long-form synthesis, up to 1M characters per request, retrieved asynchronously. $100 / M characters
+T2A Async speech-2.8-turbo Same capabilities as hd, optimized for speed and cost. $60 / M characters
+Voice Design Generate a voice (voice_id) from a natural-language description; usable in both sync and async T2A endpoints. $3 per voice Charged when the designed voice is first used for synthesis, not at generation time. In-API preview synthesis is billed at $60 / M characters.
+Rapid Voice Cloning LLM-powered voice cloning that produces a high-fidelity replica in seconds, without long high-quality reference audio. $1.5 per voice Charged when the cloned voice is first used for synthesis, not at cloning time. Preview characters are billed at the selected preview model’s rate.
+API-vlm $0.01 / request
+web_search Web search; the model runs the search on the server and answers based on the results. See Server Tools. $0.01 / request
+Monthly Subscription $5 $30 $99 $249 $999 /
+3-month Subscription (10% off) $13.5 $81 $267 $672 $2,697 /
+Yearly Subscription (20% off) $48 $288 $950 $2,390 $9,590 /
+Audio points per month 100,000 300,000 1,100,000 3,300,000 20,000,000 As many audio points as you need
+Functions • Voice slots: 10
+• RPM: 10
+• Supports T2A v2, T2A large v2 API
+• Supports all speech models • Voice slots: 100
+• RPM: 50
+• Supports T2A v2, T2A large v2 API
+• Supports all speech models • Voice slots: 250
+• RPM: 200
+• Supports T2A v2, T2A large v2 API
+• Supports all speech models • Voice slots: 500
+• RPM: 500
+• Supports T2A v2, T2A large v2 API
+• Supports all speech models • Voice slots: 800
+• RPM: 800
+• Supports T2A v2, T2A large v2 API
+For each billing item, multiply actual usage by the applicable unit price. First, convert usage to the unit listed in the pricing table. For example, if a price is listed per million tokens, divide the token count by 1,000,000 before multiplying by the price. If a request includes multiple billing items, add their costs together.
+Supported APIs T2A v2 and T2A large v2
+Package duration 1 month, 3 months (10% off), or 1 year (20% off)
+What’s the difference between the Standard and Priority service tiers for MiniMax-M3?

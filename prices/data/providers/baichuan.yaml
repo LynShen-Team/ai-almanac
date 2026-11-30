@@ -1,0 +1,309 @@
+provider:
+  id: baichuan
+  name: Baichuan AI
+  name_zh: 百川智能
+  region: cn
+  kind: maker
+  website: https://www.baichuan-ai.com
+  domains: [baichuan-ai.com]
+  pricing_pages:
+    - url: https://platform.baichuan-ai.com/prices
+      note: 价格说明 (CNY per 1K tokens on the page; converted to per 1M). Server-rendered Next.js page.
+
+models:
+  - id: Baichuan-M3-Plus
+    name: Baichuan-M3-Plus
+    status: active
+    family: baichuan-m
+    context_window: 32000
+    max_output: 32000
+    modalities:
+      input: [text, file]
+      output: [text]
+    capabilities:
+      tools: null
+      vision: null
+      reasoning: null
+      prompt_caching: false
+    prices:
+      - currency: CNY
+        input: 5
+        output: 9
+    sources:
+      pricing: https://platform.baichuan-ai.com/prices
+      specs: https://platform.baichuan-ai.com/docs-v2/medical
+    verified: 2026-11-30
+    unverified: [tools, vision, reasoning, release_date, knowledge, open_weights]
+    notes: >-
+      Medical model. Page prices are per 1K tokens (0.005 / 0.009), converted to per 1M. Context 32K (pricing page); max_tokens up to 32000 (medical chat API). Calls also trigger a medical search billed at CNY 0.03 per call. Supports file uploads with intent medical for multimodal chat and evidence grounding.
+
+  - id: Baichuan-M3
+    name: Baichuan-M3
+    status: active
+    family: baichuan-m
+    context_window: 32000
+    max_output: 32000
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: null
+      vision: null
+      reasoning: true
+      prompt_caching: false
+    prices:
+      - currency: CNY
+        input: 10
+        output: 30
+    sources:
+      pricing: https://platform.baichuan-ai.com/prices
+      specs: https://platform.baichuan-ai.com/docs-v2/medical
+    verified: 2026-11-30
+    unverified: [tools, vision, release_date, knowledge, open_weights]
+    notes: >-
+      Medical model. Page prices are per 1K tokens (0.01 / 0.03), converted to per 1M. Context 32K (pricing page); max_tokens up to 32000 (medical chat API). Supports the thinking parameter.
+
+  - id: Baichuan-M2-Plus
+    name: Baichuan-M2-Plus
+    status: active
+    family: baichuan-m
+    context_window: 32000
+    max_output: 32000
+    modalities:
+      input: [text, file]
+      output: [text]
+    capabilities:
+      tools: null
+      vision: null
+      reasoning: null
+      prompt_caching: false
+    prices:
+      - currency: CNY
+        input: 10
+        output: 30
+    sources:
+      pricing: https://platform.baichuan-ai.com/prices
+      specs: https://platform.baichuan-ai.com/docs-v2/medical
+    verified: 2026-11-30
+    unverified: [tools, vision, reasoning, release_date, knowledge, open_weights]
+    notes: >-
+      Medical model. Page prices are per 1K tokens (0.01 / 0.03), converted to per 1M. Context 32K (pricing page); max_tokens up to 32000 (medical chat API). Calls also trigger a medical search billed at CNY 0.03 per call. Supports file uploads with intent medical.
+
+  - id: Baichuan-M2
+    name: Baichuan-M2
+    status: active
+    family: baichuan-m
+    context_window: 32000
+    max_output: 32000
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: null
+      vision: null
+      reasoning: true
+      prompt_caching: false
+    prices:
+      - currency: CNY
+        input: 2
+        output: 20
+    sources:
+      pricing: https://platform.baichuan-ai.com/prices
+      specs: https://platform.baichuan-ai.com/docs-v2/medical
+    verified: 2026-11-30
+    unverified: [tools, vision, release_date, knowledge, open_weights]
+    notes: >-
+      Medical model. Page prices are per 1K tokens (0.002 / 0.02), converted to per 1M. Context 32K (pricing page); max_tokens up to 32000 (medical chat API). Supports the thinking parameter.
+
+  - id: Baichuan4-Turbo
+    name: Baichuan4-Turbo
+    status: active
+    family: baichuan
+    context_window: 32000
+    max_output: 2048
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: null
+      prompt_caching: false
+      structured_output: false
+    prices:
+      - currency: CNY
+        input: 15
+        output: 15
+    sources:
+      pricing: https://platform.baichuan-ai.com/prices
+      specs: https://platform.baichuan-ai.com/docs-v2/api
+    verified: 2026-11-30
+    unverified: [reasoning, release_date, knowledge, open_weights]
+    notes: >-
+      One price for input and output (0.015 per 1K tokens), converted to per 1M. Context 32K (pricing page); max_tokens up to 2048, JSON mode (json_object, no JSON schema), function calling (general chat API).
+
+  - id: Baichuan4-Air
+    name: Baichuan4-Air
+    status: active
+    family: baichuan
+    context_window: 32000
+    max_output: 2048
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: null
+      prompt_caching: false
+      structured_output: false
+    prices:
+      - currency: CNY
+        input: 0.98
+        output: 0.98
+    sources:
+      pricing: https://platform.baichuan-ai.com/prices
+      specs: https://platform.baichuan-ai.com/docs-v2/api
+    verified: 2026-11-30
+    unverified: [reasoning, release_date, knowledge, open_weights]
+    notes: >-
+      One price for input and output (0.00098 per 1K tokens), converted to per 1M. Context 32K; max_tokens up to 2048; JSON mode and function calling per the general chat API.
+
+  - id: Baichuan4
+    name: Baichuan4
+    status: active
+    family: baichuan
+    context_window: 32000
+    max_output: 2048
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: null
+      prompt_caching: false
+      structured_output: false
+    prices:
+      - currency: CNY
+        input: 100
+        output: 100
+    sources:
+      pricing: https://platform.baichuan-ai.com/prices
+      specs: https://platform.baichuan-ai.com/docs-v2/api
+    verified: 2026-11-30
+    unverified: [reasoning, release_date, knowledge, open_weights]
+    notes: >-
+      One price for input and output (0.1 per 1K tokens), converted to per 1M. Context 32K; max_tokens up to 2048; JSON mode and function calling per the general chat API.
+
+  - id: Baichuan3-Turbo
+    name: Baichuan3-Turbo
+    status: active
+    family: baichuan
+    context_window: 32000
+    max_output: 2048
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: null
+      prompt_caching: false
+      structured_output: false
+    prices:
+      - currency: CNY
+        input: 12
+        output: 12
+    sources:
+      pricing: https://platform.baichuan-ai.com/prices
+      specs: https://platform.baichuan-ai.com/docs-v2/api
+    verified: 2026-11-30
+    unverified: [reasoning, release_date, knowledge, open_weights]
+    notes: >-
+      One price for input and output (0.012 per 1K tokens), converted to per 1M. Context 32K; max_tokens up to 2048.
+
+  - id: Baichuan3-Turbo-128k
+    name: Baichuan3-Turbo-128k
+    status: active
+    family: baichuan
+    context_window: 128000
+    max_output: 2048
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: null
+      prompt_caching: false
+      structured_output: false
+    prices:
+      - currency: CNY
+        input: 24
+        output: 24
+    sources:
+      pricing: https://platform.baichuan-ai.com/prices
+      specs: https://platform.baichuan-ai.com/docs-v2/api
+    verified: 2026-11-30
+    unverified: [reasoning, release_date, knowledge, open_weights]
+    notes: >-
+      One price for input and output (0.024 per 1K tokens), converted to per 1M. Context 128K; max_tokens up to 2048. Calls to the retired Baichuan2-Turbo-192k are routed here.
+
+  - id: Baichuan2-Turbo
+    name: Baichuan2-Turbo
+    status: active
+    family: baichuan
+    context_window: 32000
+    max_output: 2048
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: null
+      prompt_caching: false
+      structured_output: false
+    prices:
+      - currency: CNY
+        input: 8
+        output: 8
+    sources:
+      pricing: https://platform.baichuan-ai.com/prices
+      specs: https://platform.baichuan-ai.com/docs-v2/api
+    verified: 2026-11-30
+    unverified: [reasoning, release_date, knowledge, open_weights]
+    notes: >-
+      One price for input and output (0.008 per 1K tokens), converted to per 1M. Context 32K; max_tokens up to 2048.
+
+  - id: Baichuan2-53B
+    name: Baichuan2-53B
+    status: legacy
+    family: baichuan
+    context_window: 32000
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: null
+      vision: false
+      reasoning: null
+      prompt_caching: false
+    prices:
+      - currency: CNY
+        input: 20
+        output: 20
+        when:
+          time: \"08:00-24:00 UTC+8\"
+      - currency: CNY
+        input: 10
+        output: 10
+        when:
+          time: \"00:00-08:00 UTC+8\"
+    sources:
+      pricing: https://platform.baichuan-ai.com/prices
+    verified: 2026-11-30
+    unverified: [max_output, tools, reasoning, release_date, knowledge, open_weights]
+    notes: >-
+      Still on the pricing page but not in the chat API's model list. One price for input and output: 0.01 per 1K tokens 00:00-08:00 and 0.02 per 1K 08:00-24:00, converted to per 1M.

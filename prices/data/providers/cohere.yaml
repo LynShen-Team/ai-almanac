@@ -1,0 +1,102 @@
+provider:
+  id: cohere
+  name: Cohere
+  region: intl
+  kind: maker
+  website: https://cohere.com
+  domains: [cohere.com]
+  pricing_pages:
+    - url: https://cohere.com/pricing
+      note: >-
+        Model cards are rendered from the Next.js flight payload (modelsList, pricingRows); only Command A+ carries a
+        token price there. Legacy Command and Aya Expanse prices are in the FAQ at the bottom of the page.
+    - url: https://docs.cohere.com/docs/models.md
+      expect_prices: false
+      note: Model list with status, modalities, context length and max output (Markdown version of the docs page).
+
+models:
+  - id: command-a-plus-05-2026
+    name: Command A+
+    status: active
+    family: command-a
+    context_window: 128000
+    max_output: 64000
+    release_date: 2026-05-20
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: true
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: null
+      structured_output: null
+    prices:
+      - currency: USD
+        input: 2.5
+        output: 10
+    sources:
+      pricing: https://cohere.com/pricing
+      specs: https://docs.cohere.com/docs/command-a-plus.md
+    verified: 2026-11-30
+    unverified: [knowledge, prompt_caching, structured_output]
+    notes: >-
+      218B total / 25B active MoE. Weights on Hugging Face under Apache 2.0 (W4A4). Models page lists 128k context and
+      64k max output. Thinking can be turned on or off (see Cohere's Reasoning guide). Trial API keys are free but rate
+      limited; production keys are billed per token.
+
+  - id: command-r-plus-08-2024
+    name: Command R+ 08-2024
+    status: legacy
+    family: command-r
+    context_window: 128000
+    max_output: 4000
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: null
+      prompt_caching: null
+    prices:
+      - currency: USD
+        input: 2.5
+        output: 10
+    sources:
+      pricing: https://cohere.com/pricing
+      specs: https://docs.cohere.com/docs/command-r-plus.md
+    verified: 2026-11-30
+    unverified: [release_date, knowledge, open_weights, reasoning, prompt_caching]
+    notes: >-
+      Price is from the pricing page FAQ "Where do I find pricing for our legacy models? For existing customers". The
+      models page still lists the model as Live (128k context, 4k output). Delivered in August 2024 (no exact date).
+
+  - id: c4ai-aya-expanse-32b
+    name: Aya Expanse 32B
+    status: active
+    family: aya
+    context_window: 128000
+    max_output: 4000
+    modalities:
+      input: [text]
+      output: [text]
+    open_weights: true
+    capabilities:
+      tools: null
+      vision: false
+      reasoning: null
+      prompt_caching: null
+    prices:
+      - currency: USD
+        input: 0.5
+        output: 1.5
+    sources:
+      pricing: https://cohere.com/pricing
+      specs: https://docs.cohere.com/docs/aya-expanse.md
+    verified: 2026-11-30
+    unverified: [release_date, knowledge, tools, reasoning, prompt_caching]
+    notes: >-
+      Research model from Cohere Labs; weights on Hugging Face (CC-BY-NC-4.0). Price is from the pricing page FAQ ("Aya
+      Expanse models (8B and 32B) on the API"); the 8B model was retired on 2026-04-04.
