@@ -11,7 +11,8 @@ const SNAP_DIR = join(ROOT, 'watch', 'snapshots');
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36';
 const PRICE_HINT = /(\$|¥|￥|€|元|USD|CNY|MTok|\/\s*1?M\b|per\s+(1M|million|1K|thousand)|百万|千\s*tokens?)/i;
 // Bare one- or two-digit lines are countdown timers and counters (e.g. sale banners), not prices.
-const GLOBAL_IGNORE = [/©|copyright|all rights reserved/i, /^\d{1,2}:\d{2}(:\d{2})?$/, /^\d{1,2}$/];
+const GLOBAL_IGNORE = [/©|copyright|all rights reserved/i, /^\d{1,2}:\d{2}(:\d{2})?$/, /^\d{1,2}$/,
+  /\b\d+\s+(seconds?|minutes?|hours?|days?|weeks?|months?)\s+ago\b/i, /\d+\s*(秒|分钟|小时|天|周|个月)前/];
 const MIN_LINES = 5;
 
 function arg(name) {
