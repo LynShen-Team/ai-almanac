@@ -1,0 +1,99 @@
+{
+  "provider": "alibaba",
+  "source": {
+    "type": "aliyun",
+    "url": "https://status.aliyun.com/"
+  },
+  "incidents": [
+    {
+      "id": "36",
+      "title": "[Anomaly (Recovered)] Anomaly in Public Network Access in China (Guangzhou) Region",
+      "url": "https://status.aliyun.com/#/eventDetail?eventId=36",
+      "started_at": "2026-11-27T01:03:00Z",
+      "resolved_at": "2026-11-27T01:36:00Z",
+      "severity": "unknown",
+      "severity_raw": "Anomaly (Recovered)",
+      "components": [
+        "弹性公网IP",
+        "负载均衡"
+      ],
+      "updated_at": "2026-11-27T01:47:18Z"
+    },
+    {
+      "id": "35",
+      "title": "[Incident (Recovered)] Network Access Abnormality for Some Cloud Products in Zone B, Indonesia (Jakarta) Region",
+      "url": "https://status.aliyun.com/#/eventDetail?eventId=35",
+      "started_at": "2026-07-28T04:55:00Z",
+      "resolved_at": "2026-07-28T09:25:00Z",
+      "severity": "unknown",
+      "severity_raw": "Incident (Recovered)",
+      "components": [
+        "云服务器 ECS",
+        "块存储",
+        "云消息队列 MQ",
+        "云消息队列 Kafka 版",
+        "微服务引擎",
+        "API 网关",
+        "实时计算 Flink版",
+        "检索分析服务 Elasticsearch版",
+        "人工智能平台 PAI",
+        "开源大数据平台 E-MapReduce",
+        "云数据库 RDS MySQL 版",
+        "云原生多模数据库 Lindorm",
+        "云数据库 Tair（兼容 Redis）",
+        "云原生数据仓库AnalyticDB MySQL版",
+        "数据传输服务"
+      ],
+      "updated_at": "2026-07-28T09:27:09Z"
+    },
+    {
+      "id": "34",
+      "title": "[Incident (Recovered)] Partial Cloud Service Disruption in Korea (Seoul) Zone B",
+      "url": "https://status.aliyun.com/#/eventDetail?eventId=34",
+      "started_at": "2026-04-21T12:06:00Z",
+      "resolved_at": "2026-04-21T22:25:00Z",
+      "severity": "unknown",
+      "severity_raw": "Incident (Recovered)",
+      "components": [
+        "云服务器 ECS",
+        "块存储",
+        "文件存储 NAS",
+        "轻量应用服务器"
+      ],
+      "updated_at": "2026-04-21T22:27:12Z"
+    },
+    {
+      "id": "33",
+      "title": "[Incident (Recovered)] Anomaly in Realtime Compute for Apache Flink Management Service in China (Hangzhou) and China (Shanghai) Regions",
+      "url": "https://status.aliyun.com/#/eventDetail?eventId=33",
+      "started_at": "2026-04-20T07:13:00Z",
+      "resolved_at": "2026-04-20T08:25:00Z",
+      "severity": "unknown",
+      "severity_raw": "Incident (Recovered)",
+      "components": [
+        "实时计算 Flink版"
+      ],
+      "updated_at": "2026-04-20T08:37:20Z"
+    },
+    {
+      "id": "32",
+      "title": "[Incident Recovered] Zone B Indonesia (Jakarta) Region Network Access Anomaly",
+      "url": "https://status.aliyun.com/#/eventDetail?eventId=32",
+      "started_at": "2026-03-20T10:39:00Z",
+      "resolved_at": "2026-03-20T12:20:00Z",
+      "severity": "unknown",
+      "severity_raw": "Incident Recovered",
+      "components": [
+        "云服务器 ECS",
+        "弹性公网IP",
+        "对象存储",
+        "云数据库 RDS",
+        "负载均衡",
+        "云原生数据库 PolarDB",
+        "云原生多模数据库 Lindorm",
+        "云原生数据仓库AnalyticDB MySQL版"
+      ],
+      "updated_at": "2026-03-20T12:22:57Z"
+    }
+  ]
+}

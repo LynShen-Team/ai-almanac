@@ -1,0 +1,284 @@
+{
+  "provider": "perplexity",
+  "source": {
+    "type": "statuspage",
+    "url": "https://status.perplexity.com/"
+  },
+  "incidents": [
+    {
+      "id": "01M4HD3DNF1K94CR5D51C37RRN",
+      "title": "Elevated API errors and timeouts",
+      "url": "https://status.perplexity.com/incidents/01M4HD3DNF1K94CR5D51C37RRN",
+      "started_at": "2026-10-09T22:38:51Z",
+      "resolved_at": "2026-10-09T23:15:40Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [],
+      "updated_at": "2026-10-09T23:15:40Z"
+    },
+    {
+      "id": "01M1Z156VYPETMR4QRNMQMF3AM",
+      "title": "We have identified few connectors that are impacting users.",
+      "url": "https://status.perplexity.com/incidents/01M1Z156VYPETMR4QRNMQMF3AM",
+      "started_at": "2026-09-05T04:50:00Z",
+      "resolved_at": "2026-09-05T07:09:00Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [],
+      "updated_at": "2026-09-07T22:52:23Z"
+    },
+    {
+      "id": "01M1Z156F1RJBNJ6JWZ8KHRS43",
+      "title": "Issue with usage based billing",
+      "url": "https://status.perplexity.com/incidents/01M1Z156F1RJBNJ6JWZ8KHRS43",
+      "started_at": "2026-09-03T20:30:59Z",
+      "resolved_at": "2026-09-03T21:10:35Z",
+      "severity": "critical",
+      "severity_raw": "critical",
+      "components": [],
+      "updated_at": "2026-09-07T22:52:23Z"
+    },
+    {
+      "id": "01M1D3PMXBYD8HKDG7MAR3NE8Q",
+      "title": "Computer Tasks Degraded",
+      "url": "https://status.perplexity.com/incidents/01M1D3PMXBYD8HKDG7MAR3NE8Q",
+      "started_at": "2026-08-31T23:33:00Z",
+      "resolved_at": "2026-09-01T00:06:56Z",
+      "severity": "none",
+      "severity_raw": "none",
+      "components": [],
+      "updated_at": "2026-09-01T00:06:56Z"
+    },
+    {
+      "id": "01M0V2A3TRYVSMNKGZVW0QK4CZ",
+      "title": "Computer Sandbox Errors",
+      "url": "https://status.perplexity.com/incidents/01M0V2A3TRYVSMNKGZVW0QK4CZ",
+      "started_at": "2026-08-14T10:46:00Z",
+      "resolved_at": "2026-08-14T11:43:00Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [],
+      "updated_at": "2026-08-24T23:39:53Z"
+    },
+    {
+      "id": "01M0V2A2E9M6AY9KFAJQMEHYA2",
+      "title": "Investigating API issue",
+      "url": "https://status.perplexity.com/incidents/01M0V2A2E9M6AY9KFAJQMEHYA2",
+      "started_at": "2026-08-13T00:45:00Z",
+      "resolved_at": "2026-08-13T01:49:15Z",
+      "severity": "critical",
+      "severity_raw": "critical",
+      "components": [],
+      "updated_at": "2026-08-24T23:39:52Z"
+    },
+    {
+      "id": "01M0V2A0ZV5E7818HE6ZX33DQC",
+      "title": "Computer Sandbox Issue",
+      "url": "https://status.perplexity.com/incidents/01M0V2A0ZV5E7818HE6ZX33DQC",
+      "started_at": "2026-08-06T14:30:00Z",
+      "resolved_at": "2026-08-06T18:03:00Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [],
+      "updated_at": "2026-08-24T23:39:50Z"
+    },
+    {
+      "id": "01M0V29ZJNEY4QTWMR93NMCJGM",
+      "title": "Computer sandbox issues",
+      "url": "https://status.perplexity.com/incidents/01M0V29ZJNEY4QTWMR93NMCJGM",
+      "started_at": "2026-07-23T17:48:28Z",
+      "resolved_at": "2026-07-23T18:14:10Z",
+      "severity": "critical",
+      "severity_raw": "critical",
+      "components": [],
+      "updated_at": "2026-08-24T23:39:49Z"
+    },
+    {
+      "id": "01M0V29Y556T6G6W0KWHGG5TGR",
+      "title": "Computer Sandbox Issue",
+      "url": "https://status.perplexity.com/incidents/01M0V29Y556T6G6W0KWHGG5TGR",
+      "started_at": "2026-07-02T18:30:00Z",
+      "resolved_at": "2026-07-02T20:10:50Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [],
+      "updated_at": "2026-08-24T23:39:47Z"
+    },
+    {
+      "id": "01M0V29WRTX30CWFCCPZJ9XWQJ",
+      "title": "Computer Sandbox Issue",
+      "url": "https://status.perplexity.com/incidents/01M0V29WRTX30CWFCCPZJ9XWQJ",
+      "started_at": "2026-06-30T21:39:00Z",
+      "resolved_at": "2026-06-30T23:46:04Z",
+      "severity": "critical",
+      "severity_raw": "critical",
+      "components": [],
+      "updated_at": "2026-08-24T23:39:46Z"
+    },
+    {
+      "id": "01M0V29646VNKXDS5PG0BCJ2Z2",
+      "title": "Connector connectivity issues",
+      "url": "https://status.perplexity.com/incidents/01M0V29646VNKXDS5PG0BCJ2Z2",
+      "started_at": "2026-06-04T21:10:00Z",
+      "resolved_at": "2026-06-05T01:40:38Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [],
+      "updated_at": "2026-08-24T23:39:23Z"
+    },
+    {
+      "id": "01M0V295E51Y44W8FNT88BASKD",
+      "title": "Perplexity Website and API incident",
+      "url": "https://status.perplexity.com/incidents/01M0V295E51Y44W8FNT88BASKD",
+      "started_at": "2026-05-08T00:20:12Z",
+      "resolved_at": "2026-05-08T01:59:10Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [],
+      "updated_at": "2026-08-24T23:39:22Z"
+    },
+    {
+      "id": "01M0V294RM3BRQ7Z5P2ZH5B72B",
+      "title": "Sonar API incident",
+      "url": "https://status.perplexity.com/incidents/01M0V294RM3BRQ7Z5P2ZH5B72B",
+      "started_at": "2026-02-16T21:35:20Z",
+      "resolved_at": "2026-02-16T22:27:00Z",
+      "severity": "critical",
+      "severity_raw": "critical",
+      "components": [],
+      "updated_at": "2026-08-24T23:39:21Z"
+    },
+    {
+      "id": "01M0V2942AQD556KJ70M5M7BDV",
+      "title": "An issue affecting the stability of the website has been detected",
+      "url": "https://status.perplexity.com/incidents/01M0V2942AQD556KJ70M5M7BDV",
+      "started_at": "2026-02-05T22:18:11Z",
+      "resolved_at": "2026-02-05T22:36:11Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [],
+      "updated_at": "2026-08-24T23:39:21Z"
+    },
+    {
+      "id": "01M0V293AR0KM1ECTRM92VXGEP",
+      "title": "Service outage",
+      "url": "https://status.perplexity.com/incidents/01M0V293AR0KM1ECTRM92VXGEP",
+      "started_at": "2025-12-05T09:06:41Z",
+      "resolved_at": "2025-12-05T09:41:11Z",
+      "severity": "critical",
+      "severity_raw": "critical",
+      "components": [],
+      "updated_at": "2026-08-24T23:39:20Z"
+    },
+    {
+      "id": "01M0V292NTST8JYS5KMKVG609J",
+      "title": "Investigating connectivity issues",
+      "url": "https://status.perplexity.com/incidents/01M0V292NTST8JYS5KMKVG609J",
+      "started_at": "2025-11-18T13:00:00Z",
+      "resolved_at": "2025-11-18T14:59:39Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [],
+      "updated_at": "2026-08-24T23:39:19Z"
+    },
+    {
+      "id": "01M0V291ZTGSHREGS4FMBN16W1",
+      "title": "An issue affecting the stability of the website has been detected",
+      "url": "https://status.perplexity.com/incidents/01M0V291ZTGSHREGS4FMBN16W1",
+      "started_at": "2025-10-20T15:53:36Z",
+      "resolved_at": "2025-10-20T21:10:23Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [],
+      "updated_at": "2026-08-24T23:39:18Z"
+    },
+    {
+      "id": "01M0V2918R529GQKN90DYQJZS8",
+      "title": "An issue affecting the stability of the website has been detected",
+      "url": "https://status.perplexity.com/incidents/01M0V2918R529GQKN90DYQJZS8",
+      "started_at": "2025-10-20T06:54:10Z",
+      "resolved_at": "2025-10-20T09:55:49Z",
+      "severity": "critical",
+      "severity_raw": "critical",
+      "components": [],
+      "updated_at": "2026-08-24T23:39:18Z"
+    },
+    {
+      "id": "01M0V290M46FF7PQSMSFZP1345",
+      "title": "API outage",
+      "url": "https://status.perplexity.com/incidents/01M0V290M46FF7PQSMSFZP1345",
+      "started_at": "2025-09-05T16:30:00Z",
+      "resolved_at": "2025-09-05T16:30:00Z",
+      "severity": "none",
+      "severity_raw": "none",
+      "components": [],
+      "updated_at": "2026-08-24T23:39:17Z"
+    },
+    {
+      "id": "01M0V28ZWRXEWR8KEKCFEKVXYX",
+      "title": "We are investigating slowness and elevated error rates on the Perplexity website",
+      "url": "https://status.perplexity.com/incidents/01M0V28ZWRXEWR8KEKCFEKVXYX",
+      "started_at": "2025-06-10T11:50:05Z",
+      "resolved_at": "2025-06-10T15:31:29Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [],
+      "updated_at": "2026-08-24T23:39:16Z"
+    },
+    {
+      "id": "01M0V28Z7MKR2N74KT98RE5Z0Q",
+      "title": "An issue affecting the stability of the website has been detected",
+      "url": "https://status.perplexity.com/incidents/01M0V28Z7MKR2N74KT98RE5Z0Q",
+      "started_at": "2025-05-16T07:14:10Z",
+      "resolved_at": "2025-05-16T07:39:10Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [],
+      "updated_at": "2026-08-24T23:39:16Z"
+    },
+    {
+      "id": "01M0V28YJZ3QMGX0MJPD22TGKP",
+      "title": "An issue affecting the stability of the website has been detected",
+      "url": "https://status.perplexity.com/incidents/01M0V28YJZ3QMGX0MJPD22TGKP",
+      "started_at": "2025-05-15T14:44:12Z",
+      "resolved_at": "2025-05-15T14:58:11Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [],
+      "updated_at": "2026-08-24T23:39:15Z"
+    },
+    {
+      "id": "01M0V28Y0KEPFD2ENEN54YD388",
+      "title": "Investigating increased API latency",
+      "url": "https://status.perplexity.com/incidents/01M0V28Y0KEPFD2ENEN54YD388",
+      "started_at": "2025-05-07T03:43:00Z",
+      "resolved_at": "2025-05-07T05:31:43Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [],
+      "updated_at": "2026-08-24T23:39:14Z"
+    },
+    {
+      "id": "01M0V28XBPV5GV4T64SA8E0EGF",
+      "title": "P99 First Token Latency of Sonar Pro is elevated",
+      "url": "https://status.perplexity.com/incidents/01M0V28XBPV5GV4T64SA8E0EGF",
+      "started_at": "2025-04-28T07:08:00Z",
+      "resolved_at": "2025-04-29T03:28:00Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [],
+      "updated_at": "2026-08-24T23:39:14Z"
+    },
+    {
+      "id": "01M0V28WMMNK3AHR4W7YGJ4TP1",
+      "title": "An issue affecting the stability of the website has been detected",
+      "url": "https://status.perplexity.com/incidents/01M0V28WMMNK3AHR4W7YGJ4TP1",
+      "started_at": "2025-04-02T00:01:11Z",
+      "resolved_at": "2025-04-02T00:03:10Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [],
+      "updated_at": "2026-08-24T23:39:13Z"
+    }
+  ]
+}
