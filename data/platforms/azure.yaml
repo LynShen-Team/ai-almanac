@@ -1,0 +1,1863 @@
+# Microsoft Azure (Azure OpenAI in Foundry Models, and other Foundry Models sold directly by Azure), reference prices.
+# Default row = Global Standard deployment (East US prices). region datazone-us / datazone-eu / datazone-apac = Data Zone
+# deployments (East US, Sweden Central, Japan East); region regional = Regional deployment (East US). Flex, Priority and
+# Batch columns are recorded as tiers. Provisioned (PTU) prices are not recorded. Claude in Foundry is billed through
+# Azure Marketplace and has no Azure price list, so it is not included.
+# Left out because the exact model is not in data/providers/: gpt-5.x codex/chat variants (except gpt-5.3-codex),
+# o1 / o3-mini / o4-mini / o3-deep-research, GPT-4.1 nano, GPT-4.5, gpt-oss, realtime/audio/image models, Grok 3 / 4 /
+# 4 Fast / 4.1 Fast / Code Fast, DeepSeek V3.x / R1 / V4 Flash 0731 / V4.1 Flash, Kimi K2 / K2.5 Thinking, Cohere
+# Command A, Mistral OCR / Document AI, Fireworks-hosted DeepSeek / MiniMax / NVIDIA / Kimi K2.6, Phi-3.x.
+provider:
+  id: azure
+  name: Microsoft Azure (Azure OpenAI / Foundry Models)
+  name_zh: 微软 Azure
+  kind: cloud
+  region: intl
+  website: "https://azure.microsoft.com/en-us/products/ai-foundry/models"
+  domains: [microsoft.com, azure.com]
+  pricing_pages:
+    - url: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+      note: "Azure OpenAI price list. Prices are embedded per Region in data-amount attributes and filled in by script; Global, Data Zone and Regional deployments, Standard / Flex / Priority / Batch columns."
+    - url: https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/grok/
+      note: "Grok on Foundry Models. Sibling pages: deepseek, kimi, llama, mistral-ai, cohere, microsoft, fireworks."
+    - url: https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20%27Foundry%20Models%27
+      note: "Azure Retail Prices API (JSON, paged). Meter names are abbreviated; used only as a cross-check."
+    - url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+      note: "Models sold directly by Azure: deployment model names."
+      expect_prices: false
+
+models:
+  - id: gpt-6.2-astra
+    name: GPT-6.2 Astra
+    canonical: openai/gpt-6.2-astra
+    status: active
+    prices:
+      - currency: USD
+        input: 8
+        output: 40
+        cache_write: 10
+        cache_write_ttl: 30m
+        cache_write_long: 20
+        cache_write_long_ttl: 12h
+        cache_read: 0.4
+        when:
+          input_tokens_lte: 272000
+        note: Global deployment.
+      - region: datazone-us
+        currency: USD
+        input: 8.8
+        output: 44
+        cache_write: 11
+        cache_write_ttl: 30m
+        cache_write_long: 22
+        cache_write_long_ttl: 12h
+        cache_read: 0.44
+        when:
+          input_tokens_lte: 272000
+        note: "Data Zone deployment (US), East US."
+      - region: datazone-eu
+        currency: USD
+        input: 9.6
+        output: 48
+        cache_write: 12
+        cache_write_ttl: 30m
+        cache_write_long: 24
+        cache_write_long_ttl: 12h
+        cache_read: 0.48
+        when:
+          input_tokens_lte: 272000
+        note: "Data Zone deployment (EU), Sweden Central."
+      - currency: USD
+        input: 16
+        output: 60
+        cache_write: 20
+        cache_write_ttl: 30m
+        cache_write_long: 40
+        cache_write_long_ttl: 12h
+        cache_read: 0.8
+        when:
+          input_tokens_gt: 272000
+        note: Global deployment.
+      - region: datazone-us
+        currency: USD
+        input: 17.6
+        output: 66
+        cache_write: 22
+        cache_write_ttl: 30m
+        cache_write_long: 44
+        cache_write_long_ttl: 12h
+        cache_read: 0.88
+        when:
+          input_tokens_gt: 272000
+        note: "Data Zone deployment (US), East US."
+      - region: datazone-eu
+        currency: USD
+        input: 19.2
+        output: 72
+        cache_write: 24
+        cache_write_ttl: 30m
+        cache_write_long: 48
+        cache_write_long_ttl: 12h
+        cache_read: 0.96
+        when:
+          input_tokens_gt: 272000
+        note: "Data Zone deployment (EU), Sweden Central."
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+    notes: Azure labels these rows short/long context without giving the threshold; 272K input tokens is the OpenAI threshold for this model.
+
+  - id: gpt-6.2-sol
+    name: GPT-6.2 Sol
+    canonical: openai/gpt-6.2-sol
+    status: active
+    prices:
+      - currency: USD
+        input: 2
+        output: 10
+        cache_write: 2.5
+        cache_write_ttl: 30m
+        cache_write_long: 5
+        cache_write_long_ttl: 12h
+        cache_read: 0.1
+        when:
+          input_tokens_lte: 272000
+        note: Global deployment.
+      - region: datazone-us
+        currency: USD
+        input: 2.2
+        output: 11
+        cache_write: 2.75
+        cache_write_ttl: 30m
+        cache_write_long: 5.5
+        cache_write_long_ttl: 12h
+        cache_read: 0.11
+        when:
+          input_tokens_lte: 272000
+        note: "Data Zone deployment (US), East US."
+      - region: datazone-eu
+        currency: USD
+        input: 2.4
+        output: 12
+        cache_write: 3
+        cache_write_ttl: 30m
+        cache_write_long: 6
+        cache_write_long_ttl: 12h
+        cache_read: 0.12
+        when:
+          input_tokens_lte: 272000
+        note: "Data Zone deployment (EU), Sweden Central."
+      - currency: USD
+        input: 4
+        output: 15
+        cache_write: 5
+        cache_write_ttl: 30m
+        cache_write_long: 10
+        cache_write_long_ttl: 12h
+        cache_read: 0.2
+        when:
+          input_tokens_gt: 272000
+        note: Global deployment.
+      - region: datazone-us
+        currency: USD
+        input: 4.4
+        output: 16.5
+        cache_write: 5.5
+        cache_write_ttl: 30m
+        cache_write_long: 11
+        cache_write_long_ttl: 12h
+        cache_read: 0.22
+        when:
+          input_tokens_gt: 272000
+        note: "Data Zone deployment (US), East US."
+      - region: datazone-eu
+        currency: USD
+        input: 4.8
+        output: 18
+        cache_write: 6
+        cache_write_ttl: 30m
+        cache_write_long: 12
+        cache_write_long_ttl: 12h
+        cache_read: 0.24
+        when:
+          input_tokens_gt: 272000
+        note: "Data Zone deployment (EU), Sweden Central."
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+    notes: Azure labels these rows short/long context without giving the threshold; 272K input tokens is the OpenAI threshold for this model.
+
+  - id: gpt-6.1-sol
+    name: GPT-6.1 Sol
+    canonical: openai/gpt-6.1-sol
+    status: active
+    prices:
+      - currency: USD
+        input: 2
+        output: 10
+        cache_write: 2.5
+        cache_write_ttl: 30m
+        cache_write_long: 5
+        cache_write_long_ttl: 12h
+        cache_read: 0.1
+        when:
+          input_tokens_lte: 272000
+        note: Global deployment.
+      - region: datazone-us
+        currency: USD
+        input: 2.2
+        output: 11
+        cache_write: 2.75
+        cache_write_ttl: 30m
+        cache_read: 0.11
+        when:
+          input_tokens_lte: 272000
+        note: "Data Zone deployment (US), East US."
+      - region: datazone-eu
+        currency: USD
+        input: 2.4
+        output: 12
+        cache_write: 3
+        cache_write_ttl: 30m
+        cache_write_long: 6
+        cache_write_long_ttl: 12h
+        cache_read: 0.12
+        when:
+          input_tokens_lte: 272000
+        note: "Data Zone deployment (EU), Sweden Central."
+      - currency: USD
+        input: 4
+        output: 15
+        cache_write: 5
+        cache_write_ttl: 30m
+        cache_write_long: 10
+        cache_write_long_ttl: 12h
+        cache_read: 0.2
+        when:
+          input_tokens_gt: 272000
+        note: Global deployment.
+      - region: datazone-us
+        currency: USD
+        input: 4.4
+        output: 16.5
+        cache_write: 5.5
+        cache_write_ttl: 30m
+        cache_write_long: 11
+        cache_write_long_ttl: 12h
+        cache_read: 0.22
+        when:
+          input_tokens_gt: 272000
+        note: "Data Zone deployment (US), East US."
+      - region: datazone-eu
+        currency: USD
+        input: 4.8
+        output: 18
+        cache_write: 6
+        cache_write_ttl: 30m
+        cache_write_long: 12
+        cache_write_long_ttl: 12h
+        cache_read: 0.24
+        when:
+          input_tokens_gt: 272000
+        note: "Data Zone deployment (EU), Sweden Central."
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+    notes: Azure labels these rows short/long context without giving the threshold; 272K input tokens is the OpenAI threshold for this model.
+
+  - id: gpt-6.1-terra
+    name: GPT-6.1 Terra
+    canonical: openai/gpt-6.1-terra
+    status: active
+    prices:
+      - currency: USD
+        input: 1
+        output: 5
+        cache_write: 1.25
+        cache_write_ttl: 30m
+        cache_read: 0.05
+        when:
+          input_tokens_lte: 272000
+        note: Global deployment.
+      - region: datazone-us
+        currency: USD
+        input: 1.1
+        output: 5.5
+        cache_write: 1.375
+        cache_write_ttl: 30m
+        cache_write_long: 2.75
+        cache_write_long_ttl: 12h
+        cache_read: 0.055
+        when:
+          input_tokens_lte: 272000
+        note: "Data Zone deployment (US), East US."
+      - region: datazone-eu
+        currency: USD
+        input: 1.2
+        output: 6
+        cache_write: 1.5
+        cache_write_ttl: 30m
+        cache_write_long: 3
+        cache_write_long_ttl: 12h
+        cache_read: 0.06
+        when:
+          input_tokens_lte: 272000
+        note: "Data Zone deployment (EU), Sweden Central."
+      - currency: USD
+        input: 2
+        output: 7.5
+        cache_write: 2.5
+        cache_write_ttl: 30m
+        cache_write_long: 5
+        cache_write_long_ttl: 12h
+        cache_read: 0.1
+        when:
+          input_tokens_gt: 272000
+        note: Global deployment.
+      - region: datazone-us
+        currency: USD
+        input: 2.2
+        output: 8.25
+        cache_write: 2.75
+        cache_write_ttl: 30m
+        cache_write_long: 5.5
+        cache_write_long_ttl: 12h
+        cache_read: 0.11
+        when:
+          input_tokens_gt: 272000
+        note: "Data Zone deployment (US), East US."
+      - region: datazone-eu
+        currency: USD
+        input: 2.4
+        output: 9
+        cache_write: 3
+        cache_write_ttl: 30m
+        cache_write_long: 6
+        cache_write_long_ttl: 12h
+        cache_read: 0.12
+        when:
+          input_tokens_gt: 272000
+        note: "Data Zone deployment (EU), Sweden Central."
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+    notes: Azure labels these rows short/long context without giving the threshold; 272K input tokens is the OpenAI threshold for this model.
+
+  - id: gpt-6-astra
+    name: GPT-6 Astra
+    canonical: openai/gpt-6-astra
+    status: active
+    prices:
+      - currency: USD
+        input: 10
+        output: 50
+        cache_write: 12.5
+        cache_write_ttl: 30m
+        cache_write_long: 25
+        cache_write_long_ttl: 12h
+        cache_read: 1
+        when:
+          input_tokens_lte: 272000
+        note: Global deployment.
+      - tier: flex
+        currency: USD
+        input: 5
+        output: 25
+        cache_write: 6.25
+        cache_write_ttl: 30m
+        cache_read: 0.5
+        when:
+          input_tokens_lte: 272000
+        note: Global deployment.
+      - region: datazone-us
+        currency: USD
+        input: 11
+        output: 55
+        cache_write: 13.75
+        cache_write_ttl: 30m
+        cache_write_long: 27.5
+        cache_write_long_ttl: 12h
+        cache_read: 1.1
+        when:
+          input_tokens_lte: 272000
+        note: "Data Zone deployment (US), East US."
+      - region: datazone-eu
+        currency: USD
+        input: 12
+        output: 60
+        cache_write: 15
+        cache_write_ttl: 30m
+        cache_write_long: 30
+        cache_write_long_ttl: 12h
+        cache_read: 1.2
+        when:
+          input_tokens_lte: 272000
+        note: "Data Zone deployment (EU), Sweden Central."
+      - currency: USD
+        input: 20
+        output: 75
+        cache_write: 25
+        cache_write_ttl: 30m
+        cache_write_long: 50
+        cache_write_long_ttl: 12h
+        cache_read: 2
+        when:
+          input_tokens_gt: 272000
+        note: Global deployment.
+      - tier: flex
+        currency: USD
+        input: 10
+        output: 37.5
+        cache_write: 12.5
+        cache_write_ttl: 30m
+        cache_read: 1
+        when:
+          input_tokens_gt: 272000
+        note: Global deployment.
+      - region: datazone-us
+        currency: USD
+        input: 22
+        output: 82.5
+        cache_write: 27.5
+        cache_write_ttl: 30m
+        cache_write_long: 55
+        cache_write_long_ttl: 12h
+        cache_read: 2.2
+        when:
+          input_tokens_gt: 272000
+        note: "Data Zone deployment (US), East US."
+      - region: datazone-eu
+        currency: USD
+        input: 24
+        output: 90
+        cache_write: 30
+        cache_write_ttl: 30m
+        cache_write_long: 60
+        cache_write_long_ttl: 12h
+        cache_read: 2.4
+        when:
+          input_tokens_gt: 272000
+        note: "Data Zone deployment (EU), Sweden Central."
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+    notes: Azure labels these rows short/long context without giving the threshold; 272K input tokens is the OpenAI threshold for this model.
+
+  - id: gpt-6-sol
+    name: GPT-6 Sol
+    canonical: openai/gpt-6-sol
+    status: active
+    prices:
+      - currency: USD
+        input: 2
+        output: 10
+        cache_write: 2.5
+        cache_write_ttl: 30m
+        cache_write_long: 5
+        cache_write_long_ttl: 12h
+        cache_read: 0.2
+        when:
+          input_tokens_lte: 272000
+        note: Global deployment.
+      - tier: flex
+        currency: USD
+        input: 1
+        output: 5
+        cache_write: 1.25
+        cache_write_ttl: 30m
+        cache_read: 0.1
+        when:
+          input_tokens_lte: 272000
+        note: Global deployment.
+      - tier: priority
+        currency: USD
+        input: 4
+        output: 20
+        cache_write: 5
+        cache_write_ttl: 30m
+        cache_read: 0.4
+        when:
+          input_tokens_lte: 272000
+        note: Global deployment.
+      - region: datazone-us
+        currency: USD
+        input: 2.2
+        output: 11
+        cache_write: 2.75
+        cache_write_ttl: 30m
+        cache_write_long: 5.5
+        cache_write_long_ttl: 12h
+        cache_read: 0.22
+        when:
+          input_tokens_lte: 272000
+        note: "Data Zone deployment (US), East US."
+      - region: datazone-eu
+        currency: USD
+        input: 2.4
+        output: 12
+        cache_write: 3
+        cache_write_ttl: 30m
+        cache_write_long: 6
+        cache_write_long_ttl: 12h
+        cache_read: 0.24
+        when:
+          input_tokens_lte: 272000
+        note: "Data Zone deployment (EU), Sweden Central."
+      - currency: USD
+        input: 4
+        output: 15
+        cache_write: 5
+        cache_write_ttl: 30m
+        cache_write_long: 10
+        cache_write_long_ttl: 12h
+        cache_read: 0.4
+        when:
+          input_tokens_gt: 272000
+        note: Global deployment.
+      - tier: flex
+        currency: USD
+        input: 2
+        output: 7.5
+        cache_write: 2.5
+        cache_write_ttl: 30m
+        cache_read: 0.2
+        when:
+          input_tokens_gt: 272000
+        note: Global deployment.
+      - tier: priority
+        currency: USD
+        input: 8
+        output: 30
+        cache_write: 10
+        cache_write_ttl: 30m
+        cache_read: 0.8
+        when:
+          input_tokens_gt: 272000
+        note: Global deployment.
+      - region: datazone-us
+        currency: USD
+        input: 4.4
+        output: 16.5
+        cache_write: 5.5
+        cache_write_ttl: 30m
+        cache_write_long: 11
+        cache_write_long_ttl: 12h
+        cache_read: 0.44
+        when:
+          input_tokens_gt: 272000
+        note: "Data Zone deployment (US), East US."
+      - region: datazone-eu
+        currency: USD
+        input: 4.8
+        output: 18
+        cache_write: 6
+        cache_write_ttl: 30m
+        cache_write_long: 12
+        cache_write_long_ttl: 12h
+        cache_read: 0.48
+        when:
+          input_tokens_gt: 272000
+        note: "Data Zone deployment (EU), Sweden Central."
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+    notes: Azure labels these rows short/long context without giving the threshold; 272K input tokens is the OpenAI threshold for this model.
+
+  - id: gpt-6-luna
+    name: GPT-6 Luna
+    canonical: openai/gpt-6-luna
+    status: active
+    prices:
+      - currency: USD
+        input: 0.1
+        output: 0.5
+        cache_write: 0.125
+        cache_write_ttl: 30m
+        cache_write_long: 0.25
+        cache_write_long_ttl: 12h
+        cache_read: 0.01
+        when:
+          input_tokens_lte: 272000
+        note: Global deployment.
+      - tier: flex
+        currency: USD
+        input: 0.05
+        output: 0.25
+        cache_write: 0.0625
+        cache_write_ttl: 30m
+        cache_read: 0.005
+        when:
+          input_tokens_lte: 272000
+        note: Global deployment.
+      - region: datazone-us
+        currency: USD
+        input: 0.11
+        output: 0.55
+        cache_write: 0.1375
+        cache_write_ttl: 30m
+        cache_write_long: 0.275
+        cache_write_long_ttl: 12h
+        cache_read: 0.011
+        when:
+          input_tokens_lte: 272000
+        note: "Data Zone deployment (US), East US."
+      - region: datazone-eu
+        currency: USD
+        input: 0.12
+        output: 0.6
+        cache_write: 0.15
+        cache_write_ttl: 30m
+        cache_read: 0.012
+        when:
+          input_tokens_lte: 272000
+        note: "Data Zone deployment (EU), Sweden Central."
+      - currency: USD
+        input: 0.2
+        output: 0.75
+        cache_write: 0.25
+        cache_write_ttl: 30m
+        cache_write_long: 0.5
+        cache_write_long_ttl: 12h
+        cache_read: 0.02
+        when:
+          input_tokens_gt: 272000
+        note: Global deployment.
+      - tier: flex
+        currency: USD
+        input: 0.1
+        output: 0.375
+        cache_write: 0.125
+        cache_write_ttl: 30m
+        cache_read: 0.01
+        when:
+          input_tokens_gt: 272000
+        note: Global deployment.
+      - region: datazone-us
+        currency: USD
+        input: 0.22
+        output: 0.825
+        cache_write: 0.275
+        cache_write_ttl: 30m
+        cache_write_long: 0.55
+        cache_write_long_ttl: 12h
+        cache_read: 0.022
+        when:
+          input_tokens_gt: 272000
+        note: "Data Zone deployment (US), East US."
+      - region: datazone-eu
+        currency: USD
+        input: 0.24
+        output: 0.9
+        cache_write: 0.3
+        cache_write_ttl: 30m
+        cache_write_long: 0.6
+        cache_write_long_ttl: 12h
+        cache_read: 0.024
+        when:
+          input_tokens_gt: 272000
+        note: "Data Zone deployment (EU), Sweden Central."
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+    notes: Azure labels these rows short/long context without giving the threshold; 272K input tokens is the OpenAI threshold for this model.
+
+  - id: gpt-5.6-sol
+    name: GPT-5.6 Sol
+    canonical: openai/gpt-5.6-sol
+    aliases: [gpt-5.6]
+    status: legacy
+    prices:
+      - currency: USD
+        input: 4
+        output: 20
+        cache_write: 5
+        cache_write_ttl: 30m
+        cache_read: 0.4
+        when:
+          input_tokens_lte: 272000
+        note: Global deployment.
+      - tier: flex
+        currency: USD
+        input: 2
+        output: 10
+        cache_write: 2.5
+        cache_write_ttl: 30m
+        cache_read: 0.2
+        when:
+          input_tokens_lte: 272000
+        note: Global deployment.
+      - tier: priority
+        currency: USD
+        input: 8
+        output: 40
+        cache_write: 10
+        cache_write_ttl: 30m
+        cache_read: 0.8
+        when:
+          input_tokens_lte: 272000
+        note: Global deployment.
+      - region: datazone-us
+        currency: USD
+        input: 4.4
+        output: 22
+        cache_write: 5.5
+        cache_write_ttl: 30m
+        cache_read: 0.44
+        when:
+          input_tokens_lte: 272000
+        note: "Data Zone deployment (US), East US."
+      - currency: USD
+        input: 8
+        output: 30
+        cache_write: 10
+        cache_write_ttl: 30m
+        cache_read: 0.8
+        when:
+          input_tokens_gt: 272000
+        note: Global deployment.
+      - tier: flex
+        currency: USD
+        input: 4
+        output: 15
+        cache_write: 5
+        cache_write_ttl: 30m
+        cache_read: 0.4
+        when:
+          input_tokens_gt: 272000
+        note: Global deployment.
+      - tier: priority
+        currency: USD
+        input: 16
+        output: 60
+        cache_write: 20
+        cache_write_ttl: 30m
+        cache_read: 1.6
+        when:
+          input_tokens_gt: 272000
+        note: Global deployment.
+      - region: datazone-us
+        currency: USD
+        input: 8.8
+        output: 33
+        cache_write: 11
+        cache_write_ttl: 30m
+        cache_read: 0.88
+        when:
+          input_tokens_gt: 272000
+        note: "Data Zone deployment (US), East US."
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+    notes: Azure labels these rows short/long context without giving the threshold; 272K input tokens is the OpenAI threshold for this model.
+
+  - id: gpt-5.6-terra
+    name: GPT-5.6 Terra
+    canonical: openai/gpt-5.6-terra
+    status: legacy
+    prices:
+      - currency: USD
+        input: 2
+        output: 12
+        cache_write: 2.5
+        cache_write_ttl: 30m
+        cache_read: 0.2
+        when:
+          input_tokens_lte: 272000
+        note: Global deployment.
+      - tier: flex
+        currency: USD
+        input: 1
+        output: 6
+        cache_write: 1.25
+        cache_write_ttl: 30m
+        cache_read: 0.1
+        when:
+          input_tokens_lte: 272000
+        note: Global deployment.
+      - tier: priority
+        currency: USD
+        input: 4
+        output: 24
+        cache_write: 5
+        cache_write_ttl: 30m
+        cache_read: 0.4
+        when:
+          input_tokens_lte: 272000
+        note: Global deployment.
+      - region: datazone-us
+        currency: USD
+        input: 2.2
+        output: 13.2
+        cache_write: 2.75
+        cache_write_ttl: 30m
+        cache_read: 0.22
+        when:
+          input_tokens_lte: 272000
+        note: "Data Zone deployment (US), East US."
+      - currency: USD
+        input: 4
+        output: 18
+        cache_write: 5
+        cache_write_ttl: 30m
+        cache_read: 0.4
+        when:
+          input_tokens_gt: 272000
+        note: Global deployment.
+      - tier: flex
+        currency: USD
+        input: 2
+        output: 9
+        cache_write: 2.5
+        cache_write_ttl: 30m
+        cache_read: 0.2
+        when:
+          input_tokens_gt: 272000
+        note: Global deployment.
+      - tier: priority
+        currency: USD
+        input: 8
+        output: 36
+        cache_write: 10
+        cache_write_ttl: 30m
+        cache_read: 0.8
+        when:
+          input_tokens_gt: 272000
+        note: Global deployment.
+      - region: datazone-us
+        currency: USD
+        input: 4.4
+        output: 19.8
+        cache_write: 5.5
+        cache_write_ttl: 30m
+        cache_read: 0.44
+        when:
+          input_tokens_gt: 272000
+        note: "Data Zone deployment (US), East US."
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+    notes: Azure labels these rows short/long context without giving the threshold; 272K input tokens is the OpenAI threshold for this model.
+
+  - id: gpt-5.6-luna
+    name: GPT-5.6 Luna
+    canonical: openai/gpt-5.6-luna
+    status: legacy
+    prices:
+      - currency: USD
+        input: 0.2
+        output: 1.2
+        cache_write: 0.25
+        cache_write_ttl: 30m
+        cache_read: 0.02
+        when:
+          input_tokens_lte: 272000
+        note: Global deployment.
+      - tier: flex
+        currency: USD
+        input: 0.1
+        output: 0.6
+        cache_write: 0.125
+        cache_write_ttl: 30m
+        cache_read: 0.01
+        when:
+          input_tokens_lte: 272000
+        note: Global deployment.
+      - region: datazone-us
+        currency: USD
+        input: 0.22
+        output: 1.32
+        cache_write: 0.275
+        cache_write_ttl: 30m
+        cache_read: 0.022
+        when:
+          input_tokens_lte: 272000
+        note: "Data Zone deployment (US), East US."
+      - currency: USD
+        input: 0.4
+        output: 1.8
+        cache_write: 0.5
+        cache_write_ttl: 30m
+        cache_read: 0.04
+        when:
+          input_tokens_gt: 272000
+        note: Global deployment.
+      - tier: flex
+        currency: USD
+        input: 0.2
+        output: 0.9
+        cache_write: 0.25
+        cache_write_ttl: 30m
+        cache_read: 0.02
+        when:
+          input_tokens_gt: 272000
+        note: Global deployment.
+      - tier: priority
+        currency: USD
+        input: 0.8
+        output: 3.6
+        cache_write: 1
+        cache_write_ttl: 30m
+        cache_read: 0.08
+        when:
+          input_tokens_gt: 272000
+        note: Global deployment.
+      - region: datazone-us
+        currency: USD
+        input: 0.44
+        output: 1.98
+        cache_write: 0.55
+        cache_write_ttl: 30m
+        cache_read: 0.044
+        when:
+          input_tokens_gt: 272000
+        note: "Data Zone deployment (US), East US."
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+    notes: Azure labels these rows short/long context without giving the threshold; 272K input tokens is the OpenAI threshold for this model.
+
+  - id: gpt-5.5
+    name: GPT-5.5
+    canonical: openai/gpt-5.5
+    status: legacy
+    prices:
+      - currency: USD
+        input: 5
+        output: 30
+        cache_read: 0.5
+        when:
+          input_tokens_lte: 272000
+        note: Global deployment.
+      - tier: priority
+        currency: USD
+        input: 12.5
+        output: 75
+        cache_read: 1.25
+        when:
+          input_tokens_lte: 272000
+        note: Global deployment.
+      - region: datazone-us
+        currency: USD
+        input: 5.5
+        output: 33
+        cache_read: 0.55
+        when:
+          input_tokens_lte: 272000
+        note: "Data Zone deployment (US), East US."
+      - region: datazone-apac
+        currency: USD
+        input: 6
+        output: 36
+        cache_read: 0.6
+        when:
+          input_tokens_lte: 272000
+        note: "Data Zone deployment, Asia Pacific Regions (e.g. Japan East)."
+      - currency: USD
+        input: 10
+        output: 45
+        cache_read: 1
+        when:
+          input_tokens_gt: 272000
+        note: Global deployment.
+      - region: datazone-us
+        currency: USD
+        input: 11
+        output: 49.5
+        cache_read: 1.1
+        when:
+          input_tokens_gt: 272000
+        note: "Data Zone deployment (US), East US."
+      - region: datazone-apac
+        currency: USD
+        input: 12
+        output: 54
+        cache_read: 1.2
+        when:
+          input_tokens_gt: 272000
+        note: "Data Zone deployment, Asia Pacific Regions (e.g. Japan East)."
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+    notes: Azure labels these rows short/long context without giving the threshold; 272K input tokens is the OpenAI threshold for this model.
+
+  - id: gpt-5.4
+    name: GPT-5.4
+    canonical: openai/gpt-5.4
+    status: legacy
+    prices:
+      - currency: USD
+        input: 2.5
+        output: 15
+        cache_read: 0.25
+        when:
+          input_tokens_lte: 272000
+        note: Global deployment.
+      - tier: priority
+        currency: USD
+        input: 5
+        output: 30
+        cache_read: 0.5
+        when:
+          input_tokens_lte: 272000
+        note: Global deployment.
+      - tier: batch
+        currency: USD
+        input: 1.25
+        output: 7.5
+        cache_read: 0.13
+        when:
+          input_tokens_lte: 272000
+        note: Global deployment.
+      - region: datazone-us
+        currency: USD
+        input: 2.75
+        output: 16.5
+        cache_read: 0.275
+        when:
+          input_tokens_lte: 272000
+        note: "Data Zone deployment (US), East US."
+      - region: datazone-apac
+        currency: USD
+        input: 3
+        output: 18
+        cache_read: 0.3
+        when:
+          input_tokens_lte: 272000
+        note: "Data Zone deployment, Asia Pacific Regions (e.g. Japan East)."
+      - currency: USD
+        input: 5
+        output: 22.5
+        cache_read: 0.5
+        when:
+          input_tokens_gt: 272000
+        note: Global deployment.
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+
+  - id: gpt-5.4-pro
+    name: GPT-5.4 Pro
+    canonical: openai/gpt-5.4-pro
+    status: legacy
+    prices:
+      - currency: USD
+        input: 30
+        output: 180
+        when:
+          input_tokens_lte: 272000
+        note: Global deployment.
+      - currency: USD
+        input: 60
+        output: 270
+        when:
+          input_tokens_gt: 272000
+        note: Global deployment.
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+
+  - id: gpt-5.4-mini
+    name: GPT-5.4 mini
+    canonical: openai/gpt-5.4-mini
+    status: legacy
+    prices:
+      - currency: USD
+        input: 0.75
+        output: 4.5
+        cache_read: 0.075
+        note: Global deployment.
+      - tier: priority
+        currency: USD
+        input: 1.5
+        output: 9
+        cache_read: 0.15
+        note: Global deployment.
+      - tier: batch
+        currency: USD
+        input: 0.375
+        output: 2.25
+        cache_read: 0.0375
+        note: Global deployment.
+      - region: datazone-us
+        currency: USD
+        input: 0.825
+        output: 4.95
+        cache_read: 0.0825
+        note: "Data Zone deployment (US), East US."
+      - region: datazone-apac
+        currency: USD
+        input: 0.9
+        output: 5.4
+        cache_read: 0.09
+        note: "Data Zone deployment, Asia Pacific Regions (e.g. Japan East)."
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+
+  - id: gpt-5.4-nano
+    name: GPT-5.4 nano
+    canonical: openai/gpt-5.4-nano
+    status: deprecated
+    prices:
+      - currency: USD
+        input: 0.2
+        output: 1.25
+        cache_read: 0.02
+        note: Global deployment.
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+
+  - id: gpt-5.3-codex
+    name: GPT-5.3 Codex
+    canonical: openai/gpt-5.3-codex
+    status: deprecated
+    prices:
+      - currency: USD
+        input: 1.75
+        output: 14
+        cache_read: 0.175
+        note: Global deployment.
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+
+  - id: gpt-5.2
+    name: GPT-5.2
+    canonical: openai/gpt-5.2
+    status: legacy
+    prices:
+      - currency: USD
+        input: 1.75
+        output: 14
+        cache_read: 0.175
+        note: Global deployment.
+      - tier: priority
+        currency: USD
+        input: 3.5
+        output: 28
+        cache_read: 0.35
+        note: Global deployment.
+      - region: datazone-us
+        currency: USD
+        input: 1.925
+        output: 15.4
+        cache_read: 0.1925
+        note: "Data Zone deployment (US), East US."
+      - region: datazone-apac
+        currency: USD
+        input: 2.1
+        output: 16.8
+        cache_read: 0.21
+        note: "Data Zone deployment, Asia Pacific Regions (e.g. Japan East)."
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+
+  - id: gpt-5.1
+    name: GPT-5.1
+    canonical: openai/gpt-5.1
+    status: deprecated
+    prices:
+      - currency: USD
+        input: 1.25
+        output: 10
+        cache_read: 0.125
+        note: Global deployment.
+      - tier: priority
+        currency: USD
+        input: 2.5
+        output: 20
+        cache_read: 0.25
+        note: Global deployment.
+      - region: datazone-us
+        currency: USD
+        input: 1.375
+        output: 11
+        cache_read: 0.1375
+        note: "Data Zone deployment (US), East US."
+      - region: datazone-apac
+        currency: USD
+        input: 1.5
+        output: 12
+        cache_read: 0.15
+        note: "Data Zone deployment, Asia Pacific Regions (e.g. Japan East)."
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+
+  - id: gpt-5
+    name: GPT-5
+    canonical: openai/gpt-5-2025-08-07
+    status: deprecated
+    prices:
+      - currency: USD
+        input: 1.25
+        output: 10
+        cache_read: 0.125
+        note: Global deployment.
+      - tier: batch
+        currency: USD
+        input: 0.625
+        output: 5
+        cache_read: 0.0625
+        note: Global deployment.
+      - region: datazone-us
+        currency: USD
+        input: 1.375
+        output: 11
+        cache_read: 0.1375
+        note: "Data Zone deployment (US), East US."
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+
+  - id: gpt-5-pro
+    name: GPT-5 Pro
+    canonical: openai/gpt-5-pro
+    status: deprecated
+    prices:
+      - currency: USD
+        input: 15
+        output: 120
+        note: Global deployment.
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+
+  - id: gpt-5-mini
+    name: GPT-5 mini
+    canonical: openai/gpt-5-mini
+    status: deprecated
+    prices:
+      - currency: USD
+        input: 0.25
+        output: 2
+        cache_read: 0.025
+        note: Global deployment.
+      - region: datazone-us
+        currency: USD
+        input: 0.275
+        output: 2.2
+        cache_read: 0.0275
+        note: "Data Zone deployment (US), East US."
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+
+  - id: gpt-5-nano
+    name: GPT-5 nano
+    canonical: openai/gpt-5-nano
+    status: deprecated
+    prices:
+      - currency: USD
+        input: 0.05
+        output: 0.4
+        cache_read: 0.005
+        note: Global deployment.
+      - region: datazone-us
+        currency: USD
+        input: 0.055
+        output: 0.44
+        cache_read: 0.0055
+        note: "Data Zone deployment (US), East US."
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+
+  - id: o3
+    name: o3
+    canonical: openai/o3-2025-04-16
+    status: deprecated
+    prices:
+      - currency: USD
+        input: 2
+        output: 8
+        cache_read: 0.5
+        note: Global deployment.
+      - tier: batch
+        currency: USD
+        input: 1
+        output: 4
+        note: Global deployment.
+      - region: datazone-us
+        currency: USD
+        input: 2.2
+        output: 8.8
+        cache_read: 0.55
+        note: "Data Zone deployment (US), East US."
+      - region: regional
+        currency: USD
+        input: 2.2
+        output: 8.8
+        cache_read: 0.55
+        note: "Regional (single-Region) deployment, East US; some Regions are priced higher."
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+
+  - id: gpt-4.1
+    name: GPT-4.1
+    canonical: openai/gpt-4.1-2025-04-14
+    status: deprecated
+    prices:
+      - currency: USD
+        input: 2
+        output: 8
+        cache_read: 0.5
+        note: Global deployment.
+      - tier: priority
+        currency: USD
+        input: 3.5
+        output: 14
+        cache_read: 0.875
+        note: Global deployment.
+      - tier: batch
+        currency: USD
+        input: 1
+        output: 4
+        note: Global deployment.
+      - region: datazone-us
+        currency: USD
+        input: 2.2
+        output: 8.8
+        cache_read: 0.55
+        note: "Data Zone deployment (US), East US."
+      - region: regional
+        currency: USD
+        input: 2.2
+        output: 8.8
+        cache_read: 0.55
+        note: "Regional (single-Region) deployment, East US; some Regions are priced higher."
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+
+  - id: gpt-4.1-mini
+    name: GPT-4.1 mini
+    canonical: openai/gpt-4.1-mini-2025-04-14
+    status: deprecated
+    prices:
+      - currency: USD
+        input: 0.4
+        output: 1.6
+        cache_read: 0.1
+        note: Global deployment.
+      - tier: priority
+        currency: USD
+        input: 0.7
+        output: 2.8
+        cache_read: 0.175
+        note: Global deployment.
+      - tier: batch
+        currency: USD
+        input: 0.2
+        output: 0.8
+        note: Global deployment.
+      - region: datazone-us
+        currency: USD
+        input: 0.44
+        output: 1.76
+        cache_read: 0.11
+        note: "Data Zone deployment (US), East US."
+      - region: regional
+        currency: USD
+        input: 0.44
+        output: 1.76
+        cache_read: 0.11
+        note: "Regional (single-Region) deployment, East US; some Regions are priced higher."
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+
+  - id: gpt-4o
+    name: GPT-4o (2024-11-20)
+    canonical: openai/gpt-4o-2024-11-20
+    status: deprecated
+    prices:
+      - currency: USD
+        input: 2.5
+        output: 10
+        cache_read: 1.25
+        note: Global deployment.
+      - tier: batch
+        currency: USD
+        input: 1.25
+        output: 5
+        note: Global deployment.
+      - region: datazone-us
+        currency: USD
+        input: 2.75
+        output: 11
+        cache_read: 1.375
+        note: "Data Zone deployment (US), East US."
+      - region: regional
+        currency: USD
+        input: 2.75
+        output: 11
+        cache_read: 1.375
+        note: "Regional (single-Region) deployment, East US; some Regions are priced higher."
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+    notes: Version 2024-11-20. Version 2024-08-06 is listed at the same Global price.
+
+  - id: gpt-4o-mini
+    name: GPT-4o mini
+    canonical: openai/gpt-4o-mini-2024-07-18
+    status: deprecated
+    prices:
+      - currency: USD
+        input: 0.15
+        output: 0.6
+        cache_read: 0.075
+        note: Global deployment.
+      - tier: batch
+        currency: USD
+        input: 0.075
+        output: 0.3
+        note: Global deployment.
+      - region: datazone-us
+        currency: USD
+        input: 0.165
+        output: 0.66
+        cache_read: 0.083
+        note: "Data Zone deployment (US), East US."
+      - region: regional
+        currency: USD
+        input: 0.165
+        output: 0.66
+        cache_read: 0.083
+        note: "Regional (single-Region) deployment, East US; some Regions are priced higher."
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+
+  - id: chat-latest
+    name: GPT-Chat Latest
+    canonical: openai/chat-latest
+    aliases: [gpt-chat-latest]
+    status: active
+    prices:
+      - currency: USD
+        input: 5
+        output: 30
+        cache_read: 0.5
+        note: Global deployment.
+      - region: datazone-us
+        currency: USD
+        input: 5.5
+        output: 33
+        cache_read: 0.55
+        note: "Data Zone deployment (US), East US."
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+    notes: "Listed on the pricing page as \"GPT-Chat Latest 10142026\"; the second row has no deployment label and is recorded as Data Zone."
+
+  - id: grok-4.7
+    name: Grok 4.7
+    canonical: xai/grok-4.7
+    status: active
+    prices:
+      - currency: USD
+        input: 2
+        output: 6
+        cache_read: 0.5
+        when:
+          input_tokens_lte: 200000
+        note: Global deployment.
+      - currency: USD
+        input: 4
+        output: 12
+        cache_read: 1
+        when:
+          input_tokens_gt: 200000
+        note: Global deployment. Long context.
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/grok/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+    notes: "Azure lists a separate \"Long Context\" price without stating the threshold; 200K input tokens is the threshold xAI publishes for Grok 4.7."
+
+  - id: grok-4.6
+    name: Grok 4.6
+    canonical: xai/grok-4.6
+    status: active
+    prices:
+      - currency: USD
+        input: 2
+        output: 6
+        cache_read: 0.5
+        note: Global deployment.
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/grok/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+
+  - id: grok-4.3
+    name: Grok 4.3
+    canonical: xai/grok-4.3
+    status: active
+    prices:
+      - currency: USD
+        input: 1.25
+        output: 2.5
+        note: Global deployment.
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/grok/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+
+  - id: grok-4-20-reasoning
+    name: Grok 4.20 Reasoning
+    canonical: xai/grok-4.20-reasoning
+    status: active
+    prices:
+      - currency: USD
+        input: 1.25
+        output: 2.5
+        note: Global deployment.
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/grok/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+    notes: "The pricing page lists one price as \"Grok-4.2\"; the Foundry model list names the deployments grok-4-20-reasoning and grok-4-20-non-reasoning."
+
+  - id: grok-4-20-non-reasoning
+    name: Grok 4.20 Non-Reasoning
+    canonical: xai/grok-4.20-non-reasoning
+    status: active
+    prices:
+      - currency: USD
+        input: 1.25
+        output: 2.5
+        note: Global deployment.
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/grok/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+    notes: "The pricing page lists one price as \"Grok-4.2\"; the Foundry model list names the deployments grok-4-20-reasoning and grok-4-20-non-reasoning."
+
+  - id: DeepSeek-V4-Pro
+    name: DeepSeek-V4 Pro
+    canonical: deepseek/deepseek-v4-pro
+    status: active
+    prices:
+      - currency: USD
+        input: 1.74
+        output: 3.48
+        cache_read: 0.145
+        note: Global deployment.
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/deepseek/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+
+  - id: DeepSeek-V4-Flash
+    name: DeepSeek-V4 Flash
+    canonical: deepseek/deepseek-v4-flash
+    status: active
+    prices:
+      - currency: USD
+        input: 0.19
+        output: 0.51
+        cache_read: 0.028
+        note: Global deployment.
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/deepseek/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+
+  - id: Kimi-K2.6
+    name: Kimi K2.6 Thinking
+    canonical: moonshot/kimi-k2.6
+    status: deprecated
+    prices:
+      - currency: USD
+        input: 0.95
+        output: 4
+        cache_read: 0.16
+        note: Global deployment.
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/kimi/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+    notes: "Listed on the pricing page as \"Kimi K2.6 Thinking\"."
+
+  - id: Kimi-K2.7-Code
+    name: Kimi K2.7 Code
+    canonical: moonshot/kimi-k2.7-code
+    status: deprecated
+    prices:
+      - currency: USD
+        input: 0.95
+        output: 4
+        cache_read: 0.19
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/kimi/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+
+  - id: mistral-medium-3-5
+    name: Mistral Medium 3.5
+    canonical: mistral/mistral-medium-3-5
+    status: deprecated
+    prices:
+      - currency: USD
+        input: 1.5
+        output: 7.5
+        note: Global deployment.
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/mistral-ai/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+
+  - id: Cohere-command-a-plus-05-2026
+    name: Cohere Command A Plus
+    canonical: cohere/command-a-plus-05-2026
+    status: active
+    prices:
+      - currency: USD
+        input: 0.8
+        output: 3.2
+        note: Global deployment.
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/cohere/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+
+  - id: FW-Kimi-K3
+    name: Kimi K3 (Fireworks on Foundry)
+    canonical: moonshot/kimi-k3
+    status: active
+    prices:
+      - currency: USD
+        input: 3
+        output: 15
+        cache_read: 0.3
+        note: Global deployment.
+      - region: datazone-us
+        currency: USD
+        input: 3.3
+        output: 16.5
+        cache_read: 0.33
+        note: Data Zone deployment.
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/fireworks/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+    notes: "Served by Fireworks AI through Foundry; the model id here is the pricing-page label, not a confirmed deployment name."
+
+  - id: FW-GLM-5.2
+    name: GLM 5.2 (Fireworks on Foundry)
+    canonical: zhipu/glm-5.2
+    status: active
+    prices:
+      - currency: USD
+        input: 1.54
+        output: 4.84
+        cache_read: 0.15
+        note: Data Zone deployment.
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/fireworks/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+    notes: "Served by Fireworks AI through Foundry; the model id here is the pricing-page label, not a confirmed deployment name."
+
+  - id: FW-GLM-5.1
+    name: GLM 5.1 (Fireworks on Foundry)
+    canonical: zhipu/glm-5.1
+    status: active
+    prices:
+      - currency: USD
+        input: 1.54
+        output: 4.84
+        cache_read: 0.286
+        note: Data Zone deployment.
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/fireworks/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+    notes: "Served by Fireworks AI through Foundry; the model id here is the pricing-page label, not a confirmed deployment name."
+
+  - id: FW-GLM-5.3-Flash
+    name: GLM 5.3 Flash (Fireworks on Foundry)
+    canonical: zhipu/glm-5.3-flash
+    status: active
+    prices:
+      - currency: USD
+        input: 0.188
+        output: 0.625
+        cache_read: 0.038
+        note: Global deployment.
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/fireworks/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+    notes: "Served by Fireworks AI through Foundry; the model id here is the pricing-page label, not a confirmed deployment name."
+
+  - id: Llama-3.3-70B-Instruct
+    name: Llama 3.3 70B Instruct
+    canonical: meta/llama-3.3-70b-instruct
+    status: active
+    prices:
+      - currency: USD
+        input: 0.71
+        output: 0.71
+        note: Global deployment.
+      - region: datazone-us
+        currency: USD
+        input: 0.781
+        output: 0.781
+        note: Data Zone deployment.
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/llama/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+
+  - id: Llama-4-Maverick-17B-128E-Instruct-FP8
+    name: Llama 4 Maverick 17B Instruct FP8
+    canonical: meta/llama-4-maverick-17b-128e-instruct
+    status: active
+    prices:
+      - currency: USD
+        input: 0.25
+        output: 1
+        note: Global deployment.
+      - region: datazone-us
+        currency: USD
+        input: 0.275
+        output: 1.1
+        note: Data Zone deployment.
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/llama/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+
+  - id: MAI-Thinking-1
+    name: MAI-Thinking-1
+    canonical: microsoft/mai-thinking-1
+    status: active
+    prices:
+      - currency: USD
+        input: 2
+        output: 8
+        cache_read: 0.2
+        note: Global deployment.
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/microsoft/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+
+  - id: MAI-DS-R1
+    name: MAI-DS-R1
+    canonical: microsoft/mai-ds-r1
+    status: active
+    prices:
+      - currency: USD
+        input: 1.35
+        output: 5.4
+        note: Global deployment.
+      - region: regional
+        currency: USD
+        input: 1.485
+        output: 5.94
+        note: Regional deployment.
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/microsoft/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+
+  - id: Phi-4
+    name: Phi-4
+    canonical: microsoft/phi-4
+    status: legacy
+    prices:
+      - currency: USD
+        input: 0.125
+        output: 0.5
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/microsoft/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+
+  - id: Phi-4-mini
+    name: Phi-4-mini
+    canonical: microsoft/phi-4-mini
+    status: legacy
+    prices:
+      - currency: USD
+        input: 0.075
+        output: 0.3
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/microsoft/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+
+  - id: Phi-4-reasoning
+    name: Phi-4-reasoning
+    canonical: microsoft/phi-4-reasoning
+    status: legacy
+    prices:
+      - currency: USD
+        input: 0.125
+        output: 0.5
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/microsoft/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+
+  - id: Phi-4-reasoning-plus
+    name: Phi-4-reasoning-plus
+    canonical: microsoft/phi-4-reasoning-plus
+    status: legacy
+    prices:
+      - currency: USD
+        input: 0.125
+        output: 0.5
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/microsoft/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30
+
+  - id: Phi-4-mini-reasoning
+    name: Phi-4-mini-reasoning
+    canonical: microsoft/phi-4-mini-reasoning
+    status: legacy
+    prices:
+      - currency: USD
+        input: 0.075
+        output: 0.3
+    sources:
+      pricing: https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/microsoft/
+      specs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    verified: 2026-11-30

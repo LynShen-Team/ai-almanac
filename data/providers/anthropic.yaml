@@ -20,13 +20,21 @@ models:
   - id: claude-fable-5-2
     name: Claude Fable 5.2
     status: active
+    family: fable
     context_window: 1000000
     max_output: 128000
+    release_date: 2026-11-09
+    knowledge: 2026-06
+    modalities:
+      input: [text, image, pdf]
+      output: [text]
+    open_weights: false
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 8
@@ -57,13 +65,21 @@ models:
   - id: claude-mythos-5-2
     name: Claude Mythos 5.2
     status: active
+    family: mythos
     context_window: 1000000
     max_output: 128000
+    release_date: 2026-11-09
+    knowledge: 2026-06
+    modalities:
+      input: [text, image, pdf]
+      output: [text]
+    open_weights: false
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 8
@@ -94,13 +110,21 @@ models:
   - id: claude-fable-5-1
     name: Claude Fable 5.1
     status: legacy
+    family: fable
     context_window: 1000000
     max_output: 128000
+    release_date: 2026-09-01
+    knowledge: 2026-06
+    modalities:
+      input: [text, image, pdf]
+      output: [text]
+    open_weights: false
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 10
@@ -125,13 +149,21 @@ models:
   - id: claude-mythos-5-1
     name: Claude Mythos 5.1
     status: active
+    family: mythos
     context_window: 1000000
     max_output: 128000
+    release_date: 2026-09-01
+    knowledge: 2026-06
+    modalities:
+      input: [text, image, pdf]
+      output: [text]
+    open_weights: false
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 10
@@ -156,13 +188,21 @@ models:
   - id: claude-fable-5
     name: Claude Fable 5
     status: legacy
+    family: fable
     context_window: 1000000
     max_output: 128000
+    release_date: 2026-06-09
+    knowledge: 2026-01
+    modalities:
+      input: [text, image, pdf]
+      output: [text]
+    open_weights: false
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 10
@@ -186,13 +226,21 @@ models:
   - id: claude-mythos-5
     name: Claude Mythos 5
     status: active
+    family: mythos
     context_window: 1000000
     max_output: 128000
+    release_date: 2026-06-09
+    knowledge: 2026-01
+    modalities:
+      input: [text, image, pdf]
+      output: [text]
+    open_weights: false
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 10
@@ -217,13 +265,21 @@ models:
   - id: claude-opus-5-5
     name: Claude Opus 5.5
     status: active
+    family: opus
     context_window: 1000000
     max_output: 128000
+    release_date: 2026-09-22
+    knowledge: 2026-06
+    modalities:
+      input: [text, image, pdf]
+      output: [text]
+    open_weights: false
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 4
@@ -254,13 +310,21 @@ models:
   - id: claude-opus-5
     name: Claude Opus 5
     status: legacy
+    family: opus
     context_window: 1000000
     max_output: 128000
+    release_date: 2026-07-24
+    knowledge: 2026-05
+    modalities:
+      input: [text, image, pdf]
+      output: [text]
+    open_weights: false
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 5
@@ -290,13 +354,21 @@ models:
   - id: claude-opus-4-8
     name: Claude Opus 4.8
     status: legacy
+    family: opus
     context_window: 1000000
     max_output: 128000
+    release_date: 2026-05-28
+    knowledge: 2026-01
+    modalities:
+      input: [text, image, pdf]
+      output: [text]
+    open_weights: false
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 5
@@ -329,13 +401,21 @@ models:
   - id: claude-opus-4-7
     name: Claude Opus 4.7
     status: legacy
+    family: opus
     context_window: 1000000
     max_output: 128000
+    release_date: 2026-04-16
+    knowledge: 2026-01
+    modalities:
+      input: [text, image, pdf]
+      output: [text]
+    open_weights: false
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 5
@@ -359,13 +439,21 @@ models:
   - id: claude-opus-4-6
     name: Claude Opus 4.6
     status: legacy
+    family: opus
     context_window: 1000000
     max_output: 128000
+    release_date: 2026-02-05
+    knowledge: 2025-08
+    modalities:
+      input: [text, image, pdf]
+      output: [text]
+    open_weights: false
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 5
@@ -390,13 +478,21 @@ models:
     name: Claude Opus 4.5
     aliases: [claude-opus-4-5]
     status: deprecated
+    family: opus
     context_window: 200000
     max_output: 64000
+    release_date: 2025-11-24
+    knowledge: 2025-08
+    modalities:
+      input: [text, image, pdf]
+      output: [text]
+    open_weights: false
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 5
@@ -419,13 +515,17 @@ models:
   - id: claude-opus-4-1-20250805
     name: Claude Opus 4.1
     status: deprecated
+    family: opus
     context_window: 200000
     max_output: 32000
+    release_date: 2025-08-05
+    open_weights: false
     capabilities:
       tools: true
       vision: null
       reasoning: true
       prompt_caching: true
+      structured_output: null
     prices:
       - currency: USD
         input: 15
@@ -441,9 +541,9 @@ models:
         output: 37.5
     sources:
       pricing: https://platform.claude.com/docs/en/about-claude/pricing
-      specs: https://platform.claude.com/docs/en/models/overview
+      specs: https://www.anthropic.com/news/claude-opus-4-1
     verified: 2026-11-30
-    unverified: [vision]
+    unverified: [vision, knowledge, modalities, structured_output]
     notes: >-
       Retired on the Claude API on 2026-08-05. The pricing page still lists it because it remains available on
       Claude Models on Google Cloud (Google managed) and Amazon Bedrock.
@@ -451,13 +551,21 @@ models:
   - id: claude-opus-4-20250514
     name: Claude Opus 4
     status: deprecated
+    family: opus
     context_window: 200000
     max_output: 32000
+    release_date: 2025-05-22
+    knowledge: 2025-03
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
     capabilities:
       tools: true
-      vision: null
+      vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: null
     prices:
       - currency: USD
         input: 15
@@ -473,9 +581,9 @@ models:
         output: 37.5
     sources:
       pricing: https://platform.claude.com/docs/en/about-claude/pricing
-      specs: https://platform.claude.com/docs/en/models/overview
+      specs: https://www.anthropic.com/transparency
     verified: 2026-11-30
-    unverified: [vision]
+    unverified: [structured_output]
     notes: >-
       Retired on the Claude API on 2026-06-15. The pricing page still lists it because it remains available on
       Claude Models on Google Cloud (Google managed).
@@ -483,13 +591,21 @@ models:
   - id: claude-sonnet-5-5
     name: Claude Sonnet 5.5
     status: active
+    family: sonnet
     context_window: 1000000
     max_output: 128000
+    release_date: 2026-09-28
+    knowledge: 2026-06
+    modalities:
+      input: [text, image, pdf]
+      output: [text]
+    open_weights: false
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 2
@@ -514,13 +630,21 @@ models:
   - id: claude-sonnet-5
     name: Claude Sonnet 5
     status: legacy
+    family: sonnet
     context_window: 1000000
     max_output: 128000
+    release_date: 2026-06-30
+    knowledge: 2026-01
+    modalities:
+      input: [text, image, pdf]
+      output: [text]
+    open_weights: false
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 2
@@ -546,13 +670,21 @@ models:
   - id: claude-sonnet-4-6
     name: Claude Sonnet 4.6
     status: legacy
+    family: sonnet
     context_window: 1000000
     max_output: 128000
+    release_date: 2026-02-17
+    knowledge: 2026-01
+    modalities:
+      input: [text, image, pdf]
+      output: [text]
+    open_weights: false
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 3
@@ -578,13 +710,21 @@ models:
     name: Claude Sonnet 4.5
     aliases: [claude-sonnet-4-5]
     status: deprecated
+    family: sonnet
     context_window: 200000
     max_output: 64000
+    release_date: 2025-09-29
+    knowledge: 2025-07
+    modalities:
+      input: [text, image, pdf]
+      output: [text]
+    open_weights: false
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 3
@@ -607,13 +747,21 @@ models:
   - id: claude-sonnet-4-20250514
     name: Claude Sonnet 4
     status: deprecated
+    family: sonnet
     context_window: 200000
     max_output: 64000
+    release_date: 2025-05-22
+    knowledge: 2025-03
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
     capabilities:
       tools: true
-      vision: null
+      vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: null
     prices:
       - currency: USD
         input: 3
@@ -629,9 +777,9 @@ models:
         output: 7.5
     sources:
       pricing: https://platform.claude.com/docs/en/about-claude/pricing
-      specs: https://platform.claude.com/docs/en/models/overview
+      specs: https://www.anthropic.com/transparency
     verified: 2026-11-30
-    unverified: [vision]
+    unverified: [structured_output]
     notes: >-
       Retired on the Claude API on 2026-06-15. The pricing page still lists it because it remains available on
       Claude Models on Google Cloud (Google managed) and Amazon Bedrock.
@@ -639,13 +787,21 @@ models:
   - id: claude-haiku-5-5
     name: Claude Haiku 5.5
     status: active
+    family: haiku
     context_window: 1000000
     max_output: 128000
+    release_date: 2026-10-07
+    knowledge: 2026-06
+    modalities:
+      input: [text, image, pdf]
+      output: [text]
+    open_weights: false
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 0.1
@@ -693,13 +849,21 @@ models:
     name: Claude Haiku 4.5
     aliases: [claude-haiku-4-5]
     status: legacy
+    family: haiku
     context_window: 200000
     max_output: 64000
+    release_date: 2025-10-15
+    knowledge: 2025-07
+    modalities:
+      input: [text, image, pdf]
+      output: [text]
+    open_weights: false
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 1

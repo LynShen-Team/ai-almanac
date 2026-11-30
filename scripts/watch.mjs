@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync, existsSync, readdirSync, rmSync, mkdirSync, appendFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { ROOT, providerFiles, loadFile } from './lib.mjs';
+import { ROOT, allFiles, loadFile } from './lib.mjs';
 
 const SNAP_DIR = join(ROOT, 'watch', 'snapshots');
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36';
@@ -92,7 +92,7 @@ function tracked(file) {
 async function main() {
   const only = (arg('--only') || '').split(',').filter(Boolean);
   const pages = [];
-  for (const file of providerFiles()) {
+  for (const file of allFiles()) {
     const doc = loadFile(file);
     const p = doc.provider;
     if (only.length && !only.includes(p.id)) continue;

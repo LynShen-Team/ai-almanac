@@ -19,12 +19,19 @@ models:
     name: Grok 4.7
     aliases: [grok-4.7-latest]
     status: active
+    family: grok-4
     context_window: 500000
+    release_date: 2026-09-21
+    knowledge: 2026-05
+    modalities:
+      input: [text, image]
+      output: [text]
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 2
@@ -74,7 +81,7 @@ models:
       pricing: https://docs.x.ai/developers/pricing
       specs: https://docs.x.ai/developers/models/grok-4.7
     verified: 2026-11-30
-    unverified: [max_output]
+    unverified: [max_output, open_weights]
     notes: >-
       Long-context prices apply to the whole request once the prompt reaches 200k tokens (page: "< 200k" and
       "≥ 200k"). Priority processing is billed at 2x standard rates (no separate price list). Grok 4.7 Fast
@@ -85,12 +92,18 @@ models:
     name: Grok 4.6
     aliases: [grok-4.6-latest]
     status: active
+    family: grok-4
     context_window: 500000
+    release_date: 2026-08-12
+    modalities:
+      input: [text, image]
+      output: [text]
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 2
@@ -124,7 +137,7 @@ models:
       pricing: https://docs.x.ai/developers/pricing
       specs: https://docs.x.ai/developers/models/grok-4.6
     verified: 2026-11-30
-    unverified: [max_output]
+    unverified: [max_output, open_weights, knowledge]
     notes: >-
       Long-context prices apply to the whole request once the prompt reaches 200k tokens. Also served on the US
       regional endpoint (us.api.x.ai) at 1.1x all token rates; the pricing page prints US figures only for grok-4.7.
@@ -134,12 +147,18 @@ models:
     name: Grok 4.5
     aliases: [grok-4.5-latest, grok-build-latest]
     status: active
+    family: grok-4
     context_window: 500000
+    release_date: 2026-07-16
+    modalities:
+      input: [text, image]
+      output: [text]
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 2
@@ -173,7 +192,7 @@ models:
       pricing: https://docs.x.ai/developers/pricing
       specs: https://docs.x.ai/developers/models/grok-4.5
     verified: 2026-11-30
-    unverified: [max_output]
+    unverified: [max_output, open_weights, knowledge]
     notes: >-
       Long-context prices apply to the whole request once the prompt reaches 200k tokens. Priority processing is
       billed at 2x standard rates.
@@ -182,12 +201,17 @@ models:
     name: Grok 4.3
     aliases: [grok-4.3-latest]
     status: active
+    family: grok-4
     context_window: 1000000
+    modalities:
+      input: [text, image]
+      output: [text]
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 1.25
@@ -221,7 +245,7 @@ models:
       pricing: https://docs.x.ai/developers/pricing
       specs: https://docs.x.ai/developers/models/grok-4.3
     verified: 2026-11-30
-    unverified: [max_output]
+    unverified: [max_output, open_weights, release_date, knowledge]
     notes: >-
       Long-context prices apply to the whole request once the prompt reaches 200k tokens. Reasoning effort can be
       none, low (default), medium, high or xhigh. Requests to the models retired on 2026-05-15 (grok-4-0709,
@@ -247,12 +271,17 @@ models:
       - grok-4.20-experimental-beta-latest
       - grok-4.20-reasoning-gv2
     status: active
+    family: grok-4
     context_window: 1000000
+    modalities:
+      input: [text, image]
+      output: [text]
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 1.25
@@ -286,7 +315,7 @@ models:
       pricing: https://docs.x.ai/developers/pricing
       specs: https://docs.x.ai/developers/models/grok-4.20-0309-reasoning
     verified: 2026-11-30
-    unverified: [max_output]
+    unverified: [max_output, open_weights, release_date, knowledge]
     notes: >-
       Long-context prices apply to the whole request once the prompt reaches 200k tokens. Priority processing is
       billed at 2x standard rates.
@@ -303,12 +332,17 @@ models:
       - grok-4.20-beta-0309-non-reasoning
       - grok-4.20-non-reasoning-gv2
     status: active
+    family: grok-4
     context_window: 1000000
+    modalities:
+      input: [text, image]
+      output: [text]
     capabilities:
       tools: true
       vision: true
       reasoning: false
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 1.25
@@ -342,7 +376,7 @@ models:
       pricing: https://docs.x.ai/developers/pricing
       specs: https://docs.x.ai/developers/models/grok-4.20-0309-non-reasoning
     verified: 2026-11-30
-    unverified: [max_output]
+    unverified: [max_output, open_weights, release_date, knowledge]
     notes: >-
       Long-context prices apply to the whole request once the prompt reaches 200k tokens. Priority processing is
       billed at 2x standard rates.
@@ -357,12 +391,17 @@ models:
       - grok-4.20-multi-agent-experimental-beta-latest
       - grok-4.20-multi-agent-beta-0309
     status: preview
+    family: grok-4
     context_window: 1000000
+    modalities:
+      input: [text, image]
+      output: [text]
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 1.25
@@ -396,7 +435,7 @@ models:
       pricing: https://docs.x.ai/developers/pricing
       specs: https://docs.x.ai/developers/models/grok-4.20-multi-agent-0309
     verified: 2026-11-30
-    unverified: [max_output]
+    unverified: [max_output, open_weights, release_date, knowledge]
     notes: >-
       Multiple agents work in parallel on deep research tasks; the model page calls it a beta. Long-context prices
       apply to the whole request once the prompt reaches 200k tokens. Priority processing is billed at 2x standard

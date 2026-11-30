@@ -1,0 +1,132 @@
+provider:
+  id: ant
+  name: Ant Group Bailing
+  name_zh: 蚂蚁百灵
+  region: cn
+  kind: maker
+  website: https://www.ant-ling.com
+  domains: [ant-ling.com]
+  pricing_pages:
+    - url: https://developer.ant-ling.com/zh-CN/docs/models/price/
+      note: 定价 (CNY). Also lists USD prices on OpenRouter and ZenMux, which are third-party and not used here.
+    - url: https://developer.ant-ling.com/zh-CN/docs/models/ling/
+      note: Ling model family (context windows, modalities).
+      expect_prices: false
+
+models:
+  - id: Ling-3.2-flash
+    name: Ling-3.2-flash
+    status: active
+    family: ling-3
+    context_window: 1000000
+    release_date: 2026-11-05
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: CNY
+        input: 2
+        output: 6
+        cache_read: 0.4
+    sources:
+      pricing: https://developer.ant-ling.com/zh-CN/docs/models/price/
+      specs: https://developer.ant-ling.com/zh-CN/docs/models/ling/
+    verified: 2026-11-30
+    unverified: [max_output, knowledge, open_weights]
+    notes: >-
+      Native multimodal model, 560B total / 25B active parameters, 1M context (model family page). Thinking can be
+      switched on or off (API reference). Release date from the change log (v2.0.6, 2026-11-05).
+
+  - id: Ling-3.1-flash
+    name: Ling-3.1-flash
+    status: active
+    family: ling-3
+    context_window: 1000000
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: true
+      prompt_caching: true
+    prices:
+      - currency: CNY
+        input: 0.5
+        output: 1.5
+        cache_read: 0.1
+        note: Limited-time 75% off (2.5折); list price 2 / 6 / 0.4. No end date given.
+    sources:
+      pricing: https://developer.ant-ling.com/zh-CN/docs/models/price/
+      specs: https://developer.ant-ling.com/zh-CN/docs/models/ling/
+    verified: 2026-11-30
+    unverified: [max_output, release_date, knowledge, open_weights, structured_output]
+    notes: >-
+      Hybrid reasoning model for long agent tasks, about 560B total / 25B active parameters, 1M context. The family
+      page dates the Ling 3.1 series to 2026-10 (no day given).
+
+  - id: Ling-3.0-flash-VL
+    name: Ling-3.0-flash-VL
+    status: active
+    family: ling-3
+    context_window: 256000
+    release_date: 2026-09-04
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    open_weights: true
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+    prices:
+      - currency: CNY
+        input: 0.14
+        output: 0.42
+        cache_read: 0.028
+        note: Limited-time 72% off (2.8折); list price 0.5 / 1.5 / 0.1. No end date given.
+    sources:
+      pricing: https://developer.ant-ling.com/zh-CN/docs/models/price/
+      specs: https://developer.ant-ling.com/zh-CN/docs/models/ling/
+    verified: 2026-11-30
+    unverified: [max_output, knowledge, structured_output]
+    notes: >-
+      Native multimodal hybrid reasoning model, 124B total / 5.5B active parameters, 256K context; weights on Hugging
+      Face and ModelScope (model family page). Release date from the change log (v2.0.3).
+
+  - id: Ling-3.0-flash
+    name: Ling-3.0-flash
+    status: active
+    family: ling-3
+    context_window: 256000
+    release_date: 2026-07-23
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: true
+      prompt_caching: true
+      structured_output: true
+    prices:
+      - currency: CNY
+        input: 0.14
+        output: 0.42
+        cache_read: 0.028
+        note: Limited-time 72% off (2.8折); list price 0.5 / 1.5 / 0.1. No end date given.
+    sources:
+      pricing: https://developer.ant-ling.com/zh-CN/docs/models/price/
+      specs: https://developer.ant-ling.com/zh-CN/docs/models/ling/
+    verified: 2026-11-30
+    unverified: [max_output, knowledge, open_weights]
+    notes: >-
+      124B total / 5.1B active parameters; native 256K context, extendable to 1M (model family page). Thinking can
+      be switched on or off. Release date from the change log (v2.0.0).

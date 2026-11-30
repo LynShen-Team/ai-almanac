@@ -8,6 +8,7 @@ import addFormats from 'ajv-formats';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const PROVIDER_DIR = join(ROOT, 'data', 'providers');
+export const PLATFORM_DIR = join(ROOT, 'data', 'platforms');
 
 const PRICE_FIELDS = ['input', 'output', 'cache_write', 'cache_write_long', 'cache_read', 'cache_storage_per_hour'];
 export { PRICE_FIELDS };
@@ -23,11 +24,21 @@ function schemaValidator() {
   return validator;
 }
 
-export function providerFiles() {
-  return readdirSync(PROVIDER_DIR)
+export function providerFiles(dir = PROVIDER_DIR) {
+  let names = [];
+  try {
+    names = readdirSync(dir);
+  } catch {
+    return [];
+  }
+  return names
     .filter((f) => f.endsWith('.yaml'))
     .sort()
-    .map((f) => join(PROVIDER_DIR, f));
+    .map((f) => join(dir, f));
+}
+
+export function allFiles() {
+  return [...providerFiles(PROVIDER_DIR), ...providerFiles(PLATFORM_DIR)];
 }
 
 export function loadFile(file) {
@@ -81,7 +92,11 @@ export function checkProvider(doc, file, today = new Date(Date.now() + 864e5).to
     return errors;
   }
   const p = doc.provider;
+  const kind = p.kind || 'maker';
   if (basename(file, '.yaml') !== p.id) errors.push(`${where}: file name must be ${p.id}.yaml`);
+  const inPlatforms = basename(dirname(file)) === 'platforms';
+  if (inPlatforms !== (kind !== 'maker'))
+    errors.push(`${where}: kind ${kind} files belong in data/${kind === 'maker' ? 'providers' : 'platforms'}/`);
   const domains = p.domains;
   for (const page of p.pricing_pages) {
     if (!hostAllowed(page.url, domains)) errors.push(`${where}: pricing page ${page.url} is not on an official domain`);
@@ -112,10 +127,13 @@ export function checkProvider(doc, file, today = new Date(Date.now() + 864e5).to
     }
     if (m.verified > today) errors.push(`${at}: verified date ${m.verified} is in the future`);
     const unverified = new Set(m.unverified || []);
+    if (kind === 'maker' && !m.capabilities) errors.push(`${at}: capabilities are required in a maker file`);
+    if (kind === 'maker' && m.canonical) errors.push(`${at}: canonical is only for cloud and router files`);
+    if (kind !== 'maker' && !m.canonical) errors.push(`${at}: canonical (maker/id) is required in a platform file`);
     for (const f of ['context_window', 'max_output']) {
       if (m[f] !== undefined && unverified.has(f)) errors.push(`${at}: ${f} has a value but is listed as unverified`);
     }
-    for (const [cap, v] of Object.entries(m.capabilities)) {
+    for (const [cap, v] of Object.entries(m.capabilities || {})) {
       if (v !== null && unverified.has(cap)) errors.push(`${at}: capability ${cap} is set but listed as unverified`);
     }
     const byKey = new Map();
@@ -149,7 +167,7 @@ export function checkProvider(doc, file, today = new Date(Date.now() + 864e5).to
       if (hasDefault && !isMain(rows[0]))
         errors.push(`${at}: on ${d} the first price row in force must be the main price (standard tier, no region)`);
     }
-    if (m.capabilities.prompt_caching === true) {
+    if (m.capabilities?.prompt_caching === true) {
       const anyCache = m.prices.some((r) => r.cache_read !== undefined || r.cache_write !== undefined);
       if (!anyCache && !unverified.has('cache_read')) errors.push(`${at}: prompt_caching is true but no cache price (or unverified cache_read)`);
     }
@@ -160,8 +178,9 @@ export function checkProvider(doc, file, today = new Date(Date.now() + 864e5).to
 export function loadAll() {
   const errors = [];
   const providers = [];
+  const platforms = [];
   const seenIds = new Set();
-  for (const file of providerFiles()) {
+  for (const file of allFiles()) {
     let doc;
     try {
       doc = loadFile(file);
@@ -174,8 +193,20 @@ export function loadAll() {
     if (!errs.length) {
       if (seenIds.has(doc.provider.id)) errors.push(`${basename(file)}: duplicate provider id ${doc.provider.id}`);
       seenIds.add(doc.provider.id);
-      providers.push(doc);
+      ((doc.provider.kind || 'maker') === 'maker' ? providers : platforms).push(doc);
     }
   }
-  return { providers, errors };
+  // A platform offer should point at a maker model. Older or platform-only variants the maker no longer lists are
+  // allowed, but reported as warnings so they can be checked.
+  const warnings = [];
+  const makers = new Map(providers.map((d) => [d.provider.id, new Set(d.models.flatMap((m) => [m.id, ...(m.aliases || [])]))]));
+  for (const d of platforms) {
+    for (const m of d.models) {
+      const [maker, ...rest] = m.canonical.split('/');
+      const id = rest.join('/');
+      if (makers.has(maker) && !makers.get(maker).has(id))
+        warnings.push(`${d.provider.id}.yaml: ${m.id}: canonical ${m.canonical} is not listed in data/providers/${maker}.yaml`);
+    }
+  }
+  return { providers, platforms, errors, warnings };
 }

@@ -1,0 +1,144 @@
+provider:
+  id: perplexity
+  name: Perplexity
+  region: intl
+  kind: maker
+  website: https://www.perplexity.ai
+  domains: [perplexity.ai]
+  pricing_pages:
+    - url: https://docs.perplexity.ai/docs/agent-api/models.md
+      note: >-
+        Agent API model table (input, output, cache read per 1M). Perplexity's own model is perplexity/sonar; the
+        other rows are third-party models it hosts or resells (out of scope here).
+    - url: https://docs.perplexity.ai/docs/getting-started/pricing.md
+      note: Agent API tool fees, Search API and other per-request prices.
+    - url: https://docs.perplexity.ai/docs/legacy/sonar/models/sonar.md
+      note: Legacy Sonar Chat Completions page (token price and per-request fees); one page per legacy model.
+
+models:
+  - id: perplexity/sonar
+    name: Sonar (Agent API)
+    status: active
+    family: sonar
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: null
+      vision: null
+      reasoning: null
+      prompt_caching: true
+    prices:
+      - currency: USD
+        input: 0.25
+        output: 2.5
+        cache_read: 0.0625
+    sources:
+      pricing: https://docs.perplexity.ai/docs/agent-api/models.md
+      specs: https://docs.perplexity.ai/docs/legacy/sonar/models/sonar.md
+    verified: 2026-11-30
+    unverified: [context_window, max_output, release_date, knowledge, open_weights, tools, vision, reasoning]
+    notes: >-
+      Perplexity's grounded search model on the Agent API (POST /v1/agent). No service tiers. Tool fees are extra:
+      web_search $0.0025 per call ($0.001 with Fast Search), fetch_url $0.0005, people_search and finance_search $0.005,
+      sandbox $0.03 per 20-minute block.
+
+  - id: sonar
+    name: Sonar (legacy Chat Completions)
+    status: deprecated
+    family: sonar
+    context_window: 128000
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: null
+      vision: null
+      reasoning: false
+      prompt_caching: null
+    prices:
+      - currency: USD
+        input: 1
+        output: 1
+        note: Plus a request fee per 1K requests by search context size, $12 high / $8 medium / $5 low.
+    sources:
+      pricing: https://docs.perplexity.ai/docs/legacy/sonar/models/sonar.md
+    verified: 2026-11-30
+    unverified: [max_output, release_date, knowledge, open_weights, tools, vision, prompt_caching]
+    notes: >-
+      Sonar Chat Completions support ended on 2026-09-27. Synchronous and streaming requests still work but are being
+      reformulated as Agent API requests; asynchronous requests are no longer supported. Prices are from the legacy
+      model page.
+
+  - id: sonar-pro
+    name: Sonar Pro (legacy Chat Completions)
+    status: deprecated
+    family: sonar
+    context_window: 200000
+    capabilities:
+      tools: null
+      vision: null
+      reasoning: false
+      prompt_caching: null
+    prices:
+      - currency: USD
+        input: 3
+        output: 15
+        note: Plus a request fee per 1K requests by search context size, $14 high / $10 medium / $6 low.
+    sources:
+      pricing: https://docs.perplexity.ai/docs/legacy/sonar/models/sonar-pro.md
+    verified: 2026-11-30
+    unverified: [max_output, release_date, knowledge, open_weights, tools, vision, prompt_caching, modalities]
+    notes: >-
+      Legacy Sonar Chat Completions model (support ended 2026-09-27; synchronous requests are reformulated as Agent API
+      requests). Perplexity maps it to the Agent API "fast" effort level.
+
+  - id: sonar-reasoning-pro
+    name: Sonar Reasoning Pro (legacy Chat Completions)
+    status: deprecated
+    family: sonar
+    context_window: 128000
+    capabilities:
+      tools: null
+      vision: null
+      reasoning: true
+      prompt_caching: null
+    prices:
+      - currency: USD
+        input: 2
+        output: 8
+        note: Plus a request fee per 1K requests by search context size, $14 high / $10 medium / $6 low.
+    sources:
+      pricing: https://docs.perplexity.ai/docs/legacy/sonar/models/sonar-reasoning-pro.md
+    verified: 2026-11-30
+    unverified: [max_output, release_date, knowledge, open_weights, tools, vision, prompt_caching, modalities]
+    notes: >-
+      Legacy Sonar Chat Completions model (support ended 2026-09-27; synchronous requests are reformulated as Agent API
+      requests). Perplexity maps it to the Agent API "low" effort level.
+
+  - id: sonar-deep-research
+    name: Sonar Deep Research (legacy Chat Completions)
+    status: deprecated
+    family: sonar
+    context_window: 128000
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: null
+      vision: null
+      reasoning: true
+      prompt_caching: null
+    prices:
+      - currency: USD
+        input: 2
+        output: 8
+        note: >-
+          Also billed: citation tokens $2 per 1M, reasoning tokens $3 per 1M, search queries $5 per 1K.
+    sources:
+      pricing: https://docs.perplexity.ai/docs/legacy/sonar/models/sonar-deep-research.md
+    verified: 2026-11-30
+    unverified: [max_output, release_date, knowledge, open_weights, tools, vision, prompt_caching]
+    notes: >-
+      Legacy Sonar Chat Completions model (support ended 2026-09-27; asynchronous requests, which deep research often
+      used, are no longer supported). Perplexity maps it to the Agent API "high" effort level.

@@ -1,0 +1,45 @@
+// Browser entry: the page is already rendered at build time; React takes it over once models.json arrives.
+import './styles.css';
+import { hydrateRoot } from 'react-dom/client';
+import { gsap } from 'gsap';
+import { Flip } from 'gsap/Flip';
+import { SplitText } from 'gsap/SplitText';
+import App from './App.jsx';
+
+gsap.registerPlugin(Flip, SplitText);
+
+const html = document.documentElement;
+const root = document.getElementById('app');
+const { lang, base, siteUrl, repoUrl } = root.dataset;
+
+function store(k, v) {
+  try {
+    if (v === undefined) return localStorage.getItem(k);
+    localStorage.setItem(k, v);
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+// First visit from a Chinese-language browser: offer the Chinese page directly.
+if (lang === 'en' && !store('lang') && /^zh\b/i.test(navigator.language || '') && !location.search.includes('lang=en')) {
+  location.replace('zh/' + location.search);
+}
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a.lang');
+  if (!a) return;
+  store('lang', a.dataset.lang);
+  a.href = a.getAttribute('href') + location.search;
+});
+
+fetch(base + 'v1/models.json')
+  .then((r) => r.json())
+  .then((dataset) => {
+    // The hero entrance plays only if script arrived before the words were shown anyway.
+    const enter = html.classList.contains('m-enter') && !html.classList.contains('m-enter-done');
+    hydrateRoot(root, <App lang={lang} dataset={dataset} base={base} siteUrl={siteUrl} repoUrl={repoUrl} enter={enter} />);
+  })
+  .catch(() => {
+    html.classList.add('m-enter-done'); // the pre-rendered page stays usable
+  });

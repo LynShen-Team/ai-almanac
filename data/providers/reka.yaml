@@ -1,0 +1,77 @@
+provider:
+  id: reka
+  name: Reka
+  region: intl
+  kind: maker
+  website: https://reka.ai
+  domains: [reka.ai]
+  pricing_pages:
+    - url: https://api.reka.ai/v1/site/chat-models
+      note: >-
+        Public JSON model catalog behind developer.reka.ai/models (that page is client-rendered). pricing values are
+        USD per token as strings; multiply by 1,000,000. Also lists open models Reka hosts (Qwen, DeepSeek, GLM, Kimi),
+        which are out of scope here.
+    - url: https://docs.reka.ai/chat/models.md
+      expect_prices: false
+      note: Model table with context, input modalities, tools, structured outputs and reasoning.
+
+models:
+  - id: reka-flash-3
+    name: Reka Flash 3
+    status: active
+    family: reka-flash
+    context_window: 65536
+    max_output: 65536
+    modalities:
+      input: [text]
+      output: [text]
+    open_weights: true
+    capabilities:
+      tools: false
+      vision: false
+      reasoning: true
+      prompt_caching: null
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 0.1
+        output: 0.2
+        note: Catalog gives $0.0000001 / $0.0000002 per token.
+    sources:
+      pricing: https://api.reka.ai/v1/site/chat-models
+      specs: https://docs.reka.ai/chat/models.md
+    verified: 2026-11-30
+    unverified: [release_date, knowledge, prompt_caching]
+    notes: >-
+      21B general-purpose reasoning model, primarily English. Weights on Hugging Face (RekaAI/reka-flash-3). The catalog
+      lists input_cache_read as "0" and does not say whether caching applies.
+
+  - id: reka-edge-2603
+    name: Reka Edge 2603
+    status: active
+    family: reka-edge
+    context_window: 16384
+    max_output: 16384
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    open_weights: true
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: false
+      prompt_caching: null
+      structured_output: true
+    prices:
+      - currency: USD
+        input: 0.1
+        output: 0.1
+        note: Catalog gives $0.0000001 per token for both input and output; image price "0".
+    sources:
+      pricing: https://api.reka.ai/v1/site/chat-models
+      specs: https://docs.reka.ai/chat/models.md
+    verified: 2026-11-30
+    unverified: [release_date, knowledge, prompt_caching]
+    notes: >-
+      Vision model for physical AI (images, short videos, object detection, tool use). Open weights on Hugging Face
+      (RekaAI/reka-edge-2603); the docs describe running them locally. input_cache_read is "0" in the catalog.

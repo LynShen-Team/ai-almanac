@@ -1,0 +1,498 @@
+# Generated from https://siliconflow.cn/pricing and https://www.siliconflow.com/pricing by gen_siliconflow.py.
+provider:
+  id: siliconflow
+  name: SiliconFlow
+  name_zh: "硅基流动"
+  region: cn
+  kind: router
+  website: https://siliconflow.cn
+  domains: [siliconflow.cn, siliconflow.com]
+  pricing_pages:
+    - url: https://siliconflow.cn/pricing
+      note: "China site, CNY (Next.js flight data: pricingApiItems, CNY per K tokens)"
+    - url: https://www.siliconflow.com/pricing
+      note: International site, USD per 1M tokens
+
+models:
+  - id: deepseek-ai/DeepSeek-V4-Flash-Vision-Exp
+    name: DeepSeek-V4-Flash-Vision-Exp
+    canonical: deepseek/deepseek-v4-flash-vision-exp
+    status: active
+    prices:
+      - currency: USD
+        input: 0.44
+        output: 1.32
+        cache_read: 0.028
+    sources:
+      pricing: https://www.siliconflow.com/pricing
+      specs: https://www.siliconflow.com/models/deepseek-v4-flash-vision-exp
+    verified: 2026-11-30
+    notes: International site (siliconflow.com) only; not on the China pricing page.
+
+  - id: deepseek-ai/DeepSeek-V4-Pro
+    name: DeepSeek-V4-Pro
+    canonical: deepseek/deepseek-v4-pro
+    status: active
+    context_window: 1048576
+    modalities:
+      input: [text]
+      output: [text]
+    prices:
+      - currency: CNY
+        input: 12
+        output: 24
+        cache_read: 1
+    sources:
+      pricing: https://siliconflow.cn/pricing
+    verified: 2026-11-30
+
+  - id: deepseek-ai/DeepSeek-V4-Pro-0813
+    name: DeepSeek-V4-Pro-0813
+    canonical: deepseek/deepseek-v4-pro
+    status: active
+    prices:
+      - currency: USD
+        input: 1.32
+        output: 3.96
+        cache_read: 0.044
+    sources:
+      pricing: https://www.siliconflow.com/pricing
+      specs: https://www.siliconflow.com/models/deepseek-v4-pro-0813
+    verified: 2026-11-30
+    notes: International site (siliconflow.com) only; not on the China pricing page.
+
+  - id: deepseek-ai/DeepSeek-V4.1-Flash
+    name: DeepSeek-V4.1-Flash
+    canonical: deepseek/deepseek-flash
+    status: active
+    context_window: 1048576
+    modalities:
+      input: [text, image]
+      output: [text]
+    prices:
+      - currency: CNY
+        input: 1
+        output: 4
+        cache_read: 0.02
+        when:
+          time: "费用发生时段: 2点～8点"
+      - currency: CNY
+        input: 2
+        output: 8
+        cache_read: 0.04
+        when:
+          time: "费用发生时段: 0点～2点/8点～24点"
+      - region: intl
+        currency: USD
+        input: 0.15
+        output: 0.6
+        cache_read: 0.003
+        source: https://www.siliconflow.com/pricing
+    sources:
+      pricing: https://siliconflow.cn/pricing
+    verified: 2026-11-30
+    notes: "Time-of-day prices as written on the China pricing page (费用发生时段)."
+
+  - id: deepseek-ai/DeepSeek-V4.1-Flash-1017
+    name: DeepSeek-V4.1-Flash-1017
+    canonical: deepseek/deepseek-flash
+    status: active
+    prices:
+      - currency: USD
+        input: 0.15
+        output: 0.6
+        cache_read: 0.003
+    sources:
+      pricing: https://www.siliconflow.com/pricing
+      specs: https://www.siliconflow.com/models/deepseek-v4-1-flash-1017
+    verified: 2026-11-30
+    notes: International site (siliconflow.com) only; not on the China pricing page.
+
+  - id: MiniMaxAI/MiniMax-M3
+    name: MiniMax-M3
+    canonical: minimax/MiniMax-M3
+    status: active
+    prices:
+      - currency: USD
+        input: 0.3
+        output: 1.2
+        cache_read: 0.06
+    sources:
+      pricing: https://www.siliconflow.com/pricing
+      specs: https://www.siliconflow.com/models/minimax-m3
+    verified: 2026-11-30
+    notes: International site (siliconflow.com) only; not on the China pricing page.
+
+  - id: MiniMaxAI/MiniMax-M3.1-Flash
+    name: MiniMax-M3.1-Flash
+    canonical: minimax/MiniMax-M3.1-Flash
+    status: active
+    prices:
+      - currency: USD
+        input: 0.15
+        output: 0.6
+        cache_read: 0.015
+    sources:
+      pricing: https://www.siliconflow.com/pricing
+      specs: https://www.siliconflow.com/models/minimax-m3-1-flash
+    verified: 2026-11-30
+    notes: International site (siliconflow.com) only; not on the China pricing page.
+
+  - id: Pro/moonshotai/Kimi-K2.6
+    name: Kimi-K2.6 (Pro)
+    aliases: [moonshotai/Kimi-K2.6]
+    canonical: moonshot/kimi-k2.6
+    status: active
+    context_window: 262144
+    modalities:
+      input: [text, image]
+      output: [text]
+    prices:
+      - currency: CNY
+        input: 6.5
+        output: 27
+        cache_read: 1.1
+      - region: intl
+        currency: USD
+        input: 0.77
+        output: 3.4
+        cache_read: 0.14
+        source: https://www.siliconflow.com/pricing
+    sources:
+      pricing: https://siliconflow.cn/pricing
+    verified: 2026-11-30
+    notes: "Pro/ variant on the China site (paid balance only). International site id: moonshotai/Kimi-K2.6."
+
+  - id: moonshotai/Kimi-K2.7-Code
+    name: Kimi-K2.7-Code
+    canonical: moonshot/kimi-k2.7-code
+    status: active
+    context_window: 262144
+    modalities:
+      input: [text, image]
+      output: [text]
+    prices:
+      - currency: CNY
+        input: 6.5
+        output: 27
+        cache_read: 1.3
+      - region: intl
+        currency: USD
+        input: 0.85916
+        output: 3.8
+        cache_read: 0.17993
+        source: https://www.siliconflow.com/pricing
+    sources:
+      pricing: https://siliconflow.cn/pricing
+    verified: 2026-11-30
+
+  - id: moonshotai/Kimi-K3
+    name: Kimi-K3
+    canonical: moonshot/kimi-k3
+    status: active
+    prices:
+      - currency: USD
+        input: 2.7
+        output: 13.5
+        cache_read: 0.27
+    sources:
+      pricing: https://www.siliconflow.com/pricing
+      specs: https://www.siliconflow.com/models/kimi-k3
+    verified: 2026-11-30
+    notes: International site (siliconflow.com) only; not on the China pricing page.
+
+  - id: moonshotai/Kimi-K3.1-Pro
+    name: Kimi-K3.1-Pro
+    canonical: moonshot/kimi-k3.1-pro
+    status: active
+    prices:
+      - currency: USD
+        input: 2
+        output: 10
+        cache_read: 0.2
+    sources:
+      pricing: https://www.siliconflow.com/pricing
+      specs: https://www.siliconflow.com/models/kimi-k3-1-pro
+    verified: 2026-11-30
+    notes: International site (siliconflow.com) only; not on the China pricing page.
+
+  - id: Qwen/Qwen3.5-27B
+    name: Qwen3.5-27B
+    canonical: alibaba/qwen3.5-27b
+    status: active
+    context_window: 262144
+    modalities:
+      input: [text, image]
+      output: [text]
+    prices:
+      - currency: CNY
+        input: 0.6
+        output: 4.8
+        when:
+          input_tokens_lte: 128000
+      - currency: CNY
+        input: 1.8
+        output: 14.4
+        when:
+          input_tokens_gt: 128000
+    sources:
+      pricing: https://siliconflow.cn/pricing
+    verified: 2026-11-30
+    notes: "Prompt-length tiers from the page: 输入 [0, 128k) and [128k, +∞)."
+
+  - id: Qwen/Qwen3.5-35B-A3B
+    name: Qwen3.5-35B-A3B
+    canonical: alibaba/qwen3.5-35b-a3b
+    status: active
+    context_window: 262144
+    modalities:
+      input: [text, image]
+      output: [text]
+    prices:
+      - currency: CNY
+        input: 0.4
+        output: 3.2
+        when:
+          input_tokens_lte: 128000
+      - currency: CNY
+        input: 1.6
+        output: 12.8
+        when:
+          input_tokens_gt: 128000
+    sources:
+      pricing: https://siliconflow.cn/pricing
+    verified: 2026-11-30
+    notes: "Prompt-length tiers from the page: 输入 [0, 128k) and [128k, +∞)."
+
+  - id: Qwen/Qwen3.6-27B
+    name: Qwen3.6-27B
+    canonical: alibaba/qwen3.6-27b
+    status: active
+    context_window: 262144
+    modalities:
+      input: [text, image]
+      output: [text]
+    prices:
+      - currency: CNY
+        input: 3
+        output: 18
+      - region: intl
+        currency: USD
+        input: 0.3
+        output: 3.2
+        source: https://www.siliconflow.com/pricing
+    sources:
+      pricing: https://siliconflow.cn/pricing
+    verified: 2026-11-30
+
+  - id: Qwen/Qwen3.6-35B-A3B
+    name: Qwen3.6-35B-A3B
+    canonical: alibaba/qwen3.6-35b-a3b
+    status: active
+    context_window: 262144
+    modalities:
+      input: [text, image]
+      output: [text]
+    prices:
+      - currency: CNY
+        input: 1.8
+        output: 10.8
+      - region: intl
+        currency: USD
+        input: 0.24
+        output: 1.8
+        cache_read: 0.15
+        source: https://www.siliconflow.com/pricing
+    sources:
+      pricing: https://siliconflow.cn/pricing
+    verified: 2026-11-30
+
+  - id: Qwen/Qwen3.8-2.4T-A95B
+    name: Qwen3.8-2.4T-A95B
+    canonical: alibaba/qwen3.8-2.4t-a95b
+    status: active
+    prices:
+      - currency: USD
+        input: 2
+        output: 6
+        cache_read: 0.25
+    sources:
+      pricing: https://www.siliconflow.com/pricing
+      specs: https://www.siliconflow.com/models/qwen3-8-2-4t-a95b
+    verified: 2026-11-30
+    notes: International site (siliconflow.com) only; not on the China pricing page.
+
+  - id: Qwen/Qwen3.8-27B
+    name: Qwen3.8-27B
+    canonical: alibaba/qwen3.8-27b
+    status: active
+    context_window: 262144
+    modalities:
+      input: [text, image]
+      output: [text]
+    prices:
+      - currency: CNY
+        input: 3
+        output: 12
+      - region: intl
+        currency: USD
+        input: 0.425
+        output: 2.55
+        cache_read: 0.085
+        source: https://www.siliconflow.com/pricing
+    sources:
+      pricing: https://siliconflow.cn/pricing
+    verified: 2026-11-30
+
+  - id: tencent/Hy3
+    name: Hy3
+    canonical: tencent/hy3
+    status: active
+    prices:
+      - currency: USD
+        input: 0.132
+        output: 0.528
+        cache_read: 0.033
+    sources:
+      pricing: https://www.siliconflow.com/pricing
+      specs: https://www.siliconflow.com/models/hy3
+    verified: 2026-11-30
+    notes: International site (siliconflow.com) only; not on the China pricing page.
+
+  - id: tencent/Hy4-preview
+    name: Hy4 preview
+    canonical: tencent/hy4-preview
+    status: preview
+    context_window: 1048576
+    modalities:
+      input: [text]
+      output: [text]
+    prices:
+      - currency: CNY
+        input: 6
+        output: 18
+        cache_read: 0.3
+      - region: intl
+        currency: USD
+        input: 0.834
+        output: 2.501
+        cache_read: 0.042
+        source: https://www.siliconflow.com/pricing
+    sources:
+      pricing: https://siliconflow.cn/pricing
+    verified: 2026-11-30
+
+  - id: zai-org/GLM-4.5-Air
+    name: GLM-4.5-Air
+    canonical: zhipu/glm-4.5-air
+    status: active
+    context_window: 131072
+    modalities:
+      input: [text]
+      output: [text]
+    prices:
+      - currency: CNY
+        input: 1
+        output: 6
+    sources:
+      pricing: https://siliconflow.cn/pricing
+    verified: 2026-11-30
+
+  - id: zai-org/GLM-5
+    name: GLM-5
+    canonical: zhipu/glm-5
+    status: active
+    prices:
+      - currency: USD
+        input: 0.95
+        output: 2.55
+        cache_read: 0.2
+    sources:
+      pricing: https://www.siliconflow.com/pricing
+      specs: https://www.siliconflow.com/models/glm-5
+    verified: 2026-11-30
+    notes: International site (siliconflow.com) only; not on the China pricing page.
+
+  - id: zai-org/GLM-5.1
+    name: GLM-5.1
+    canonical: zhipu/glm-5.1
+    status: active
+    prices:
+      - currency: USD
+        input: 1.19
+        output: 3.74
+        cache_read: 0.6
+    sources:
+      pricing: https://www.siliconflow.com/pricing
+      specs: https://www.siliconflow.com/models/glm-5-1
+    verified: 2026-11-30
+    notes: International site (siliconflow.com) only; not on the China pricing page.
+
+  - id: zai-org/GLM-5.2
+    name: GLM-5.2
+    canonical: zhipu/glm-5.2
+    status: active
+    context_window: 1048576
+    modalities:
+      input: [text]
+      output: [text]
+    prices:
+      - currency: CNY
+        input: 8
+        output: 28
+        cache_read: 2
+      - region: intl
+        currency: USD
+        input: 1.302
+        output: 4.092
+        cache_read: 0.26
+        source: https://www.siliconflow.com/pricing
+    sources:
+      pricing: https://siliconflow.cn/pricing
+    verified: 2026-11-30
+
+  - id: zai-org/GLM-5.3
+    name: GLM-5.3
+    canonical: zhipu/glm-5.3
+    status: active
+    context_window: 1048576
+    modalities:
+      input: [text]
+      output: [text]
+    prices:
+      - currency: CNY
+        input: 8
+        output: 28
+        cache_read: 2
+      - region: intl
+        currency: USD
+        input: 1.4
+        output: 4.4
+        cache_read: 0.26
+        source: https://www.siliconflow.com/pricing
+    sources:
+      pricing: https://siliconflow.cn/pricing
+    verified: 2026-11-30
+
+  - id: zai-org/GLM-5.3-Flash
+    name: GLM-5.3-Flash
+    canonical: zhipu/glm-5.3-flash
+    status: active
+    context_window: 1048576
+    modalities:
+      input: [text, image]
+      output: [text]
+    prices:
+      - currency: CNY
+        input: 0.8
+        output: 2.8
+        cache_read: 0.23
+      - region: intl
+        currency: USD
+        input: 0.15
+        output: 0.5
+        cache_read: 0.03
+        source: https://www.siliconflow.com/pricing
+    sources:
+      pricing: https://siliconflow.cn/pricing
+    verified: 2026-11-30

@@ -1,7 +1,8 @@
 # 大模型官方 API 价格
 
 收录 Anthropic、OpenAI、Google、xAI、Mistral、DeepSeek、阿里云（通义千问）、字节跳动（豆包）、智谱（GLM）、
-月之暗面（Kimi）、MiniMax、阶跃星辰的大模型官方 API 价格，开放数据，每个价格都附官网来源。
+月之暗面（Kimi）、MiniMax、阶跃星辰等厂商的大模型官方 API 价格，以及云平台和路由平台（亚马逊 Bedrock、阿里云、腾讯云、
+OpenRouter、硅基流动等）的参考价，开放数据，每个价格都附来源。
 
 **网站：** https://lynshen-team.github.io/llm-pricebook/zh/ · **English:** [README.md](README.md)
 
@@ -17,6 +18,15 @@
 | CSV（每行一条价格） | `https://lynshen-team.github.io/llm-pricebook/v1/models.csv` |
 | `models.json` 的 JSON Schema | `https://lynshen-team.github.io/llm-pricebook/v1/models.schema.json` |
 | 源文件的 JSON Schema | `https://lynshen-team.github.io/llm-pricebook/v1/provider.schema.json` |
+| 平台参考价（JSON） | `https://lynshen-team.github.io/llm-pricebook/v1/offers.json` |
+| 平台参考价（CSV） | `https://lynshen-team.github.io/llm-pricebook/v1/offers.csv` |
+| `offers.json` 的 JSON Schema | `https://lynshen-team.github.io/llm-pricebook/v1/offers.schema.json` |
+| 和 models.dev 同格式的导出 | `https://lynshen-team.github.io/llm-pricebook/v1/models-dev.json` |
+
+- `models.json` 只放厂商自己的官方价。
+- `offers.json` 放云平台和路由平台为别家模型公布的价格，每条用 `canonical`（厂商/模型 id）对应到 `models.json` 里的模型。
+  这些是参考价，取自各平台自己的价格页或价格接口；OpenRouter 和 DeepInfra 每 6 小时从官方价格接口自动同步一次。
+- `models-dev.json` 和 `https://models.dev/api.json` 结构相同（价格为美元，非美元价按 `fx` 汇率换算），用那个格式的工具可以直接读。
 
 `v1` 路径下的结构不会做不兼容的改动；真要改会放到 `v2`，`v1` 继续保留。
 
@@ -106,5 +116,6 @@ const cost = (inputTokens * p.input + outputTokens * p.output) / 1e6; // 币种�
 
 - 数据（`data/` 以及生成的 `models.json`、`models.csv`）：[CC BY 4.0](DATA_LICENSE.md)。
 - 代码（脚本、网站、工作流）：[MIT](LICENSE)。
+- 网站里的第三方文件保留各自的许可证：厂商图标来自 LobeHub Icons（MIT，`site/icons/LICENSE.md`），Instrument Sans 和 DM Mono 字体（OFL，`site/src/fonts/`），两个改编自 React Bits 的组件（MIT + Commons Clause，`site/src/vendor/react-bits/LICENSE.md`）。
 
 Made by LynShen-Team

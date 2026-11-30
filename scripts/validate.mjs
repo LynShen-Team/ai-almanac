@@ -18,7 +18,8 @@ if (files.length) {
 } else {
   const r = loadAll();
   errors = r.errors;
-  models = r.providers.reduce((n, p) => n + p.models.length, 0);
+  for (const w of r.warnings) console.warn('! ' + w);
+  models = [...r.providers, ...r.platforms].reduce((n, p) => n + p.models.length, 0);
 }
 if (errors.length) {
   for (const e of errors) console.error('✗ ' + e);

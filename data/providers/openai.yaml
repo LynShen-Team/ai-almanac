@@ -18,6 +18,13 @@ models:
   - id: gpt-6.2-astra
     name: "GPT-6.2 Astra"
     status: active
+    family: gpt-6.2
+    release_date: 2026-11-17
+    knowledge: 2026-05-18
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
     context_window: 1050000
     max_output: 128000
     capabilities:
@@ -25,6 +32,7 @@ models:
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 8
@@ -98,6 +106,13 @@ models:
   - id: gpt-6.2-sol
     name: "GPT-6.2 Sol"
     status: active
+    family: gpt-6.2
+    release_date: 2026-11-17
+    knowledge: 2026-06-01
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
     context_window: 1050000
     max_output: 128000
     capabilities:
@@ -105,6 +120,7 @@ models:
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 2
@@ -178,6 +194,13 @@ models:
   - id: gpt-6-astra
     name: "GPT-6 Astra"
     status: active
+    family: gpt-6
+    release_date: 2026-09-03
+    knowledge: 2026-04-30
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
     context_window: 1050000
     max_output: 128000
     capabilities:
@@ -185,6 +208,7 @@ models:
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 10
@@ -280,6 +304,13 @@ models:
   - id: gpt-6.1-sol
     name: "GPT-6.1 Sol"
     status: active
+    family: gpt-6.1
+    release_date: 2026-09-29
+    knowledge: 2026-04-30
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
     context_window: 1050000
     max_output: 128000
     capabilities:
@@ -287,6 +318,7 @@ models:
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 2
@@ -382,6 +414,13 @@ models:
   - id: gpt-6.1-terra
     name: "GPT-6.1 Terra"
     status: active
+    family: gpt-6.1
+    release_date: 2026-10-26
+    knowledge: 2026-06-01
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
     context_window: 1050000
     max_output: 128000
     capabilities:
@@ -389,6 +428,7 @@ models:
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 1
@@ -484,6 +524,13 @@ models:
   - id: gpt-6-luna
     name: "GPT-6 Luna"
     status: active
+    family: gpt-6
+    release_date: 2026-09-22
+    knowledge: 2026-05-18
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
     context_window: 1050000
     max_output: 128000
     capabilities:
@@ -491,6 +538,7 @@ models:
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 0.1
@@ -586,6 +634,13 @@ models:
   - id: gpt-6-sol
     name: "GPT-6 Sol"
     status: active
+    family: gpt-6
+    release_date: 2026-09-22
+    knowledge: 2026-04-20
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
     context_window: 1050000
     max_output: 128000
     capabilities:
@@ -593,6 +648,7 @@ models:
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 2
@@ -689,6 +745,13 @@ models:
     name: "GPT-5.6 Sol"
     aliases: [gpt-5.6, gpt-daybreak-blue-latest]
     status: legacy
+    family: gpt-5.6
+    release_date: 2026-07-09
+    knowledge: 2026-02-16
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
     context_window: 1050000
     max_output: 128000
     capabilities:
@@ -696,6 +759,7 @@ models:
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 4
@@ -792,6 +856,13 @@ models:
   - id: gpt-5.6-terra
     name: "GPT-5.6 Terra"
     status: legacy
+    family: gpt-5.6
+    release_date: 2026-07-09
+    knowledge: 2026-02-16
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
     context_window: 1050000
     max_output: 128000
     capabilities:
@@ -799,6 +870,7 @@ models:
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 2
@@ -894,6 +966,13 @@ models:
   - id: gpt-5.6-luna
     name: "GPT-5.6 Luna"
     status: legacy
+    family: gpt-5.6
+    release_date: 2026-07-09
+    knowledge: 2026-02-16
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
     context_window: 1050000
     max_output: 128000
     capabilities:
@@ -901,6 +980,7 @@ models:
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 0.2
@@ -997,6 +1077,13 @@ models:
     name: GPT-5.5
     aliases: [gpt-5.5-2026-04-23]
     status: legacy
+    family: gpt-5.5
+    release_date: 2026-04-24
+    knowledge: 2025-12-01
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
     context_window: 1050000
     max_output: 128000
     capabilities:
@@ -1004,6 +1091,7 @@ models:
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 5
@@ -1061,6 +1149,13 @@ models:
     name: "GPT-5.5 Pro"
     aliases: [gpt-5.5-pro-2026-04-23]
     status: legacy
+    family: gpt-5.5
+    release_date: 2026-04-24
+    knowledge: 2025-12-01
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
     context_window: 1050000
     max_output: 128000
     capabilities:
@@ -1068,6 +1163,7 @@ models:
       vision: true
       reasoning: true
       prompt_caching: false
+      structured_output: true
     prices:
       - currency: USD
         input: 30
@@ -1100,6 +1196,13 @@ models:
     name: GPT-5.4
     aliases: [gpt-5.4-2026-03-05]
     status: legacy
+    family: gpt-5.4
+    release_date: 2026-03-05
+    knowledge: 2025-08-31
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
     context_window: 1050000
     max_output: 128000
     capabilities:
@@ -1107,6 +1210,7 @@ models:
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 2.5
@@ -1164,6 +1268,13 @@ models:
     name: "GPT-5.4 Pro"
     aliases: [gpt-5.4-pro-2026-03-05]
     status: legacy
+    family: gpt-5.4
+    release_date: 2026-03-05
+    knowledge: 2025-08-31
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
     context_window: 1050000
     max_output: 128000
     capabilities:
@@ -1171,6 +1282,7 @@ models:
       vision: true
       reasoning: true
       prompt_caching: false
+      structured_output: null
     prices:
       - currency: USD
         input: 30
@@ -1210,11 +1322,19 @@ models:
       pricing: https://developers.openai.com/api/docs/pricing
       specs: https://developers.openai.com/api/docs/models/gpt-5.4-pro
     verified: 2026-11-30
+    unverified: [structured_output]
     notes: "Responses API only. No cached input price listed. Regional processing (data residency) endpoints +10%."
   - id: gpt-5.4-mini
     name: "GPT-5.4 mini"
     aliases: [gpt-5.4-mini-2026-03-17]
     status: legacy
+    family: gpt-5.4
+    release_date: 2026-03-17
+    knowledge: 2025-08-31
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
     context_window: 400000
     max_output: 128000
     capabilities:
@@ -1222,6 +1342,7 @@ models:
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 0.75
@@ -1251,6 +1372,13 @@ models:
     name: "GPT-5.4 nano"
     aliases: [gpt-5.4-nano-2026-03-17]
     status: deprecated
+    family: gpt-5.4
+    release_date: 2026-03-17
+    knowledge: 2025-08-31
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
     context_window: 400000
     max_output: 128000
     capabilities:
@@ -1258,6 +1386,7 @@ models:
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 0.2
@@ -1282,6 +1411,13 @@ models:
     name: GPT-5.2
     aliases: [gpt-5.2-2025-12-11]
     status: legacy
+    family: gpt-5.2
+    release_date: 2025-12-11
+    knowledge: 2025-08-31
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
     context_window: 400000
     max_output: 128000
     capabilities:
@@ -1289,6 +1425,7 @@ models:
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 1.75
@@ -1318,6 +1455,13 @@ models:
     name: "GPT-5.2 Pro"
     aliases: [gpt-5.2-pro-2025-12-11]
     status: legacy
+    family: gpt-5.2
+    release_date: 2025-12-11
+    knowledge: 2025-08-31
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
     context_window: 400000
     max_output: 128000
     capabilities:
@@ -1325,6 +1469,7 @@ models:
       vision: true
       reasoning: true
       prompt_caching: false
+      structured_output: null
     prices:
       - currency: USD
         input: 21
@@ -1337,11 +1482,19 @@ models:
       pricing: https://developers.openai.com/api/docs/pricing
       specs: https://developers.openai.com/api/docs/models/gpt-5.2-pro
     verified: 2026-11-30
+    unverified: [structured_output]
     notes: "Responses API only. No cached input price listed."
   - id: gpt-5.1
     name: GPT-5.1
     aliases: [gpt-5.1-2025-11-13]
     status: deprecated
+    family: gpt-5.1
+    release_date: 2025-11-13
+    knowledge: 2024-09-30
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
     context_window: 400000
     max_output: 128000
     capabilities:
@@ -1349,6 +1502,7 @@ models:
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 1.25
@@ -1378,6 +1532,13 @@ models:
     name: GPT-5
     aliases: [gpt-5-2025-08-07]
     status: deprecated
+    family: gpt-5
+    release_date: 2025-08-07
+    knowledge: 2024-09-30
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
     context_window: 400000
     max_output: 128000
     capabilities:
@@ -1385,6 +1546,7 @@ models:
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 1.25
@@ -1414,6 +1576,13 @@ models:
     name: "GPT-5 mini"
     aliases: [gpt-5-mini-2025-08-07]
     status: deprecated
+    family: gpt-5
+    release_date: 2025-08-07
+    knowledge: 2024-05-31
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
     context_window: 400000
     max_output: 128000
     capabilities:
@@ -1421,6 +1590,7 @@ models:
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 0.25
@@ -1450,6 +1620,13 @@ models:
     name: "GPT-5 nano"
     aliases: [gpt-5-nano-2025-08-07]
     status: deprecated
+    family: gpt-5
+    release_date: 2025-08-07
+    knowledge: 2024-05-31
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
     context_window: 400000
     max_output: 128000
     capabilities:
@@ -1457,6 +1634,7 @@ models:
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 0.05
@@ -1481,6 +1659,13 @@ models:
     name: "GPT-5 pro"
     aliases: [gpt-5-pro-2025-10-06]
     status: deprecated
+    family: gpt-5
+    release_date: 2025-10-06
+    knowledge: 2024-09-30
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
     context_window: 400000
     max_output: 272000
     capabilities:
@@ -1488,6 +1673,7 @@ models:
       vision: true
       reasoning: true
       prompt_caching: false
+      structured_output: true
     prices:
       - currency: USD
         input: 15
@@ -1505,6 +1691,13 @@ models:
     name: GPT-4.1
     aliases: [gpt-4.1-2025-04-14]
     status: deprecated
+    family: gpt-4.1
+    release_date: 2025-04-14
+    knowledge: 2024-06-01
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
     context_window: 1047576
     max_output: 32768
     capabilities:
@@ -1512,6 +1705,7 @@ models:
       vision: true
       reasoning: false
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 2
@@ -1535,6 +1729,13 @@ models:
     name: "GPT-4.1 mini"
     aliases: [gpt-4.1-mini-2025-04-14]
     status: deprecated
+    family: gpt-4.1
+    release_date: 2025-04-14
+    knowledge: 2024-06-01
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
     context_window: 1047576
     max_output: 32768
     capabilities:
@@ -1542,6 +1743,7 @@ models:
       vision: true
       reasoning: false
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 0.4
@@ -1565,6 +1767,13 @@ models:
     name: GPT-4o
     aliases: [gpt-4o-2024-11-20, gpt-4o-2024-08-06]
     status: deprecated
+    family: gpt-4
+    release_date: 2024-05-13
+    knowledge: 2023-10-01
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
     context_window: 128000
     max_output: 16384
     capabilities:
@@ -1572,6 +1781,7 @@ models:
       vision: true
       reasoning: null
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 2.5
@@ -1596,6 +1806,13 @@ models:
     name: "GPT-4o mini"
     aliases: [gpt-4o-mini-2024-07-18]
     status: deprecated
+    family: gpt-4
+    release_date: 2024-07-18
+    knowledge: 2023-10-01
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
     context_window: 128000
     max_output: 16384
     capabilities:
@@ -1603,6 +1820,7 @@ models:
       vision: true
       reasoning: null
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 0.15
@@ -1627,6 +1845,13 @@ models:
     name: o3-pro
     aliases: [o3-pro-2025-06-10]
     status: deprecated
+    family: o3
+    release_date: 2025-06-10
+    knowledge: 2024-06-01
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
     context_window: 200000
     max_output: 100000
     capabilities:
@@ -1634,6 +1859,7 @@ models:
       vision: true
       reasoning: true
       prompt_caching: false
+      structured_output: true
     prices:
       - currency: USD
         input: 20
@@ -1651,6 +1877,13 @@ models:
     name: o3
     aliases: [o3-2025-04-16]
     status: deprecated
+    family: o3
+    release_date: 2025-04-16
+    knowledge: 2024-06-01
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
     context_window: 200000
     max_output: 100000
     capabilities:
@@ -1658,6 +1891,7 @@ models:
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 2
@@ -1685,6 +1919,11 @@ models:
   - id: gpt-6-cyber
     name: "GPT-6 Cyber"
     status: active
+    release_date: 2026-11-05
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
     context_window: 1050000
     max_output: 128000
     capabilities:
@@ -1692,6 +1931,7 @@ models:
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 20
@@ -1713,11 +1953,18 @@ models:
       pricing: https://developers.openai.com/api/docs/pricing
       specs: https://developers.openai.com/api/docs/models/gpt-6-cyber
     verified: 2026-11-30
+    unverified: [knowledge]
     notes: "Trusted access only: requires Daybreak Red access and approval. Max input 922,000 tokens. Batch not supported. Long-context row has no cache-write price listed. Regional processing (data residency) endpoints +10% for models released on or after 2026-03-05."
   - id: gpt-5.6-cyber
     name: "GPT-5.6 Cyber"
     aliases: [gpt-daybreak-red-latest]
     status: active
+    release_date: 2026-08-07
+    knowledge: 2026-02-16
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
     context_window: 400000
     max_output: 128000
     capabilities:
@@ -1725,6 +1972,7 @@ models:
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 12.5
@@ -1744,11 +1992,13 @@ models:
   - id: gpt-5.5-cyber-preview
     name: gpt-5.5-cyber-preview
     status: deprecated
+    open_weights: false
     capabilities:
       tools: null
       vision: null
       reasoning: null
       prompt_caching: true
+      structured_output: null
     prices:
       - currency: USD
         input: 12.5
@@ -1759,16 +2009,19 @@ models:
     sources:
       pricing: https://developers.openai.com/api/docs/pricing
     verified: 2026-11-30
-    unverified: [context_window, max_output, tools, vision, reasoning]
+    unverified: [context_window, max_output, tools, vision, reasoning, structured_output, release_date, knowledge, modalities]
     notes: "Trusted access only (Daybreak). Deprecated; shutdown 2027-02-01. No model page; specs not published. Pricing page lists only a short-context (up to 272K input) price. Regional processing (data residency) endpoints +10% for models released on or after 2026-03-05."
   - id: gpt-6-rosalind
     name: "GPT-6 Rosalind"
     status: active
+    release_date: 2026-10-30
+    open_weights: false
     capabilities:
       tools: null
       vision: null
       reasoning: null
       prompt_caching: true
+      structured_output: null
     prices:
       - currency: USD
         input: 10
@@ -1793,16 +2046,18 @@ models:
     sources:
       pricing: https://developers.openai.com/api/docs/pricing
     verified: 2026-11-30
-    unverified: [context_window, max_output, tools, vision, reasoning]
+    unverified: [context_window, max_output, tools, vision, reasoning, structured_output, knowledge, modalities]
     notes: "Trusted access only (Rosalind, life sciences). Promotional pricing available at least through 2026-12-31; regular price not stated. Standalone FedRAMP endpoints: rates 10% above global rates. Regional processing (data residency) endpoints +10% for models released on or after 2026-03-05. No model page; specs not published."
   - id: gpt-rosalind-research
     name: GPT-Rosalind
     status: active
+    open_weights: false
     capabilities:
       tools: null
       vision: null
       reasoning: null
       prompt_caching: true
+      structured_output: null
     prices:
       - currency: USD
         input: 5
@@ -1813,16 +2068,18 @@ models:
     sources:
       pricing: https://developers.openai.com/api/docs/pricing
     verified: 2026-11-30
-    unverified: [context_window, max_output, tools, vision, reasoning]
+    unverified: [context_window, max_output, tools, vision, reasoning, structured_output, release_date, knowledge, modalities]
     notes: "Trusted access only (Rosalind, life sciences). Pricing page lists only a short-context (up to 272K input) price. No model page; specs not published. Regional processing (data residency) endpoints +10% for models released on or after 2026-03-05."
   - id: gpt-rosalind-discovery
     name: gpt-rosalind-discovery
     status: active
+    open_weights: false
     capabilities:
       tools: null
       vision: null
       reasoning: null
       prompt_caching: true
+      structured_output: null
     prices:
       - currency: USD
         input: 5
@@ -1833,16 +2090,18 @@ models:
     sources:
       pricing: https://developers.openai.com/api/docs/pricing
     verified: 2026-11-30
-    unverified: [context_window, max_output, tools, vision, reasoning]
+    unverified: [context_window, max_output, tools, vision, reasoning, structured_output, release_date, knowledge, modalities]
     notes: "Trusted access only (Rosalind, life sciences). Pricing page lists only a short-context (up to 272K input) price. No model page; specs not published. Regional processing (data residency) endpoints +10% for models released on or after 2026-03-05."
   - id: gpt-6.2-astra-law
     name: "GPT-6.2 Astra for Law"
     status: active
+    open_weights: false
     capabilities:
       tools: null
       vision: null
       reasoning: null
       prompt_caching: true
+      structured_output: null
     prices:
       - currency: USD
         input: 8
@@ -1867,16 +2126,18 @@ models:
     sources:
       pricing: https://developers.openai.com/api/docs/pricing
     verified: 2026-11-30
-    unverified: [context_window, max_output, tools, vision, reasoning]
+    unverified: [context_window, max_output, tools, vision, reasoning, structured_output, release_date, knowledge, modalities]
     notes: "Legal model configuration. Promotional pricing available at least through 2026-12-31; regular price not stated. Regional processing (data residency) endpoints +10% for models released on or after 2026-03-05. No model page; specs not published."
   - id: gpt-6-astra-law
     name: "GPT-6 Astra for Law"
     status: active
+    open_weights: false
     capabilities:
       tools: null
       vision: null
       reasoning: null
       prompt_caching: true
+      structured_output: null
     prices:
       - currency: USD
         input: 10
@@ -1893,16 +2154,19 @@ models:
     sources:
       pricing: https://developers.openai.com/api/docs/pricing
     verified: 2026-11-30
-    unverified: [context_window, max_output, tools, vision, reasoning]
+    unverified: [context_window, max_output, tools, vision, reasoning, structured_output, release_date, knowledge, modalities]
     notes: "Legal model configuration. Promotional pricing available at least through 2026-12-31; regular price not stated. Regional processing (data residency) endpoints +10% for models released on or after 2026-03-05. No model page; specs not published."
   - id: gpt-6.2-astra-healthcare
     name: "GPT-6.2 Astra Healthcare"
     status: active
+    release_date: 2026-11-24
+    open_weights: false
     capabilities:
       tools: null
       vision: null
       reasoning: null
       prompt_caching: true
+      structured_output: null
     prices:
       - currency: USD
         input: 8
@@ -1941,16 +2205,19 @@ models:
     sources:
       pricing: https://developers.openai.com/api/docs/pricing
     verified: 2026-11-30
-    unverified: [context_window, max_output, tools, vision, reasoning]
+    unverified: [context_window, max_output, tools, vision, reasoning, structured_output, knowledge, modalities]
     notes: "Healthcare model configuration (Responses API; pairs the model with a harness for clinical questions). Promotional pricing available at least through 2026-12-31; regular price not stated. Regional processing (data residency) endpoints +10% for models released on or after 2026-03-05. No model page; specs not published."
   - id: gpt-6.2-sol-healthcare
     name: "GPT-6.2 Sol Healthcare"
     status: active
+    release_date: 2026-11-24
+    open_weights: false
     capabilities:
       tools: null
       vision: null
       reasoning: null
       prompt_caching: true
+      structured_output: null
     prices:
       - currency: USD
         input: 2
@@ -1989,16 +2256,19 @@ models:
     sources:
       pricing: https://developers.openai.com/api/docs/pricing
     verified: 2026-11-30
-    unverified: [context_window, max_output, tools, vision, reasoning]
+    unverified: [context_window, max_output, tools, vision, reasoning, structured_output, knowledge, modalities]
     notes: "Healthcare model configuration (Responses API; pairs the model with a harness for clinical questions). Promotional pricing available at least through 2026-12-31; regular price not stated. Regional processing (data residency) endpoints +10% for models released on or after 2026-03-05. No model page; specs not published."
   - id: gpt-6-astra-healthcare
     name: "GPT-6 Astra Healthcare"
     status: active
+    release_date: 2026-11-24
+    open_weights: false
     capabilities:
       tools: null
       vision: null
       reasoning: null
       prompt_caching: true
+      structured_output: null
     prices:
       - currency: USD
         input: 10
@@ -2029,16 +2299,19 @@ models:
     sources:
       pricing: https://developers.openai.com/api/docs/pricing
     verified: 2026-11-30
-    unverified: [context_window, max_output, tools, vision, reasoning]
+    unverified: [context_window, max_output, tools, vision, reasoning, structured_output, knowledge, modalities]
     notes: "Healthcare model configuration (Responses API; pairs the model with a harness for clinical questions). Promotional pricing available at least through 2026-12-31; regular price not stated. Regional processing (data residency) endpoints +10% for models released on or after 2026-03-05. No model page; specs not published."
   - id: gpt-6.1-sol-healthcare
     name: "GPT-6.1 Sol Healthcare"
     status: active
+    release_date: 2026-11-24
+    open_weights: false
     capabilities:
       tools: null
       vision: null
       reasoning: null
       prompt_caching: true
+      structured_output: null
     prices:
       - currency: USD
         input: 2
@@ -2069,11 +2342,17 @@ models:
     sources:
       pricing: https://developers.openai.com/api/docs/pricing
     verified: 2026-11-30
-    unverified: [context_window, max_output, tools, vision, reasoning]
+    unverified: [context_window, max_output, tools, vision, reasoning, structured_output, knowledge, modalities]
     notes: "Healthcare model configuration (Responses API; pairs the model with a harness for clinical questions). Promotional pricing available at least through 2026-12-31; regular price not stated. Regional processing (data residency) endpoints +10% for models released on or after 2026-03-05. No model page; specs not published."
   - id: chat-latest
     name: "Chat Latest"
     status: active
+    release_date: 2026-05-05
+    knowledge: 2026-04-20
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
     context_window: 400000
     max_output: 128000
     capabilities:
@@ -2081,6 +2360,7 @@ models:
       vision: true
       reasoning: null
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 5
@@ -2095,6 +2375,12 @@ models:
   - id: gpt-5.3-codex
     name: GPT-5.3-Codex
     status: deprecated
+    release_date: 2026-02-24
+    knowledge: 2025-08-31
+    modalities:
+      input: [text, image]
+      output: [text]
+    open_weights: false
     context_window: 400000
     max_output: 128000
     capabilities:
@@ -2102,6 +2388,7 @@ models:
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 1.75
@@ -2120,11 +2407,13 @@ models:
   - id: gpt-5-search-api
     name: gpt-5-search-api
     status: active
+    open_weights: false
     capabilities:
       tools: null
       vision: null
       reasoning: null
       prompt_caching: true
+      structured_output: null
     prices:
       - currency: USD
         input: 1.25
@@ -2133,5 +2422,5 @@ models:
     sources:
       pricing: https://developers.openai.com/api/docs/pricing
     verified: 2026-11-30
-    unverified: [context_window, max_output, tools, vision, reasoning]
+    unverified: [context_window, max_output, tools, vision, reasoning, structured_output, release_date, knowledge, modalities]
     notes: "Search model listed under Specialized models. No model page; specs not published. Regional processing (data residency) endpoints +10% for models released on or after 2026-03-05."

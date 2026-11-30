@@ -1,0 +1,175 @@
+provider:
+  id: iflytek
+  name: iFlytek Spark
+  name_zh: 讯飞星火
+  region: cn
+  kind: maker
+  website: https://xinghuo.xfyun.cn
+  domains: [xfyun.cn]
+  pricing_pages:
+    - url: https://xinghuo.xfyun.cn/sparkapi?scr=price
+      note: >-
+        星火API 模型价格 (CNY). Client-rendered; the "查看详情" buttons open 星辰MaaS model pages
+        (maas.xfyun.cn/modelSquare/base/<id>), whose data comes from https://maas.xfyun.cn/api/v1/gpt-finetune/model/<id>.
+        Older Spark Lite / Pro / Max / 4.0 Ultra are sold as token packages, not per-token, and are not listed here.
+    - url: https://maas.xfyun.cn/api/v1/gpt-finetune/model/2628905721051136
+      note: Spark-X2.6 model data JSON (list price, discount price, discount end time).
+
+models:
+  - id: spark-x2.6
+    name: Spark-X2.6
+    status: active
+    family: spark-x2
+    context_window: 1000000
+    release_date: 2026-10-20
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: null
+      vision: false
+      reasoning: null
+      prompt_caching: true
+    prices:
+      - currency: CNY
+        input: 0.9
+        output: 3.6
+        cache_read: 0.08
+        until: 2026-12-30
+        note: Limited-time 40% off (限时6折) until 2026-12-31 10:00 Beijing time.
+      - currency: CNY
+        input: 1.5
+        output: 6
+        cache_read: 0.14
+        from: 2026-12-31
+    sources:
+      pricing: https://xinghuo.xfyun.cn/sparkapi?scr=price
+      specs: https://maas.xfyun.cn/modelSquare/base/2628905721051136
+    verified: 2026-11-30
+    unverified: [max_output, tools, reasoning, knowledge, open_weights]
+    notes: >-
+      293B-A30B MoE, 1M context. Call id spark-x2.6 (MaaS serviceId). List price 1.5 / 6 / 0.14 and discount end
+      time from the MaaS model data (the model page itself needs a login); release date is its 发布日期 field.
+
+  - id: spark-x2.5
+    name: Spark-X2.5
+    status: active
+    family: spark-x2
+    context_window: 256000
+    release_date: 2026-09-06
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: null
+      vision: false
+      reasoning: null
+      prompt_caching: true
+    prices:
+      - currency: CNY
+        input: 0.96
+        output: 3.6
+        cache_read: 0.14
+        until: 2026-11-23
+        note: Limited-time 70% off (限时3折), ended 2026-11-24 10:00 Beijing time per the MaaS model page.
+      - currency: CNY
+        input: 3.2
+        output: 12
+        cache_read: 0.48
+        from: 2026-11-24
+    sources:
+      pricing: https://maas.xfyun.cn/modelSquare/base/2624708664591360
+      specs: https://maas.xfyun.cn/modelSquare/base/2624708664591360
+    verified: 2026-11-30
+    unverified: [max_output, tools, reasoning, knowledge, open_weights]
+    notes: >-
+      293B-A30 MoE, 256K context, 200+ languages. The MaaS model page shows list price 3.2 / 12 / 0.48 and says the
+      30% discount ended 2026-11-24 10:00; the 星火API overview page still showed the discounted price on 2026-11-30.
+
+  - id: xsparkx2flash
+    name: Spark-X2-Flash
+    status: active
+    family: spark-x2
+    context_window: 256000
+    release_date: 2026-04-28
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: null
+      vision: false
+      reasoning: null
+      prompt_caching: false
+    prices:
+      - currency: CNY
+        input: 1
+        output: 2
+    sources:
+      pricing: https://maas.xfyun.cn/modelSquare/base/2611845619399681
+      specs: https://maas.xfyun.cn/modelSquare/base/2611845619399681
+    verified: 2026-11-30
+    unverified: [max_output, tools, reasoning, knowledge, open_weights]
+    notes: >-
+      About 30B, optimized for agents; 256K inference context, max input 192K. Call id xsparkx2flash (MaaS
+      serviceId). No cache price (shown as "--"). The overview page shows "1 ~ 2 元/百万tokens".
+
+  - id: spark-x2.6-4b
+    name: Spark-X2.6-4B
+    status: active
+    family: spark-x2
+    context_window: 1000000
+    release_date: 2026-10-21
+    modalities:
+      input: [text]
+      output: [text]
+    open_weights: true
+    capabilities:
+      tools: null
+      vision: false
+      reasoning: true
+      prompt_caching: null
+    prices:
+      - currency: CNY
+        input: 0
+        output: 0
+        cache_read: 0
+        until: 2026-12-30
+        note: Free for a limited time until 2026-12-31 10:00 Beijing time; no later price published.
+    sources:
+      pricing: https://maas.xfyun.cn/modelSquare/base/2629472627539996
+      specs: https://maas.xfyun.cn/modelSquare/base/2629472627539996
+    verified: 2026-11-30
+    unverified: [max_output, tools, prompt_caching, knowledge]
+    notes: >-
+      4B dense on-device model, 1M context, three reasoning modes. Listed among the open-source models on 星辰MaaS
+      ("星火开源模型 正式开源发布").
+
+  - id: spark-x2.5-1.7b
+    name: Spark-X2.5-1.7B
+    status: active
+    family: spark-x2
+    context_window: 1000000
+    release_date: 2026-09-01
+    modalities:
+      input: [text]
+      output: [text]
+    open_weights: true
+    capabilities:
+      tools: true
+      vision: false
+      reasoning: null
+      prompt_caching: null
+    prices:
+      - currency: CNY
+        input: 0
+        output: 0
+        cache_read: 0
+        note: Free (免费).
+    sources:
+      pricing: https://maas.xfyun.cn/modelSquare/base/2624338063517705
+      specs: https://maas.xfyun.cn/modelSquare/base/2624338063517705
+    verified: 2026-11-30
+    unverified: [max_output, reasoning, prompt_caching, knowledge]
+    notes: >-
+      1.7B dense on-device model, hybrid attention, 1M context; description mentions tool calling and agent
+      workflows. Listed among the open-source models on 星辰MaaS.

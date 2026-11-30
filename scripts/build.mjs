@@ -63,14 +63,18 @@ function convertRow(row, fx) {
   return out;
 }
 
+const CAPS = ['tools', 'vision', 'reasoning', 'prompt_caching', 'structured_output'];
+
 function normalize(providers, fx) {
   const models = [];
   const providerList = [];
   for (const { provider: p, models: list } of providers) {
+    const kind = p.kind || 'maker';
     providerList.push({
       id: p.id,
       name: p.name,
       name_zh: p.name_zh ?? null,
+      kind,
       region: p.region,
       website: p.website,
       pricing_pages: p.pricing_pages.map((x) => x.url),
@@ -100,13 +104,19 @@ function normalize(providers, fx) {
       models.push({
         key: `${p.id}/${m.id}`,
         provider: p.id,
+        ...(kind === 'maker' ? {} : { canonical: m.canonical }),
         id: m.id,
         name: m.name,
+        family: m.family ?? null,
         aliases: m.aliases ?? [],
         status: m.status,
         context_window: m.context_window ?? null,
         max_output: m.max_output ?? null,
-        capabilities: m.capabilities,
+        release_date: m.release_date ?? null,
+        knowledge: m.knowledge ?? null,
+        modalities: m.modalities ?? null,
+        open_weights: m.open_weights ?? null,
+        capabilities: m.capabilities ? Object.fromEntries(CAPS.map((c) => [c, m.capabilities[c] ?? null])) : null,
         prices,
         upcoming,
         sources: { pricing: m.sources.pricing, specs: m.sources.specs ?? null },
@@ -123,7 +133,7 @@ const CSV_COLUMNS = [
   'provider', 'model_id', 'model_name', 'aliases', 'status', 'tier', 'region', 'currency',
   ...PRICE_FIELDS, 'cache_write_ttl', 'cache_write_long_ttl',
   'input_tokens_gt', 'input_tokens_lte', 'output_tokens_gt', 'output_tokens_lte', 'mode', 'time',
-  'context_window', 'max_output', 'tools', 'vision', 'reasoning', 'prompt_caching',
+  'context_window', 'max_output', 'tools', 'vision', 'reasoning', 'prompt_caching', 'structured_output',
   'from', 'until', 'note', 'source', 'verified',
 ];
 
@@ -133,13 +143,14 @@ function csvCell(v) {
   return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
-function toCsv(models) {
-  const lines = [CSV_COLUMNS.join(',')];
+function toCsv(models, columns = CSV_COLUMNS) {
+  const lines = [columns.join(',')];
   for (const m of models) {
     for (const r of [...m.prices, ...m.upcoming]) {
       const w = r.when || {};
       const rec = {
         provider: m.provider,
+        canonical: m.canonical,
         model_id: m.id,
         model_name: m.name,
         aliases: m.aliases.join('|'),
@@ -158,22 +169,63 @@ function toCsv(models) {
         time: w.time,
         context_window: m.context_window,
         max_output: m.max_output,
-        ...m.capabilities,
+        ...(m.capabilities || {}),
         from: r.from,
         until: r.until,
         note: r.note,
         source: r.source,
         verified: m.verified,
       };
-      lines.push(CSV_COLUMNS.map((c) => csvCell(rec[c])).join(','));
+      lines.push(columns.map((c) => csvCell(rec[c])).join(','));
     }
   }
   return lines.join('\n') + '\n';
 }
 
+// Same shape as https://models.dev/api.json, so tools built on it can read this dataset. models.dev costs are USD
+// per 1M tokens: rows published in another currency are converted with the ECB rate in models.json `fx`.
+function toModelsDev(entries, providerList, makerIndex) {
+  const out = {};
+  const usdOf = (row, f) => (row[f] === null ? undefined : row.currency === 'USD' ? row[f] : row.converted.USD[f]);
+  for (const p of providerList) out[p.id] = { id: p.id, name: p.name, doc: p.pricing_pages[0], models: {} };
+  for (const e of entries) {
+    const base = e.canonical ? makerIndex.get(e.canonical) : null;
+    const pick = (k) => e[k] ?? base?.[k] ?? null;
+    const caps = e.capabilities || base?.capabilities || {};
+    const mods = pick('modalities');
+    const row = e.prices[0];
+    const m = {
+      id: e.id,
+      name: e.name,
+      ...(pick('family') ? { family: pick('family') } : {}),
+      attachment: !!mods && mods.input.some((x) => x !== 'text'),
+      reasoning: caps.reasoning === true,
+      tool_call: caps.tools === true,
+      ...(caps.structured_output != null ? { structured_output: caps.structured_output } : {}),
+      ...(pick('knowledge') ? { knowledge: pick('knowledge') } : {}),
+      ...(pick('release_date') ? { release_date: pick('release_date') } : {}),
+      last_updated: e.verified,
+      ...(mods ? { modalities: mods } : {}),
+      ...(pick('open_weights') != null ? { open_weights: pick('open_weights') } : {}),
+      limit: { context: pick('context_window') ?? 0, output: pick('max_output') ?? 0 },
+    };
+    if (row && row.tier === 'standard' && !row.region) {
+      const cost = {};
+      for (const [k, f] of [['input', 'input'], ['output', 'output'], ['cache_read', 'cache_read'], ['cache_write', 'cache_write']]) {
+        const v = usdOf(row, f);
+        if (v !== undefined) cost[k] = v;
+      }
+      m.cost = cost;
+    }
+    if (e.canonical) m.canonical_model_id = e.canonical;
+    out[e.provider].models[e.id] = m;
+  }
+  return out;
+}
+
 async function main() {
   const live = process.argv.includes('--live-fx');
-  const { providers, errors } = loadAll();
+  const { providers, platforms, errors } = loadAll();
   if (errors.length) {
     for (const e of errors) console.error('✗ ' + e);
     console.error(`\n${errors.length} problem(s); nothing built.`);
@@ -182,6 +234,8 @@ async function main() {
   providers.sort((a, b) => providerRank(a.provider.id) - providerRank(b.provider.id) || a.provider.id.localeCompare(b.provider.id));
   const fx = await loadFx(live);
   const { models, providerList } = normalize(providers, fx);
+  platforms.sort((a, b) => a.provider.id.localeCompare(b.provider.id));
+  const { models: offers, providerList: platformList } = normalize(platforms, fx);
   const dataset = {
     schema: 'https://lynshen-team.github.io/llm-pricebook/v1/models.schema.json',
     version: 1,
@@ -203,6 +257,27 @@ async function main() {
     for (const e of validOut.errors.slice(0, 50)) console.error(`✗ models.json ${e.instancePath} ${e.message}`);
     process.exit(1);
   }
+  const offersSet = {
+    schema: 'https://lynshen-team.github.io/llm-pricebook/v1/offers.schema.json',
+    version: 1,
+    generated_at: dataset.generated_at,
+    unit: 'per 1M tokens',
+    license: 'CC-BY-4.0',
+    note: 'Reference prices published by cloud platforms and API routers for models made by other companies. The makers\' own prices are in models.json.',
+    fx,
+    platforms: platformList,
+    offers,
+  };
+  const validOffers = ajv.compile(JSON.parse(readFileSync(join(ROOT, 'schema', 'offers.schema.json'), 'utf8')));
+  if (!validOffers(offersSet)) {
+    for (const e of validOffers.errors.slice(0, 50)) console.error(`✗ offers.json ${e.instancePath} ${e.message}`);
+    process.exit(1);
+  }
+  const makerIndex = new Map();
+  for (const m of models) {
+    makerIndex.set(m.key, m);
+    for (const a of m.aliases) makerIndex.set(`${m.provider}/${a}`, m);
+  }
 
   rmSync(DIST, { recursive: true, force: true });
   mkdirSync(join(DIST, 'v1'), { recursive: true });
@@ -210,10 +285,17 @@ async function main() {
   writeFileSync(join(DIST, 'v1', 'models.csv'), toCsv(models));
   cpSync(join(ROOT, 'schema', 'models.schema.json'), join(DIST, 'v1', 'models.schema.json'));
   cpSync(join(ROOT, 'schema', 'provider.schema.json'), join(DIST, 'v1', 'provider.schema.json'));
-  renderSite({ dataset, dist: DIST, siteUrl: SITE_URL, repoUrl: REPO_URL });
+  writeFileSync(join(DIST, 'v1', 'offers.json'), JSON.stringify(offersSet, null, 1) + '\n');
+  writeFileSync(join(DIST, 'v1', 'offers.csv'), toCsv(offers, ['provider', 'canonical', ...CSV_COLUMNS.slice(1)]));
+  cpSync(join(ROOT, 'schema', 'offers.schema.json'), join(DIST, 'v1', 'offers.schema.json'));
+  writeFileSync(
+    join(DIST, 'v1', 'models-dev.json'),
+    JSON.stringify(toModelsDev([...models, ...offers], [...providerList, ...platformList], makerIndex)) + '\n',
+  );
+  await renderSite({ dataset, dist: DIST, siteUrl: SITE_URL, repoUrl: REPO_URL });
 
   const rows = models.reduce((n, m) => n + m.prices.length, 0);
-  console.log(`built: ${providerList.length} providers, ${models.length} models, ${rows} price rows → dist/`);
+  console.log(`built: ${providerList.length} makers, ${models.length} models, ${rows} price rows; ${platformList.length} platforms, ${offers.length} offers → dist/`);
 }
 
 main().catch((e) => {

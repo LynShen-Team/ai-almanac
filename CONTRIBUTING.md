@@ -51,13 +51,21 @@ models:
     name: Example Large 2
     aliases: [example-large-2-0315, example-large-latest]   # other ids that resolve to the same model
     status: active                     # active | preview | legacy | deprecated
+    family: example-large              # optional model family
     context_window: 256000             # tokens
     max_output: 32000                  # tokens
+    release_date: 2026-03-15           # first public availability, as the provider states it
+    knowledge: 2025-12                 # training data cutoff (YYYY-MM or YYYY-MM-DD), as published
+    modalities:                        # text | image | audio | video | pdf | file
+      input: [text, image, pdf]
+      output: [text]
+    open_weights: false
     capabilities:                      # true | false | null (null = not stated)
       tools: true                      # function / tool calling
       vision: true                     # image input
       reasoning: true                  # thinking / reasoning mode
       prompt_caching: true             # discounted cached input
+      structured_output: true          # optional: JSON schema / structured output mode
     prices:
       - currency: USD                  # USD | CNY | EUR
         input: 2                       # per 1M input tokens
@@ -91,6 +99,15 @@ models:
     unverified: [max_output]           # fields that could not be confirmed on an official page
     notes: Optional short note shown in the detail row.
 ```
+
+### Platform files (reference prices)
+
+Cloud platforms and API routers that resell other companies' models live in `data/platforms/<id>.yaml`, with
+`provider.kind: cloud` or `router`. Same format, with two differences: every model has
+`canonical: <maker>/<model-id>` pointing at the maker's entry in `data/providers/`, and `capabilities` may be left
+out (the maker's entry is used). Use the platform's own model id as `id`. Prices come from that platform's own
+pricing page or price API, in the currency it publishes. They are reference prices and are kept apart from the
+makers' official prices (`v1/models.json`); the build writes them to `v1/offers.json`.
 
 ### Price rows
 

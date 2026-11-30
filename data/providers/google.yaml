@@ -4,7 +4,7 @@ provider:
   name_zh: 谷歌
   region: intl
   website: https://ai.google.dev
-  domains: [ai.google.dev]
+  domains: [ai.google.dev, deepmind.google]
   pricing_pages:
     - url: https://ai.google.dev/gemini-api/docs/pricing
       note: >-
@@ -17,13 +17,21 @@ models:
   - id: gemini-4-carbon
     name: Gemini 4 Carbon
     status: active
+    family: gemini-4
     context_window: 1048576
     max_output: 65536
+    release_date: 2026-11-10
+    knowledge: 2026-03
+    modalities:
+      input: [text, image, video, audio, pdf]
+      output: [text]
+    open_weights: false
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 2
@@ -83,13 +91,21 @@ models:
   - id: gemini-4-argon
     name: Gemini 4 Argon
     status: active
+    family: gemini-4
     context_window: 1048576
     max_output: 65536
+    release_date: 2026-10-13
+    knowledge: 2026-03
+    modalities:
+      input: [text, image, video, audio, pdf]
+      output: [text]
+    open_weights: false
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 2
@@ -149,13 +165,21 @@ models:
   - id: gemini-4-neon
     name: Gemini 4 Neon
     status: active
+    family: gemini-4
     context_window: 1048576
     max_output: 65536
+    release_date: 2026-11-18
+    knowledge: 2026-03
+    modalities:
+      input: [text, image, video, audio, pdf]
+      output: [text]
+    open_weights: false
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 3
@@ -187,13 +211,21 @@ models:
   - id: gemini-4-hydrogen
     name: Gemini 4 Hydrogen
     status: active
+    family: gemini-4
     context_window: 1048576
     max_output: 65536
+    release_date: 2026-11-12
+    knowledge: 2026-03
+    modalities:
+      input: [text, image, video, audio, pdf]
+      output: [text]
+    open_weights: false
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 1.5
@@ -226,13 +258,21 @@ models:
   - id: gemini-3.8-flash
     name: Gemini 3.8 Flash
     status: active
+    family: gemini-3
     context_window: 1048576
     max_output: 65536
+    release_date: 2026-09-02
+    knowledge: 2026-03
+    modalities:
+      input: [text, image, video, audio, pdf]
+      output: [text]
+    open_weights: false
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 0.75
@@ -297,13 +337,21 @@ models:
   - id: gemini-3.6-flash
     name: Gemini 3.6 Flash
     status: active
+    family: gemini-3
     context_window: 1048576
     max_output: 65536
+    release_date: 2026-07-21
+    knowledge: 2026-03
+    modalities:
+      input: [text, image, video, audio, pdf]
+      output: [text]
+    open_weights: false
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 0.75
@@ -368,13 +416,21 @@ models:
   - id: gemini-3.5-flash-lite
     name: Gemini 3.5 Flash-Lite
     status: active
+    family: gemini-3
     context_window: 1048576
     max_output: 65536
+    release_date: 2026-07-21
+    knowledge: 2026-03
+    modalities:
+      input: [text, image, video, audio, pdf]
+      output: [text]
+    open_weights: false
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 0.3
@@ -409,13 +465,20 @@ models:
   - id: gemini-3.1-flash-lite
     name: Gemini 3.1 Flash-Lite
     status: legacy
+    family: gemini-3
     context_window: 1048576
     max_output: 65536
+    release_date: 2026-05-07
+    modalities:
+      input: [text, image, video, audio, pdf]
+      output: [text]
+    open_weights: false
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 0.25
@@ -448,6 +511,7 @@ models:
       pricing: https://ai.google.dev/gemini-api/docs/pricing
       specs: https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-lite
     verified: 2026-11-30
+    unverified: [knowledge]
     notes: >-
       Prices are for text, image and video input; audio is listed per row. The deprecations page gives an earliest
       shutdown date of 2027-05-07 with gemini-3.5-flash-lite as replacement. Free tier available.
@@ -455,13 +519,20 @@ models:
   - id: gemini-3.1-pro-preview
     name: Gemini 3.1 Pro Preview
     status: preview
+    family: gemini-3
     context_window: 1048576
     max_output: 65536
+    release_date: 2026-02-19
+    modalities:
+      input: [text, image, video, audio, pdf]
+      output: [text]
+    open_weights: false
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 2
@@ -533,6 +604,7 @@ models:
       pricing: https://ai.google.dev/gemini-api/docs/pricing
       specs: https://ai.google.dev/gemini-api/docs/models/gemini-3.1-pro-preview
     verified: 2026-11-30
+    unverified: [knowledge]
     notes: >-
       Not available on the Free tier. Output price includes thinking tokens. The separate endpoint
       gemini-3.1-pro-preview-customtools is billed at the same prices.
@@ -540,13 +612,19 @@ models:
   - id: gemini-3-flash-preview
     name: Gemini 3 Flash Preview
     status: legacy
+    family: gemini-3
     context_window: 1048576
     max_output: 65536
+    release_date: 2025-12-17
+    modalities:
+      input: [text, image, video, audio, pdf]
+      output: [text]
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 0.5
@@ -579,6 +657,7 @@ models:
       pricing: https://ai.google.dev/gemini-api/docs/pricing
       specs: https://ai.google.dev/gemini-api/docs/models/gemini-3-flash-preview
     verified: 2026-11-30
+    unverified: [knowledge, open_weights]
     notes: >-
       A preview model id that the pricing page calls "our legacy Flash model"; the deprecations page lists
       gemini-3.6-flash as its replacement (no shutdown date announced). Prices are for text, image and video input.
@@ -587,13 +666,20 @@ models:
   - id: gemini-2.5-pro
     name: Gemini 2.5 Pro
     status: deprecated
+    family: gemini-2.5
     context_window: 1048576
     max_output: 65536
+    release_date: 2025-06-17
+    knowledge: 2025-01
+    modalities:
+      input: [text, image, video, audio, pdf]
+      output: [text]
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 1.25
@@ -661,6 +747,7 @@ models:
       pricing: https://ai.google.dev/gemini-api/docs/pricing
       specs: https://ai.google.dev/gemini-api/docs/models/gemini-2.5-pro
     verified: 2026-11-30
+    unverified: [open_weights]
     notes: >-
       Deprecated; API access limited to existing users. From 2026-12-01 requests to gemini-2.5-pro are routed to
       gemini-3.8-flash and billed at Gemini 3.8 Flash rates.
@@ -668,13 +755,20 @@ models:
   - id: gemini-2.5-flash
     name: Gemini 2.5 Flash
     status: deprecated
+    family: gemini-2.5
     context_window: 1048576
     max_output: 65536
+    release_date: 2025-06-17
+    knowledge: 2025-01
+    modalities:
+      input: [text, image, video, audio]
+      output: [text]
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 0.3
@@ -707,6 +801,7 @@ models:
       pricing: https://ai.google.dev/gemini-api/docs/pricing
       specs: https://ai.google.dev/gemini-api/docs/models/gemini-2.5-flash
     verified: 2026-11-30
+    unverified: [open_weights]
     notes: >-
       Deprecated; API access limited to existing users. From 2026-12-01 requests to gemini-2.5-flash are routed to
       gemini-3.5-flash-lite and billed at Gemini 3.5 Flash-Lite rates. Prices are for text, image and video input.
@@ -714,13 +809,20 @@ models:
   - id: gemini-2.5-flash-lite
     name: Gemini 2.5 Flash-Lite
     status: legacy
+    family: gemini-2.5
     context_window: 1048576
     max_output: 65536
+    release_date: 2025-07-22
+    knowledge: 2025-01
+    modalities:
+      input: [text, image, video, audio, pdf]
+      output: [text]
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 0.1
@@ -753,6 +855,7 @@ models:
       pricing: https://ai.google.dev/gemini-api/docs/pricing
       specs: https://ai.google.dev/gemini-api/docs/models/gemini-2.5-flash-lite
     verified: 2026-11-30
+    unverified: [open_weights]
     notes: >-
       Not deprecated, but API access is limited to users who used the 2.5 models before; Google recommends newer
       models for new projects. Prices are for text, image and video input.
@@ -760,13 +863,20 @@ models:
   - id: gemini-robotics-er-2-preview
     name: Gemini Robotics ER 2 Preview
     status: preview
+    family: gemini-robotics-er
     context_window: 131072
     max_output: 65536
+    release_date: 2026-07-30
+    modalities:
+      input: [text, image, video, audio]
+      output: [text]
+    open_weights: false
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: USD
         input: 1
@@ -798,6 +908,7 @@ models:
       pricing: https://ai.google.dev/gemini-api/docs/pricing
       specs: https://ai.google.dev/gemini-api/docs/models/gemini-robotics-er-2-preview
     verified: 2026-11-30
+    unverified: [knowledge]
     notes: >-
       Vision-language model for robotics; one input price for text, image, video and audio. Flex and Priority are
       not supported. Free tier available.
@@ -805,13 +916,20 @@ models:
   - id: gemini-robotics-er-2-streaming-preview
     name: Gemini Robotics ER 2 Streaming Preview
     status: preview
+    family: gemini-robotics-er
     context_window: 131072
     max_output: 65536
+    release_date: 2026-07-30
+    modalities:
+      input: [text, image, video, audio]
+      output: [text]
+    open_weights: false
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: false
+      structured_output: false
     prices:
       - currency: USD
         input: 1
@@ -825,6 +943,7 @@ models:
       pricing: https://ai.google.dev/gemini-api/docs/pricing
       specs: https://ai.google.dev/gemini-api/docs/models/gemini-robotics-er-2-streaming-preview
     verified: 2026-11-30
+    unverified: [knowledge]
     notes: >-
       Text-output streaming endpoint on the Live API. Context caching, Batch, Flex and Priority are not supported.
       Free tier available.

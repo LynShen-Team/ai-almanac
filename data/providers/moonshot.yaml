@@ -4,7 +4,7 @@ provider:
   name_zh: 月之暗面
   region: cn
   website: https://www.moonshot.cn
-  domains: [moonshot.cn, moonshot.ai, kimi.com, kimi.ai]
+  domains: [moonshot.cn, moonshot.ai, kimi.com, kimi.ai, huggingface.co]
   pricing_pages:
     - url: https://platform.kimi.com/docs/pricing/chat
       note: China site, CNY (platform.moonshot.cn redirects here). Mintlify page; the price table is a client-rendered component, its data is in the page script.
@@ -17,13 +17,19 @@ models:
   - id: kimi-k3.1-pro
     name: Kimi K3.1 Pro
     status: active
+    family: kimi-k3
     context_window: 1048576
     max_output: 1048576
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    open_weights: true
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: CNY
         input: 13
@@ -70,7 +76,9 @@ models:
       pricing: https://platform.kimi.com/docs/pricing/chat
       specs: https://platform.kimi.com/docs/guide/kimi-k3-1-pro-quickstart
     verified: 2026-11-30
+    unverified: [release_date, knowledge]
     notes: >-
+      Open weights: https://huggingface.co/moonshotai/Kimi-K3.1-Pro (custom licence). Text, image and video input and strict JSON Schema output per https://platform.kimi.com/docs/guide/use-kimi-vision-model and https://platform.kimi.com/docs/guide/response_format. No exact launch date is published (the changelog lists it under October 2026).
       Always thinks; reasoning_effort low/high/max. Context caching is automatic; default cache TTL 5 min, 1 h
       optional. max_completion_tokens defaults to 131072 and can be set up to 1048576. Prices are not tiered by
       context length.
@@ -78,12 +86,14 @@ models:
   - id: kimi-k3.1-pro-highspeed
     name: Kimi K3.1 Pro Highspeed
     status: active
+    family: kimi-k3
     context_window: 1048576
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: null
     prices:
       - currency: CNY
         input: 26
@@ -107,8 +117,9 @@ models:
       pricing: https://platform.kimi.com/docs/pricing/chat
       specs: https://platform.kimi.com/docs/api/models-overview
     verified: 2026-11-30
-    unverified: [max_output]
+    unverified: [max_output, release_date, knowledge, modalities, open_weights, structured_output]
     notes: >-
+      The vision and response_format guides name only kimi-k3.1-pro and kimi-k3, so modalities and structured output are not confirmed for this variant.
       High-speed variant of Kimi K3.1 Pro (about 2-3x output speed). Not offered in the Batch API. The models list
       and parameter reference say it shares the K3 series parameters and native vision; tools and vision are taken
       from those pages.
@@ -116,13 +127,19 @@ models:
   - id: kimi-k3
     name: Kimi K3
     status: active
+    family: kimi-k3
     context_window: 1048576
     max_output: 1048576
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    open_weights: true
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: CNY
         input: 20
@@ -169,19 +186,27 @@ models:
       pricing: https://platform.kimi.com/docs/pricing/chat
       specs: https://platform.kimi.com/docs/guide/kimi-k3-quickstart
     verified: 2026-11-30
+    unverified: [release_date, knowledge]
     notes: >-
+      Open weights: https://huggingface.co/moonshotai/Kimi-K3 (custom licence). Text, image and video input and strict JSON Schema output per the vision and response_format guides. No exact launch date is published (the changelog lists it under July 2026).
       Previous-generation flagship. Always thinks; reasoning_effort low/high/max. max_completion_tokens defaults to
       131072 and can be set up to 1048576.
 
   - id: kimi-k2.7-code
     name: Kimi K2.7 Code
     status: deprecated
+    family: kimi-k2
     context_window: 262144
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    open_weights: true
     capabilities:
       tools: true
-      vision: null
+      vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: null
     prices:
       - currency: CNY
         input: 6.5
@@ -212,20 +237,23 @@ models:
       pricing: https://platform.kimi.com/docs/pricing/chat
       specs: https://platform.kimi.com/docs/api/models-overview
     verified: 2026-11-30
-    unverified: [max_output, vision]
+    unverified: [max_output, release_date, knowledge, structured_output]
     notes: >-
+      Image and video input and open weights (modified MIT) per the official card https://huggingface.co/moonshotai/Kimi-K2.7-Code. Changelog lists the API launch under June 2026.
       K2 series: closed to accounts registered after 2026-10-31 (existing users unaffected); full retirement planned
       for the end of December 2026. Thinking is always on. tool_choice "required" is rejected.
 
   - id: kimi-k2.7-code-highspeed
     name: Kimi K2.7 Code Highspeed
     status: deprecated
+    family: kimi-k2
     context_window: 262144
     capabilities:
       tools: true
       vision: null
       reasoning: true
       prompt_caching: true
+      structured_output: null
     prices:
       - currency: CNY
         input: 13
@@ -241,7 +269,7 @@ models:
       pricing: https://platform.kimi.com/docs/pricing/chat
       specs: https://platform.kimi.com/docs/api/models-overview
     verified: 2026-11-30
-    unverified: [max_output, vision]
+    unverified: [max_output, vision, release_date, knowledge, structured_output, modalities, open_weights]
     notes: >-
       K2 series: closed to accounts registered after 2026-10-31; full retirement planned for the end of December
       2026. Same parameter constraints as kimi-k2.7-code. Not offered in the Batch API.
@@ -249,12 +277,18 @@ models:
   - id: kimi-k2.6
     name: Kimi K2.6
     status: deprecated
+    family: kimi-k2
     context_window: 262144
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    open_weights: true
     capabilities:
       tools: true
-      vision: null
+      vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: null
     prices:
       - currency: CNY
         input: 6.5
@@ -285,7 +319,8 @@ models:
       pricing: https://platform.kimi.com/docs/pricing/chat
       specs: https://platform.kimi.com/docs/api/models-overview
     verified: 2026-11-30
-    unverified: [max_output, vision]
+    unverified: [max_output, release_date, knowledge, structured_output]
     notes: >-
+      Image and video input and open weights (modified MIT) per the official card https://huggingface.co/moonshotai/Kimi-K2.6. Changelog lists the API launch under April 2026.
       K2 series: closed to accounts registered after 2026-10-31; full retirement planned for the end of December
       2026. Thinking is on by default and can be disabled (thinking.type "disabled"); same price either way.

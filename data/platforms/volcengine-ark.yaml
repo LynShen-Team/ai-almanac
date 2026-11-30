@@ -1,0 +1,179 @@
+provider:
+  id: volcengine-ark
+  name: Volcano Engine Ark
+  name_zh: 火山方舟
+  region: cn
+  kind: cloud
+  website: https://www.volcengine.com/product/ark
+  domains: [volcengine.com]
+  pricing_pages:
+    - url: https://www.volcengine.com/docs/82379/1544106
+      note: 模型价格 (大语言模型 section). The page body is also served as Markdown by /api/doc/getDocDetail?LibraryID=82379&DocumentID=1544106.
+    - url: https://www.volcengine.com/docs/82379/1330310
+      note: 模型列表 (model ids, context limits)
+      expect_prices: false
+
+models:
+  - id: glm-5-3-flash-260828
+    name: "GLM-5.3-Flash"
+    canonical: zhipu/glm-5.3-flash
+    status: active
+    prices:
+      - currency: CNY
+        input: 0.8
+        output: 2.8
+        cache_read: 0.23
+        cache_storage_per_hour: 0.017
+    sources:
+      pricing: https://www.volcengine.com/docs/82379/1544106
+      specs: https://www.volcengine.com/docs/82379/1330310
+    verified: 2026-11-30
+    notes: "Listed on the price page as glm-5.3-flash."
+
+  - id: glm-5-2-260617
+    name: "GLM-5.2"
+    canonical: zhipu/glm-5.2
+    status: active
+    prices:
+      - currency: CNY
+        input: 8
+        output: 28
+        cache_read: 2
+        cache_storage_per_hour: 0.017
+    sources:
+      pricing: https://www.volcengine.com/docs/82379/1544106
+      specs: https://www.volcengine.com/docs/82379/1330310
+    verified: 2026-11-30
+    notes: "Listed on the price page as glm-5.2."
+
+  - id: kimi-k3-1-pro-261024
+    name: "Kimi K3.1 Pro"
+    canonical: moonshot/kimi-k3.1-pro
+    status: active
+    prices:
+      - currency: CNY
+        input: 13
+        output: 68
+        cache_read: 1.3
+        cache_storage_per_hour: 0.017
+    sources:
+      pricing: https://www.volcengine.com/docs/82379/1544106
+      specs: https://www.volcengine.com/docs/82379/1330310
+    verified: 2026-11-30
+    notes: "Listed on the price page as kimi-k3.1-pro."
+
+  - id: deepseek-v4-1-flash-261017
+    name: "DeepSeek V4.1 Flash"
+    canonical: deepseek/deepseek-flash
+    aliases: [deepseek-v4-1-flash-260910]
+    status: active
+    prices:
+      - currency: CNY
+        input: 2
+        output: 8
+        cache_read: 0.04
+        cache_storage_per_hour: 0.017
+        when:
+          time: "peak: Mon-Fri 09:00-12:00 and 14:00-18:00 UTC+8"
+      - currency: CNY
+        input: 1
+        output: 4
+        cache_read: 0.02
+        cache_storage_per_hour: 0.017
+        when:
+          time: "off-peak: all other hours"
+      - tier: flex
+        currency: CNY
+        input: 1
+        output: 4
+        cache_read: 0.02
+        when:
+          time: "peak: Mon-Fri 09:00-12:00 and 14:00-18:00 UTC+8"
+        note: "Off-peak low-priority calls are billed at the standard off-peak price."
+      - tier: batch
+        currency: CNY
+        input: 1
+        output: 4
+        cache_read: 0.02
+    sources:
+      pricing: https://www.volcengine.com/docs/82379/1544106
+      specs: https://www.volcengine.com/docs/82379/1330310
+    verified: 2026-11-30
+    notes: "Listed on the price page as deepseek-v4-1-flash; the model list has versions 261017 and 260910. Peak/off-peak is by request completion time. Flex rows are 在线推理（低优） (low-priority online inference, implicit cache only, no cache storage fee). Standard rows also charge cache storage per 1M tokens per hour."
+
+  - id: deepseek-v4-1-flash-economy-261017
+    name: "DeepSeek V4.1 Flash Economy"
+    canonical: deepseek/deepseek-flash
+    status: active
+    prices:
+      - currency: CNY
+        input: 1.6
+        output: 6.4
+        cache_read: 0.032
+        cache_storage_per_hour: 0.017
+        when:
+          time: "peak: Mon-Fri 09:00-12:00 and 14:00-18:00 UTC+8"
+      - currency: CNY
+        input: 0.8
+        output: 3.2
+        cache_read: 0.016
+        cache_storage_per_hour: 0.017
+        when:
+          time: "off-peak: all other hours"
+    sources:
+      pricing: https://www.volcengine.com/docs/82379/1544106
+      specs: https://www.volcengine.com/docs/82379/1330310
+    verified: 2026-11-30
+    notes: "Listed on the price page as \"deepseek-v4-1-flash 经济版\". Peak/off-peak is by request completion time."
+
+  - id: deepseek-v4-pro-ga-260813
+    name: "DeepSeek V4 Pro"
+    canonical: deepseek/deepseek-v4-pro
+    status: active
+    prices:
+      - currency: CNY
+        input: 9
+        output: 27
+        cache_read: 0.3
+        cache_storage_per_hour: 0.017
+      - tier: flex
+        currency: CNY
+        input: 4.5
+        output: 13.5
+        cache_read: 0.3
+      - tier: batch
+        currency: CNY
+        input: 4.5
+        output: 13.5
+        cache_read: 0.3
+    sources:
+      pricing: https://www.volcengine.com/docs/82379/1544106
+      specs: https://www.volcengine.com/docs/82379/1330310
+    verified: 2026-11-30
+    notes: "Listed on the price page as \"deepseek-v4-pro 正式版\". Flex rows are 在线推理（低优） (low-priority online inference, implicit cache only, no cache storage fee). Standard rows also charge cache storage per 1M tokens per hour."
+
+  - id: deepseek-v4-flash-ga-260731
+    name: "DeepSeek V4 Flash"
+    canonical: deepseek/deepseek-v4-flash
+    status: active
+    prices:
+      - currency: CNY
+        input: 3
+        output: 9
+        cache_read: 0.1
+        cache_storage_per_hour: 0.017
+      - tier: flex
+        currency: CNY
+        input: 1.5
+        output: 4.5
+        cache_read: 0.1
+      - tier: batch
+        currency: CNY
+        input: 1.5
+        output: 4.5
+        cache_read: 0.1
+    sources:
+      pricing: https://www.volcengine.com/docs/82379/1544106
+      specs: https://www.volcengine.com/docs/82379/1330310
+    verified: 2026-11-30
+    notes: "Listed on the price page as \"deepseek-v4-flash 正式版\". Flex rows are 在线推理（低优） (low-priority online inference, implicit cache only, no cache storage fee). Standard rows also charge cache storage per 1M tokens per hour."

@@ -97,6 +97,7 @@
           "id",
           "name",
           "name_zh",
+          "kind",
           "region",
           "website",
           "pricing_pages",
@@ -135,6 +136,13 @@
           "model_count": {
             "type": "integer",
             "minimum": 0
+          },
+          "kind": {
+            "enum": [
+              "maker",
+              "cloud",
+              "router"
+            ]
           }
         }
       }
@@ -354,10 +362,15 @@
         "provider",
         "id",
         "name",
+        "family",
         "aliases",
         "status",
         "context_window",
         "max_output",
+        "release_date",
+        "knowledge",
+        "modalities",
+        "open_weights",
         "capabilities",
         "prices",
         "upcoming",
@@ -379,6 +392,12 @@
         },
         "name": {
           "type": "string"
+        },
+        "family": {
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "aliases": {
           "type": "array",
@@ -406,6 +425,64 @@
             "null"
           ]
         },
+        "release_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "knowledge": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "modalities": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "input",
+            "output"
+          ],
+          "properties": {
+            "input": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "text",
+                  "image",
+                  "audio",
+                  "video",
+                  "pdf",
+                  "file"
+                ]
+              }
+            },
+            "output": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "text",
+                  "image",
+                  "audio",
+                  "video",
+                  "pdf",
+                  "file"
+                ]
+              }
+            }
+          }
+        },
+        "open_weights": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "capabilities": {
           "type": "object",
           "additionalProperties": false,
@@ -413,7 +490,8 @@
             "tools",
             "vision",
             "reasoning",
-            "prompt_caching"
+            "prompt_caching",
+            "structured_output"
           ],
           "properties": {
             "tools": {
@@ -435,6 +513,12 @@
               ]
             },
             "prompt_caching": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "structured_output": {
               "type": [
                 "boolean",
                 "null"

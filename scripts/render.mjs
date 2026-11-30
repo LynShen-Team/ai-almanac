@@ -1,58 +1,67 @@
-// Pre-render the site pages (English at /, Chinese at /zh/) so the table is readable without JavaScript.
-import { writeFileSync, mkdirSync, cpSync } from 'node:fs';
+// Build the site: Vite bundles the React app in site/src, then each page (English at /, Chinese at /zh/) is rendered
+// to static HTML at build time, table included, so it reads without JavaScript. React takes the page over in the browser.
+import { writeFileSync, mkdirSync, cpSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { build as viteBuild } from 'vite';
 import { ROOT } from './lib.mjs';
-import { STR, t, esc, renderRows, header } from '../site/shared.js';
+import { STR } from '../site/src/lib/strings.js';
+import { PROVIDER_ORDER, providerRank, prepare } from '../site/src/lib/format.js';
 
-export const PROVIDER_ORDER = [
-  'anthropic', 'openai', 'google', 'xai', 'mistral',
-  'deepseek', 'alibaba', 'bytedance', 'zhipu', 'moonshot', 'minimax', 'stepfun',
-];
+export { PROVIDER_ORDER, providerRank };
 
-export function providerRank(id) {
-  const i = PROVIDER_ORDER.indexOf(id);
-  return i === -1 ? PROVIDER_ORDER.length : i;
+const SITE = join(ROOT, 'site');
+const SSR_OUT = join(ROOT, 'node_modules', '.cache', 'llm-pricebook-ssr');
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 }
 
-function visibleByDefault(m) {
-  return m.status === 'active' || m.status === 'preview';
+async function bundle(dist) {
+  const common = {
+    root: SITE,
+    configFile: false,
+    base: './',
+    logLevel: 'warn',
+    publicDir: false,
+    oxc: { jsx: { runtime: 'automatic', importSource: 'react' } },
+  };
+  await viteBuild({
+    ...common,
+    build: {
+      outDir: dist,
+      emptyOutDir: false,
+      assetsDir: 'assets',
+      manifest: true,
+      rollupOptions: { input: join(SITE, 'src', 'main.jsx') },
+    },
+  });
+  const manifestPath = join(dist, '.vite', 'manifest.json');
+  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  rmSync(join(dist, '.vite'), { recursive: true, force: true });
+  const entry = manifest['src/main.jsx'];
+  const fonts = Object.values(manifest)
+    .map((x) => x.file)
+    .filter((f) => /instrument-sans.*\.woff2$/.test(f));
+
+  await viteBuild({
+    ...common,
+    ssr: { noExternal: ['gsap'] },
+    build: { ssr: join(SITE, 'src', 'server.jsx'), outDir: SSR_OUT, emptyOutDir: true },
+  });
+  const { render } = await import(pathToFileURL(join(SSR_OUT, 'server.js')).href + `?t=${Date.now()}`);
+  return { js: entry.file, css: entry.css || [], fonts, render };
 }
 
-function page({ lang, dataset, siteUrl, repoUrl, models, providers }) {
+function page({ lang, dataset, siteUrl, repoUrl, assets, models, providers }) {
   const S = STR[lang];
   const base = lang === 'en' ? '' : '../';
   const url = lang === 'en' ? siteUrl : siteUrl + 'zh/';
-  const pName = (p) => (lang === 'zh' && p.name_zh ? p.name_zh : p.name);
-  const shown = models.filter(visibleByDefault);
-  const tagline = t(lang, 'tagline', { p: providers.length, m: models.length });
-  const opts = providers.map((p) => `<option value="${esc(p.id)}">${esc(pName(p))}</option>`).join('');
-  const fx = dataset.fx;
-  const fxNote = t(lang, 'fx', { d: fx.date, r: fx.per_usd.CNY.toFixed(4) });
   const desc = lang === 'en'
     ? `Official API prices of ${models.length} large language models from ${providers.length} providers (Anthropic, OpenAI, Google, DeepSeek, Qwen and more), per 1M tokens, with source links. Free JSON and CSV.`
     : `${providers.length} 家厂商 ${models.length} 个大模型的官方 API 价格（Anthropic、OpenAI、Google、DeepSeek、通义千问等），每百万 token，附官网来源，可下载 JSON 和 CSV。`;
-  const caps = ['tools', 'vision', 'reasoning', 'prompt_caching']
-    .map((k) => `<label class="chip"><input type="checkbox" id="cap-${k}" value="${k}"><span>${esc(S[k])}</span></label>`)
-    .join('');
-  return `<!doctype html>
-<html lang="${lang === 'zh' ? 'zh-CN' : 'en'}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${esc(S.title)}</title>
-<meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${esc(url)}">
-<link rel="alternate" hreflang="en" href="${esc(siteUrl)}">
-<link rel="alternate" hreflang="zh-CN" href="${esc(siteUrl)}zh/">
-<link rel="alternate" type="application/json" href="${esc(siteUrl)}v1/models.json" title="models.json">
-<meta property="og:title" content="${esc(S.title)}">
-<meta property="og:description" content="${esc(desc)}">
-<meta property="og:type" content="website">
-<meta property="og:url" content="${esc(url)}">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2317191b'/%3E%3Cpath d='M4 11h8M4 8h8M4 5h5' stroke='%23fff' stroke-width='1.4'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="${base}style.css">
-<script type="application/ld+json">${JSON.stringify({
+  const body = assets.render({ lang, dataset, base, siteUrl, repoUrl });
+  const ld = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'Dataset',
     name: lang === 'en' ? 'LLM API Prices (official)' : '大模型官方 API 价格',
@@ -66,52 +75,39 @@ function page({ lang, dataset, siteUrl, repoUrl, models, providers }) {
       { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: siteUrl + 'v1/models.json' },
       { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: siteUrl + 'v1/models.csv' },
     ],
-  }).replace(/</g, '\\u003c')}</script>
+  }).replace(/</g, '\\u003c');
+  return `<!doctype html>
+<html lang="${lang === 'zh' ? 'zh-CN' : 'en'}" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(S.metaTitle)}</title>
+<meta name="description" content="${esc(desc)}">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<link rel="canonical" href="${esc(url)}">
+<link rel="alternate" hreflang="en" href="${esc(siteUrl)}">
+<link rel="alternate" hreflang="zh-CN" href="${esc(siteUrl)}zh/">
+<link rel="alternate" hreflang="x-default" href="${esc(siteUrl)}">
+<link rel="alternate" type="application/json" href="${esc(siteUrl)}v1/models.json" title="models.json">
+<meta property="og:title" content="${esc(S.metaTitle)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${esc(url)}">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23141414'/%3E%3Cpath d='M4 11h8M4 8h8M4 5h5' stroke='%23fff' stroke-width='1.4'/%3E%3C/svg%3E">
+${assets.fonts.map((f) => `<link rel="preload" href="${base}${f}" as="font" type="font/woff2" crossorigin>`).join('\n')}
+<link rel="preload" href="${base}v1/models.json" as="fetch" crossorigin>
+${assets.css.map((f) => `<link rel="stylesheet" href="${base}${f}">`).join('\n')}
+<script>(function(d){if(window.matchMedia&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('m-enter');window.__mEnter=setTimeout(function(){d.classList.add('m-enter-done','m-enter-late')},900)}})(document.documentElement)</script>
+<script type="module" src="${base}${assets.js}"></script>
+<script type="application/ld+json">${ld}</script>
 </head>
 <body>
-<header class="top">
-  <div class="mast">
-    <h1>${esc(S.title)}</h1>
-    <p class="tag">${esc(tagline)}</p>
-  </div>
-  <nav class="links" aria-label="${esc(S.data)}">
-    <a href="${base}v1/models.json">JSON</a>
-    <a href="${base}v1/models.csv">CSV</a>
-    <a href="${base}v1/models.schema.json">Schema</a>
-    <a href="${esc(repoUrl)}">GitHub</a>
-    <a class="lang" href="${S.otherHref}" hreflang="${lang === 'en' ? 'zh-CN' : 'en'}" data-lang="${lang === 'en' ? 'zh' : 'en'}">${esc(S.other)}</a>
-  </nav>
-</header>
-<div class="bar" role="search">
-  <input id="q" type="search" placeholder="${esc(S.search)}" aria-label="${esc(S.search)}" autocomplete="off" spellcheck="false">
-  <select id="provider" aria-label="${esc(S.colProvider)}"><option value="">${esc(S.allProviders)}</option>${opts}</select>
-  <div class="seg" role="radiogroup" aria-label="${esc(S.region)}" id="region">
-    <button type="button" data-v="" aria-pressed="true">${esc(S.regionAll)}</button><button type="button" data-v="intl" aria-pressed="false">${esc(S.regionIntl)}</button><button type="button" data-v="cn" aria-pressed="false">${esc(S.regionCn)}</button>
-  </div>
-  <div class="caps">${caps}<label class="chip"><input type="checkbox" id="legacy"><span>${esc(S.legacy)}</span></label></div>
-  <div class="seg cur" role="radiogroup" aria-label="Currency" id="cur">
-    <button type="button" data-v="orig" aria-pressed="true">${esc(S.curOrig)}</button><button type="button" data-v="USD" aria-pressed="false">USD</button><button type="button" data-v="CNY" aria-pressed="false">CNY</button>
-  </div>
-</div>
-<main>
-  <div class="sheet">
-    <div class="scroller">
-      <table id="t">
-        <caption class="cap"><span id="count">${esc(t(lang, 'shown', { n: shown.length, t: models.length }))}</span><span class="unit">${esc(S.perM)}</span></caption>
-        <thead>${header(lang)}</thead>
-        <tbody id="rows">
-${renderRows(shown, { providers, cur: 'orig', lang })}
-        </tbody>
-      </table>
-    </div>
-  </div>
-</main>
-<footer class="foot">
-  <p id="fx">${esc(fxNote)}</p>
-  <p>${esc(S.footnote)} <a href="${esc(repoUrl)}/issues/new?template=price-correction.yml">${esc(S.report)}</a></p>
-  <p class="muted">${esc(S.license)} · Made by LynShen-Team</p>
-</footer>
-<script type="module" src="${base}app.js"></script>
+<div id="app" data-lang="${lang}" data-base="${base}" data-site-url="${esc(siteUrl)}" data-repo-url="${esc(repoUrl)}">${body}</div>
 </body>
 </html>
 `;
@@ -143,18 +139,14 @@ function llmsTxt({ dataset, siteUrl, repoUrl, providers, models }) {
   return lines.join('\n');
 }
 
-export function renderSite({ dataset, dist, siteUrl, repoUrl }) {
-  const providers = [...dataset.providers].sort((a, b) => providerRank(a.id) - providerRank(b.id) || a.id.localeCompare(b.id));
-  const order = new Map(providers.map((p, i) => [p.id, i]));
-  const models = dataset.models
-    .map((m, i) => [m, i])
-    .sort((a, b) => order.get(a[0].provider) - order.get(b[0].provider) || a[1] - b[1])
-    .map(([m]) => m);
-  const args = { dataset, siteUrl, repoUrl, providers, models };
+export async function renderSite({ dataset, dist, siteUrl, repoUrl }) {
+  const { providers, models } = prepare(dataset);
+  const assets = await bundle(dist);
+  const args = { dataset, siteUrl, repoUrl, providers, models, assets };
   writeFileSync(join(dist, 'index.html'), page({ lang: 'en', ...args }));
   mkdirSync(join(dist, 'zh'), { recursive: true });
   writeFileSync(join(dist, 'zh', 'index.html'), page({ lang: 'zh', ...args }));
-  for (const f of ['app.js', 'shared.js', 'style.css']) cpSync(join(ROOT, 'site', f), join(dist, f));
+  cpSync(join(SITE, 'icons'), join(dist, 'icons'), { recursive: true });
   writeFileSync(join(dist, 'llms.txt'), llmsTxt(args));
   writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${siteUrl}sitemap.xml\n`);
   const today = dataset.generated_at.slice(0, 10);

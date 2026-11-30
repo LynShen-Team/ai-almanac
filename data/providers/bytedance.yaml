@@ -17,13 +17,19 @@ models:
   - id: doubao-seed-evolving
     name: Doubao Seed Evolving
     status: active
+    family: doubao-seed-evolving
     context_window: 1048576
     max_output: 262144
+    release_date: 2026-06-23
+    modalities:
+      input: [text, image, video, pdf]
+      output: [text]
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: CNY
         input: 6
@@ -34,20 +40,26 @@ models:
       pricing: https://www.volcengine.com/docs/82379/1544106
       specs: https://www.volcengine.com/docs/82379/2549861
     verified: 2026-11-30
-    notes: Rolling model id that always serves the latest Seed-Evolving version (latest update 2026-11-05). Single price tier for input up to 1024K. Max output 256K plus up to 256K chain of thought. No audio input. cache_read = 缓存命中 price. Cache storage 0.017 CNY per 1M tokens per hour applies to explicit cache (Responses API) only; implicit cache has no storage fee. No separate cache-write price. Ark writes token limits and price tiers in K tokens; converted with K = 1,024 (the text-generation doc writes 131072 as 128K).
+    unverified: [knowledge, open_weights]
+    notes: Release date = first version (全新 Seed 模型首发) in the version table on the specs page. Modalities are listed under 视觉理解能力 (image, video and PDF document understanding) in the model list; structured output listed under 结构化输出能力. Rolling model id that always serves the latest Seed-Evolving version (latest update 2026-11-05). Single price tier for input up to 1024K. Max output 256K plus up to 256K chain of thought. No audio input. cache_read = 缓存命中 price. Cache storage 0.017 CNY per 1M tokens per hour applies to explicit cache (Responses API) only; implicit cache has no storage fee. No separate cache-write price. Ark writes token limits and price tiers in K tokens; converted with K = 1,024 (the text-generation doc writes 131072 as 128K).
 
   - id: doubao-seed-2-1-pro-260915
     name: Doubao Seed 2.1 Pro
     aliases:
       - doubao-seed-2-1-pro-260628
     status: active
+    family: doubao-seed-2.1
     context_window: 1048576
     max_output: 262144
+    modalities:
+      input: [text, image, video, pdf]
+      output: [text]
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: CNY
         input: 6
@@ -70,18 +82,24 @@ models:
       pricing: https://www.volcengine.com/docs/82379/1544106
       specs: https://www.volcengine.com/docs/82379/1330310
     verified: 2026-11-30
-    notes: Pricing page name doubao-seed-2.1-pro; single tier for input up to 1024K. doubao-seed-2-1-pro-260628 is priced the same but has a 256K context window. No low-latency tier. cache_read = 缓存命中 price. Cache storage 0.017 CNY per 1M tokens per hour applies to explicit cache (Responses API) only; implicit cache has no storage fee. No separate cache-write price. Ark writes token limits and price tiers in K tokens; converted with K = 1,024 (the text-generation doc writes 131072 as 128K).
+    unverified: [release_date, knowledge, open_weights]
+    notes: Modalities are listed under 视觉理解能力 (image, video and PDF document understanding) in the model list; structured output listed under 结构化输出能力. Pricing page name doubao-seed-2.1-pro; single tier for input up to 1024K. doubao-seed-2-1-pro-260628 is priced the same but has a 256K context window. No low-latency tier. cache_read = 缓存命中 price. Cache storage 0.017 CNY per 1M tokens per hour applies to explicit cache (Responses API) only; implicit cache has no storage fee. No separate cache-write price. Ark writes token limits and price tiers in K tokens; converted with K = 1,024 (the text-generation doc writes 131072 as 128K).
 
   - id: doubao-seed-2-1-lite-260915
     name: Doubao Seed 2.1 Lite
     status: active
+    family: doubao-seed-2.1
     context_window: 1048576
     max_output: 262144
+    modalities:
+      input: [text, image, video, audio, pdf]
+      output: [text]
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: CNY
         input: 0.8
@@ -110,18 +128,24 @@ models:
       pricing: https://www.volcengine.com/docs/82379/1544106
       specs: https://www.volcengine.com/docs/82379/1330310
     verified: 2026-11-30
-    notes: Pricing page name doubao-seed-2.1-lite; single tier for input up to 1024K. Audio input 12.00 CNY/1M (cache hit 2.40) on standard; low-latency 24.00 (4.80); low-priority and batch 6.00 (2.40). cache_read = 缓存命中 price. Cache storage 0.017 CNY per 1M tokens per hour applies to explicit cache (Responses API) only; implicit cache has no storage fee. No separate cache-write price. Ark writes token limits and price tiers in K tokens; converted with K = 1,024 (the text-generation doc writes 131072 as 128K).
+    unverified: [release_date, knowledge, open_weights]
+    notes: Modalities are listed under 视觉理解能力 (image, video and PDF document understanding) and 音频理解能力 (audio) in the model list; structured output listed under 结构化输出能力. Pricing page name doubao-seed-2.1-lite; single tier for input up to 1024K. Audio input 12.00 CNY/1M (cache hit 2.40) on standard; low-latency 24.00 (4.80); low-priority and batch 6.00 (2.40). cache_read = 缓存命中 price. Cache storage 0.017 CNY per 1M tokens per hour applies to explicit cache (Responses API) only; implicit cache has no storage fee. No separate cache-write price. Ark writes token limits and price tiers in K tokens; converted with K = 1,024 (the text-generation doc writes 131072 as 128K).
 
   - id: doubao-seed-2-1-turbo-260628
     name: Doubao Seed 2.1 Turbo
     status: active
+    family: doubao-seed-2.1
     context_window: 262144
     max_output: 262144
+    modalities:
+      input: [text, image, video, pdf]
+      output: [text]
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: CNY
         input: 3
@@ -150,18 +174,24 @@ models:
       pricing: https://www.volcengine.com/docs/82379/1544106
       specs: https://www.volcengine.com/docs/82379/1330310
     verified: 2026-11-30
-    notes: Pricing page name doubao-seed-2.1-turbo; single tier for input up to 256K. cache_read = 缓存命中 price. Cache storage 0.017 CNY per 1M tokens per hour applies to explicit cache (Responses API) only; implicit cache has no storage fee. No separate cache-write price. Ark writes token limits and price tiers in K tokens; converted with K = 1,024 (the text-generation doc writes 131072 as 128K).
+    unverified: [release_date, knowledge, open_weights]
+    notes: Modalities are listed under 视觉理解能力 (image, video and PDF document understanding) in the model list; structured output listed under 结构化输出能力. Pricing page name doubao-seed-2.1-turbo; single tier for input up to 256K. cache_read = 缓存命中 price. Cache storage 0.017 CNY per 1M tokens per hour applies to explicit cache (Responses API) only; implicit cache has no storage fee. No separate cache-write price. Ark writes token limits and price tiers in K tokens; converted with K = 1,024 (the text-generation doc writes 131072 as 128K).
 
   - id: doubao-seed-2-0-pro-260215
     name: Doubao Seed 2.0 Pro
     status: deprecated
+    family: doubao-seed-2.0
     context_window: 262144
     max_output: 131072
+    modalities:
+      input: [text, image, video, pdf]
+      output: [text]
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: CNY
         input: 3.2
@@ -268,18 +298,24 @@ models:
       pricing: https://www.volcengine.com/docs/82379/1544106
       specs: https://www.volcengine.com/docs/82379/1330310
     verified: 2026-11-30
-    notes: Pricing page name doubao-seed-2.0-pro. Marked 即将下线; end of service 2027-01-22 14:00 (UTC+8) per the model retirement notice. Max input 224K. cache_read = 缓存命中 price. Cache storage 0.017 CNY per 1M tokens per hour applies to explicit cache (Responses API) only; implicit cache has no storage fee. No separate cache-write price. Ark writes token limits and price tiers in K tokens; converted with K = 1,024 (the text-generation doc writes 131072 as 128K).
+    unverified: [release_date, knowledge, open_weights]
+    notes: Modalities are listed under 视觉理解能力 (image, video and PDF document understanding) in the model list; structured output listed under 结构化输出能力. Pricing page name doubao-seed-2.0-pro. Marked 即将下线; end of service 2027-01-22 14:00 (UTC+8) per the model retirement notice. Max input 224K. cache_read = 缓存命中 price. Cache storage 0.017 CNY per 1M tokens per hour applies to explicit cache (Responses API) only; implicit cache has no storage fee. No separate cache-write price. Ark writes token limits and price tiers in K tokens; converted with K = 1,024 (the text-generation doc writes 131072 as 128K).
 
   - id: doubao-seed-2-0-lite-260428
     name: Doubao Seed 2.0 Lite
     status: active
+    family: doubao-seed-2.0
     context_window: 262144
     max_output: 131072
+    modalities:
+      input: [text, image, video, audio, pdf]
+      output: [text]
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: CNY
         input: 0.6
@@ -386,18 +422,24 @@ models:
       pricing: https://www.volcengine.com/docs/82379/1544106
       specs: https://www.volcengine.com/docs/82379/1330310
     verified: 2026-11-30
-    notes: "Pricing page name doubao-seed-2.0-lite; LTS version. Max input 224K. Audio input per tier (0-32K / 32-128K / 128-256K): standard 9.0 / 13.5 / 27.0 CNY/1M (cache hit 1.8 / 2.7 / 5.4); low-latency 18.0 / 27.0 / 54.0; low-priority and batch 4.5 / 6.75 / 13.5. cache_read = 缓存命中 price. Cache storage 0.017 CNY per 1M tokens per hour applies to explicit cache (Responses API) only; implicit cache has no storage fee. No separate cache-write price. Ark writes token limits and price tiers in K tokens; converted with K = 1,024 (the text-generation doc writes 131072 as 128K)."
+    unverified: [release_date, knowledge, open_weights]
+    notes: "Modalities are listed under 视觉理解能力 (image, video and PDF document understanding) and 音频理解能力 (audio) in the model list; structured output listed under 结构化输出能力. Pricing page name doubao-seed-2.0-lite; LTS version. Max input 224K. Audio input per tier (0-32K / 32-128K / 128-256K): standard 9.0 / 13.5 / 27.0 CNY/1M (cache hit 1.8 / 2.7 / 5.4); low-latency 18.0 / 27.0 / 54.0; low-priority and batch 4.5 / 6.75 / 13.5. cache_read = 缓存命中 price. Cache storage 0.017 CNY per 1M tokens per hour applies to explicit cache (Responses API) only; implicit cache has no storage fee. No separate cache-write price. Ark writes token limits and price tiers in K tokens; converted with K = 1,024 (the text-generation doc writes 131072 as 128K)."
 
   - id: doubao-seed-2-0-mini-260428
     name: Doubao Seed 2.0 Mini
     status: active
+    family: doubao-seed-2.0
     context_window: 262144
     max_output: 131072
+    modalities:
+      input: [text, image, video, audio, pdf]
+      output: [text]
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: CNY
         input: 0.2
@@ -504,20 +546,26 @@ models:
       pricing: https://www.volcengine.com/docs/82379/1544106
       specs: https://www.volcengine.com/docs/82379/1330310
     verified: 2026-11-30
-    notes: "Pricing page name doubao-seed-2.0-mini; LTS version. Max input 224K. Audio input per tier: standard 3.0 / 6.0 / 12.0 CNY/1M (cache hit 0.6 / 1.2 / 2.4); low-latency 6.0 / 12.0 / 24.0; low-priority and batch 1.5 / 3.0 / 6.0. cache_read = 缓存命中 price. Cache storage 0.017 CNY per 1M tokens per hour applies to explicit cache (Responses API) only; implicit cache has no storage fee. No separate cache-write price. Ark writes token limits and price tiers in K tokens; converted with K = 1,024 (the text-generation doc writes 131072 as 128K)."
+    unverified: [release_date, knowledge, open_weights]
+    notes: "Modalities are listed under 视觉理解能力 (image, video and PDF document understanding) and 音频理解能力 (audio) in the model list; structured output listed under 结构化输出能力. Pricing page name doubao-seed-2.0-mini; LTS version. Max input 224K. Audio input per tier: standard 3.0 / 6.0 / 12.0 CNY/1M (cache hit 0.6 / 1.2 / 2.4); low-latency 6.0 / 12.0 / 24.0; low-priority and batch 1.5 / 3.0 / 6.0. cache_read = 缓存命中 price. Cache storage 0.017 CNY per 1M tokens per hour applies to explicit cache (Responses API) only; implicit cache has no storage fee. No separate cache-write price. Ark writes token limits and price tiers in K tokens; converted with K = 1,024 (the text-generation doc writes 131072 as 128K)."
 
   - id: doubao-seed-character-260628
     name: Doubao Seed Character
     aliases:
       - doubao-seed-character-251128
     status: active
+    family: doubao-seed-character
     context_window: 131072
     max_output: 32768
+    modalities:
+      input: [text, image, video, pdf]
+      output: [text]
     capabilities:
       tools: true
       vision: true
       reasoning: true
       prompt_caching: true
+      structured_output: true
     prices:
       - currency: CNY
         input: 0.8
@@ -538,4 +586,37 @@ models:
       pricing: https://www.volcengine.com/docs/82379/1544106
       specs: https://www.volcengine.com/docs/82379/1330310
     verified: 2026-11-30
-    notes: Role-play model; pricing page name doubao-seed-character. doubao-seed-character-251128 has the same price but no thinking mode, text input only and a 96K max input. cache_read = 缓存命中 price. Cache storage 0.017 CNY per 1M tokens per hour applies to explicit cache (Responses API) only; implicit cache has no storage fee. No separate cache-write price. Ark writes token limits and price tiers in K tokens; converted with K = 1,024 (the text-generation doc writes 131072 as 128K).
+    unverified: [release_date, knowledge, open_weights]
+    notes: Modalities are listed under 视觉理解能力 (image, video and PDF document understanding) in the model list; structured output listed under 结构化输出能力. Role-play model; pricing page name doubao-seed-character. doubao-seed-character-251128 has the same price but no thinking mode, text input only and a 96K max input. cache_read = 缓存命中 price. Cache storage 0.017 CNY per 1M tokens per hour applies to explicit cache (Responses API) only; implicit cache has no storage fee. No separate cache-write price. Ark writes token limits and price tiers in K tokens; converted with K = 1,024 (the text-generation doc writes 131072 as 128K).
+
+  - id: doubao-seed-translation-250915
+    name: Doubao Seed Translation
+    status: active
+    family: doubao-seed-translation
+    context_window: 4096
+    max_output: 3072
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: false
+      vision: false
+      reasoning: false
+      prompt_caching: null
+      structured_output: null
+    prices:
+      - currency: CNY
+        input: 1.2
+        output: 3.6
+      - tier: batch
+        currency: CNY
+        input: 0.6
+        output: 1.8
+        cache_read: 0.24
+        note: 批量推理 batch inference.
+    sources:
+      pricing: https://www.volcengine.com/docs/82379/1544106
+      specs: https://www.volcengine.com/docs/82379/1330310
+    verified: 2026-11-30
+    unverified: [prompt_caching, structured_output, release_date, knowledge, open_weights]
+    notes: Translation-enhanced text model; pricing page name doubao-seed-translation. Model list gives context window 4K, max input 1K, max answer 3K (default 3K), no chain of thought; capabilities listed are only 文本生成 and 翻译增强 and it is absent from the tool-calling, vision and context-cache tables. The standard (在线推理) row has no cache price; the batch row lists a cache-hit price of 0.24. Not offered in the low-latency or low-priority tiers. Ark writes token limits in K tokens; converted with K = 1,024.

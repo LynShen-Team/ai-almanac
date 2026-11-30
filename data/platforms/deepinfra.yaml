@@ -1,0 +1,1004 @@
+# Generated from https://api.deepinfra.com/models/list by gen_deepinfra.py.
+provider:
+  id: deepinfra
+  name: DeepInfra
+  region: intl
+  kind: router
+  website: https://deepinfra.com
+  domains: [deepinfra.com]
+  pricing_pages:
+    - url: https://api.deepinfra.com/models/list
+      note: Official JSON model list; pricing in cents per token
+    - url: https://deepinfra.com/pricing
+
+models:
+  - id: ByteDance/Seed-2.0-pro
+    name: Seed-2.0-pro
+    canonical: bytedance/doubao-seed-2-0-pro-260215
+    status: active
+    context_window: 256000
+    prices:
+      - currency: USD
+        input: 0.5
+        output: 3
+        cache_read: 0.1
+    sources:
+      pricing: https://deepinfra.com/ByteDance/Seed-2.0-pro
+    verified: 2026-11-30
+    notes: Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate.
+
+  - id: MiniMaxAI/MiniMax-M3
+    name: MiniMax-M3
+    canonical: minimax/MiniMax-M3
+    status: active
+    context_window: 524288
+    prices:
+      - currency: USD
+        input: 0.28
+        output: 1.1
+        cache_read: 0.056
+      - tier: flex
+        currency: USD
+        input: 0.224
+        output: 0.88
+        cache_read: 0.0448
+        note: "flex service tier: API rate multiplier 0.8 x standard."
+    sources:
+      pricing: https://deepinfra.com/MiniMaxAI/MiniMax-M3
+    verified: 2026-11-30
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
+
+  - id: Qwen/Qwen3.5-27B
+    name: Qwen3.5-27B
+    canonical: alibaba/qwen3.5-27b
+    status: active
+    context_window: 262144
+    prices:
+      - currency: USD
+        input: 0.26
+        output: 2.6
+      - tier: flex
+        currency: USD
+        input: 0.208
+        output: 2.08
+        note: "flex service tier: API rate multiplier 0.8 x standard."
+      - tier: priority
+        currency: USD
+        input: 0.39
+        output: 3.9
+        note: "priority service tier: API rate multiplier 1.5 x standard."
+    sources:
+      pricing: https://deepinfra.com/Qwen/Qwen3.5-27B
+    verified: 2026-11-30
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
+
+  - id: Qwen/Qwen3.5-35B-A3B
+    name: Qwen3.5-35B-A3B
+    canonical: alibaba/qwen3.5-35b-a3b
+    status: active
+    context_window: 262144
+    prices:
+      - currency: USD
+        input: 0.14
+        output: 1
+        cache_read: 0.05
+      - tier: flex
+        currency: USD
+        input: 0.112
+        output: 0.8
+        cache_read: 0.04
+        note: "flex service tier: API rate multiplier 0.8 x standard."
+      - tier: priority
+        currency: USD
+        input: 0.21
+        output: 1.5
+        cache_read: 0.075
+        note: "priority service tier: API rate multiplier 1.5 x standard."
+    sources:
+      pricing: https://deepinfra.com/Qwen/Qwen3.5-35B-A3B
+    verified: 2026-11-30
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
+
+  - id: Qwen/Qwen3.5-397B-A17B
+    name: Qwen3.5-397B-A17B
+    canonical: alibaba/qwen3.5-397b-a17b
+    status: active
+    context_window: 262144
+    prices:
+      - currency: USD
+        input: 0.45
+        output: 3
+        cache_read: 0.22
+      - tier: flex
+        currency: USD
+        input: 0.36
+        output: 2.4
+        cache_read: 0.176
+        note: "flex service tier: API rate multiplier 0.8 x standard."
+      - tier: priority
+        currency: USD
+        input: 0.675
+        output: 4.5
+        cache_read: 0.33
+        note: "priority service tier: API rate multiplier 1.5 x standard."
+    sources:
+      pricing: https://deepinfra.com/Qwen/Qwen3.5-397B-A17B
+    verified: 2026-11-30
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
+
+  - id: Qwen/Qwen3.6-27B
+    name: Qwen3.6-27B
+    canonical: alibaba/qwen3.6-27b
+    status: active
+    context_window: 262144
+    prices:
+      - currency: USD
+        input: 0.32
+        output: 3.2
+      - tier: flex
+        currency: USD
+        input: 0.256
+        output: 2.56
+        note: "flex service tier: API rate multiplier 0.8 x standard."
+      - tier: priority
+        currency: USD
+        input: 0.48
+        output: 4.8
+        note: "priority service tier: API rate multiplier 1.5 x standard."
+    sources:
+      pricing: https://deepinfra.com/Qwen/Qwen3.6-27B
+    verified: 2026-11-30
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
+
+  - id: Qwen/Qwen3.6-35B-A3B
+    name: Qwen3.6-35B-A3B
+    canonical: alibaba/qwen3.6-35b-a3b
+    status: active
+    context_window: 262144
+    prices:
+      - currency: USD
+        input: 0.1
+        output: 0.95
+        cache_read: 0.1
+      - tier: flex
+        currency: USD
+        input: 0.08
+        output: 0.76
+        cache_read: 0.08
+        note: "flex service tier: API rate multiplier 0.8 x standard."
+      - tier: priority
+        currency: USD
+        input: 0.15
+        output: 1.425
+        cache_read: 0.15
+        note: "priority service tier: API rate multiplier 1.5 x standard."
+    sources:
+      pricing: https://deepinfra.com/Qwen/Qwen3.6-35B-A3B
+    verified: 2026-11-30
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
+
+  - id: Qwen/Qwen3.7-Max
+    name: Qwen3.7-Max
+    canonical: alibaba/qwen3.7-max
+    status: active
+    context_window: 256000
+    prices:
+      - currency: USD
+        input: 2.5
+        output: 7.5
+        cache_read: 0.5
+    sources:
+      pricing: https://deepinfra.com/Qwen/Qwen3.7-Max
+    verified: 2026-11-30
+    notes: Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate.
+
+  - id: Qwen/Qwen3.8-27B
+    name: Qwen3.8-27B
+    canonical: alibaba/qwen3.8-27b
+    status: active
+    context_window: 262144
+    prices:
+      - currency: USD
+        input: 0.2
+        output: 2.5
+        cache_read: 0.05
+      - tier: flex
+        currency: USD
+        input: 0.16
+        output: 2
+        cache_read: 0.04
+        note: "flex service tier: API rate multiplier 0.8 x standard."
+      - tier: priority
+        currency: USD
+        input: 0.3
+        output: 3.75
+        cache_read: 0.075
+        note: "priority service tier: API rate multiplier 1.5 x standard."
+    sources:
+      pricing: https://deepinfra.com/Qwen/Qwen3.8-27B
+    verified: 2026-11-30
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
+
+  - id: Qwen/Qwen3.8-Flash
+    name: Qwen3.8-Flash
+    canonical: alibaba/qwen3.8-flash
+    status: active
+    context_window: 1000000
+    prices:
+      - currency: USD
+        input: 0.113
+        output: 0.382
+        cache_read: 0.0141
+    sources:
+      pricing: https://deepinfra.com/Qwen/Qwen3.8-Flash
+    verified: 2026-11-30
+    notes: Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate.
+
+  - id: Qwen/Qwen3.8-Max
+    name: Qwen3.8-Max
+    canonical: alibaba/qwen3.8-max
+    status: active
+    context_window: 256000
+    prices:
+      - currency: USD
+        input: 1.65
+        output: 4.951
+        cache_read: 0.206
+    sources:
+      pricing: https://deepinfra.com/Qwen/Qwen3.8-Max
+    verified: 2026-11-30
+    notes: Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate.
+
+  - id: Qwen/Qwen4-Max
+    name: Qwen4-Max
+    canonical: alibaba/qwen4-max
+    status: active
+    context_window: 1000000
+    prices:
+      - currency: USD
+        input: 1.413
+        output: 4.24
+        cache_read: 0.071
+    sources:
+      pricing: https://deepinfra.com/Qwen/Qwen4-Max
+    verified: 2026-11-30
+    notes: Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate.
+
+  - id: XiaomiMiMo/MiMo-V2.6-Flash
+    name: MiMo-V2.6-Flash
+    canonical: xiaomi/mimo-v2.6-flash
+    status: active
+    context_window: 1048576
+    prices:
+      - currency: USD
+        input: 0.14
+        output: 0.28
+        cache_read: 0.0028
+    sources:
+      pricing: https://deepinfra.com/XiaomiMiMo/MiMo-V2.6-Flash
+    verified: 2026-11-30
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
+
+  - id: XiaomiMiMo/MiMo-V2.6-Pro
+    name: MiMo-V2.6-Pro
+    canonical: xiaomi/mimo-v2.6-pro
+    status: active
+    context_window: 1048576
+    prices:
+      - currency: USD
+        input: 0.43
+        output: 0.87
+        cache_read: 0.0036
+    sources:
+      pricing: https://deepinfra.com/XiaomiMiMo/MiMo-V2.6-Pro
+    verified: 2026-11-30
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
+
+  - id: anthropic/claude-fable-5
+    name: claude-fable-5
+    canonical: anthropic/claude-fable-5
+    status: active
+    context_window: 1000000
+    prices:
+      - currency: USD
+        input: 10
+        output: 50
+    sources:
+      pricing: https://deepinfra.com/anthropic/claude-fable-5
+    verified: 2026-11-30
+    notes: Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate.
+
+  - id: anthropic/claude-haiku-4-5
+    name: claude-haiku-4-5
+    canonical: anthropic/claude-haiku-4-5
+    status: active
+    context_window: 200000
+    prices:
+      - currency: USD
+        input: 1
+        output: 5
+    sources:
+      pricing: https://deepinfra.com/anthropic/claude-haiku-4-5
+    verified: 2026-11-30
+    notes: Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate.
+
+  - id: anthropic/claude-opus-4-7
+    name: claude-opus-4-7
+    canonical: anthropic/claude-opus-4-7
+    status: active
+    context_window: 1000000
+    prices:
+      - currency: USD
+        input: 5
+        output: 25
+    sources:
+      pricing: https://deepinfra.com/anthropic/claude-opus-4-7
+    verified: 2026-11-30
+    notes: Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate.
+
+  - id: anthropic/claude-opus-4-8
+    name: claude-opus-4-8
+    canonical: anthropic/claude-opus-4-8
+    status: active
+    context_window: 1000000
+    prices:
+      - currency: USD
+        input: 5
+        output: 25
+    sources:
+      pricing: https://deepinfra.com/anthropic/claude-opus-4-8
+    verified: 2026-11-30
+    notes: Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate.
+
+  - id: anthropic/claude-opus-5
+    name: claude-opus-5
+    canonical: anthropic/claude-opus-5
+    status: active
+    context_window: 1000000
+    prices:
+      - currency: USD
+        input: 5
+        output: 25
+    sources:
+      pricing: https://deepinfra.com/anthropic/claude-opus-5
+    verified: 2026-11-30
+    notes: Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate.
+
+  - id: anthropic/claude-opus-5-5
+    name: claude-opus-5-5
+    canonical: anthropic/claude-opus-5-5
+    status: active
+    context_window: 1000000
+    prices:
+      - currency: USD
+        input: 4
+        output: 20
+        cache_read: 0.2
+    sources:
+      pricing: https://deepinfra.com/anthropic/claude-opus-5-5
+    verified: 2026-11-30
+    notes: Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate.
+
+  - id: anthropic/claude-sonnet-4-6
+    name: claude-sonnet-4-6
+    canonical: anthropic/claude-sonnet-4-6
+    status: active
+    context_window: 1000000
+    prices:
+      - currency: USD
+        input: 3
+        output: 15
+    sources:
+      pricing: https://deepinfra.com/anthropic/claude-sonnet-4-6
+    verified: 2026-11-30
+    notes: Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate.
+
+  - id: anthropic/claude-sonnet-5
+    name: claude-sonnet-5
+    canonical: anthropic/claude-sonnet-5
+    status: active
+    context_window: 1000000
+    prices:
+      - currency: USD
+        input: 3
+        output: 15
+    sources:
+      pricing: https://deepinfra.com/anthropic/claude-sonnet-5
+    verified: 2026-11-30
+    notes: Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate.
+
+  - id: anthropic/claude-sonnet-5-5
+    name: claude-sonnet-5-5
+    canonical: anthropic/claude-sonnet-5-5
+    status: active
+    context_window: 1000000
+    prices:
+      - currency: USD
+        input: 2
+        output: 10
+    sources:
+      pricing: https://deepinfra.com/anthropic/claude-sonnet-5-5
+    verified: 2026-11-30
+    notes: Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate.
+
+  - id: deepseek-ai/DeepSeek-V4-Flash-Vision-Exp
+    name: DeepSeek-V4-Flash-Vision-Exp
+    canonical: deepseek/deepseek-v4-flash-vision-exp
+    status: active
+    context_window: 1048576
+    prices:
+      - currency: USD
+        input: 0.44
+        output: 1.32
+        cache_read: 0.014
+      - tier: flex
+        currency: USD
+        input: 0.352
+        output: 1.056
+        cache_read: 0.0112
+        note: "flex service tier: API rate multiplier 0.8 x standard."
+      - tier: priority
+        currency: USD
+        input: 0.66
+        output: 1.98
+        cache_read: 0.021
+        note: "priority service tier: API rate multiplier 1.5 x standard."
+    sources:
+      pricing: https://deepinfra.com/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp
+    verified: 2026-11-30
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
+
+  - id: deepseek-ai/DeepSeek-V4-Pro
+    name: DeepSeek-V4-Pro
+    canonical: deepseek/deepseek-v4-pro
+    status: active
+    context_window: 1048576
+    prices:
+      - currency: USD
+        input: 1.3
+        output: 2.6
+        cache_read: 0.1
+      - tier: flex
+        currency: USD
+        input: 1.04
+        output: 2.08
+        cache_read: 0.08
+        note: "flex service tier: API rate multiplier 0.8 x standard."
+      - tier: priority
+        currency: USD
+        input: 1.95
+        output: 3.9
+        cache_read: 0.15
+        note: "priority service tier: API rate multiplier 1.5 x standard."
+    sources:
+      pricing: https://deepinfra.com/deepseek-ai/DeepSeek-V4-Pro
+    verified: 2026-11-30
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
+
+  - id: deepseek-ai/DeepSeek-V4-Pro-0813
+    name: DeepSeek-V4-Pro-0813
+    canonical: deepseek/deepseek-v4-pro
+    status: active
+    context_window: 1048576
+    prices:
+      - currency: USD
+        input: 1.3
+        output: 2.6
+        cache_read: 0.1
+      - tier: flex
+        currency: USD
+        input: 1.04
+        output: 2.08
+        cache_read: 0.08
+        note: "flex service tier: API rate multiplier 0.8 x standard."
+      - tier: priority
+        currency: USD
+        input: 1.95
+        output: 3.9
+        cache_read: 0.15
+        note: "priority service tier: API rate multiplier 1.5 x standard."
+    sources:
+      pricing: https://deepinfra.com/deepseek-ai/DeepSeek-V4-Pro-0813
+    verified: 2026-11-30
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
+
+  - id: deepseek-ai/DeepSeek-V4.1-Flash
+    name: DeepSeek-V4.1-Flash
+    canonical: deepseek/deepseek-flash
+    status: active
+    context_window: 1048576
+    prices:
+      - currency: USD
+        input: 0.2
+        output: 0.6
+        cache_read: 0.006
+      - tier: flex
+        currency: USD
+        input: 0.16
+        output: 0.48
+        cache_read: 0.0048
+        note: "flex service tier: API rate multiplier 0.8 x standard."
+      - tier: priority
+        currency: USD
+        input: 0.3
+        output: 0.9
+        cache_read: 0.009
+        note: "priority service tier: API rate multiplier 1.5 x standard."
+    sources:
+      pricing: https://deepinfra.com/deepseek-ai/DeepSeek-V4.1-Flash
+    verified: 2026-11-30
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
+
+  - id: deepseek-ai/DeepSeek-V4.1-Flash-1017
+    name: DeepSeek-V4.1-Flash-1017
+    canonical: deepseek/deepseek-flash
+    status: active
+    context_window: 1048576
+    prices:
+      - currency: USD
+        input: 0.2
+        output: 0.6
+        cache_read: 0.006
+      - tier: flex
+        currency: USD
+        input: 0.16
+        output: 0.48
+        cache_read: 0.0048
+        note: "flex service tier: API rate multiplier 0.8 x standard."
+    sources:
+      pricing: https://deepinfra.com/deepseek-ai/DeepSeek-V4.1-Flash-1017
+    verified: 2026-11-30
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
+
+  - id: google/gemini-2.5-flash
+    name: gemini-2.5-flash
+    canonical: google/gemini-2.5-flash
+    status: active
+    context_window: 1000000
+    prices:
+      - currency: USD
+        input: 0.3
+        output: 2.5
+    sources:
+      pricing: https://deepinfra.com/google/gemini-2.5-flash
+    verified: 2026-11-30
+    notes: Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate.
+
+  - id: google/gemini-2.5-pro
+    name: gemini-2.5-pro
+    canonical: google/gemini-2.5-pro
+    status: active
+    context_window: 1000000
+    prices:
+      - currency: USD
+        input: 1.25
+        output: 10
+    sources:
+      pricing: https://deepinfra.com/google/gemini-2.5-pro
+    verified: 2026-11-30
+    notes: Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate.
+
+  - id: google/gemini-3.1-flash-lite
+    name: gemini-3.1-flash-lite
+    canonical: google/gemini-3.1-flash-lite
+    status: active
+    context_window: 1000000
+    prices:
+      - currency: USD
+        input: 0.25
+        output: 1.5
+    sources:
+      pricing: https://deepinfra.com/google/gemini-3.1-flash-lite
+    verified: 2026-11-30
+    notes: Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate.
+
+  - id: inclusionAI/Ling-3.0-flash
+    name: Ling-3.0-flash
+    canonical: ant/Ling-3.0-flash
+    status: active
+    context_window: 131072
+    prices:
+      - currency: USD
+        input: 0.06
+        output: 0.18
+        cache_read: 0.012
+    sources:
+      pricing: https://deepinfra.com/inclusionAI/Ling-3.0-flash
+    verified: 2026-11-30
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp4."
+
+  - id: inclusionAI/Ling-3.0-flash-VL
+    name: Ling-3.0-flash-VL
+    canonical: ant/Ling-3.0-flash-VL
+    status: active
+    context_window: 131072
+    prices:
+      - currency: USD
+        input: 0.06
+        output: 0.18
+        cache_read: 0.012
+    sources:
+      pricing: https://deepinfra.com/inclusionAI/Ling-3.0-flash-VL
+    verified: 2026-11-30
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp4."
+
+  - id: meta-llama/Llama-3.3-70B-Instruct-Turbo
+    name: Llama-3.3-70B-Instruct-Turbo
+    canonical: meta/llama-3.3-70b-instruct-turbo
+    status: active
+    context_window: 131072
+    prices:
+      - currency: USD
+        input: 0.1
+        output: 0.32
+      - tier: flex
+        currency: USD
+        input: 0.08
+        output: 0.256
+        note: "flex service tier: API rate multiplier 0.8 x standard."
+    sources:
+      pricing: https://deepinfra.com/meta-llama/Llama-3.3-70B-Instruct-Turbo
+    verified: 2026-11-30
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
+
+  - id: meta-llama/Llama-4-Scout-17B-16E-Instruct
+    name: Llama-4-Scout-17B-16E-Instruct
+    canonical: meta/llama-4-scout-17b-16e-instruct
+    status: active
+    context_window: 327680
+    prices:
+      - currency: USD
+        input: 0.1
+        output: 0.3
+      - tier: flex
+        currency: USD
+        input: 0.08
+        output: 0.24
+        note: "flex service tier: API rate multiplier 0.8 x standard."
+      - tier: priority
+        currency: USD
+        input: 0.15
+        output: 0.45
+        note: "priority service tier: API rate multiplier 1.5 x standard."
+    sources:
+      pricing: https://deepinfra.com/meta-llama/Llama-4-Scout-17B-16E-Instruct
+    verified: 2026-11-30
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
+
+  - id: meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo
+    name: Meta-Llama-3.1-8B-Instruct-Turbo
+    canonical: meta/meta-llama-3.1-8b-instruct-turbo
+    status: active
+    context_window: 131072
+    prices:
+      - currency: USD
+        input: 0.02
+        output: 0.04
+      - tier: flex
+        currency: USD
+        input: 0.016
+        output: 0.032
+        note: "flex service tier: API rate multiplier 0.8 x standard."
+    sources:
+      pricing: https://deepinfra.com/meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo
+    verified: 2026-11-30
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
+
+  - id: meta-models/Muse-Glimmer-30B
+    name: Muse-Glimmer-30B
+    canonical: meta/muse-glimmer-30b
+    status: active
+    context_window: 131072
+    prices:
+      - currency: USD
+        input: 0.3
+        output: 1.2
+        cache_read: 0.04
+    sources:
+      pricing: https://deepinfra.com/meta-models/Muse-Glimmer-30B
+    verified: 2026-11-30
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: bfloat16."
+
+  - id: microsoft/phi-4
+    name: phi-4
+    canonical: microsoft/phi-4
+    status: active
+    context_window: 16384
+    prices:
+      - currency: USD
+        input: 0.07
+        output: 0.14
+      - tier: flex
+        currency: USD
+        input: 0.056
+        output: 0.112
+        note: "flex service tier: API rate multiplier 0.8 x standard."
+    sources:
+      pricing: https://deepinfra.com/microsoft/phi-4
+    verified: 2026-11-30
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: bfloat16."
+
+  - id: moonshotai/Kimi-K2.6
+    name: Kimi-K2.6
+    canonical: moonshot/kimi-k2.6
+    status: active
+    context_window: 262144
+    prices:
+      - currency: USD
+        input: 0.75
+        output: 3.5
+        cache_read: 0.15
+      - tier: flex
+        currency: USD
+        input: 0.6
+        output: 2.8
+        cache_read: 0.12
+        note: "flex service tier: API rate multiplier 0.8 x standard."
+      - tier: priority
+        currency: USD
+        input: 1.125
+        output: 5.25
+        cache_read: 0.225
+        note: "priority service tier: API rate multiplier 1.5 x standard."
+    sources:
+      pricing: https://deepinfra.com/moonshotai/Kimi-K2.6
+    verified: 2026-11-30
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp4."
+
+  - id: moonshotai/Kimi-K3
+    name: Kimi-K3
+    canonical: moonshot/kimi-k3
+    status: active
+    context_window: 1048576
+    prices:
+      - currency: USD
+        input: 2.85
+        output: 14.25
+        cache_read: 0.285
+    sources:
+      pricing: https://deepinfra.com/moonshotai/Kimi-K3
+    verified: 2026-11-30
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: mxfp4."
+
+  - id: moonshotai/Kimi-K3.1-Pro
+    name: Kimi-K3.1-Pro
+    canonical: moonshot/kimi-k3.1-pro
+    status: active
+    context_window: 1048576
+    prices:
+      - currency: USD
+        input: 2
+        output: 10
+        cache_read: 0.2
+      - tier: flex
+        currency: USD
+        input: 1.6
+        output: 8
+        cache_read: 0.16
+        note: "flex service tier: API rate multiplier 0.8 x standard."
+      - tier: priority
+        currency: USD
+        input: 3
+        output: 15
+        cache_read: 0.3
+        note: "priority service tier: API rate multiplier 1.5 x standard."
+    sources:
+      pricing: https://deepinfra.com/moonshotai/Kimi-K3.1-Pro
+    verified: 2026-11-30
+    notes: Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate.
+
+  - id: nvidia/NVIDIA-Nemotron-3-Super-120B-A12B
+    name: NVIDIA-Nemotron-3-Super-120B-A12B
+    canonical: nvidia/nvidia-nemotron-3-super-120b-a12b
+    status: active
+    context_window: 262144
+    prices:
+      - currency: USD
+        input: 0.075
+        output: 0.4
+      - tier: flex
+        currency: USD
+        input: 0.06
+        output: 0.32
+        note: "flex service tier: API rate multiplier 0.8 x standard."
+      - tier: priority
+        currency: USD
+        input: 0.1125
+        output: 0.6
+        note: "priority service tier: API rate multiplier 1.5 x standard."
+    sources:
+      pricing: https://deepinfra.com/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B
+    verified: 2026-11-30
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: bfloat16."
+
+  - id: nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B
+    name: NVIDIA-Nemotron-3-Ultra-550B-A55B
+    canonical: nvidia/nvidia-nemotron-3-ultra-550b-a55b
+    status: active
+    context_window: 262144
+    prices:
+      - currency: USD
+        input: 0.5
+        output: 2.2
+        cache_read: 0.1
+      - tier: flex
+        currency: USD
+        input: 0.4
+        output: 1.76
+        cache_read: 0.08
+        note: "flex service tier: API rate multiplier 0.8 x standard."
+      - tier: priority
+        currency: USD
+        input: 0.75
+        output: 3.3
+        cache_read: 0.15
+        note: "priority service tier: API rate multiplier 1.5 x standard."
+    sources:
+      pricing: https://deepinfra.com/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B
+    verified: 2026-11-30
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp4."
+
+  - id: nvidia/NVIDIA-Nemotron-3.5-Lightning
+    name: NVIDIA-Nemotron-3.5-Lightning
+    canonical: nvidia/nvidia-nemotron-3.5-lightning
+    status: active
+    context_window: 262144
+    prices:
+      - currency: USD
+        input: 0.06
+        output: 0.16
+        cache_read: 0.03
+    sources:
+      pricing: https://deepinfra.com/nvidia/NVIDIA-Nemotron-3.5-Lightning
+    verified: 2026-11-30
+    notes: Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate.
+
+  - id: nvidia/NVIDIA-Nemotron-3.5-Super-VL
+    name: NVIDIA-Nemotron-3.5-Super-VL
+    canonical: nvidia/nvidia-nemotron-3.5-super-vl
+    status: active
+    context_window: 262144
+    prices:
+      - currency: USD
+        input: 0.15
+        output: 0.5
+        cache_read: 0.02
+    sources:
+      pricing: https://deepinfra.com/nvidia/NVIDIA-Nemotron-3.5-Super-VL
+    verified: 2026-11-30
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp4."
+
+  - id: tencent/Hy4
+    name: Hy4
+    canonical: tencent/hy4
+    status: active
+    context_window: 1048576
+    prices:
+      - currency: USD
+        input: 0.834
+        output: 2.501
+        cache_read: 0.042
+    sources:
+      pricing: https://deepinfra.com/tencent/Hy4
+    verified: 2026-11-30
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp4."
+
+  - id: tencent/Hy4-flash
+    name: Hy4-flash
+    canonical: tencent/hy4-flash
+    status: active
+    context_window: 1048576
+    prices:
+      - currency: USD
+        input: 0.07
+        output: 0.281
+        cache_read: 0.003
+    sources:
+      pricing: https://deepinfra.com/tencent/Hy4-flash
+    verified: 2026-11-30
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp4."
+
+  - id: zai-org/GLM-4.6
+    name: GLM-4.6
+    canonical: zhipu/glm-4.6
+    status: active
+    context_window: 202752
+    prices:
+      - currency: USD
+        input: 0.5
+        output: 2
+        cache_read: 0.1
+      - tier: flex
+        currency: USD
+        input: 0.4
+        output: 1.6
+        cache_read: 0.08
+        note: "flex service tier: API rate multiplier 0.8 x standard."
+    sources:
+      pricing: https://deepinfra.com/zai-org/GLM-4.6
+    verified: 2026-11-30
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp4."
+
+  - id: zai-org/GLM-4.7
+    name: GLM-4.7
+    canonical: zhipu/glm-4.7
+    status: active
+    context_window: 202752
+    prices:
+      - currency: USD
+        input: 0.4
+        output: 1.75
+        cache_read: 0.08
+      - tier: flex
+        currency: USD
+        input: 0.32
+        output: 1.4
+        cache_read: 0.064
+        note: "flex service tier: API rate multiplier 0.8 x standard."
+    sources:
+      pricing: https://deepinfra.com/zai-org/GLM-4.7
+    verified: 2026-11-30
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp4."
+
+  - id: zai-org/GLM-5.2
+    name: GLM-5.2
+    canonical: zhipu/glm-5.2
+    status: active
+    context_window: 1048576
+    prices:
+      - currency: USD
+        input: 0.75
+        output: 2.4
+        cache_read: 0.14
+      - tier: flex
+        currency: USD
+        input: 0.6
+        output: 1.92
+        cache_read: 0.112
+        note: "flex service tier: API rate multiplier 0.8 x standard."
+      - tier: priority
+        currency: USD
+        input: 1.125
+        output: 3.6
+        cache_read: 0.21
+        note: "priority service tier: API rate multiplier 1.5 x standard."
+    sources:
+      pricing: https://deepinfra.com/zai-org/GLM-5.2
+    verified: 2026-11-30
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp4."
+
+  - id: zai-org/GLM-5.3
+    name: GLM-5.3
+    canonical: zhipu/glm-5.3
+    status: active
+    context_window: 1048576
+    prices:
+      - currency: USD
+        input: 0.9
+        output: 4
+        cache_read: 0.2
+      - tier: flex
+        currency: USD
+        input: 0.72
+        output: 3.2
+        cache_read: 0.16
+        note: "flex service tier: API rate multiplier 0.8 x standard."
+    sources:
+      pricing: https://deepinfra.com/zai-org/GLM-5.3
+    verified: 2026-11-30
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp4."
+
+  - id: zai-org/GLM-5.3-Flash
+    name: GLM-5.3-Flash
+    canonical: zhipu/glm-5.3-flash
+    status: active
+    context_window: 1048576
+    prices:
+      - currency: USD
+        input: 0.15
+        output: 0.5
+        cache_read: 0.03
+    sources:
+      pricing: https://deepinfra.com/zai-org/GLM-5.3-Flash
+    verified: 2026-11-30
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp4."
