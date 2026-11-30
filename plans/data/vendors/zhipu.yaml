@@ -1,0 +1,109 @@
+vendor:
+  id: zhipu
+  name: Zhipu AI
+  name_zh: 智谱
+  region: cn
+  website: https://bigmodel.cn
+  domains: [bigmodel.cn, chatglm.cn]
+  pages:
+    - url: https://bigmodel.cn/glm-coding
+      expect_prices: false
+      note: Prices load after a tab click, so the snapshot keeps the page text; prices are watched on the docs page below
+    - url: https://docs.bigmodel.cn/cn/coding-plan/overview
+      expect_prices: false
+    - url: https://chatglm.cn/
+      expect_prices: false
+products:
+  - id: chatglm
+    name: ChatGLM (Zhipu Qingyan)
+    name_zh: 智谱清言
+    category: chat
+    url: https://chatglm.cn/
+    note:
+      en: "No public official page lists 智谱清言 membership tiers or prices (checked chatglm.cn on 2026-11-30); paid tiers, if any, are only shown inside the logged-in app and are not recorded here."
+      zh: "智谱清言会员档位和价格未在任何公开官方页面列出（2026-11-30 查看 chatglm.cn）；如有付费档，仅在登录后的应用内展示，此处不收录。"
+    plans:
+      - id: free
+        name: Free
+        audience: individual
+        free: true
+        prices: []
+        models:
+          - text: { en: "GLM-5.3-Flash shown as the default model on the web chat", zh: "网页版默认显示模型 GLM-5.3-Flash" }
+        limits:
+          - text: { en: "Free usage limits not published", zh: "免费额度未公布" }
+            unverified: true
+        features: []
+        note:
+          en: "The web chat opens without a price or paywall; no official page states the free quota."
+          zh: "网页版对话可直接打开、无价格或付费墙；没有官方页面说明免费额度。"
+        sources: [https://chatglm.cn/]
+        verified: 2026-11-30
+  - id: glm-coding-plan
+    name: GLM Coding Plan
+    name_zh: GLM Coding Plan
+    category: coding
+    url: https://bigmodel.cn/glm-coding
+    note:
+      en: "Also sold internationally on z.ai in USD (not recorded here). Usage is metered in credits with a 5-hour and a weekly limit; off-peak use is discounted 50% (peak = weekdays 14:00–18:00 UTC+8)."
+      zh: "海外在 z.ai 以美元另售（此处未收录）。用量按积分计，有 5 小时和每周限额；非高峰时段五折（高峰为工作日 14:00–18:00，UTC+8）。"
+    plans:
+      - id: lite
+        name: Lite
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: 118
+            annual: 991.2
+            note: { en: "Monthly = 连续包月. Annual: 连续包年 shown as ¥82.6/month (30% off), total = 12 × 82.6. 连续包季: ¥94.4/month (20% off).", zh: "月价为连续包月。连续包年显示 ¥82.6/月（7 折），年总价按 12 × 82.6 计。连续包季 ¥94.4/月（8 折）。" }
+            source: https://bigmodel.cn/glm-coding
+            verified: 2026-11-30
+        models:
+          - text: { en: "GLM-5.4 (1M context), GLM-5.3, GLM-5.3-Flash", zh: "GLM-5.4（1M 上下文）、GLM-5.3、GLM-5.3-Flash" }
+            source: https://docs.bigmodel.cn/cn/coding-plan/overview
+        limits:
+          - text: { en: "2,000 credits per 5 hours; 10,000 credits per week", zh: "每 5 小时 2,000 积分；每周 10,000 积分" }
+            source: https://docs.bigmodel.cn/cn/coding-plan/overview
+          - text: { en: "Only in officially supported coding tools, not as a general API", zh: "仅限官方支持的编码工具使用，不能当通用 API" }
+        features:
+          - text: { en: "20+ coding tools incl. ZCode, Claude Code, Codex", zh: "支持 ZCode、Claude Code、Codex 等 20+ 编程工具" }
+        sources: [https://bigmodel.cn/glm-coding, https://docs.bigmodel.cn/cn/coding-plan/overview]
+        verified: 2026-11-30
+      - id: pro
+        name: Pro
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: 538
+            annual: 4519.2
+            note: { en: "Monthly = 连续包月. Annual: ¥376.6/month on 连续包年, total = 12 × 376.6. 连续包季: ¥430.4/month.", zh: "月价为连续包月。连续包年 ¥376.6/月，年总价按 12 × 376.6 计。连续包季 ¥430.4/月。" }
+            source: https://bigmodel.cn/glm-coding
+            verified: 2026-11-30
+        models:
+          - text: { en: "GLM-5.4, GLM-5.3, GLM-5.3-Flash; priority access to new flagship models", zh: "GLM-5.4、GLM-5.3、GLM-5.3-Flash；优先体验新旗舰模型" }
+        limits:
+          - text: { en: "12,000 credits per 5 hours; 60,000 credits per week (6x Lite)", zh: "每 5 小时 12,000 积分；每周 60,000 积分（Lite 的 6 倍）" }
+            source: https://docs.bigmodel.cn/cn/coding-plan/overview
+        features:
+          - text: { en: "Selected MCP tools; faster generation", zh: "精选 MCP 工具；更快生成速度" }
+        sources: [https://bigmodel.cn/glm-coding, https://docs.bigmodel.cn/cn/coding-plan/overview]
+        verified: 2026-11-30
+      - id: max
+        name: Max
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: 1078
+            annual: 9055.2
+            note: { en: "Monthly = 连续包月. Annual: ¥754.6/month on 连续包年, total = 12 × 754.6.", zh: "月价为连续包月。连续包年 ¥754.6/月，年总价按 12 × 754.6 计。" }
+            source: https://bigmodel.cn/glm-coding
+            verified: 2026-11-30
+        models:
+          - text: { en: "GLM-5.4, GLM-5.3, GLM-5.3-Flash; first access to new flagship models", zh: "GLM-5.4、GLM-5.3、GLM-5.3-Flash；首发接入新旗舰模型" }
+        limits:
+          - text: { en: "28,000 credits per 5 hours; 140,000 credits per week (14x Lite)", zh: "每 5 小时 28,000 积分；每周 140,000 积分（Lite 的 14 倍）" }
+            source: https://docs.bigmodel.cn/cn/coding-plan/overview
+        features:
+          - text: { en: "Priority resources at peak times", zh: "高峰期专属资源优先保障" }
+        sources: [https://bigmodel.cn/glm-coding, https://docs.bigmodel.cn/cn/coding-plan/overview]
+        verified: 2026-11-30

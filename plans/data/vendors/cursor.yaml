@@ -1,0 +1,154 @@
+vendor:
+  id: cursor
+  name: Cursor
+  name_zh: Cursor
+  region: intl
+  website: https://cursor.com
+  domains: [cursor.com]
+  pages:
+    - url: https://cursor.com/pricing
+    - url: https://cursor.com/docs/models-and-pricing
+      note: Plans table, annual prices, weekly usage pool, third-party model billing
+products:
+  - id: cursor
+    name: Cursor
+    category: coding
+    url: https://cursor.com
+    note:
+      en: "Since late 2026 Cursor is sold as part of The X Subscription (one subscription for Grok, Cursor and X). Pro, Pro+, Ultra (old), Hobby and Teams Standard/Premium are legacy plans kept for existing customers only."
+      zh: "2026 年底起 Cursor 并入 X 订阅（Grok、Cursor、X 一个订阅）。Pro、Pro+、旧 Ultra、Hobby 和 Teams Standard/Premium 已是旧套餐，只给老用户保留。"
+    plans:
+      - id: free
+        name: Free
+        name_zh: 免费版
+        audience: individual
+        free: true
+        prices:
+          - currency: USD
+            monthly: 0
+            annual: null
+            source: https://cursor.com/pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Model list for Free not published", zh: "免费版可用模型未公布" }
+            unverified: true
+        limits:
+          - text: { en: "Limited agent requests and limited Chat requests", zh: "智能体请求和聊天请求有限" }
+        features:
+          - text: { en: "Agent and Chat with limited usage", zh: "智能体和聊天，用量有限" }
+            source: https://cursor.com/docs/models-and-pricing
+          - text: { en: "Limited Grok Chat, Imagine and Grok Build", zh: "Grok 聊天、生图、Grok Build 有限使用" }
+        sources: [https://cursor.com/pricing, https://cursor.com/docs/models-and-pricing]
+        verified: 2026-11-30
+      - id: plus
+        name: Plus
+        audience: individual
+        prices:
+          - currency: USD
+            monthly: 8
+            annual: 80
+            tax: excluded
+            note: { en: "Annual: $80/yr", zh: "年付 80 美元/年" }
+            source: https://cursor.com/docs/models-and-pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Cursor models only: Grok 4.7, Grok 4.6, Grok 4.5, Composer 2.5", zh: "只有 Cursor 自家模型：Grok 4.7、4.6、4.5、Composer 2.5" }
+          - text: { en: "Fixed settings: Fast off, medium effort, Grok 4.7 at 256k context", zh: "固定设置：不开 Fast、中等推理、Grok 4.7 用 256k 上下文" }
+          - text: { en: "No third-party models (Claude, GPT, Gemini) and no own API keys", zh: "不能用第三方模型（Claude、GPT、Gemini），不能用自己的 API Key" }
+        limits:
+          - text: { en: "Base usage pool, refreshes weekly", zh: "基础用量池，每周刷新" }
+          - text: { en: "Pool shared with Grok apps (Agent, CLI, Grok Bot, Grok apps)", zh: "用量池与 Grok 应用共用" }
+          - text: { en: "Exact pool size not published", zh: "用量池具体大小未公布" }
+            unverified: true
+        features:
+          - text: { en: "Agent in editor and CLI", zh: "编辑器和 CLI 里的智能体" }
+          - text: { en: "No Auto, Cloud Agents, Automations, Bugbot or Origin", zh: "没有 Auto、云端智能体、自动化、Bugbot、Origin" }
+          - text: { en: "Includes Grok Chat, Voice, Imagine, Build, Grok API access and X Premium features", zh: "含 Grok 聊天/语音/生图/Build、Grok API 和 X 会员权益" }
+        sources: [https://cursor.com/pricing, https://cursor.com/docs/models-and-pricing]
+        verified: 2026-11-30
+      - id: premium
+        name: Premium
+        audience: individual
+        prices:
+          - currency: USD
+            monthly: 30
+            annual: 300
+            tax: excluded
+            note: { en: "Annual: $300/yr", zh: "年付 300 美元/年" }
+            source: https://cursor.com/docs/models-and-pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Pool covers Grok 4.7, Grok 4.6, Grok 4.5, Composer 2.5", zh: "用量池含 Grok 4.7、4.6、4.5、Composer 2.5" }
+          - text: { en: "Third-party models (Claude, GPT, Gemini) at API list price, paid from prepaid credit", zh: "第三方模型（Claude、GPT、Gemini）按 API 原价，从预付余额扣" }
+        limits:
+          - text: { en: "4x the usage of Plus, refreshes weekly", zh: "用量为 Plus 的 4 倍，每周刷新" }
+          - text: { en: "Third-party model usage not included in the price", zh: "第三方模型用量不含在月费里" }
+        features:
+          - text: { en: "Cloud Agents and Automations", zh: "云端智能体和自动化" }
+          - text: { en: "Code hosting on Origin and AI code review with Bugbot", zh: "Origin 代码托管、Bugbot 代码审查" }
+          - text: { en: "Grok Bot, video generation", zh: "Grok Bot、视频生成" }
+        sources: [https://cursor.com/pricing, https://cursor.com/docs/models-and-pricing]
+        verified: 2026-11-30
+      - id: super
+        name: Super
+        audience: individual
+        prices:
+          - currency: USD
+            monthly: 100
+            annual: 1000
+            tax: excluded
+            note: { en: "Annual: $1,000/yr", zh: "年付 1000 美元/年" }
+            source: https://cursor.com/docs/models-and-pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Same as Premium: Grok 4.7/4.6/4.5, Composer 2.5 in pool; third-party at API price", zh: "同 Premium：池内 Grok 4.7/4.6/4.5、Composer 2.5；第三方按 API 价" }
+        limits:
+          - text: { en: "15x the usage of Plus, refreshes weekly", zh: "用量为 Plus 的 15 倍，每周刷新" }
+        features:
+          - text: { en: "Everything in Premium", zh: "包含 Premium 全部功能" }
+          - text: { en: "Priority model access at peak times", zh: "高峰期优先使用模型" }
+        sources: [https://cursor.com/pricing, https://cursor.com/docs/models-and-pricing]
+        verified: 2026-11-30
+      - id: ultra
+        name: Ultra
+        audience: individual
+        prices:
+          - currency: USD
+            monthly: 200
+            annual: 2000
+            tax: excluded
+            note: { en: "Annual: $2,000/yr", zh: "年付 2000 美元/年" }
+            source: https://cursor.com/docs/models-and-pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Same as Premium: Grok 4.7/4.6/4.5, Composer 2.5 in pool; third-party at API price", zh: "同 Premium：池内 Grok 4.7/4.6/4.5、Composer 2.5；第三方按 API 价" }
+        limits:
+          - text: { en: "50x the usage of Plus, refreshes weekly", zh: "用量为 Plus 的 50 倍，每周刷新" }
+        features:
+          - text: { en: "Everything in Super", zh: "包含 Super 全部功能" }
+          - text: { en: "Earliest access to new products and models", zh: "最早用上新产品和新模型" }
+        sources: [https://cursor.com/pricing, https://cursor.com/docs/models-and-pricing]
+        verified: 2026-11-30
+      - id: teams
+        name: Teams
+        audience: team
+        prices:
+          - currency: USD
+            monthly: 30
+            annual: "unverified"
+            per_seat: true
+            tax: excluded
+            note: { en: "From $30/seat/month; seats are Premium ($30), Super ($100) or Ultra ($200), mixable. Annual price for Teams not stated.", zh: "每席 30 美元/月起；席位分 Premium（30）、Super（100）、Ultra（200），可混搭。团队年付价未写明。" }
+            source: https://cursor.com/docs/models-and-pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Same as the seat's individual tier; Cursor Router (Balance/Intelligence) available", zh: "与对应个人档相同；可用 Cursor Router（Balance/Intelligence）" }
+          - text: { en: "Third-party models at API list price plus $0.25 per million tokens Cursor Token Rate (eligible models)", zh: "第三方模型按 API 价，另加每百万 token 0.25 美元平台费（适用模型）" }
+        limits:
+          - text: { en: "Usage matches the seat's tier (4x-50x Plus), weekly", zh: "用量与席位档一致（Plus 的 4–50 倍），每周刷新" }
+        features:
+          - text: { en: "Centralized billing, usage analytics, team-wide privacy mode", zh: "统一账单、用量分析、团队隐私模式" }
+          - text: { en: "SAML/OIDC SSO, custom Chat data retention", zh: "SAML/OIDC 单点登录、自定义聊天数据保留" }
+          - text: { en: "Team marketplace for internal rules, skills and plugins", zh: "团队内部规则/技能/插件市场" }
+        sources: [https://cursor.com/pricing, https://cursor.com/docs/models-and-pricing]
+        verified: 2026-11-30

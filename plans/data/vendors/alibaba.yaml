@@ -1,0 +1,118 @@
+vendor:
+  id: alibaba
+  name: Alibaba Cloud Model Studio (Bailian)
+  name_zh: 阿里云百炼
+  region: cn
+  website: https://www.aliyun.com
+  domains: [aliyun.com]
+  pages:
+    - url: https://help.aliyun.com/zh/model-studio/token-plan-personal-overview
+    - url: https://help.aliyun.com/zh/model-studio/coding-plan
+products:
+  - id: token-plan
+    name: Model Studio Token Plan (Personal)
+    name_zh: 百炼 Token Plan 个人版
+    category: coding
+    url: https://help.aliyun.com/zh/model-studio/token-plan-personal-overview
+    note:
+      en: "Credit-based subscription for coding/agent tools (Qoder, Claude Code, Codex, Qwen Code, OpenClaw …). It also powers the 工作助理 in the 千问 (Qwen) app. Quarterly and annual terms are offered but their prices are not published on the help page. No public official page lists a 千问 app membership price, so the Qwen app itself is not recorded."
+      zh: "按 Credits 计的订阅，用于 Qoder、Claude Code、Codex、Qwen Code、OpenClaw 等工具；千问 App 的「工作助理」也只支持 Token Plan。支持包季、包年，但帮助页未列价格。千问 App 会员价格没有公开官方页面，未收录。"
+    plans:
+      - id: lite
+        name: Lite
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: 39
+            annual: unverified
+            note: { en: "New-user price ¥19.5/month until 2026-11-30 23:59:59 UTC+8.", zh: "新用户限时 ¥19.5/月，至 2026-11-30 23:59:59（UTC+8）。" }
+            source: https://help.aliyun.com/zh/model-studio/token-plan-personal-overview
+            verified: 2026-11-30
+        models:
+          - text: { en: "Qwen (qwen4-max, qwen3.8-max …), DeepSeek V4/V4.1, GLM-5.3/5.2, Wan image/video", zh: "千问（qwen4-max、qwen3.8-max 等）、DeepSeek V4/V4.1、GLM-5.3/5.2、万相图像/视频" }
+        limits:
+          - text: { en: "20,000 Credits per month; 1–2 concurrent agents", zh: "每月 20,000 Credits；并发 Agent 1–2 个" }
+        features: []
+        sources: [https://help.aliyun.com/zh/model-studio/token-plan-personal-overview]
+        verified: 2026-11-30
+      - id: essential
+        name: Essential
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: 79
+            annual: unverified
+            note: { en: "New-user price ¥39.5/month until 2026-11-30 23:59:59 UTC+8.", zh: "新用户限时 ¥39.5/月，至 2026-11-30 23:59:59（UTC+8）。" }
+            source: https://help.aliyun.com/zh/model-studio/token-plan-personal-overview
+            verified: 2026-11-30
+        models:
+          - text: { en: "Same model list as Lite", zh: "模型同 Lite" }
+        limits:
+          - text: { en: "45,000 Credits per month; 2–3 concurrent agents", zh: "每月 45,000 Credits；并发 Agent 2–3 个" }
+        features: []
+        sources: [https://help.aliyun.com/zh/model-studio/token-plan-personal-overview]
+        verified: 2026-11-30
+      - id: standard
+        name: Standard
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: 139
+            annual: unverified
+            source: https://help.aliyun.com/zh/model-studio/token-plan-personal-overview
+            verified: 2026-11-30
+        models:
+          - text: { en: "Same model list as Lite", zh: "模型同 Lite" }
+        limits:
+          - text: { en: "80,000 Credits per month; 3–4 concurrent agents", zh: "每月 80,000 Credits；并发 Agent 3–4 个" }
+        features:
+          - text: { en: "Harness rights included (AgentStudio tools without Credits)", zh: "赠送 Harness 权益（调用 AgentStudio 工具不耗 Credits）" }
+            source: https://help.aliyun.com/zh/model-studio/token-plan-user-guide/
+        sources: [https://help.aliyun.com/zh/model-studio/token-plan-personal-overview]
+        verified: 2026-11-30
+      - id: pro
+        name: Pro
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: 312
+            annual: unverified
+            note: { en: "Pro list price was cut on 2026-11-09.", zh: "Pro 目录价于 2026-11-09 下调。" }
+            source: https://help.aliyun.com/zh/model-studio/token-plan-personal-overview
+            verified: 2026-11-30
+        models:
+          - text: { en: "Same model list as Lite", zh: "模型同 Lite" }
+        limits:
+          - text: { en: "200,000 Credits per month; 6–8 concurrent agents", zh: "每月 200,000 Credits；并发 Agent 6–8 个" }
+        features:
+          - text: { en: "Harness rights included", zh: "赠送 Harness 权益" }
+            source: https://help.aliyun.com/zh/model-studio/token-plan-user-guide/
+        sources: [https://help.aliyun.com/zh/model-studio/token-plan-personal-overview]
+        verified: 2026-11-30
+  - id: coding-plan
+    name: Model Studio Coding Plan (legacy)
+    name_zh: 百炼 Coding Plan（旧版）
+    category: coding
+    url: https://help.aliyun.com/zh/model-studio/coding-plan
+    note:
+      en: "Marked legacy in the docs. Lite stopped new sales on 2026-03-20 and renewals on 2026-04-13; only Pro is sold. Monthly only."
+      zh: "文档标为旧版。Lite 2026-03-20 停止新购、2026-04-13 停止续费；目前只售 Pro，仅按月订阅。"
+    plans:
+      - id: pro
+        name: Pro
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: 200
+            annual: null
+            note: { en: "First month ¥39.90 for first-time Pro subscribers (limited daily quota, replenished 09:30 UTC+8), then ¥200/month.", zh: "首次订阅 Pro 首月 ¥39.90（每日 09:30 补充名额），之后 ¥200/月。" }
+            source: https://help.aliyun.com/zh/model-studio/coding-plan
+            verified: 2026-11-30
+        models:
+          - text: { en: "qwen3.7-plus, qwen3.6-plus, kimi-k2.5, glm-5, MiniMax-M2.5 (+ qwen3.5-plus)", zh: "qwen3.7-plus、qwen3.6-plus、kimi-k2.5、glm-5、MiniMax-M2.5（另有 qwen3.5-plus）" }
+        limits:
+          - text: { en: "6,000 requests per 5 hours; 45,000 per week; 90,000 per month", zh: "每 5 小时 6,000 次请求；每周 45,000 次；每月 90,000 次" }
+          - text: { en: "Coding tools only; scripted/API use prohibited", zh: "仅限编程工具，禁止脚本/API 调用" }
+        features: []
+        sources: [https://help.aliyun.com/zh/model-studio/coding-plan]
+        verified: 2026-11-30

@@ -1,0 +1,191 @@
+vendor:
+  id: google
+  name: Google
+  name_zh: 谷歌
+  region: intl
+  website: https://gemini.google.com
+  domains: [google.com, gemini.google, blog.google]
+  pages:
+    - url: https://one.google.com/about/google-ai-plans/
+      note: US prices; Plus / Pro / Ultra 5x / Ultra 20x comparison table
+    - url: https://one.google.com/about/plans
+      note: Google One plans incl. Google AI Plus 2 TB
+    - url: https://support.google.com/gemini/answer/16275805?hl=en
+      expect_prices: false
+      note: Gemini Apps limits & feature availability
+    - url: https://support.google.com/gemini/answer/18648722?hl=en
+      expect_prices: false
+      note: About Gemini models (model availability per plan)
+products:
+  - id: gemini
+    name: Gemini
+    category: chat
+    url: https://gemini.google.com
+    note:
+      en: "Paid tiers are sold as Google AI plans through Google One. Prices below are the US list prices shown on one.google.com."
+      zh: "付费档位以 Google AI 套餐形式通过 Google One 销售。下列价格为 one.google.com 美国页面标价。"
+    plans:
+      - id: free
+        name: Gemini (no Google AI plan)
+        name_zh: Gemini 免费版
+        audience: individual
+        free: true
+        prices:
+          - region: US
+            currency: USD
+            monthly: 0
+            annual: null
+            source: https://one.google.com/about/plans
+            verified: 2026-11-30
+        models:
+          - text: { en: "Chats: Auto only (routes between Gemini 4 Hydrogen and a fast, lightweight model)", zh: "对话：仅 Auto（在 Gemini 4 Hydrogen 与快速轻量模型间自动切换）" }
+            source: https://support.google.com/gemini/answer/18648722?hl=en
+          - text: { en: "Tasks: Hydrogen", zh: "任务模式：Hydrogen" }
+            source: https://support.google.com/gemini/answer/18648722?hl=en
+        limits:
+          - text: { en: "Standard compute-based limits; refresh every 5 hours up to a weekly limit", zh: "标准额度（按算力计）；每 5 小时刷新，另有每周上限" }
+            source: https://support.google.com/gemini/answer/16275805?hl=en
+          - text: { en: "Context window 32k tokens", zh: "上下文窗口 32k tokens" }
+            source: https://support.google.com/gemini/answer/16275805?hl=en
+          - text: { en: "Exact prompt counts not published", zh: "具体条数未公布" }
+            unverified: true
+            source: https://support.google.com/gemini/answer/16275805?hl=en
+        features:
+          - text: { en: "15 GB Google Account storage", zh: "Google 账号 15 GB 存储" }
+            source: https://one.google.com/about/plans
+        sources:
+          - https://support.google.com/gemini/answer/16275805?hl=en
+          - https://support.google.com/gemini/answer/18648722?hl=en
+          - https://one.google.com/about/plans
+        verified: 2026-11-30
+      - id: ai-plus
+        name: Google AI Plus
+        audience: individual
+        prices:
+          - region: US
+            currency: USD
+            monthly: 4.99
+            annual: "unverified"
+            note:
+              en: "400 GB storage tier. A 2 TB tier is listed at $9.99/mo on one.google.com/about/plans. The plans page offers annual billing (\"save up to 16%\") but the annual figure was not shown."
+              zh: "400 GB 存储档。one.google.com/about/plans 另列 2 TB 档 $9.99/月。页面有年付选项（“最多省 16%”），但未显示年付金额。"
+            source: https://one.google.com/about/google-ai-plans/
+            verified: 2026-11-30
+        models:
+          - text: { en: "Chats: Auto, Gemini 4 Hydrogen", zh: "对话：Auto、Gemini 4 Hydrogen" }
+            source: https://support.google.com/gemini/answer/18648722?hl=en
+          - text: { en: "Tasks: Hydrogen", zh: "任务模式：Hydrogen" }
+            source: https://support.google.com/gemini/answer/18648722?hl=en
+        limits:
+          - text: { en: "2x the standard (no-plan) limits", zh: "额度为标准（无套餐）的 2 倍" }
+            source: https://support.google.com/gemini/answer/16275805?hl=en
+          - text: { en: "Context window 128k tokens", zh: "上下文窗口 128k tokens" }
+            source: https://support.google.com/gemini/answer/16275805?hl=en
+          - text: { en: "Google Flow 200 credits/mo; Colab 50 compute units/mo", zh: "Google Flow 每月 200 积分；Colab 每月 50 计算单元" }
+        features:
+          - text: { en: "Deep Research in Gemini", zh: "Gemini 深度研究" }
+          - text: { en: "Gemini in Gmail", zh: "Gmail 中的 Gemini" }
+          - text: { en: "400 GB storage, shareable with up to 5 others", zh: "400 GB 存储，可与最多 5 人共享" }
+        sources:
+          - https://one.google.com/about/google-ai-plans/
+          - https://support.google.com/gemini/answer/16275805?hl=en
+        verified: 2026-11-30
+      - id: ai-pro
+        name: Google AI Pro
+        audience: individual
+        prices:
+          - region: US
+            currency: USD
+            monthly: 19.99
+            annual: 199.99
+            note:
+              en: "Annual figure from the page's savings calculator (\"Annual ($199.99)\")."
+              zh: "年付金额取自页面节省计算器（“Annual ($199.99)”）。"
+            source: https://one.google.com/about/google-ai-plans/
+            verified: 2026-11-30
+        models:
+          - text: { en: "Chats: Auto, Gemini 4 Hydrogen, Gemini 4 Neon", zh: "对话：Auto、Gemini 4 Hydrogen、Gemini 4 Neon" }
+            source: https://support.google.com/gemini/answer/18648722?hl=en
+          - text: { en: "Tasks: Hydrogen, Neon", zh: "任务模式：Hydrogen、Neon" }
+            source: https://support.google.com/gemini/answer/18648722?hl=en
+        limits:
+          - text: { en: "4x the standard (no-plan) limits", zh: "额度为标准（无套餐）的 4 倍" }
+            source: https://support.google.com/gemini/answer/16275805?hl=en
+          - text: { en: "Context window 1 million tokens", zh: "上下文窗口 100 万 tokens" }
+            source: https://support.google.com/gemini/answer/16275805?hl=en
+          - text: { en: "Google Flow 1,000 credits/mo; Colab 200 compute units/mo", zh: "Google Flow 每月 1,000 积分；Colab 每月 200 计算单元" }
+          - text: { en: "Can buy AI credits after reaching the limit", zh: "用完额度后可购买 AI 积分" }
+            source: https://support.google.com/gemini/answer/16275805?hl=en
+        features:
+          - text: { en: "Expanded Deep Research", zh: "更多深度研究" }
+          - text: { en: "Gemini in Gmail, Docs, Sheets", zh: "Gmail、文档、表格中的 Gemini" }
+          - text: { en: "5 TB storage, YouTube Premium Lite, Google Home Premium Standard", zh: "5 TB 存储、YouTube Premium Lite、Google Home Premium 标准版" }
+        note:
+          en: "Students: Google AI Pro free for 1 year, per one.google.com (eligibility and countries apply)."
+          zh: "学生：据 one.google.com，Google AI Pro 可免费 1 年（有资格与地区限制）。"
+        sources:
+          - https://one.google.com/about/google-ai-plans/
+          - https://support.google.com/gemini/answer/16275805?hl=en
+        verified: 2026-11-30
+      - id: ai-ultra-5x
+        name: Google AI Ultra 5x
+        audience: individual
+        prices:
+          - region: US
+            currency: USD
+            monthly: 99.99
+            annual: null
+            note:
+              en: "Page states \"Ultra plans are billed monthly only.\""
+              zh: "页面注明 Ultra 仅按月计费。"
+            source: https://one.google.com/about/google-ai-plans/
+            verified: 2026-11-30
+        models:
+          - text: { en: "Chats: Auto, Gemini 4 Hydrogen, Neon, Carbon", zh: "对话：Auto、Gemini 4 Hydrogen、Neon、Carbon" }
+            source: https://support.google.com/gemini/answer/18648722?hl=en
+          - text: { en: "Tasks: Hydrogen, Neon, Carbon", zh: "任务模式：Hydrogen、Neon、Carbon" }
+            source: https://support.google.com/gemini/answer/18648722?hl=en
+        limits:
+          - text: { en: "5x the AI Pro limits", zh: "额度为 AI Pro 的 5 倍" }
+            source: https://support.google.com/gemini/answer/16275805?hl=en
+          - text: { en: "Context window 1 million tokens", zh: "上下文窗口 100 万 tokens" }
+            source: https://support.google.com/gemini/answer/16275805?hl=en
+          - text: { en: "Google Flow 10,000 credits/mo; Colab 1,000 compute units/mo", zh: "Google Flow 每月 10,000 积分；Colab 每月 1,000 计算单元" }
+        features:
+          - text: { en: "Gemini 4 Carbon in Gemini app and AI Mode", zh: "Gemini 应用和 AI 模式中可用 Gemini 4 Carbon" }
+          - text: { en: "20 TB storage, YouTube Premium Family, Google Home Premium Advanced", zh: "20 TB 存储、YouTube Premium 家庭版、Google Home Premium 高级版" }
+        sources:
+          - https://one.google.com/about/google-ai-plans/
+          - https://support.google.com/gemini/answer/16275805?hl=en
+        verified: 2026-11-30
+      - id: ai-ultra-20x
+        name: Google AI Ultra 20x
+        audience: individual
+        prices:
+          - region: US
+            currency: USD
+            monthly: 199.99
+            annual: null
+            note:
+              en: "Page states \"Ultra plans are billed monthly only.\""
+              zh: "页面注明 Ultra 仅按月计费。"
+            source: https://one.google.com/about/google-ai-plans/
+            verified: 2026-11-30
+        models:
+          - text: { en: "Chats: Auto, Gemini 4 Hydrogen, Neon, Carbon", zh: "对话：Auto、Gemini 4 Hydrogen、Neon、Carbon" }
+            source: https://support.google.com/gemini/answer/18648722?hl=en
+          - text: { en: "Tasks: Hydrogen, Neon, Carbon", zh: "任务模式：Hydrogen、Neon、Carbon" }
+            source: https://support.google.com/gemini/answer/18648722?hl=en
+        limits:
+          - text: { en: "20x the AI Pro limits", zh: "额度为 AI Pro 的 20 倍" }
+            source: https://support.google.com/gemini/answer/16275805?hl=en
+          - text: { en: "Context window 1 million tokens", zh: "上下文窗口 100 万 tokens" }
+            source: https://support.google.com/gemini/answer/16275805?hl=en
+          - text: { en: "Google Flow 25,000 credits/mo; Colab 2,000 compute units/mo", zh: "Google Flow 每月 25,000 积分；Colab 每月 2,000 计算单元" }
+        features:
+          - text: { en: "Project Genie (interactive world model), Ultra 20x only", zh: "Project Genie 互动世界模型（仅 Ultra 20x）" }
+          - text: { en: "30 TB storage, YouTube Premium Family, Google Home Premium Advanced", zh: "30 TB 存储、YouTube Premium 家庭版、Google Home Premium 高级版" }
+        sources:
+          - https://one.google.com/about/google-ai-plans/
+          - https://support.google.com/gemini/answer/16275805?hl=en
+        verified: 2026-11-30

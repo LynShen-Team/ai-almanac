@@ -1,0 +1,97 @@
+vendor:
+  id: mistral
+  name: Mistral AI
+  name_zh: Mistral AI
+  region: intl
+  website: https://mistral.ai
+  domains: [mistral.ai]
+  pages:
+    - url: https://mistral.ai/pricing
+      note: Vibe / Le Chat plans (USD view by default; EUR toggle available)
+products:
+  - id: le-chat
+    name: Le Chat (Mistral Vibe)
+    category: chat
+    url: https://mistral.ai/pricing
+    note:
+      en: "The pricing page now presents the consumer app as \"Vibe\" (chat, search, creation and coding agent in one plan). Prices shown in USD exclude tax; an EUR view exists but was not recorded."
+      zh: "定价页现将消费级产品称为 “Vibe”（对话、搜索、创作与编程智能体合一）。美元价不含税；页面有欧元视图，未记录。"
+    plans:
+      - id: free
+        name: Free
+        name_zh: 免费版
+        audience: individual
+        free: true
+        prices:
+          - currency: USD
+            monthly: 0
+            annual: null
+            source: https://mistral.ai/pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Latest Mistral models (per FAQ); per-plan model list not published", zh: "最新 Mistral 模型（据 FAQ）；未公布各档模型清单" }
+            unverified: true
+        limits:
+          - text: { en: "Limited messages and web searches", zh: "消息与联网搜索有限" }
+          - text: { en: "Limited coding sessions", zh: "编程会话有限" }
+          - text: { en: "Up to 5 scheduled tasks", zh: "最多 5 个定时任务" }
+        features:
+          - text: { en: "Basic image generation and editing", zh: "基础图像生成与编辑" }
+          - text: { en: "100+ connectors", zh: "100+ 连接器" }
+        sources: [https://mistral.ai/pricing]
+        verified: 2026-11-30
+      - id: pro
+        name: Pro
+        audience: individual
+        prices:
+          - currency: USD
+            monthly: 14.99
+            annual: "unverified"
+            tax: excluded
+            note:
+              en: "Verified students: $5.99/month (normally $14.99), per the pricing FAQ. No annual price shown."
+              zh: "认证学生 $5.99/月（原价 $14.99，据定价页 FAQ）。页面未显示年付价。"
+            source: https://mistral.ai/pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Latest Mistral models; per-plan list not published", zh: "最新 Mistral 模型；未公布各档清单" }
+            unverified: true
+        limits:
+          - text: { en: "Messages up to 6x Free", zh: "消息最多为免费版 6 倍" }
+          - text: { en: "Web searches up to 5x Free", zh: "联网搜索最多为免费版 5 倍" }
+          - text: { en: "Image generation up to 40x Free", zh: "图像生成最多为免费版 40 倍" }
+          - text: { en: "Flash answers 150/day", zh: "Flash 回答每天 150 次" }
+          - text: { en: "Up to 15 GB libraries/uploads; subject to fair use", zh: "资料库/上传最多 15 GB；受合理使用限制" }
+        features:
+          - text: { en: "All-day coding in CLI, IDE or web", zh: "CLI、IDE 或网页全天编程" }
+          - text: { en: "More extended thinking and deep research reports", zh: "更多深度思考与深度研究报告" }
+          - text: { en: "Unlimited task scheduling", zh: "无限定时任务" }
+          - text: { en: "Chat and email support", zh: "聊天与邮件支持" }
+        sources: [https://mistral.ai/pricing]
+        verified: 2026-11-30
+      - id: team
+        name: Team
+        audience: team
+        prices:
+          - currency: USD
+            monthly: 24.99
+            annual: "unverified"
+            per_seat: true
+            tax: excluded
+            note:
+              en: "Page also shows \"$50 /mo Users\" next to the plan without explaining it (possibly a minimum)."
+              zh: "页面另显示“$50 /mo Users”，未说明含义（可能为起步价）。"
+            source: https://mistral.ai/pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Latest Mistral models; per-plan list not published", zh: "最新 Mistral 模型；未公布各档清单" }
+            unverified: true
+        limits:
+          - text: { en: "Even higher limits than Pro; Flash answers 200/day", zh: "额度高于 Pro；Flash 回答每天 200 次" }
+          - text: { en: "Up to 30 GB storage per user", zh: "每用户最多 30 GB 存储" }
+          - text: { en: "Up to 1,000 project folders", zh: "最多 1,000 个项目文件夹" }
+        features:
+          - text: { en: "Domain name verification", zh: "域名验证" }
+          - text: { en: "Data export", zh: "数据导出" }
+        sources: [https://mistral.ai/pricing]
+        verified: 2026-11-30
