@@ -1,0 +1,161 @@
+vendor:
+  id: stepfun
+  name: StepFun
+  name_zh: 阶跃星辰
+  region: cn
+  website: https://www.stepfun.com
+  domains: [stepfun.com]
+  pages:
+    - url: https://platform.stepfun.com/docs/zh/step-plan/pricing
+    - url: https://www.stepfun.com/subscription/membership-benefits-explanation
+      expect_prices: false
+products:
+  - id: stepfun-ai
+    name: StepFun AI membership
+    name_zh: 阶跃AI 会员
+    category: chat
+    url: https://www.stepfun.com/subscription
+    note:
+      en: "Consumer membership centred on StepClaw (cloud/desktop agent). Tier names, credits and cloud specs are published, but prices are only shown after login on www.stepfun.com/subscription, so all amounts are unverified. Monthly auto-renew (连续包月) only; a 7-day trial week card (250 credits) also exists, price not public."
+      zh: "以 StepClaw（云端/桌面 Agent）为核心的消费端会员。档位、积分和云端配置已公开，但价格只在登录后的 www.stepfun.com/subscription 显示，金额均待核实。只有连续包月；另有尝鲜周卡（250 积分），价格未公开。"
+    plans:
+      - id: starter
+        name: Starter
+        name_zh: 入门版
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: unverified
+            annual: null
+            note: { en: "Price only visible inside the logged-in subscription page.", zh: "价格仅在登录后的订阅页显示。" }
+            source: https://www.stepfun.com/subscription/membership-benefits-explanation
+            verified: 2026-11-30
+        models: []
+        limits:
+          - text: { en: "1,300 StepFun model credits per month", zh: "每月 StepFun 模型额度 1300 积分" }
+          - text: { en: "Cloud host 2 vCPU / 4 GB RAM / 40 GB", zh: "云端托管 2 核 / 4G 内存 / 40G 存储" }
+        features:
+          - text: { en: "One-click StepClaw deployment, 24/7 cloud hosting", zh: "一键部署 StepClaw，专属 7×24 云端托管" }
+          - text: { en: "WeChat / Feishu / WeCom integration", zh: "支持微信 / 飞书 / 企业微信接入" }
+        sources: [https://www.stepfun.com/subscription/membership-benefits-explanation]
+        verified: 2026-11-30
+      - id: advanced
+        name: Advanced
+        name_zh: 高级版
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: unverified
+            annual: null
+            note: { en: "Price only visible inside the logged-in subscription page.", zh: "价格仅在登录后的订阅页显示。" }
+            source: https://www.stepfun.com/subscription/membership-benefits-explanation
+            verified: 2026-11-30
+        models: []
+        limits:
+          - text: { en: "4,500 StepFun model credits per month", zh: "每月 StepFun 模型额度 4500 积分" }
+          - text: { en: "Cloud host 2 vCPU / 4 GB RAM / 40 GB", zh: "云端托管 2 核 / 4G 内存 / 40G 存储" }
+        features:
+          - text: { en: "Priority technical support", zh: "优先技术支持" }
+        sources: [https://www.stepfun.com/subscription/membership-benefits-explanation]
+        verified: 2026-11-30
+      - id: pro
+        name: Pro
+        name_zh: 进阶版
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: unverified
+            annual: null
+            note: { en: "Price only visible inside the logged-in subscription page.", zh: "价格仅在登录后的订阅页显示。" }
+            source: https://www.stepfun.com/subscription/membership-benefits-explanation
+            verified: 2026-11-30
+        models: []
+        limits:
+          - text: { en: "10,000 StepFun model credits per month", zh: "每月 StepFun 模型额度 10000 积分" }
+          - text: { en: "Cloud host 2 vCPU / 4 GB RAM / 40 GB", zh: "云端托管 2 核 / 4G 内存 / 40G 存储" }
+        features:
+          - text: { en: "Priority technical support", zh: "优先技术支持" }
+        sources: [https://www.stepfun.com/subscription/membership-benefits-explanation]
+        verified: 2026-11-30
+      - id: professional
+        name: Professional
+        name_zh: 专业版
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: unverified
+            annual: null
+            note: { en: "Price only visible inside the logged-in subscription page.", zh: "价格仅在登录后的订阅页显示。" }
+            source: https://www.stepfun.com/subscription/membership-benefits-explanation
+            verified: 2026-11-30
+        models: []
+        limits:
+          - text: { en: "27,000 StepFun model credits per month", zh: "每月 StepFun 模型额度 27000 积分" }
+          - text: { en: "Cloud host 4 vCPU / 8 GB RAM / 40 GB", zh: "云端托管 4 核 / 8G 内存 / 40G 存储" }
+        features:
+          - text: { en: "VIP service", zh: "VIP 服务和专项解决" }
+        sources: [https://www.stepfun.com/subscription/membership-benefits-explanation]
+        verified: 2026-11-30
+  - id: step-plan
+    name: Step Plan
+    name_zh: Step Plan
+    category: coding
+    url: https://platform.stepfun.com/step-plan
+    note:
+      en: "Open-platform subscription for agent and coding tools. 1 CNY = 1,000,000 credits; credits are issued monthly and do not roll over. Mini is no longer sold (existing subscribers before 2026-11-20 keep it). Step 5 Preview costs 2x credits at peak hours (weekdays 09:00–12:00, 14:00–18:00 Beijing time)."
+      zh: "开放平台订阅，用于 Agent 与编程工具。1 元 = 1,000,000 Credit；按月发放、不结转。Mini 已停售（2026-11-20 前订阅者保留）。Step 5 Preview 高峰时段（工作日 09:00–12:00、14:00–18:00）双倍扣减。"
+    plans:
+      - id: plus
+        name: Plus
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: 99
+            annual: 936
+            note: { en: "Quarterly ¥269.", zh: "季付 ¥269。" }
+            source: https://platform.stepfun.com/docs/zh/step-plan/pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Full model list not on the pricing page (Step 5 Preview named)", zh: "定价页未列完整模型（提及 Step 5 Preview）" }
+            unverified: true
+        limits:
+          - text: { en: "1,600M credits per month", zh: "每月 1,600M Credit" }
+        features: []
+        sources: [https://platform.stepfun.com/docs/zh/step-plan/pricing]
+        verified: 2026-11-30
+      - id: pro
+        name: Pro
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: 199
+            annual: 1860
+            note: { en: "Quarterly ¥539.", zh: "季付 ¥539。" }
+            source: https://platform.stepfun.com/docs/zh/step-plan/pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Full model list not on the pricing page", zh: "定价页未列完整模型" }
+            unverified: true
+        limits:
+          - text: { en: "8,000M credits per month", zh: "每月 8,000M Credit" }
+        features: []
+        sources: [https://platform.stepfun.com/docs/zh/step-plan/pricing]
+        verified: 2026-11-30
+      - id: max
+        name: Max
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: 399
+            annual: 4266
+            note: { en: "Quarterly ¥1,129.", zh: "季付 ¥1,129。" }
+            source: https://platform.stepfun.com/docs/zh/step-plan/pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Full model list not on the pricing page", zh: "定价页未列完整模型" }
+            unverified: true
+        limits:
+          - text: { en: "20,000M credits per month", zh: "每月 20,000M Credit" }
+        features: []
+        sources: [https://platform.stepfun.com/docs/zh/step-plan/pricing]
+        verified: 2026-11-30

@@ -1,0 +1,141 @@
+vendor:
+  id: moonshot
+  name: Moonshot AI (Kimi)
+  name_zh: 月之暗面（Kimi）
+  region: cn
+  website: https://www.kimi.com
+  domains: [kimi.com]
+  pages:
+    - url: https://www.kimi.com/membership/pricing
+      note: Personal tab; default view is 连续包年 with per-month figures
+    - url: https://www.kimi.com/help/membership/membership-pricing
+    - url: https://www.kimi.com/help/membership/membership-overview
+    - url: https://www.kimi.com/code/docs/kimi-code/membership.html
+      expect_prices: false
+products:
+  - id: kimi
+    name: Kimi
+    name_zh: Kimi
+    category: chat
+    url: https://www.kimi.com
+    note:
+      en: "Kimi Code (coding agent, CLI, VS Code, API key for third-party tools) is not sold separately: it is included in the Plus tier and above and shares the membership quota."
+      zh: "Kimi Code（编程 Agent、CLI、VS Code、第三方工具 API Key）不单独售卖，Plus 及以上会员可用，与会员共用额度。"
+    plans:
+      - id: free
+        name: Free
+        audience: individual
+        free: true
+        prices:
+          - currency: CNY
+            monthly: 0
+            annual: null
+            source: https://www.kimi.com/membership/pricing
+            verified: 2026-11-30
+        models: []
+        limits:
+          - text: { en: "1 parallel Agent task; 2 scheduled tasks; 2 projects; 500 MB project storage", zh: "Agent 任务并行 1 个；定时任务 2 个；项目 2 个；项目存储 500MB" }
+          - text: { en: "Base Agent quota (exact amount not published)", zh: "基础 Agent 额度（具体数值未公布）" }
+            unverified: true
+        features:
+          - text: { en: "No Kimi Code access", zh: "不可调用 Kimi Code" }
+        sources: [https://www.kimi.com/membership/pricing]
+        verified: 2026-11-30
+      - id: go
+        name: Go
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: 49
+            annual: 468
+            note: { en: "Monthly is the 连续包月 (auto-renew) price; no non-recurring single-month price is shown. Annual = ¥39/month billed ¥468 once.", zh: "月价为连续包月价，页面未列单月（非连续）价；包年 ¥468 一次性支付，折合 ¥39/月。" }
+            source: https://www.kimi.com/membership/pricing
+            verified: 2026-11-30
+        models: []
+        limits:
+          - text: { en: "More Agent quota than Free; all features share one monthly quota pool", zh: "Agent 额度高于免费版；所有会员功能共用每月额度池" }
+          - text: { en: "1 parallel Agent task; 6 scheduled tasks; 20 projects; 20 GB storage", zh: "Agent 并行 1 个；定时任务 6 个；项目 20 个；存储 20GB" }
+        features:
+          - text: { en: "Office files, deep research, website deployment", zh: "Office 文件处理、深度研究、网站部署" }
+          - text: { en: "No Kimi Code", zh: "不含 Kimi Code" }
+        sources: [https://www.kimi.com/membership/pricing, https://www.kimi.com/help/membership/membership-overview]
+        verified: 2026-11-30
+      - id: plus
+        name: Plus
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: 99
+            annual: 948
+            note: { en: "连续包月 price; annual ¥948 = ¥79/month.", zh: "连续包月价；包年 ¥948，折合 ¥79/月。" }
+            source: https://www.kimi.com/membership/pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Kimi Code: K3.1 Pro, K3, K3 256K, K2.8 Preview", zh: "Kimi Code：K3.1 Pro、K3、K3 256K、K2.8 Preview" }
+            source: https://www.kimi.com/resources/coding-plan
+        limits:
+          - text: { en: "2x Agent quota; 2 parallel Agent tasks; 10 scheduled tasks", zh: "2 倍 Agent 额度；Agent 并行 2 个；定时任务 10 个" }
+          - text: { en: "Kimi Code: rolling 5-hour limit, no weekly limit (amounts not published)", zh: "Kimi Code：5 小时滚动限额，无周限额（具体数值未公布）" }
+            source: https://www.kimi.com/help/membership/membership-pricing
+        features:
+          - text: { en: "Kimi Code", zh: "Kimi Code 可调用" }
+          - text: { en: "Agent Swarm (multi-agent parallel)", zh: "集群功能（多 Agent 并行）" }
+        sources: [https://www.kimi.com/membership/pricing, https://www.kimi.com/help/membership/membership-pricing]
+        verified: 2026-11-30
+      - id: pro
+        name: Pro
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: 199
+            annual: 1908
+            note: { en: "连续包月 price; annual ¥1,908 = ¥159/month.", zh: "连续包月价；包年 ¥1,908，折合 ¥159/月。" }
+            source: https://www.kimi.com/membership/pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Adds K3.1 Pro Highspeed and K2.7 Code Highspeed; 1M context for K3.1 Pro / K3 in Kimi Code", zh: "增加 K3.1 Pro Highspeed、K2.7 Code Highspeed；Kimi Code 中 K3.1 Pro / K3 支持 1M 上下文" }
+            source: https://www.kimi.com/resources/coding-plan
+        limits:
+          - text: { en: "4x Agent quota; 2 parallel Agent tasks; 15 scheduled tasks", zh: "4 倍 Agent 额度；Agent 并行 2 个；定时任务 15 个" }
+        features:
+          - text: { en: "Goal mode", zh: "目标模式" }
+          - text: { en: "Dedicated Kimi Claw", zh: "专属 Kimi Claw" }
+          - text: { en: "Kimi Code", zh: "Kimi Code 可调用" }
+        sources: [https://www.kimi.com/membership/pricing, https://www.kimi.com/help/membership/membership-overview]
+        verified: 2026-11-30
+      - id: max
+        name: Max
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: 699
+            annual: 6708
+            note: { en: "连续包月 price; annual ¥6,708 = ¥559/month.", zh: "连续包月价；包年 ¥6,708，折合 ¥559/月。" }
+            source: https://www.kimi.com/membership/pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Same as Pro, plus 1M-token K3 long conversations in chat", zh: "同 Pro，另支持 K3 百万 Tokens 超长对话" }
+        limits:
+          - text: { en: "14x Agent quota; 4 parallel Agent tasks; 20 scheduled tasks; 100 projects; 50 GB", zh: "14 倍 Agent 额度；Agent 并行 4 个；定时任务 20 个；项目 100 个；50GB" }
+        features:
+          - text: { en: "Everything in Pro", zh: "包含 Pro 全部权益" }
+        sources: [https://www.kimi.com/membership/pricing]
+        verified: 2026-11-30
+      - id: ultra
+        name: Ultra
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: 1399
+            annual: 13428
+            note: { en: "连续包月 price; annual ¥13,428 = ¥1,119/month.", zh: "连续包月价；包年 ¥13,428，折合 ¥1,119/月。" }
+            source: https://www.kimi.com/membership/pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Same as Max", zh: "同 Max" }
+        limits:
+          - text: { en: "28x Agent quota (2x Max); 4 parallel Agent tasks; 25 scheduled tasks; 100 projects; 50 GB", zh: "28 倍 Agent 额度（Max 的 2 倍）；Agent 并行 4 个；定时任务 25 个；项目 100 个；50GB" }
+        features:
+          - text: { en: "Everything in Max", zh: "包含 Max 全部权益" }
+        sources: [https://www.kimi.com/membership/pricing, https://www.kimi.com/help/membership/membership-pricing]
+        verified: 2026-11-30

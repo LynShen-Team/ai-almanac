@@ -1,0 +1,31 @@
+# Fallback exchange rates for display conversion only. Official prices are always kept in their own currency.
+# The Pages build fetches the latest ECB reference rates and uses this file only if that fails.
+# Rates are euro reference rates published by the European Central Bank (units per 1 EUR).
+source: European Central Bank euro foreign exchange reference rates
+source_url: https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html
+date: 2026-11-27
+per_eur:
+  USD: 1.0957
+  JPY: 174.81
+  GBP: 0.83504
+  CHF: 0.9157
+  AUD: 1.6431
+  BRL: 6.0246
+  CAD: 1.5608
+  CNY: 7.2912
+  HKD: 8.5774
+  IDR: 20136.83
+  INR: 101.9040
+  KRW: 1462.65
+  MXN: 21.3794
+  MYR: 4.5170
+  SGD: 1.4132
+  THB: 37.177
+  PHP: 69.828
+  TRY: 55.6474
+  ZAR: 18.9949
+  PLN: 4.4678
+  SEK: 11.2080
+  NOK: 10.6850
+  DKK: 7.4737
+  NZD: 1.9990

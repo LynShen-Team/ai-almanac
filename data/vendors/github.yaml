@@ -1,0 +1,168 @@
+vendor:
+  id: github
+  name: GitHub
+  name_zh: GitHub
+  region: intl
+  website: https://github.com
+  domains: [github.com]
+  pages:
+    - url: https://github.com/features/copilot/plans
+    - url: https://docs.github.com/en/copilot/get-started/plans
+      note: Plan table with GitHub AI Credits per plan (Pro/Pro+/Max/Business/Enterprise)
+    - url: https://docs.github.com/en/copilot/reference/ai-models/supported-models
+      expect_prices: false
+      note: Which models each plan can use (table cells are icons; read the HTML)
+products:
+  - id: copilot
+    name: GitHub Copilot
+    category: coding
+    url: https://github.com/features/copilot
+    note:
+      en: "Since June 2026 paid plans use GitHub AI Credits (pricing page shows them in dollars: 1,500 credits = $15). Premium-request billing is legacy, kept only for existing annual Pro/Pro+ subscribers. Copilot Student is free for verified students."
+      zh: "2026 年 6 月起付费版改用 GitHub AI Credits（价格页按美元显示：1500 点 = 15 美元）。按高级请求计费已是旧制，只留给现有年付 Pro/Pro+ 用户。学生认证可免费用 Copilot Student。"
+    plans:
+      - id: free
+        name: Copilot Free
+        name_zh: 免费版
+        audience: individual
+        free: true
+        prices:
+          - currency: USD
+            monthly: 0
+            annual: null
+            source: https://github.com/features/copilot/plans
+            verified: 2026-11-30
+        models:
+          - text: { en: "Auto model selection only (e.g. Haiku 4.5, GPT-5 mini and more)", zh: "只能自动选模型（如 Haiku 4.5、GPT-5 mini 等）" }
+            source: https://docs.github.com/en/copilot/get-started/plans
+          - text: { en: "Copilot Fusion Standard", zh: "Copilot Fusion Standard" }
+        limits:
+          - text: { en: "2,000 completions per month", zh: "每月 2000 次代码补全" }
+          - text: { en: "Limited chat and agent usage; credit allowance amount not published", zh: "聊天和智能体用量有限；额度具体数未公布" }
+            unverified: true
+          - text: { en: "Cannot buy additional AI credits", zh: "不能加购 AI 点数" }
+        features:
+          - text: { en: "Agent mode, MCP and Copilot CLI", zh: "智能体模式、MCP、Copilot CLI" }
+          - text: { en: "No Copilot in the cloud or pull request code review", zh: "没有云端 Copilot 和 PR 代码审查" }
+        sources: [https://github.com/features/copilot/plans, https://docs.github.com/en/copilot/get-started/plans]
+        verified: 2026-11-30
+      - id: pro
+        name: Copilot Pro
+        audience: individual
+        prices:
+          - currency: USD
+            monthly: 10
+            annual: "unverified"
+            note: { en: "Free for verified teachers and maintainers of popular open source projects. Current pages show no annual price for new subscribers.", zh: "认证教师和热门开源项目维护者可免费。现页面未给新用户年付价。" }
+            source: https://github.com/features/copilot/plans
+            verified: 2026-11-30
+        models:
+          - text: { en: "Model selection: Claude Haiku 4.5/5.5, Sonnet 5/5.5, GPT-5.3-Codex, GPT-6 Luna, GPT-6.1 Terra", zh: "可选模型：Claude Haiku 4.5/5.5、Sonnet 5/5.5、GPT-5.3-Codex、GPT-6 Luna、GPT-6.1 Terra" }
+            source: https://docs.github.com/en/copilot/reference/ai-models/supported-models
+          - text: { en: "Also Gemini 3.8 Flash, Gemini 4 Hydrogen, Grok 4.5-4.7, Kimi K3, MAI Code 2", zh: "另有 Gemini 3.8 Flash、Gemini 4 Hydrogen、Grok 4.5–4.7、Kimi K3、MAI Code 2" }
+            source: https://docs.github.com/en/copilot/reference/ai-models/supported-models
+          - text: { en: "No Opus or Fable models", zh: "不含 Opus 和 Fable" }
+            source: https://docs.github.com/en/copilot/reference/ai-models/supported-models
+        limits:
+          - text: { en: "1,500 AI credits/month ($15): 1,000 base + 500 flex", zh: "每月 1500 AI 点数（15 美元）：基础 1000 + 浮动 500" }
+            source: https://docs.github.com/en/copilot/get-started/plans
+          - text: { en: "Unlimited code completions and next edit suggestions", zh: "代码补全和下一步编辑建议不限量" }
+          - text: { en: "Flex allotment may change over time; extra credits can be bought", zh: "浮动额度会变；可加购点数" }
+        features:
+          - text: { en: "Copilot in the cloud (assign issues, creates PRs) and code review", zh: "云端 Copilot（分配任务、自动开 PR）和代码审查" }
+          - text: { en: "Copilot CLI, Copilot app, MCP, custom instructions", zh: "Copilot CLI、Copilot 应用、MCP、自定义指令" }
+        sources: [https://github.com/features/copilot/plans, https://docs.github.com/en/copilot/get-started/plans]
+        verified: 2026-11-30
+      - id: pro-plus
+        name: Copilot Pro+
+        audience: individual
+        prices:
+          - currency: USD
+            monthly: 39
+            annual: "unverified"
+            note: { en: "Current pages show no annual price for new subscribers.", zh: "现页面未给新用户年付价。" }
+            source: https://github.com/features/copilot/plans
+            verified: 2026-11-30
+        models:
+          - text: { en: "All Pro models plus premium ones: Claude Opus 5.5, Claude Fable 5/5.1/5.2", zh: "Pro 全部模型，加高级模型：Claude Opus 5.5、Claude Fable 5/5.1/5.2" }
+            source: https://docs.github.com/en/copilot/reference/ai-models/supported-models
+          - text: { en: "GPT-6/6.1/6.2 Sol, GPT-6 and 6.2 Astra, Gemini 4 Argon/Carbon/Neon", zh: "GPT-6/6.1/6.2 Sol、GPT-6 与 6.2 Astra、Gemini 4 Argon/Carbon/Neon" }
+            source: https://docs.github.com/en/copilot/reference/ai-models/supported-models
+          - text: { en: "Copilot Fusion Standard, High and Max", zh: "Copilot Fusion Standard、High、Max" }
+        limits:
+          - text: { en: "7,000 AI credits/month ($70): 3,900 base + 3,100 flex", zh: "每月 7000 AI 点数（70 美元）：基础 3900 + 浮动 3100" }
+            source: https://docs.github.com/en/copilot/get-started/plans
+          - text: { en: "4x+ the included usage of Pro", zh: "包含用量是 Pro 的 4 倍以上" }
+        features:
+          - text: { en: "Everything in Pro", zh: "包含 Pro 全部功能" }
+          - text: { en: "Delegate tasks to third-party coding agents (Claude, OpenAI Codex), preview", zh: "可把任务交给第三方编程智能体（Claude、OpenAI Codex），预览版" }
+          - text: { en: "Audit logs", zh: "审计日志" }
+        sources: [https://github.com/features/copilot/plans, https://docs.github.com/en/copilot/get-started/plans]
+        verified: 2026-11-30
+      - id: max
+        name: Copilot Max
+        audience: individual
+        prices:
+          - currency: USD
+            monthly: 100
+            annual: "unverified"
+            note: { en: "Current pages show no annual price.", zh: "现页面未给年付价。" }
+            source: https://github.com/features/copilot/plans
+            verified: 2026-11-30
+        models:
+          - text: { en: "Same premium models as Pro+, with priority access to new models", zh: "高级模型同 Pro+，新模型优先用" }
+            source: https://docs.github.com/en/copilot/reference/ai-models/supported-models
+        limits:
+          - text: { en: "20,000 AI credits/month ($200): 10,000 base + 10,000 flex", zh: "每月 20000 AI 点数（200 美元）：基础 10000 + 浮动 10000" }
+            source: https://docs.github.com/en/copilot/get-started/plans
+          - text: { en: "2.9x+ the included usage of Pro+", zh: "包含用量是 Pro+ 的 2.9 倍以上" }
+        features:
+          - text: { en: "Everything in Pro+", zh: "包含 Pro+ 全部功能" }
+          - text: { en: "Priority access to new models and features", zh: "新模型和新功能优先" }
+        sources: [https://github.com/features/copilot/plans, https://docs.github.com/en/copilot/get-started/plans]
+        verified: 2026-11-30
+      - id: business
+        name: Copilot Business
+        audience: team
+        prices:
+          - currency: USD
+            monthly: 19
+            annual: "unverified"
+            per_seat: true
+            note: { en: "Per granted seat per month", zh: "每个已分配席位每月" }
+            source: https://docs.github.com/en/copilot/get-started/plans
+            verified: 2026-11-30
+        models:
+          - text: { en: "Premium models incl. Claude Opus 5.5, Fable, GPT-6.2 Sol, Gemini 4 (admins can restrict)", zh: "含高级模型：Claude Opus 5.5、Fable、GPT-6.2 Sol、Gemini 4（管理员可限制）" }
+            source: https://docs.github.com/en/copilot/reference/ai-models/supported-models
+        limits:
+          - text: { en: "1,900 AI credits per user per month, pooled across the organization", zh: "每人每月 1900 AI 点数，全组织共用一个池" }
+          - text: { en: "Usage beyond the pool: $0.01 per AI credit", zh: "超出部分每点 0.01 美元" }
+          - text: { en: "Inline suggestions unlimited and use no credits", zh: "行内补全不限量、不扣点数" }
+        features:
+          - text: { en: "Centralized management and Copilot policy control", zh: "集中管理和 Copilot 策略控制" }
+          - text: { en: "Copilot in the cloud, code review, CLI, Copilot app", zh: "云端 Copilot、代码审查、CLI、Copilot 应用" }
+        sources: [https://docs.github.com/en/copilot/get-started/plans]
+        verified: 2026-11-30
+      - id: enterprise
+        name: Copilot Enterprise
+        audience: team
+        prices:
+          - currency: USD
+            monthly: 39
+            annual: "unverified"
+            per_seat: true
+            note: { en: "Per granted seat per month; for enterprises on GitHub Enterprise Cloud", zh: "每个已分配席位每月；面向使用 GitHub Enterprise Cloud 的企业" }
+            source: https://docs.github.com/en/copilot/get-started/plans
+            verified: 2026-11-30
+        models:
+          - text: { en: "Priority access to premium models (same list as Business)", zh: "高级模型优先（模型同 Business）" }
+            source: https://docs.github.com/en/copilot/reference/ai-models/supported-models
+        limits:
+          - text: { en: "3,900 AI credits per user per month, pooled", zh: "每人每月 3900 AI 点数，共用池" }
+          - text: { en: "Usage beyond the pool: $0.01 per AI credit", zh: "超出部分每点 0.01 美元" }
+        features:
+          - text: { en: "All Copilot Business features", zh: "包含 Business 全部功能" }
+          - text: { en: "Priority access to new models and features", zh: "新模型和新功能优先" }
+        sources: [https://docs.github.com/en/copilot/get-started/plans]
+        verified: 2026-11-30

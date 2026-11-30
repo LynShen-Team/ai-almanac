@@ -1,0 +1,97 @@
+vendor:
+  id: minimax
+  name: MiniMax
+  name_zh: MiniMax（稀宇科技）
+  region: cn
+  website: https://www.minimax.cn
+  domains: [minimax.cn, minimaxi.com, minimax.io, hailuoai.com]
+  pages:
+    - url: https://www.minimax.cn/m-plan
+      note: Default view is 连续包年; monthly needs a tab click (platform.minimaxi.com/subscribe/token-plan redirects here)
+    - url: https://platform.minimax.cn/docs/m-plan/intro
+      expect_prices: false
+products:
+  - id: m-plan
+    name: MiniMax M Plan
+    name_zh: MiniMax M Plan
+    category: coding
+    url: https://www.minimax.cn/m-plan
+    note:
+      en: "Successor of the Coding Plan / Token Plan (old URLs redirect here). One personal subscription covering the MiniMax Code agent app (web, desktop, TUI, mobile) and an API key for Claude Code, Codex, Cursor, OpenCode etc.; MiniMax Agent billing is unified with it. Credit packs (¥30 / ¥150 / ¥500, valid 1 year) are sold separately. Hailuo (海螺) video membership is not recorded: hailuoai.com only shows \"from ¥42/month\" without a public tier table."
+      zh: "Coding Plan / Token Plan 的后继（旧链接跳转至此）。一个个人订阅，含官方 Agent 应用 MiniMax Code（网页、桌面、TUI、手机）及可接入 Claude Code、Codex、Cursor、OpenCode 等的 API Key；MiniMax Agent 计费已与之统一。积分包（¥30 / ¥150 / ¥500，一年有效）另购。海螺视频会员未收录：hailuoai.com 只显示「低至 ¥42 每月」，无公开档位表。"
+    plans:
+      - id: free
+        name: Free
+        audience: individual
+        free: true
+        prices: []
+        models:
+          - text: { en: "M3.1 Flash text model and voice models: limited availability", zh: "文本模型 M3.1 Flash、声音模型：有限可用" }
+        limits:
+          - text: { en: "5 scheduled tasks; 20 website deployments; 20 projects", zh: "定时任务 5 个；网站部署 20 个；项目 20 个" }
+        features: []
+        sources: [https://www.minimax.cn/m-plan]
+        verified: 2026-11-30
+      - id: go
+        name: Go
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: 49
+            annual: 490
+            note: { en: "Monthly = 连续包月; annual = 连续包年 (\"save 2 months\", list ¥588). First month 50% off on monthly billing per the docs announcement.", zh: "月价为连续包月；年价为连续包年（立省 2 月，原价 ¥588）。文档公告：月付首月五折。" }
+            source: https://www.minimax.cn/m-plan
+            verified: 2026-11-30
+        models:
+          - text: { en: "Text: M3.1 Flash; image: H3 Image; voice models; no video", zh: "文本 M3.1 Flash；图片 H3 Image；声音模型；无视频模型" }
+            source: https://platform.minimax.cn/docs/m-plan/intro
+        limits:
+          - text: { en: "Base usage (5-hour and weekly limits; amounts not published)", zh: "基础用量（5 小时与周额度，具体数值未公布）" }
+            unverified: true
+          - text: { en: "15 scheduled tasks; 50 website deployments; 50 projects", zh: "定时任务 15 个；网站部署 50 个；项目 50 个" }
+        features:
+          - text: { en: "MiniMax Code on web, desktop, TUI, iOS, Android", zh: "MiniMax Code 网页端、桌面端、TUI、iOS、Android" }
+          - text: { en: "API key for agent and coding tools", zh: "API Key 接入 AI Agent 和编程工具" }
+        sources: [https://www.minimax.cn/m-plan, https://platform.minimax.cn/docs/m-plan/intro]
+        verified: 2026-11-30
+      - id: explore
+        name: Explore
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: 119
+            annual: 1190
+            note: { en: "Monthly = 连续包月; annual = 连续包年 (list ¥1,428).", zh: "月价为连续包月；年价为连续包年（原价 ¥1,428）。" }
+            source: https://www.minimax.cn/m-plan
+            verified: 2026-11-30
+        models:
+          - text: { en: "M3.1 Flash, H3 video, H3 Image / H3 Image Highspeed, voice", zh: "M3.1 Flash、H3 视频、H3 Image / H3 Image Highspeed、声音" }
+            source: https://platform.minimax.cn/docs/m-plan/intro
+        limits:
+          - text: { en: "3x Go usage", zh: "Go 的 3 倍用量" }
+          - text: { en: "20 scheduled tasks; 100 website deployments; 100 projects", zh: "定时任务 20 个；网站部署 100 个；项目 100 个" }
+        features:
+          - text: { en: "MiniMax Code and API key access", zh: "MiniMax Code 与 API Key 接入" }
+        sources: [https://www.minimax.cn/m-plan, https://platform.minimax.cn/docs/m-plan/intro]
+        verified: 2026-11-30
+      - id: build
+        name: Build
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: 469
+            annual: 4690
+            note: { en: "Monthly = 连续包月; annual = 连续包年 (list ¥5,628).", zh: "月价为连续包月；年价为连续包年（原价 ¥5,628）。" }
+            source: https://www.minimax.cn/m-plan
+            verified: 2026-11-30
+        models:
+          - text: { en: "M3.1 Flash, H3 video, H3 Image / H3 Image Highspeed, voice", zh: "M3.1 Flash、H3 视频、H3 Image / H3 Image Highspeed、声音" }
+            source: https://platform.minimax.cn/docs/m-plan/intro
+        limits:
+          - text: { en: "12x Go usage", zh: "Go 的 12 倍用量" }
+          - text: { en: "50 scheduled tasks; 200 website deployments; 200 projects", zh: "定时任务 50 个；网站部署 200 个；项目 200 个" }
+        features:
+          - text: { en: "Priority at peak times", zh: "高峰时段优先通行" }
+          - text: { en: "Early access to new features", zh: "抢先体验新功能" }
+        sources: [https://www.minimax.cn/m-plan, https://platform.minimax.cn/docs/m-plan/intro]
+        verified: 2026-11-30

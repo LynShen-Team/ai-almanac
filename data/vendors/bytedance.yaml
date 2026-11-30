@@ -1,0 +1,95 @@
+vendor:
+  id: bytedance
+  name: ByteDance (Doubao / Volcano Engine)
+  name_zh: 字节跳动（豆包 / 火山引擎）
+  region: cn
+  website: https://www.doubao.com
+  domains: [doubao.com, volcengine.com]
+  pages:
+    - url: https://www.doubao.com/work/pricing
+      note: Personal (个人) tab needs a click; each tier (免费/标准/加强/高级) is its own sub-tab
+    - url: https://www.doubao.com/legal/ey01
+      expect_prices: false
+    - url: https://www.volcengine.com/activity/codingplan
+      note: Default view is 连续包月; quarterly/annual need tab clicks
+    - url: https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh
+      expect_prices: false
+products:
+  - id: doubao
+    name: Doubao
+    name_zh: 豆包
+    category: chat
+    url: https://www.doubao.com
+    note:
+      en: "Personal subscription series per the paid-service agreement: Standard, Enhanced, Advanced; usage is metered as a token-based quota; auto-renew monthly or yearly. Team/enterprise plans (from ¥99/seat/month) are on the same pricing page and not recorded here."
+      zh: "按付费服务协议，个人订阅分标准、加强、高级三档，按 token 折算额度，支持连续包月/包年。团队、企业订阅（¥99/席/月起）在同一定价页，未收录。"
+    plans:
+      - id: standard
+        name: Standard
+        name_zh: 标准
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: 80
+            annual: 688
+            note: { en: "Monthly = single month (1 个月) ¥80; 连续包月 ¥68. Annual = 连续包年 ¥688; single year (1 年) ¥828.", zh: "月价为单月（1 个月）¥80，连续包月 ¥68。年价为连续包年 ¥688，单买 1 年 ¥828。" }
+            source: https://www.doubao.com/work/pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Work tasks on the 2.1 Pro model; images Seedream 5.0 Pro; video Seedance 2.5", zh: "工作任务 2.1 Pro 模型；图片 Seedream 5.0 Pro；视频 Seedance 2.5" }
+        limits:
+          - text: { en: "9,000 quota per month (+50% limited-time bonus)", zh: "每月 9,000 额度（限时加赠 50%）" }
+          - text: { en: "Single video up to 30 seconds", zh: "单个视频创作时长 30 秒" }
+        features:
+          - text: { en: "Priority at peak times", zh: "高峰期优先使用" }
+          - text: { en: "More scheduled tasks", zh: "可配置更多定时任务" }
+        sources: [https://www.doubao.com/work/pricing, https://www.doubao.com/legal/ey01]
+        verified: 2026-11-30
+  - id: ark-coding-plan
+    name: Volcano Ark Coding Plan (Personal)
+    name_zh: 火山方舟 Coding Plan 个人版
+    category: coding
+    url: https://www.volcengine.com/activity/codingplan
+    note:
+      en: "Quota resets: 5-hour window from first request, weekly on Monday 00:00, monthly on the 1st of each subscription month. Usage is shared across connected tools. The 2.5-折 promotion ended 2026-11-08. Volcano also sells a broader Agent Plan (Small ¥40 / Medium ¥200 / Large ¥500 / Max ¥1,000 per month) with multimodal models; not recorded as separate plans here."
+      zh: "额度刷新：5 小时自首次请求起算，周额度每周一 00:00，月额度每订阅月 1 日。各工具共享额度。2.5 折活动已于 2026-11-08 结束。火山另售范围更广的 Agent Plan（Small ¥40 / Medium ¥200 / Large ¥500 / Max ¥1,000 每月，含多模态模型），此处未单列。"
+    plans:
+      - id: lite
+        name: Lite
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: 40
+            annual: 456
+            note: { en: "All terms auto-renew. Quarterly ¥116.40 (list ¥120); annual ¥456 (list ¥480).", zh: "均为自动续费。连续包季 ¥116.40（刊例价 ¥120）；连续包年 ¥456（刊例价 ¥480）。" }
+            source: https://www.volcengine.com/activity/codingplan
+            verified: 2026-11-30
+        models:
+          - text: { en: "Doubao-Seed (2.1 Pro/Lite, Evolving), GLM-5.4/5.3, DeepSeek V4/V4.1, Kimi K3.1 Pro/K3; Auto mode", zh: "Doubao-Seed（2.1 Pro/Lite、Evolving）、GLM-5.4/5.3、DeepSeek V4/V4.1、Kimi K3.1 Pro/K3；Auto 模式" }
+            source: https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh
+        limits:
+          - text: { en: "5-hour, weekly and monthly limits (amounts not on the official plan pages)", zh: "5 小时、周、月三重限额（官方套餐页未给具体数值）" }
+            unverified: true
+        features:
+          - text: { en: "Claude Code, Cursor, Codex CLI, Cline, OpenCode and other tools", zh: "支持 Claude Code、Cursor、Codex CLI、Cline、OpenCode 等工具" }
+            source: https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh
+        sources: [https://www.volcengine.com/activity/codingplan, https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh]
+        verified: 2026-11-30
+      - id: pro
+        name: Pro
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: 200
+            annual: 2280
+            note: { en: "All terms auto-renew. Quarterly ¥582 (list ¥600); annual ¥2,280 (list ¥2,400).", zh: "均为自动续费。连续包季 ¥582（刊例价 ¥600）；连续包年 ¥2,280（刊例价 ¥2,400）。" }
+            source: https://www.volcengine.com/activity/codingplan
+            verified: 2026-11-30
+        models:
+          - text: { en: "Same models as Lite", zh: "模型同 Lite" }
+        limits:
+          - text: { en: "5x Lite usage", zh: "Lite 的 5 倍用量" }
+        features:
+          - text: { en: "Everything in Lite", zh: "包含 Lite 全部权益" }
+        sources: [https://www.volcengine.com/activity/codingplan]
+        verified: 2026-11-30

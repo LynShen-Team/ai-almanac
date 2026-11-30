@@ -1,0 +1,42 @@
+vendor:
+  id: deepseek
+  name: DeepSeek
+  name_zh: 深度求索
+  region: cn
+  website: https://www.deepseek.com
+  domains: [deepseek.com]
+  pages:
+    - url: https://www.deepseek.com/en/download/
+      expect_prices: false
+    - url: https://www.deepseek.com/
+      expect_prices: false
+products:
+  - id: deepseek-chat
+    name: DeepSeek
+    name_zh: DeepSeek
+    category: chat
+    url: https://chat.deepseek.com/
+    note:
+      en: "No paid consumer membership found on official pages; the API is billed separately (pay-as-you-go)."
+      zh: "官方页面未见付费会员；API 按量另计。"
+    plans:
+      - id: free
+        name: Free
+        audience: individual
+        free: true
+        prices: []
+        models:
+          - text: { en: "Latest flagship model (site banner: DeepSeek V4.1 Flash, version V4.1-Flash-1017)", zh: "最新旗舰模型（官网横幅：DeepSeek V4.1 Flash，版本 V4.1-Flash-1017）" }
+            source: https://www.deepseek.com/
+        limits:
+          - text: { en: "No usage cap published", zh: "未公布用量上限" }
+            unverified: true
+        features:
+          - text: { en: "Deep thinking (深度思考) and smart search", zh: "深度思考、智能搜索" }
+            source: https://www.deepseek.com/
+          - text: { en: "Web and iOS/Android app", zh: "网页版与 iOS/Android App" }
+        note:
+          en: "The official download page says: \"Chat with leading AI models for free.\""
+          zh: "官方下载页写明可免费与领先 AI 模型对话。"
+        sources: [https://www.deepseek.com/en/download/]
+        verified: 2026-11-30

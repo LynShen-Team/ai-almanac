@@ -1,0 +1,151 @@
+vendor:
+  id: xai
+  name: xAI
+  name_zh: xAI
+  region: intl
+  website: https://x.ai
+  domains: [x.ai, grok.com]
+  pages:
+    - url: https://x.ai/pricing
+      note: Individual plans + compare table (Free, Plus, Premium, Super, Ultra, Teams)
+    - url: https://grok.com/plans
+      note: Same plans; shows Ultra card; may carry promotions (e.g. Black Friday)
+products:
+  - id: grok
+    name: Grok
+    category: chat
+    url: https://grok.com
+    note:
+      en: "As of 2026-11-30 Grok is sold as one subscription that also includes X benefits (Plus / Premium / Super / Ultra). Every tier has one AI usage pool shared across Grok and Cursor that refreshes weekly. Prices exclude tax."
+      zh: "截至 2026-11-30，Grok 与 X 权益合并为同一订阅（Plus / Premium / Super / Ultra）。各档的 AI 用量为 Grok 与 Cursor 共用的同一额度池，每周刷新。价格不含税。"
+    plans:
+      - id: free
+        name: Free
+        name_zh: 免费版
+        audience: individual
+        free: true
+        prices:
+          - currency: USD
+            monthly: 0
+            annual: null
+            source: https://x.ai/pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Grok models; versions per tier not named on the pricing page", zh: "Grok 模型；定价页未写明各档具体版本" }
+            unverified: true
+        limits:
+          - text: { en: "Limited Chat requests", zh: "对话请求有限" }
+          - text: { en: "Limited agent requests", zh: "智能体请求有限" }
+          - text: { en: "Exact caps not published", zh: "具体上限未公布" }
+            unverified: true
+        features:
+          - text: { en: "Limited image generation (Imagine)", zh: "图像生成（Imagine）有限" }
+          - text: { en: "Limited Grok Build", zh: "Grok Build 有限" }
+        sources: [https://x.ai/pricing]
+        verified: 2026-11-30
+      - id: plus
+        name: Plus
+        audience: individual
+        prices:
+          - currency: USD
+            monthly: 8
+            annual: "unverified"
+            tax: excluded
+            note:
+              en: "grok.com/plans has an Annual toggle, but the annual total could not be read."
+              zh: "grok.com/plans 有年付切换，但未能读到年付总价。"
+            source: https://x.ai/pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Grok models; versions not named", zh: "Grok 模型；未写明版本" }
+            unverified: true
+        limits:
+          - text: { en: "Basic shared AI usage pool (Grok + Cursor), refreshed weekly", zh: "基础共享 AI 用量池（Grok + Cursor），每周刷新" }
+        features:
+          - text: { en: "Grok Chat, Voice, Imagine and Build", zh: "Grok 对话、语音、Imagine 与 Build" }
+          - text: { en: "Grok API access (billed separately)", zh: "Grok API 访问（另行计费）" }
+          - text: { en: "X: Premium checkmark, fewer timeline ads", zh: "X：Premium 认证标记，时间线广告更少" }
+        sources: [https://x.ai/pricing, https://grok.com/plans]
+        verified: 2026-11-30
+      - id: premium
+        name: Premium
+        audience: individual
+        prices:
+          - currency: USD
+            monthly: 30
+            annual: "unverified"
+            tax: excluded
+            source: https://x.ai/pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Latest Grok models", zh: "最新 Grok 模型" }
+        limits:
+          - text: { en: "4x the usage of Plus", zh: "用量为 Plus 的 4 倍" }
+        features:
+          - text: { en: "Grok Bot", zh: "Grok Bot" }
+          - text: { en: "AI image and video generation", zh: "AI 图像与视频生成" }
+          - text: { en: "Cloud agents & automations; code hosting and AI code reviews", zh: "云端智能体与自动化；代码托管与 AI 代码审查" }
+          - text: { en: "X: ad-free on most surfaces", zh: "X：大部分页面无广告" }
+        sources: [https://x.ai/pricing]
+        verified: 2026-11-30
+      - id: super
+        name: Super
+        audience: individual
+        prices:
+          - currency: USD
+            monthly: 100
+            annual: "unverified"
+            tax: excluded
+            source: https://x.ai/pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Latest Grok models (everything in Premium)", zh: "最新 Grok 模型（含 Premium 全部）" }
+        limits:
+          - text: { en: "15x the usage of Plus", zh: "用量为 Plus 的 15 倍" }
+        features:
+          - text: { en: "1080p, 15-second video generation", zh: "1080p、15 秒视频生成" }
+          - text: { en: "Priority access at peak times", zh: "高峰时段优先访问" }
+        sources: [https://x.ai/pricing]
+        verified: 2026-11-30
+      - id: ultra
+        name: Ultra
+        audience: individual
+        prices:
+          - currency: USD
+            monthly: 200
+            annual: "unverified"
+            tax: excluded
+            source: https://x.ai/pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Most powerful Chat models", zh: "最强对话模型" }
+        limits:
+          - text: { en: "50x the usage of Plus", zh: "用量为 Plus 的 50 倍" }
+        features:
+          - text: { en: "Earliest access to all products & models", zh: "最早体验全部新产品与模型" }
+          - text: { en: "Fastest responses & generations", zh: "最快的回复与生成速度" }
+        sources: [https://x.ai/pricing, https://grok.com/plans]
+        verified: 2026-11-30
+      - id: teams
+        name: Teams
+        audience: team
+        prices:
+          - currency: USD
+            monthly: 30
+            annual: "unverified"
+            per_seat: true
+            tax: excluded
+            note:
+              en: "Listed as \"$30+/user/month\"; price depends on seat tier."
+              zh: "标价“$30+/用户/月”，随席位档位而变。"
+            source: https://x.ai/pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "By seat tier", zh: "按席位档位" }
+        limits:
+          - text: { en: "4-50x Plus usage, pooled", zh: "Plus 的 4–50 倍用量，团队共享" }
+        features:
+          - text: { en: "Centralized billing, usage analytics, team-wide privacy settings", zh: "集中计费、用量分析、团队隐私设置" }
+          - text: { en: "Custom Chat data retention", zh: "自定义对话数据保留" }
+        sources: [https://x.ai/pricing]
+        verified: 2026-11-30
