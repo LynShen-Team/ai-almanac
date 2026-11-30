@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://lynshen-team.github.io/llm-pricebook/v1/provider.schema.json",
+  "$id": "https://lynshen-team.github.io/ai-almanac/prices/v1/provider.schema.json",
   "title": "LLM Pricebook provider source file",
   "description": "One file per provider in data/providers/. Prices are per 1M tokens in the currency the provider publishes.",
   "type": "object",

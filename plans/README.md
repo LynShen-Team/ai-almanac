@@ -2,17 +2,17 @@
 
 **Prices, included models and usage limits of consumer AI subscriptions — ChatGPT, Claude, Gemini, Grok, Perplexity, Cursor, GitHub Copilot, Kimi, Doubao, Qwen and more — as an open dataset, each value linked to the vendor’s own page.**
 
-[中文说明](README.zh-CN.md) · Website: **https://lynshen-team.github.io/ai-plans/** ([中文](https://lynshen-team.github.io/ai-plans/zh/))
+[中文说明](README.zh-CN.md) · Website: **https://lynshen-team.github.io/ai-almanac/plans/** ([中文](https://lynshen-team.github.io/ai-almanac/plans/zh/))
 
 ## Fixed URLs
 
 | File | URL |
 |---|---|
-| All plans (JSON) | https://lynshen-team.github.io/ai-plans/v1/plans.json |
-| All plans (CSV, one row per price) | https://lynshen-team.github.io/ai-plans/v1/plans.csv |
-| Schema of `plans.json` | https://lynshen-team.github.io/ai-plans/v1/plans.schema.json |
-| Schema of the source files | https://lynshen-team.github.io/ai-plans/v1/vendor.schema.json |
-| Summary for LLMs | https://lynshen-team.github.io/ai-plans/llms.txt |
+| All plans (JSON) | https://lynshen-team.github.io/ai-almanac/plans/v1/plans.json |
+| All plans (CSV, one row per price) | https://lynshen-team.github.io/ai-almanac/plans/v1/plans.csv |
+| Schema of `plans.json` | https://lynshen-team.github.io/ai-almanac/plans/v1/plans.schema.json |
+| Schema of the source files | https://lynshen-team.github.io/ai-almanac/plans/v1/vendor.schema.json |
+| Summary for LLMs | https://lynshen-team.github.io/ai-almanac/plans/llms.txt |
 
 The `v1` URLs keep their shape; fields may be added, never renamed or removed. The site and files rebuild on every
 change and once a day.
@@ -96,8 +96,8 @@ Each price row and each plan carries a `verified` date — the day a person last
 daily check flags page changes within a day; the data is updated after review.
 
 **Can I use the data?**
-Yes. Data: [CC BY 4.0](DATA_LICENSE.md) — credit “AI Plans, https://github.com/LynShen-Team/ai-plans”. Code:
-[MIT](LICENSE).
+Yes. Data: [CC BY 4.0](../DATA_LICENSE.md) — credit “AI Plans, https://github.com/LynShen-Team/ai-almanac”. Code:
+[MIT](../LICENSE).
 
 ## Repository layout
 
@@ -118,4 +118,4 @@ npm run build        # → dist/
 
 Corrections are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Please link the official page.
 
-Made by LynShen-Team
+Part of [AI Almanac](../README.md).

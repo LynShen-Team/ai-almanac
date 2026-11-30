@@ -71,7 +71,7 @@ products:
 
 ## Daily check
 
-`.github/workflows/watch.yml` renders every page in `vendor.pages` each day, keeps the lines that carry digits, and
+`.github/workflows/plans-watch.yml` renders every page in `vendor.pages` each day, keeps the lines that carry digits, and
 compares them with `watch/snapshots/`. When something changed it pushes the new snapshots to the branch
 `watch/plan-pages` and opens (or updates) an issue labelled `page-change`. Pages that cannot be read open an issue
 labelled `watch-failure`. **The check never edits `data/`** — a person reads the page and updates the YAML.

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://lynshen-team.github.io/llm-pricebook/v1/offers.schema.json",
+  "$id": "https://lynshen-team.github.io/ai-almanac/prices/v1/offers.schema.json",
   "title": "LLM Pricebook offers.json (v1)",
   "description": "Reference prices from cloud platforms and API routers. Each offer points at the maker's model via `canonical` (maker/id, the key in models.json). Same price row shape as models.json.",
   "type": "object",
@@ -18,7 +18,7 @@
   ],
   "properties": {
     "schema": {
-      "const": "https://lynshen-team.github.io/llm-pricebook/v1/offers.schema.json"
+      "const": "https://lynshen-team.github.io/ai-almanac/prices/v1/offers.schema.json"
     },
     "version": {
       "const": 1

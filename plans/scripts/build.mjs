@@ -7,8 +7,8 @@ import YAML from 'yaml';
 import { ROOT, loadAll, makeAjv } from './lib.mjs';
 import { renderSite } from './render.mjs';
 
-export const SITE_URL = (process.env.SITE_URL || 'https://lynshen-team.github.io/ai-plans/').replace(/\/?$/, '/');
-export const REPO_URL = 'https://github.com/LynShen-Team/ai-plans';
+export const SITE_URL = (process.env.SITE_URL || 'https://lynshen-team.github.io/ai-almanac/plans/').replace(/\/?$/, '/');
+export const REPO_URL = 'https://github.com/LynShen-Team/ai-almanac';
 const DIST = join(ROOT, 'dist');
 const ECB_XML = 'https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml';
 export const DISPLAY = ['USD', 'CNY', 'EUR'];

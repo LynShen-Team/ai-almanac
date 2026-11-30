@@ -137,11 +137,11 @@ writeFileSync(join(DIST, 'index.html'), renderPage(dataset, 'en'));
 writeFileSync(join(DIST, 'zh', 'index.html'), renderPage(dataset, 'zh'));
 writeFileSync(join(DIST, '404.html'), renderNotFound());
 writeFileSync(join(DIST, '.nojekyll'), '');
-writeFileSync(join(DIST, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: https://lynshen-team.github.io/llm-uptime/sitemap.xml\n');
+writeFileSync(join(DIST, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: https://lynshen-team.github.io/ai-almanac/status/sitemap.xml\n');
 writeFileSync(
   join(DIST, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-    ['', 'zh/'].map((p) => `  <url><loc>https://lynshen-team.github.io/llm-uptime/${p}</loc><lastmod>${dayKey(now)}</lastmod></url>`).join('\n') +
+    ['', 'zh/'].map((p) => `  <url><loc>https://lynshen-team.github.io/ai-almanac/status/${p}</loc><lastmod>${dayKey(now)}</lastmod></url>`).join('\n') +
     `\n</urlset>\n`,
 );
 

@@ -5,7 +5,7 @@ ByteDance (Doubao), Zhipu (GLM), Moonshot (Kimi), MiniMax, StepFun and more, plu
 and API routers (Amazon Bedrock, Alibaba Cloud, Tencent Cloud, OpenRouter, SiliconFlow …), as an open dataset with a
 source link for every price.
 
-**Site:** https://lynshen-team.github.io/llm-pricebook/ · **中文:** [README.zh-CN.md](README.zh-CN.md)
+**Site:** https://lynshen-team.github.io/ai-almanac/prices/ · **中文:** [README.zh-CN.md](README.zh-CN.md)
 
 - Prices come only from each provider's own pricing page or docs. Each model records the page it came from and the
   date it was last checked.
@@ -18,14 +18,14 @@ source link for every price.
 
 | file | stable URL |
 |---|---|
-| JSON (all models) | `https://lynshen-team.github.io/llm-pricebook/v1/models.json` |
-| CSV (one row per price) | `https://lynshen-team.github.io/llm-pricebook/v1/models.csv` |
-| JSON Schema for `models.json` | `https://lynshen-team.github.io/llm-pricebook/v1/models.schema.json` |
-| JSON Schema for source files | `https://lynshen-team.github.io/llm-pricebook/v1/provider.schema.json` |
-| Platform reference prices (JSON) | `https://lynshen-team.github.io/llm-pricebook/v1/offers.json` |
-| Platform reference prices (CSV) | `https://lynshen-team.github.io/llm-pricebook/v1/offers.csv` |
-| JSON Schema for `offers.json` | `https://lynshen-team.github.io/llm-pricebook/v1/offers.schema.json` |
-| models.dev-compatible export | `https://lynshen-team.github.io/llm-pricebook/v1/models-dev.json` |
+| JSON (all models) | `https://lynshen-team.github.io/ai-almanac/prices/v1/models.json` |
+| CSV (one row per price) | `https://lynshen-team.github.io/ai-almanac/prices/v1/models.csv` |
+| JSON Schema for `models.json` | `https://lynshen-team.github.io/ai-almanac/prices/v1/models.schema.json` |
+| JSON Schema for source files | `https://lynshen-team.github.io/ai-almanac/prices/v1/provider.schema.json` |
+| Platform reference prices (JSON) | `https://lynshen-team.github.io/ai-almanac/prices/v1/offers.json` |
+| Platform reference prices (CSV) | `https://lynshen-team.github.io/ai-almanac/prices/v1/offers.csv` |
+| JSON Schema for `offers.json` | `https://lynshen-team.github.io/ai-almanac/prices/v1/offers.schema.json` |
+| models.dev-compatible export | `https://lynshen-team.github.io/ai-almanac/prices/v1/models-dev.json` |
 
 - `models.json` holds only the makers' own official prices.
 - `offers.json` holds prices that cloud platforms and API routers publish for other companies' models. Each offer
@@ -37,12 +37,12 @@ source link for every price.
 The `v1` path will not change shape in a breaking way. A breaking change would ship under `v2` with `v1` kept.
 
 ```sh
-curl -s https://lynshen-team.github.io/llm-pricebook/v1/models.json \
+curl -s https://lynshen-team.github.io/ai-almanac/prices/v1/models.json \
   | jq '.models[] | select(.id == "deepseek-flash") | .prices[0]'
 ```
 
 ```js
-const data = await fetch('https://lynshen-team.github.io/llm-pricebook/v1/models.json').then((r) => r.json());
+const data = await fetch('https://lynshen-team.github.io/ai-almanac/prices/v1/models.json').then((r) => r.json());
 const model = data.models.find((m) => m.provider === 'openai' && (m.id === id || m.aliases.includes(id)));
 const p = model.prices[0]; // main price: standard tier, no region
 const cost = (inputTokens * p.input + outputTokens * p.output) / 1e6; // in p.currency
@@ -122,13 +122,13 @@ Rules that help when computing cost:
 3. Run `npm ci && npm run build`. The build validates every file against the schema.
 4. Open a pull request.
 
-If you would rather not edit YAML, [open an issue](https://github.com/LynShen-Team/llm-pricebook/issues/new?template=price-correction.yml)
+If you would rather not edit YAML, [open an issue](https://github.com/LynShen-Team/ai-almanac/issues/new?template=price-correction.yml)
 with the official link. Values from resellers, aggregators, blog posts or screenshots without a source cannot be
 accepted. The full format is in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## How the daily check works
 
-[`watch.yml`](.github/workflows/watch.yml) runs every day. It opens each URL in `pricing_pages` with a headless browser,
+[`prices-watch.yml`](../.github/workflows/prices-watch.yml) runs every day. It opens each URL in `pricing_pages` with a headless browser,
 keeps the lines that contain numbers, and compares them with the snapshot in [`watch/snapshots/`](watch/snapshots/).
 
 - A page changed: the new snapshot is pushed to the branch `watch/price-pages` and an issue labelled
@@ -181,10 +181,10 @@ Yes. The data is CC BY 4.0 and the code is MIT. See the licence section.
 
 ## Licence
 
-- Data (`data/`, and the generated `models.json` and `models.csv`): [CC BY 4.0](DATA_LICENSE.md).
-- Code (scripts, site, workflows): [MIT](LICENSE).
+- Data (`data/`, and the generated `models.json` and `models.csv`): [CC BY 4.0](../DATA_LICENSE.md).
+- Code (scripts, site, workflows): [MIT](../LICENSE).
 - Third-party files in the site keep their own licences: provider icons from LobeHub Icons (MIT, `site/icons/LICENSE.md`),
   Inter and DM Mono fonts (OFL, `site/src/fonts/`), and two components adapted from React Bits
   (MIT + Commons Clause, `site/src/vendor/react-bits/LICENSE.md`).
 
-Made by LynShen-Team
+Part of [AI Almanac](../README.md).

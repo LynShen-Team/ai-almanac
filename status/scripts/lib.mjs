@@ -6,8 +6,8 @@ import YAML from 'yaml';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const DATA = join(ROOT, 'data');
-export const SITE_URL = 'https://lynshen-team.github.io/llm-uptime/';
-export const REPO_URL = 'https://github.com/LynShen-Team/llm-uptime';
+export const SITE_URL = (process.env.SITE_URL || 'https://lynshen-team.github.io/ai-almanac/status/').replace(/\/?$/, '/');
+export const REPO_URL = 'https://github.com/LynShen-Team/ai-almanac';
 export const DAY = 86400000;
 
 export function loadSources() {

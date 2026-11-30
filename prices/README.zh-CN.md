@@ -4,7 +4,7 @@
 月之暗面（Kimi）、MiniMax、阶跃星辰等厂商的大模型官方 API 价格，以及云平台和路由平台（亚马逊 Bedrock、阿里云、腾讯云、
 OpenRouter、硅基流动等）的参考价，开放数据，每个价格都附来源。
 
-**网站：** https://lynshen-team.github.io/llm-pricebook/zh/ · **English:** [README.md](README.md)
+**网站：** https://lynshen-team.github.io/ai-almanac/prices/zh/ · **English:** [README.md](README.md)
 
 - 价格只取自厂商自己的价格页或文档，每个模型都记着来源网址和最后核对日期。
 - 价格保留厂商公布的原币种：海外厂商多为美元，国内厂商为人民币。换算价单独放一个字段，并写明汇率和日期。
@@ -14,14 +14,14 @@ OpenRouter、硅基流动等）的参考价，开放数据，每个价格都附�
 
 | 文件 | 固定网址 |
 |---|---|
-| JSON（全部模型） | `https://lynshen-team.github.io/llm-pricebook/v1/models.json` |
-| CSV（每行一条价格） | `https://lynshen-team.github.io/llm-pricebook/v1/models.csv` |
-| `models.json` 的 JSON Schema | `https://lynshen-team.github.io/llm-pricebook/v1/models.schema.json` |
-| 源文件的 JSON Schema | `https://lynshen-team.github.io/llm-pricebook/v1/provider.schema.json` |
-| 平台参考价（JSON） | `https://lynshen-team.github.io/llm-pricebook/v1/offers.json` |
-| 平台参考价（CSV） | `https://lynshen-team.github.io/llm-pricebook/v1/offers.csv` |
-| `offers.json` 的 JSON Schema | `https://lynshen-team.github.io/llm-pricebook/v1/offers.schema.json` |
-| 和 models.dev 同格式的导出 | `https://lynshen-team.github.io/llm-pricebook/v1/models-dev.json` |
+| JSON（全部模型） | `https://lynshen-team.github.io/ai-almanac/prices/v1/models.json` |
+| CSV（每行一条价格） | `https://lynshen-team.github.io/ai-almanac/prices/v1/models.csv` |
+| `models.json` 的 JSON Schema | `https://lynshen-team.github.io/ai-almanac/prices/v1/models.schema.json` |
+| 源文件的 JSON Schema | `https://lynshen-team.github.io/ai-almanac/prices/v1/provider.schema.json` |
+| 平台参考价（JSON） | `https://lynshen-team.github.io/ai-almanac/prices/v1/offers.json` |
+| 平台参考价（CSV） | `https://lynshen-team.github.io/ai-almanac/prices/v1/offers.csv` |
+| `offers.json` 的 JSON Schema | `https://lynshen-team.github.io/ai-almanac/prices/v1/offers.schema.json` |
+| 和 models.dev 同格式的导出 | `https://lynshen-team.github.io/ai-almanac/prices/v1/models-dev.json` |
 
 - `models.json` 只放厂商自己的官方价。
 - `offers.json` 放云平台和路由平台为别家模型公布的价格，每条用 `canonical`（厂商/模型 id）对应到 `models.json` 里的模型。
@@ -31,12 +31,12 @@ OpenRouter、硅基流动等）的参考价，开放数据，每个价格都附�
 `v1` 路径下的结构不会做不兼容的改动；真要改会放到 `v2`，`v1` 继续保留。
 
 ```sh
-curl -s https://lynshen-team.github.io/llm-pricebook/v1/models.json \
+curl -s https://lynshen-team.github.io/ai-almanac/prices/v1/models.json \
   | jq '.models[] | select(.id == "deepseek-flash") | .prices[0]'
 ```
 
 ```js
-const data = await fetch('https://lynshen-team.github.io/llm-pricebook/v1/models.json').then((r) => r.json());
+const data = await fetch('https://lynshen-team.github.io/ai-almanac/prices/v1/models.json').then((r) => r.json());
 const model = data.models.find((m) => m.provider === 'deepseek' && (m.id === id || m.aliases.includes(id)));
 const p = model.prices[0]; // 主价格：标准档、不分地区
 const cost = (inputTokens * p.input + outputTokens * p.output) / 1e6; // 币种为 p.currency
@@ -66,7 +66,7 @@ const cost = (inputTokens * p.input + outputTokens * p.output) / 1e6; // 币种�
 3. 运行 `npm ci && npm run build`，构建时会按 schema 校验所有文件。
 4. 提交 PR。
 
-不想改 YAML 的话，可以[开一个 issue](https://github.com/LynShen-Team/llm-pricebook/issues/new?template=price-correction.yml)，
+不想改 YAML 的话，可以[开一个 issue](https://github.com/LynShen-Team/ai-almanac/issues/new?template=price-correction.yml)，
 附上官网链接。来自代理商、聚合平台、博客或没有出处的截图的数字不能采用。完整格式见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 每天的检查怎么做
@@ -114,8 +114,8 @@ const cost = (inputTokens * p.input + outputTokens * p.output) / 1e6; // 币种�
 
 ## 许可证
 
-- 数据（`data/` 以及生成的 `models.json`、`models.csv`）：[CC BY 4.0](DATA_LICENSE.md)。
-- 代码（脚本、网站、工作流）：[MIT](LICENSE)。
+- 数据（`data/` 以及生成的 `models.json`、`models.csv`）：[CC BY 4.0](../DATA_LICENSE.md)。
+- 代码（脚本、网站、工作流）：[MIT](../LICENSE)。
 - 网站里的第三方文件保留各自的许可证：厂商图标来自 LobeHub Icons（MIT，`site/icons/LICENSE.md`），Inter 和 DM Mono 字体（OFL，`site/src/fonts/`），两个改编自 React Bits 的组件（MIT + Commons Clause，`site/src/vendor/react-bits/LICENSE.md`）。
 
-Made by LynShen-Team
+属于 [AI 年鉴](../README.zh-CN.md)。

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://lynshen-team.github.io/llm-pricebook/v1/models.schema.json",
+  "$id": "https://lynshen-team.github.io/ai-almanac/prices/v1/models.schema.json",
   "title": "LLM Pricebook models.json (v1)",
   "description": "Merged dataset of official LLM API prices. Token prices are per 1M tokens in the currency the provider publishes. The `converted` objects are for display only.",
   "type": "object",
@@ -19,7 +19,7 @@
   ],
   "properties": {
     "schema": {
-      "const": "https://lynshen-team.github.io/llm-pricebook/v1/models.schema.json"
+      "const": "https://lynshen-team.github.io/ai-almanac/prices/v1/models.schema.json"
     },
     "version": {
       "const": 1

@@ -329,7 +329,7 @@ export function renderPage(data, lang) {
 <style>${CSS}</style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="${lang === 'en' ? './' : './'}">LLM Uptime</a><nav><a href="#data">${L.data}</a><a href="${REPO_URL}">GitHub</a><a href="${L.otherHref}" hreflang="${lang === 'en' ? 'zh-CN' : 'en'}">${L.other}</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="${lang === 'en' ? './' : './'}">${L.h1}</a><nav><a href="#data">${L.data}</a><a href="${REPO_URL}">GitHub</a><a href="${L.otherHref}" hreflang="${lang === 'en' ? 'zh-CN' : 'en'}">${L.other}</a></nav></div></header>
 <main class="wrap">
 <div class="hero"><h1>${L.h1}</h1><p class="lede">${L.lede}</p><p class="meta">${L.updated} ${time(data.generated_at)}</p></div>
 <section><h2>${L.last24}</h2><div class="today">${today}</div></section>
@@ -347,5 +347,5 @@ ${rows}</div></section>
 }
 
 export function renderNotFound() {
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Not found — LLM Uptime</title><meta name="color-scheme" content="light dark"><style>body{font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;margin:0;display:grid;place-items:center;min-height:100vh;padding:16px}a{color:#0f5257}@media (prefers-color-scheme:dark){body{background:#121212;color:#eee}a{color:#7cc4ba}}</style></head><body><p>Page not found. <a href="/llm-uptime/">LLM Uptime</a> · <a href="/llm-uptime/zh/">中文</a></p></body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Not found — LLM Uptime</title><meta name="color-scheme" content="light dark"><style>body{font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;margin:0;display:grid;place-items:center;min-height:100vh;padding:16px}a{color:#0f5257}@media (prefers-color-scheme:dark){body{background:#121212;color:#eee}a{color:#7cc4ba}}</style></head><body><p>Page not found. <a href="/ai-almanac/status/">API status</a> · <a href="/ai-almanac/status/zh/">中文</a></p></body></html>`;
 }

@@ -1,10 +1,11 @@
 name: Pages
 
+# Deploys after a push, and once a day so dated price changes take effect and display exchange rates refresh.
+# The status update workflow also deploys, every 30 minutes.
 on:
   push:
     branches: [main]
   schedule:
-    # Daily rebuild just after 00:00 UTC so the display exchange rates refresh.
     - cron: "10 0 * * *"
   workflow_dispatch:
 
@@ -20,7 +21,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
