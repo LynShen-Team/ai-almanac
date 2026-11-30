@@ -29,12 +29,13 @@ export function pageId(provider, url) {
 }
 
 // Keep lines that carry digits (prices, model versions, limits); drop noise.
-export function normalize(text, ignore = []) {
+// Help pages without prices (expect_prices: false) keep every line, so wording changes about limits show up too.
+export function normalize(text, ignore = [], keepAll = false) {
   const res = ignore.map((r) => new RegExp(r));
   const out = [];
   for (let line of text.split(/\r?\n/)) {
     line = line.replace(/[\u00a0\u2000-\u200b\u3000]/g, ' ').replace(/\s+/g, ' ').trim();
-    if (!line || !/\d/.test(line)) continue;
+    if (!line || (!keepAll && !/\d/.test(line))) continue;
     if (GLOBAL_IGNORE.some((r) => r.test(line)) || res.some((r) => r.test(line))) continue;
     if (line.length > 400) line = line.slice(0, 400) + ' …';
     if (out[out.length - 1] !== line) out.push(line);
@@ -110,7 +111,7 @@ async function main() {
       for (let attempt = 1; attempt <= 3 && !lines; attempt++) {
         try {
           const text = await fetchPage(browser, pg.url);
-          const norm = normalize(text, pg.ignore);
+          const norm = normalize(text, pg.ignore, !pg.expectPrices);
           if (norm.length < MIN_LINES || (pg.expectPrices && !PRICE_HINT.test(norm.join('\n'))))
             throw new Error(`page loaded but no prices found (${norm.length} lines) — blocked, empty or redesigned`);
           lines = norm;

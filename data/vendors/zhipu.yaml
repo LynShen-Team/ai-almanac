@@ -7,7 +7,8 @@ vendor:
   domains: [bigmodel.cn, chatglm.cn]
   pages:
     - url: https://bigmodel.cn/glm-coding
-      note: Personal tab; default view is 连续包季 (per-month figures); monthly/annual need a tab click
+      expect_prices: false
+      note: Prices load after a tab click, so the snapshot keeps the page text; prices are watched on the docs page below
     - url: https://docs.bigmodel.cn/cn/coding-plan/overview
       expect_prices: false
     - url: https://chatglm.cn/

@@ -24,6 +24,27 @@ products:
       en: "Personal subscription series per the paid-service agreement: Standard, Enhanced, Advanced; usage is metered as a token-based quota; auto-renew monthly or yearly. Team/enterprise plans (from ¥99/seat/month) are on the same pricing page and not recorded here."
       zh: "按付费服务协议，个人订阅分标准、加强、高级三档，按 token 折算额度，支持连续包月/包年。团队、企业订阅（¥99/席/月起）在同一定价页，未收录。"
     plans:
+      - id: free
+        name: Free
+        name_zh: 免费
+        audience: individual
+        free: true
+        prices:
+          - currency: CNY
+            monthly: 0
+            annual: null
+            source: https://www.doubao.com/work/pricing
+            verified: 2026-11-30
+        models: []
+        limits:
+          - text: { en: "Unlimited basic chat and web search; unlimited image, web-page and file Q&A", zh: "不限次数的基础对话和联网搜索；不限次数图片、网页和附件问答" }
+          - text: { en: "Other features at \"daily-use\" levels (counts not published)", zh: "其他功能满足日常使用次数（具体次数未公布）" }
+            unverified: true
+        features:
+          - text: { en: "AI PPT, sheets, docs; meeting notes", zh: "AI PPT、AI 表格、AI 文档；录音纪要" }
+          - text: { en: "Image and video generation; voice and video calls", zh: "图片与视频生成；语音与视频通话" }
+        sources: [https://www.doubao.com/work/pricing]
+        verified: 2026-11-30
       - id: standard
         name: Standard
         name_zh: 标准
@@ -44,6 +65,48 @@ products:
           - text: { en: "Priority at peak times", zh: "高峰期优先使用" }
           - text: { en: "More scheduled tasks", zh: "可配置更多定时任务" }
         sources: [https://www.doubao.com/work/pricing, https://www.doubao.com/legal/ey01]
+        verified: 2026-11-30
+      - id: enhanced
+        name: Enhanced
+        name_zh: 加强
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: 240
+            annual: 2048
+            note: { en: "Monthly = single month ¥240; 连续包月 ¥200. Annual = 连续包年 ¥2,048; single year ¥2,488.", zh: "月价为单月 ¥240，连续包月 ¥200。年价为连续包年 ¥2,048，单买 1 年 ¥2,488。" }
+            source: https://www.doubao.com/work/pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Work tasks on the 2.1 Pro model; images Seedream 5.0 Pro; video Seedance 2.5", zh: "工作任务 2.1 Pro 模型；图片 Seedream 5.0 Pro；视频 Seedance 2.5" }
+        limits:
+          - text: { en: "24,000 quota per month", zh: "每月 24,000 额度" }
+          - text: { en: "Single video up to 30 seconds", zh: "单个视频创作时长 30 秒" }
+        features:
+          - text: { en: "Priority at peak times", zh: "高峰期优先使用" }
+          - text: { en: "More scheduled tasks", zh: "可配置更多定时任务" }
+        sources: [https://www.doubao.com/work/pricing]
+        verified: 2026-11-30
+      - id: advanced
+        name: Advanced
+        name_zh: 高级
+        audience: individual
+        prices:
+          - currency: CNY
+            monthly: 599
+            annual: 5088
+            note: { en: "Monthly = single month ¥599; 连续包月 ¥500. Annual = 连续包年 ¥5,088; single year ¥6,088.", zh: "月价为单月 ¥599，连续包月 ¥500。年价为连续包年 ¥5,088，单买 1 年 ¥6,088。" }
+            source: https://www.doubao.com/work/pricing
+            verified: 2026-11-30
+        models:
+          - text: { en: "Work tasks on the 2.1 Pro model; images Seedream 5.0 Pro; video Seedance 2.5", zh: "工作任务 2.1 Pro 模型；图片 Seedream 5.0 Pro；视频 Seedance 2.5" }
+        limits:
+          - text: { en: "60,000 quota per month", zh: "每月 60,000 额度" }
+          - text: { en: "Single video up to 30 seconds", zh: "单个视频创作时长 30 秒" }
+        features:
+          - text: { en: "Priority at peak times", zh: "高峰期优先使用" }
+          - text: { en: "More scheduled tasks", zh: "可配置更多定时任务" }
+        sources: [https://www.doubao.com/work/pricing]
         verified: 2026-11-30
   - id: ark-coding-plan
     name: Volcano Ark Coding Plan (Personal)
