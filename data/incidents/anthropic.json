@@ -1952,6 +1952,340 @@
       "updated_at": "2026-08-14T10:28:27Z"
     },
     {
+      "id": "wkzf38t1yh8z",
+      "title": "Elevated errors on Opus 4.8 Fast",
+      "url": "https://status.claude.com/incidents/wkzf38t1yh8z",
+      "started_at": "2026-06-24T18:22:47Z",
+      "resolved_at": "2026-06-24T18:33:56Z",
+      "severity": "none",
+      "severity_raw": "none",
+      "components": [],
+      "updated_at": "2026-08-14T10:28:27Z"
+    },
+    {
+      "id": "8b0rggdfh1hv",
+      "title": "Elevated error rate on Claude Opus 4.8",
+      "url": "https://status.claude.com/incidents/8b0rggdfh1hv",
+      "started_at": "2026-06-24T13:16:17Z",
+      "resolved_at": "2026-06-24T14:56:21Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [
+        "claude.ai",
+        "Claude Console (platform.claude.com)",
+        "Claude API (api.anthropic.com)",
+        "Claude Code",
+        "Claude Cowork"
+      ],
+      "updated_at": "2026-08-14T10:28:27Z"
+    },
+    {
+      "id": "18bq2kw867g5",
+      "title": "Claude.ai is experiencing elevated error rates",
+      "url": "https://status.claude.com/incidents/18bq2kw867g5",
+      "started_at": "2026-06-23T18:24:12Z",
+      "resolved_at": "2026-06-23T18:32:57Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [
+        "claude.ai"
+      ],
+      "updated_at": "2026-08-14T10:28:27Z"
+    },
+    {
+      "id": "jbhf20wjmzrf",
+      "title": "Elevated error rate across multiple models",
+      "url": "https://status.claude.com/incidents/jbhf20wjmzrf",
+      "started_at": "2026-06-23T14:19:06Z",
+      "resolved_at": "2026-06-23T16:44:28Z",
+      "severity": "critical",
+      "severity_raw": "critical",
+      "components": [
+        "claude.ai",
+        "Claude Console (platform.claude.com)",
+        "Claude API (api.anthropic.com)",
+        "Claude Code",
+        "Claude Cowork"
+      ],
+      "updated_at": "2026-08-14T10:28:27Z"
+    },
+    {
+      "id": "2stpj60m2fr9",
+      "title": "Elevated errors for Claude Opus 4.8",
+      "url": "https://status.claude.com/incidents/2stpj60m2fr9",
+      "started_at": "2026-06-23T06:28:56Z",
+      "resolved_at": "2026-06-23T08:45:58Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [
+        "claude.ai",
+        "Claude Console (platform.claude.com)",
+        "Claude API (api.anthropic.com)",
+        "Claude Code",
+        "Claude Cowork"
+      ],
+      "updated_at": "2026-08-14T10:28:27Z"
+    },
+    {
+      "id": "bbcpk0t2cj4p",
+      "title": "Elevated errors across many models",
+      "url": "https://status.claude.com/incidents/bbcpk0t2cj4p",
+      "started_at": "2026-06-22T19:14:18Z",
+      "resolved_at": "2026-06-22T19:45:45Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [
+        "claude.ai",
+        "Claude API (api.anthropic.com)",
+        "Claude Code",
+        "Claude Cowork"
+      ],
+      "updated_at": "2026-08-14T10:28:28Z"
+    },
+    {
+      "id": "dymmnf6xk0mg",
+      "title": "Elevated errors for Claude Opus 4.8",
+      "url": "https://status.claude.com/incidents/dymmnf6xk0mg",
+      "started_at": "2026-06-22T08:11:50Z",
+      "resolved_at": "2026-06-22T14:44:16Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [
+        "claude.ai",
+        "Claude API (api.anthropic.com)",
+        "Claude Code",
+        "Claude Cowork"
+      ],
+      "updated_at": "2026-08-14T10:28:28Z"
+    },
+    {
+      "id": "lv35v0q9nsj2",
+      "title": "Elevated Error Rates for Opus 4.8, Opus 4.7, Opus 4.6, Sonnet 4.6, and Haiku 4.5",
+      "url": "https://status.claude.com/incidents/lv35v0q9nsj2",
+      "started_at": "2026-06-22T00:37:06Z",
+      "resolved_at": "2026-06-22T02:06:43Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [
+        "claude.ai",
+        "Claude API (api.anthropic.com)",
+        "Claude Code",
+        "Claude Cowork"
+      ],
+      "updated_at": "2026-08-14T10:28:28Z"
+    },
+    {
+      "id": "nbp7j8k3kgw2",
+      "title": "Opus 4.8 errors",
+      "url": "https://status.claude.com/incidents/nbp7j8k3kgw2",
+      "started_at": "2026-06-20T17:07:13Z",
+      "resolved_at": "2026-06-20T18:02:23Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [
+        "claude.ai",
+        "Claude Console (platform.claude.com)",
+        "Claude API (api.anthropic.com)",
+        "Claude Code",
+        "Claude Cowork"
+      ],
+      "updated_at": "2026-08-14T10:28:28Z"
+    },
+    {
+      "id": "1p98mj17s1z2",
+      "title": "Elevated error rates on the Claude API",
+      "url": "https://status.claude.com/incidents/1p98mj17s1z2",
+      "started_at": "2026-06-19T08:17:59Z",
+      "resolved_at": "2026-06-19T08:45:47Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [
+        "claude.ai",
+        "Claude Console (platform.claude.com)",
+        "Claude API (api.anthropic.com)",
+        "Claude Code",
+        "Claude Cowork"
+      ],
+      "updated_at": "2026-08-14T10:28:28Z"
+    },
+    {
+      "id": "46z2bnxchg61",
+      "title": "Elevated errors for Claude Opus 4.8",
+      "url": "https://status.claude.com/incidents/46z2bnxchg61",
+      "started_at": "2026-06-19T06:07:26Z",
+      "resolved_at": "2026-06-19T07:17:19Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [
+        "claude.ai",
+        "Claude Console (platform.claude.com)",
+        "Claude API (api.anthropic.com)",
+        "Claude Code",
+        "Claude Cowork"
+      ],
+      "updated_at": "2026-08-14T10:28:28Z"
+    },
+    {
+      "id": "jlbvcpfwwq8z",
+      "title": "Service disruption on Claude services",
+      "url": "https://status.claude.com/incidents/jlbvcpfwwq8z",
+      "started_at": "2026-06-18T07:41:30Z",
+      "resolved_at": "2026-06-18T08:19:22Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [
+        "claude.ai"
+      ],
+      "updated_at": "2026-08-14T10:28:28Z"
+    },
+    {
+      "id": "s107yx224p9r",
+      "title": "Elevated errors for Claude Opus 4.8",
+      "url": "https://status.claude.com/incidents/s107yx224p9r",
+      "started_at": "2026-06-17T15:34:18Z",
+      "resolved_at": "2026-06-17T16:28:10Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [
+        "claude.ai",
+        "Claude Console (platform.claude.com)",
+        "Claude API (api.anthropic.com)",
+        "Claude Code",
+        "Claude Cowork"
+      ],
+      "updated_at": "2026-08-14T10:28:28Z"
+    },
+    {
+      "id": "k8563n9wd0r8",
+      "title": "Elevated errors for Claude Opus 4.8",
+      "url": "https://status.claude.com/incidents/k8563n9wd0r8",
+      "started_at": "2026-06-17T08:24:34Z",
+      "resolved_at": "2026-06-17T10:03:12Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [
+        "claude.ai",
+        "Claude Console (platform.claude.com)",
+        "Claude API (api.anthropic.com)",
+        "Claude Code",
+        "Claude Cowork"
+      ],
+      "updated_at": "2026-08-14T10:28:28Z"
+    },
+    {
+      "id": "zw75lhl39skc",
+      "title": "Elevated errors for Claude Opus 4.8",
+      "url": "https://status.claude.com/incidents/zw75lhl39skc",
+      "started_at": "2026-06-17T05:08:19Z",
+      "resolved_at": "2026-06-17T06:37:45Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [
+        "claude.ai",
+        "Claude Console (platform.claude.com)",
+        "Claude API (api.anthropic.com)",
+        "Claude Code",
+        "Claude Cowork"
+      ],
+      "updated_at": "2026-08-14T10:28:28Z"
+    },
+    {
+      "id": "8chgzf3fs27n",
+      "title": "Elevated errors on Claude Sonnet 4.6 and Opus 4.8",
+      "url": "https://status.claude.com/incidents/8chgzf3fs27n",
+      "started_at": "2026-06-17T00:47:11Z",
+      "resolved_at": "2026-06-17T02:50:39Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [
+        "claude.ai",
+        "Claude Console (platform.claude.com)",
+        "Claude API (api.anthropic.com)",
+        "Claude Code",
+        "Claude Cowork"
+      ],
+      "updated_at": "2026-08-14T10:28:28Z"
+    },
+    {
+      "id": "41395mspl1rf",
+      "title": "Elevated errors for Claude Opus 4.8",
+      "url": "https://status.claude.com/incidents/41395mspl1rf",
+      "started_at": "2026-06-16T20:50:01Z",
+      "resolved_at": "2026-06-16T22:02:34Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [
+        "claude.ai",
+        "Claude API (api.anthropic.com)",
+        "Claude Code",
+        "Claude Cowork"
+      ],
+      "updated_at": "2026-08-14T10:28:28Z"
+    },
+    {
+      "id": "8q88rrz9rjd0",
+      "title": "Opus 4.8 errors",
+      "url": "https://status.claude.com/incidents/8q88rrz9rjd0",
+      "started_at": "2026-06-16T19:59:26Z",
+      "resolved_at": "2026-06-16T20:16:07Z",
+      "severity": "none",
+      "severity_raw": "none",
+      "components": [
+        "claude.ai",
+        "Claude Code"
+      ],
+      "updated_at": "2026-08-14T10:28:29Z"
+    },
+    {
+      "id": "xmhsglsz3h3w",
+      "title": "Elevated errors across many models",
+      "url": "https://status.claude.com/incidents/xmhsglsz3h3w",
+      "started_at": "2026-06-16T17:29:52Z",
+      "resolved_at": "2026-06-16T19:32:23Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [
+        "claude.ai",
+        "Claude API (api.anthropic.com)",
+        "Claude Code",
+        "Claude Cowork"
+      ],
+      "updated_at": "2026-08-14T10:28:29Z"
+    },
+    {
+      "id": "slm0mhv6r1pf",
+      "title": "Elevated errors on Claude Opus 4.8",
+      "url": "https://status.claude.com/incidents/slm0mhv6r1pf",
+      "started_at": "2026-06-15T06:20:31Z",
+      "resolved_at": "2026-06-15T08:56:11Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [
+        "claude.ai",
+        "Claude Console (platform.claude.com)",
+        "Claude API (api.anthropic.com)",
+        "Claude Code",
+        "Claude Cowork"
+      ],
+      "updated_at": "2026-08-14T10:28:29Z"
+    },
+    {
+      "id": "1trjx6gxk1bt",
+      "title": "Elevated errors on Claude Opus 4.8",
+      "url": "https://status.claude.com/incidents/1trjx6gxk1bt",
+      "started_at": "2026-06-13T02:03:03Z",
+      "resolved_at": "2026-06-13T02:11:58Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [
+        "claude.ai",
+        "Claude API (api.anthropic.com)",
+        "Claude Code",
+        "Claude Cowork"
+      ],
+      "updated_at": "2026-08-14T10:28:29Z"
+    },
+    {
       "id": "s9w82lp9dcn9",
       "title": "We’ve suspended access to Claude Mythos 5 and Claude Fable 5",
       "url": "https://status.claude.com/incidents/s9w82lp9dcn9",
@@ -1966,6 +2300,370 @@
         "Claude Cowork"
       ],
       "updated_at": "2026-08-14T10:28:27Z"
+    },
+    {
+      "id": "j8ghp7dk6lym",
+      "title": "Elevated errors across models",
+      "url": "https://status.claude.com/incidents/j8ghp7dk6lym",
+      "started_at": "2026-06-11T16:54:52Z",
+      "resolved_at": "2026-06-11T17:56:08Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [
+        "claude.ai",
+        "Claude API (api.anthropic.com)",
+        "Claude Code",
+        "Claude Cowork"
+      ],
+      "updated_at": "2026-08-14T10:28:29Z"
+    },
+    {
+      "id": "sp7cf0cghqsk",
+      "title": "Elevated errors on Claude Opus 4.6",
+      "url": "https://status.claude.com/incidents/sp7cf0cghqsk",
+      "started_at": "2026-06-11T14:37:07Z",
+      "resolved_at": "2026-06-11T15:01:51Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [
+        "claude.ai",
+        "Claude API (api.anthropic.com)",
+        "Claude Code",
+        "Claude Cowork"
+      ],
+      "updated_at": "2026-08-14T10:28:29Z"
+    },
+    {
+      "id": "32lyxmplb5wz",
+      "title": "Elevated errors on Claude Haiku 4.5",
+      "url": "https://status.claude.com/incidents/32lyxmplb5wz",
+      "started_at": "2026-06-10T13:06:47Z",
+      "resolved_at": "2026-06-10T17:21:33Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [
+        "claude.ai",
+        "Claude API (api.anthropic.com)",
+        "Claude Code",
+        "Claude Cowork"
+      ],
+      "updated_at": "2026-08-14T10:28:29Z"
+    },
+    {
+      "id": "xwrtmlm3tnxf",
+      "title": "Elevated errors on Claude Opus 4.6",
+      "url": "https://status.claude.com/incidents/xwrtmlm3tnxf",
+      "started_at": "2026-06-09T20:32:27Z",
+      "resolved_at": "2026-06-09T22:10:31Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [
+        "claude.ai",
+        "Claude API (api.anthropic.com)",
+        "Claude Code",
+        "Claude Cowork"
+      ],
+      "updated_at": "2026-08-14T10:28:29Z"
+    },
+    {
+      "id": "wtcn4knnnfzc",
+      "title": "Fable not available in the model picker in Claude Code Desktop",
+      "url": "https://status.claude.com/incidents/wtcn4knnnfzc",
+      "started_at": "2026-06-09T18:24:06Z",
+      "resolved_at": "2026-06-09T21:03:01Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [
+        "Claude Code"
+      ],
+      "updated_at": "2026-08-14T10:28:29Z"
+    },
+    {
+      "id": "cmsxwks3fzd9",
+      "title": "Elevated errors on Claude Opus 4.8 (Fast Mode)",
+      "url": "https://status.claude.com/incidents/cmsxwks3fzd9",
+      "started_at": "2026-06-09T03:13:08Z",
+      "resolved_at": "2026-06-09T03:42:08Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [
+        "claude.ai",
+        "Claude API (api.anthropic.com)",
+        "Claude Code",
+        "Claude Cowork"
+      ],
+      "updated_at": "2026-08-14T10:28:29Z"
+    },
+    {
+      "id": "1gjynxqv85rk",
+      "title": "Elevated errors on Claude Opus 4.8",
+      "url": "https://status.claude.com/incidents/1gjynxqv85rk",
+      "started_at": "2026-06-08T22:20:42Z",
+      "resolved_at": "2026-06-08T22:36:14Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [
+        "claude.ai",
+        "Claude Console (platform.claude.com)",
+        "Claude Code",
+        "Claude Cowork"
+      ],
+      "updated_at": "2026-08-14T10:28:29Z"
+    },
+    {
+      "id": "8b7xx9g8rkhm",
+      "title": "Elevated errors on Claude Opus 4.7",
+      "url": "https://status.claude.com/incidents/8b7xx9g8rkhm",
+      "started_at": "2026-06-08T21:05:25Z",
+      "resolved_at": "2026-06-08T21:56:44Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [
+        "claude.ai",
+        "Claude API (api.anthropic.com)",
+        "Claude Code",
+        "Claude Cowork"
+      ],
+      "updated_at": "2026-08-14T10:28:29Z"
+    },
+    {
+      "id": "829kf0y1f7pn",
+      "title": "Elevated errors on Claude Haiku 4.5",
+      "url": "https://status.claude.com/incidents/829kf0y1f7pn",
+      "started_at": "2026-06-08T19:10:50Z",
+      "resolved_at": "2026-06-08T19:52:06Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [
+        "claude.ai",
+        "Claude API (api.anthropic.com)",
+        "Claude Code",
+        "Claude Cowork"
+      ],
+      "updated_at": "2026-08-14T10:28:30Z"
+    },
+    {
+      "id": "3n1flr3mnpgl",
+      "title": "Elevated errors on Claude Opus 4.7",
+      "url": "https://status.claude.com/incidents/3n1flr3mnpgl",
+      "started_at": "2026-06-08T17:15:03Z",
+      "resolved_at": "2026-06-08T19:22:14Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [
+        "claude.ai",
+        "Claude API (api.anthropic.com)",
+        "Claude Code",
+        "Claude Cowork"
+      ],
+      "updated_at": "2026-08-14T10:28:30Z"
+    },
+    {
+      "id": "1h2k3ryt64wl",
+      "title": "Elevated errors on Claude Opus 4.7",
+      "url": "https://status.claude.com/incidents/1h2k3ryt64wl",
+      "started_at": "2026-06-07T14:35:14Z",
+      "resolved_at": "2026-06-07T15:41:04Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [
+        "claude.ai",
+        "Claude Console (platform.claude.com)",
+        "Claude API (api.anthropic.com)",
+        "Claude Code"
+      ],
+      "updated_at": "2026-08-14T10:28:30Z"
+    },
+    {
+      "id": "s4pq658bt69h",
+      "title": "Degraded performance for multiple models",
+      "url": "https://status.claude.com/incidents/s4pq658bt69h",
+      "started_at": "2026-06-07T03:31:30Z",
+      "resolved_at": "2026-06-07T04:28:29Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [
+        "claude.ai",
+        "Claude API (api.anthropic.com)",
+        "Claude Code",
+        "Claude Cowork"
+      ],
+      "updated_at": "2026-08-14T10:28:30Z"
+    },
+    {
+      "id": "6ptd5skgmy3v",
+      "title": "Elevated errors on Claude Opus 4.8",
+      "url": "https://status.claude.com/incidents/6ptd5skgmy3v",
+      "started_at": "2026-06-06T18:37:44Z",
+      "resolved_at": "2026-06-06T19:05:27Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [
+        "claude.ai",
+        "Claude API (api.anthropic.com)",
+        "Claude Code",
+        "Claude Cowork"
+      ],
+      "updated_at": "2026-08-14T10:28:30Z"
+    },
+    {
+      "id": "b1gzqlnpxxxk",
+      "title": "Opus 4.8 degraded service",
+      "url": "https://status.claude.com/incidents/b1gzqlnpxxxk",
+      "started_at": "2026-06-06T09:27:59Z",
+      "resolved_at": "2026-06-06T10:14:41Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [
+        "claude.ai",
+        "Claude Console (platform.claude.com)",
+        "Claude API (api.anthropic.com)",
+        "Claude Code"
+      ],
+      "updated_at": "2026-08-14T10:28:30Z"
+    },
+    {
+      "id": "fprlnsvdnr2k",
+      "title": "Elevated errors on many Claude models",
+      "url": "https://status.claude.com/incidents/fprlnsvdnr2k",
+      "started_at": "2026-06-05T15:19:26Z",
+      "resolved_at": "2026-06-05T18:28:04Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [
+        "claude.ai",
+        "Claude API (api.anthropic.com)",
+        "Claude Code",
+        "Claude Cowork"
+      ],
+      "updated_at": "2026-08-14T10:28:30Z"
+    },
+    {
+      "id": "thp2kyjx60qn",
+      "title": "Elevated errors on Opus 4.7",
+      "url": "https://status.claude.com/incidents/thp2kyjx60qn",
+      "started_at": "2026-06-03T07:10:01Z",
+      "resolved_at": "2026-06-03T07:38:04Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [
+        "claude.ai",
+        "Claude Console (platform.claude.com)",
+        "Claude API (api.anthropic.com)",
+        "Claude Code"
+      ],
+      "updated_at": "2026-08-14T10:28:30Z"
+    },
+    {
+      "id": "0w1blp7cngrr",
+      "title": "Issue affecting some Claude Code services",
+      "url": "https://status.claude.com/incidents/0w1blp7cngrr",
+      "started_at": "2026-06-03T04:17:04Z",
+      "resolved_at": "2026-06-03T07:36:48Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [
+        "Claude Code"
+      ],
+      "updated_at": "2026-08-14T10:28:30Z"
+    },
+    {
+      "id": "zkr25thltwc9",
+      "title": "Elevated errors on multiple models",
+      "url": "https://status.claude.com/incidents/zkr25thltwc9",
+      "started_at": "2026-06-02T06:04:59Z",
+      "resolved_at": "2026-06-02T11:49:06Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [
+        "claude.ai",
+        "Claude Console (platform.claude.com)",
+        "Claude API (api.anthropic.com)",
+        "Claude Code"
+      ],
+      "updated_at": "2026-08-14T10:28:30Z"
+    },
+    {
+      "id": "vxp8fdrckj7q",
+      "title": "Degraded performance for Claude Sonnet 4.6",
+      "url": "https://status.claude.com/incidents/vxp8fdrckj7q",
+      "started_at": "2026-06-01T18:28:42Z",
+      "resolved_at": "2026-06-01T19:06:53Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [
+        "claude.ai",
+        "Claude Console (platform.claude.com)",
+        "Claude API (api.anthropic.com)",
+        "Claude Code",
+        "Claude Cowork"
+      ],
+      "updated_at": "2026-08-14T10:28:30Z"
+    },
+    {
+      "id": "8p6f4r16xxmp",
+      "title": "Elevated errors on Claude Sonnet 4.6",
+      "url": "https://status.claude.com/incidents/8p6f4r16xxmp",
+      "started_at": "2026-06-01T14:40:22Z",
+      "resolved_at": "2026-06-01T15:41:10Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [
+        "claude.ai",
+        "Claude Console (platform.claude.com)",
+        "Claude API (api.anthropic.com)",
+        "Claude Code",
+        "Claude Cowork"
+      ],
+      "updated_at": "2026-08-14T10:28:30Z"
+    },
+    {
+      "id": "qc88nvqjv99m",
+      "title": "Elevated errors for Claude Opus 4.7",
+      "url": "https://status.claude.com/incidents/qc88nvqjv99m",
+      "started_at": "2026-06-01T12:15:34Z",
+      "resolved_at": "2026-06-01T13:33:56Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [
+        "claude.ai",
+        "Claude API (api.anthropic.com)",
+        "Claude Code",
+        "Claude Cowork"
+      ],
+      "updated_at": "2026-08-14T10:28:30Z"
+    },
+    {
+      "id": "z4pz8z34hr4x",
+      "title": "Sonnet 4.5 elevated errors",
+      "url": "https://status.claude.com/incidents/z4pz8z34hr4x",
+      "started_at": "2026-06-01T09:08:55Z",
+      "resolved_at": "2026-06-01T09:28:37Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [
+        "claude.ai",
+        "Claude Console (platform.claude.com)",
+        "Claude API (api.anthropic.com)",
+        "Claude Code"
+      ],
+      "updated_at": "2026-08-14T10:28:31Z"
+    },
+    {
+      "id": "rk70zc69m54p",
+      "title": "Opus 4.7 elevated errors",
+      "url": "https://status.claude.com/incidents/rk70zc69m54p",
+      "started_at": "2026-06-01T06:48:44Z",
+      "resolved_at": "2026-06-01T07:22:22Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [
+        "claude.ai",
+        "Claude Console (platform.claude.com)",
+        "Claude API (api.anthropic.com)",
+        "Claude Code"
+      ],
+      "updated_at": "2026-08-14T10:28:31Z"
     }
   ]
 }

@@ -1694,6 +1694,227 @@
         "大语言模型LLM"
       ],
       "updated_at": "2026-07-08T16:47:46Z"
+    },
+    {
+      "id": "qnp5sgtg5zpf",
+      "title": "大语言模型 LLM 错误率升高",
+      "url": "https://status.minimaxi.com/incidents/qnp5sgtg5zpf",
+      "started_at": "2026-07-08T08:02:47Z",
+      "resolved_at": "2026-07-08T08:04:44Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [
+        "大语言模型LLM"
+      ],
+      "updated_at": "2026-07-08T08:04:44Z"
+    },
+    {
+      "id": "8gyksq1bjh25",
+      "title": "大语言模型 LLM 错误率升高",
+      "url": "https://status.minimaxi.com/incidents/8gyksq1bjh25",
+      "started_at": "2026-07-07T17:30:44Z",
+      "resolved_at": "2026-07-07T17:34:43Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [
+        "大语言模型LLM"
+      ],
+      "updated_at": "2026-07-07T17:34:43Z"
+    },
+    {
+      "id": "2tm48wt0sztx",
+      "title": "视频生成 错误率升高",
+      "url": "https://status.minimaxi.com/incidents/2tm48wt0sztx",
+      "started_at": "2026-07-07T15:48:45Z",
+      "resolved_at": "2026-07-07T15:52:45Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [
+        "视频生成"
+      ],
+      "updated_at": "2026-07-07T15:52:45Z"
+    },
+    {
+      "id": "s6fz9vn5k0ty",
+      "title": "视频生成 错误率升高",
+      "url": "https://status.minimaxi.com/incidents/s6fz9vn5k0ty",
+      "started_at": "2026-07-07T15:34:45Z",
+      "resolved_at": "2026-07-07T15:41:44Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [
+        "视频生成"
+      ],
+      "updated_at": "2026-07-07T15:41:44Z"
+    },
+    {
+      "id": "d1cd32m8r784",
+      "title": "大语言模型 LLM 错误率升高",
+      "url": "https://status.minimaxi.com/incidents/d1cd32m8r784",
+      "started_at": "2026-07-06T17:35:49Z",
+      "resolved_at": "2026-07-06T17:37:42Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [
+        "大语言模型LLM"
+      ],
+      "updated_at": "2026-07-06T17:37:42Z"
+    },
+    {
+      "id": "nhtj515txkjy",
+      "title": "大语言模型 LLM 错误率升高",
+      "url": "https://status.minimaxi.com/incidents/nhtj515txkjy",
+      "started_at": "2026-07-06T12:13:44Z",
+      "resolved_at": "2026-07-06T12:22:43Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [
+        "大语言模型LLM"
+      ],
+      "updated_at": "2026-07-06T12:22:43Z"
+    },
+    {
+      "id": "zrh9492m8jhd",
+      "title": "大语言模型 LLM 错误率升高",
+      "url": "https://status.minimaxi.com/incidents/zrh9492m8jhd",
+      "started_at": "2026-07-06T08:05:44Z",
+      "resolved_at": "2026-07-06T08:10:42Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [
+        "大语言模型LLM"
+      ],
+      "updated_at": "2026-07-06T08:10:43Z"
+    },
+    {
+      "id": "52hds1mgs5gv",
+      "title": "大语言模型 LLM 错误率升高",
+      "url": "https://status.minimaxi.com/incidents/52hds1mgs5gv",
+      "started_at": "2026-07-06T07:02:43Z",
+      "resolved_at": "2026-07-06T07:08:43Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [
+        "大语言模型LLM"
+      ],
+      "updated_at": "2026-07-06T07:08:43Z"
+    },
+    {
+      "id": "td72ht9nl3fj",
+      "title": "大语言模型 LLM 错误率升高",
+      "url": "https://status.minimaxi.com/incidents/td72ht9nl3fj",
+      "started_at": "2026-07-06T06:48:43Z",
+      "resolved_at": "2026-07-06T06:59:43Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [
+        "大语言模型LLM"
+      ],
+      "updated_at": "2026-07-06T06:59:43Z"
+    },
+    {
+      "id": "xz6lw3mhhgcz",
+      "title": "大语言模型 LLM 错误率升高",
+      "url": "https://status.minimaxi.com/incidents/xz6lw3mhhgcz",
+      "started_at": "2026-07-06T02:59:44Z",
+      "resolved_at": "2026-07-06T03:05:42Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [
+        "大语言模型LLM"
+      ],
+      "updated_at": "2026-07-06T03:05:42Z"
+    },
+    {
+      "id": "9cxv0pmlz8q6",
+      "title": "大语言模型 LLM 错误率升高",
+      "url": "https://status.minimaxi.com/incidents/9cxv0pmlz8q6",
+      "started_at": "2026-07-02T07:32:44Z",
+      "resolved_at": "2026-07-02T07:34:43Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [
+        "大语言模型LLM"
+      ],
+      "updated_at": "2026-07-02T07:34:43Z"
+    },
+    {
+      "id": "3234mcdgbt4f",
+      "title": "大语言模型 LLM 错误率升高",
+      "url": "https://status.minimaxi.com/incidents/3234mcdgbt4f",
+      "started_at": "2026-07-02T07:12:44Z",
+      "resolved_at": "2026-07-02T07:14:44Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [
+        "大语言模型LLM"
+      ],
+      "updated_at": "2026-07-02T07:14:44Z"
+    },
+    {
+      "id": "tt2k7wzbnldh",
+      "title": "大语言模型 LLM 错误率升高",
+      "url": "https://status.minimaxi.com/incidents/tt2k7wzbnldh",
+      "started_at": "2026-07-02T03:04:43Z",
+      "resolved_at": "2026-07-02T03:06:42Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [
+        "大语言模型LLM"
+      ],
+      "updated_at": "2026-07-02T03:06:42Z"
+    },
+    {
+      "id": "5ssr9tqw0zcr",
+      "title": "大语言模型 LLM 错误率升高",
+      "url": "https://status.minimaxi.com/incidents/5ssr9tqw0zcr",
+      "started_at": "2026-07-01T06:57:44Z",
+      "resolved_at": "2026-07-01T07:02:44Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [
+        "大语言模型LLM"
+      ],
+      "updated_at": "2026-07-01T07:02:44Z"
+    },
+    {
+      "id": "5qlltwpm9tm2",
+      "title": "大语言模型 LLM 错误率升高",
+      "url": "https://status.minimaxi.com/incidents/5qlltwpm9tm2",
+      "started_at": "2026-06-30T03:33:44Z",
+      "resolved_at": "2026-06-30T03:34:43Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [
+        "大语言模型LLM"
+      ],
+      "updated_at": "2026-06-30T03:34:43Z"
+    },
+    {
+      "id": "s1ks6fhx7vdg",
+      "title": "大语言模型 LLM 错误率升高",
+      "url": "https://status.minimaxi.com/incidents/s1ks6fhx7vdg",
+      "started_at": "2026-06-25T11:06:44Z",
+      "resolved_at": "2026-06-25T11:08:43Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [
+        "大语言模型LLM"
+      ],
+      "updated_at": "2026-06-25T11:08:43Z"
+    },
+    {
+      "id": "h11457zznc3l",
+      "title": "大语言模型 LLM 错误率升高",
+      "url": "https://status.minimaxi.com/incidents/h11457zznc3l",
+      "started_at": "2026-06-24T00:04:43Z",
+      "resolved_at": "2026-06-24T00:08:43Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [
+        "大语言模型LLM"
+      ],
+      "updated_at": "2026-06-24T00:08:43Z"
     }
   ]
 }
