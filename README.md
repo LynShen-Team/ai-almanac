@@ -38,12 +38,43 @@ URLs and fields under `v1` won't change incompatibly. A breaking change would go
 There is also an export in the [models.dev](https://models.dev) format, `prices/v1/models-dev.json`, for tools that
 already read that.
 
+### API, change log and feeds
+
+https://loop.firmiana.si/api/ documents a small API over the same data, still static files: one file per model and per
+provider, the current state and uptime of each API, a change log (models added and removed, price changes with old and
+new values, announced prices, plan changes, major incidents), new models spotted on official sources and model
+catalogues, official release notes, and AI livestreams. There are Atom, RSS and JSON feeds, and an iCalendar file of
+events.
+
+```sh
+curl -s https://loop.firmiana.si/api/v1/changes.json | jq '.items[:5][] | [.published_at, .type, .title]'
+```
+
+A new model seen only on catalogues or forums is marked `unconfirmed` until the maker's own site lists it.
+
 ## Where the numbers come from
 
 - API prices: the provider's own pricing page or docs. Every price has its source URL and the date it was checked.
   Prices that clouds and routers charge for other companies' models are kept apart in `offers.json`, as reference.
 - Plans: the vendor's pricing page and help centre.
-- Incidents: the provider's official status page. Providers without one are marked as such.
+- Incidents: the provider's official status page. Providers without one are marked as such. AI21 Labs
+  (status.ai21.com) and Inception (status.inceptionlabs.ai) are read through the Status API those pages publish.
+- New models and release notes, from the makers themselves: the Gemini API docs index and release notes
+  (aistudio.google.com/llms.txt, changelog.md.txt), the xAI docs index and models page (docs.x.ai), the Mistral docs
+  index (docs.mistral.ai/llms.txt), the DeepSeek API change log (api-docs.deepseek.com/updates.md), Zhipu's release
+  notes (docs.bigmodel.cn), MiniMax's model release notes (platform.minimaxi.com), the Kimi API docs index
+  (platform.kimi.com/docs/llms.txt), Alibaba Cloud Model Studio's list of new models (help.aliyun.com), the release
+  feeds of the official Python SDKs of OpenAI, Anthropic, Google, Mistral and xAI on GitHub, the OpenAI news feed,
+  Google's AI blog and Developers Blog feeds, and the Qwen blog feed. These are the Markdown and llms.txt versions
+  and feeds the sites publish for programs to read.
+- Early signs of new models, marked unconfirmed until a maker's own page lists them: the public model lists of
+  OpenRouter (openrouter.ai/api/v1/models) and models.dev (models.dev/api.json), new repositories of the makers' own
+  Hugging Face organisations (huggingface.co/api/models), and Hacker News stories with 60 or more points that name a
+  model, through the public Algolia API (hn.algolia.com). Only names, times and links are kept. Reddit is not read:
+  its robots.txt disallows it.
+- Livestreams and keynotes: the organiser's own event page, copied by hand with the date it was checked (for example
+  aws.amazon.com/events/reinvent, nvidia.com/gtc). YouTube feeds are not read: robots.txt disallows them. Streams play
+  only through the platform's official embed player, after a click.
 
 A value we couldn't find on an official page is left empty and listed in `unverified`.
 
@@ -54,11 +85,23 @@ any webhook (JSON, HMAC-signed). The service is in [`push/server`](push/server);
 
 ## How often it updates
 
-- Incidents: status pages are read every 30 minutes.
-- Pricing and plan pages: fetched daily and compared with the last snapshot. A change opens an issue; a person checks
-  the page before any number in the data changes.
-- Platforms with an official price API (OpenRouter, DeepInfra): synced every 6 hours.
-- The site rebuilds daily, so announced price changes take effect on their date.
+| Source | How often | Why |
+|---|---|---|
+| Status pages, current state | every 1 to 5 minutes, on the web server | Statuspage and incident.io pages are small JSON; Google Cloud, xAI, Volcengine, DeepSeek every 2 to 3 minutes, Alibaba Cloud every 5 |
+| Status pages, incident records | every 5 minutes, GitHub Actions | commits and rebuilds the site only when an incident changed |
+| Model lists, docs indexes, release notes | every 10 minutes on the web server, every 15 on GitHub | small files read with conditional requests; new models show up here first |
+| SDK release feeds, official blog feeds | every 15 minutes | these change a few times a day |
+| models.dev, Alibaba Cloud new-model page | every 30 minutes | large files |
+| Hacker News | every 10 minutes | stories with 60+ points only |
+| Platform price APIs (OpenRouter, DeepInfra) | every 30 minutes | committed only when a price changed |
+| Pricing pages (snapshots) | every hour | rendered in a browser, so not more often; a change opens an issue and a person checks the page before any price changes |
+| Plan and help pages (snapshots) | every 12 hours | they rarely change; same review as pricing pages |
+| Livestream event pages | hourly, every 5 minutes from two hours before the start | to see a watch page come up |
+| Whole site | on every data change and once a day | announced price changes take effect on their date |
+
+Every reader sends a plain user agent, keeps to robots.txt, makes one request at a time per host, uses ETag and
+Last-Modified, and backs off after errors. The one exception to robots.txt is the Status API of Atlassian Statuspage
+pages, which keep crawlers out of `/api/` but document that API for public use on the same page.
 
 ## Fixing a number
 

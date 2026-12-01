@@ -8,7 +8,7 @@ OpenRouter、硅基流动等）的参考价，开放数据，每个价格都附�
 
 - 价格只取自厂商自己的价格页或文档，每个模型都记着来源网址和最后核对日期。
 - 价格保留厂商公布的原币种：海外厂商多为美元，国内厂商为人民币。换算价单独放一个字段，并写明汇率和日期。
-- 定时任务每天读一遍各家官方价格页。页面有变化就开一个 issue 把改动给人看，不会自己改价格。
+- 定时任务每小时读一遍各家官方价格页。页面有变化就开一个 issue 把改动给人看，不会自己改价格。
 
 ## 使用数据
 
@@ -38,7 +38,7 @@ OpenRouter、硅基流动等）的参考价，开放数据，每个价格都附�
 
 - `models.json` 只放厂商自己的官方价。
 - `offers.json` 放云平台和路由平台为别家模型公布的价格，每条用 `canonical`（厂商/模型 id）对应到 `models.json` 里的模型。
-  这些是参考价，取自各平台自己的价格页或价格接口；OpenRouter 和 DeepInfra 每 6 小时从官方价格接口自动同步一次。
+  这些是参考价，取自各平台自己的价格页或价格接口；OpenRouter 和 DeepInfra 每 30 分钟从官方价格接口自动同步一次。
 - 原厂只放权重、不卖 API 的开源模型（gpt-oss、Gemma 等）登记在 `data/open-weights.yaml`，`offers.json` 的 `weights_only`
   里也有，平台价可以指向它们。`/prices/zh/hosting.html` 把每个开源模型在各平台的价格放在一起比。各平台里只有 OpenRouter
   和 DeepInfra 有免密钥的价格接口，其他平台按文档页手工维护。
@@ -90,9 +90,9 @@ const cost = (inputTokens * p.input + outputTokens * p.output) / 1e6; // 币种�
 不想改 YAML 的话，可以[开一个 issue](https://github.com/LynShen-Team/ai-almanac/issues/new?template=price-correction.yml)，
 附上官网链接。来自代理商、聚合平台、博客或没有出处的截图的数字不能采用。完整格式见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
-## 每天的检查怎么做
+## 每小时的检查怎么做
 
-[`watch.yml`](.github/workflows/watch.yml) 每天运行一次：用无头浏览器打开每个 `pricing_pages` 网址，保留含数字的行，
+[`watch.yml`](.github/workflows/watch.yml) 每小时运行一次：用无头浏览器打开每个 `pricing_pages` 网址，保留含数字的行，
 和 [`watch/snapshots/`](watch/snapshots/) 里的快照比较。
 
 - 页面变了：新快照推到 `watch/price-pages` 分支，同时开一个带 `price-change` 标签的 issue 显示差异。维护者核对官网，价格真变了就在这个分支上改数据，再通过 PR 合并。
@@ -135,7 +135,7 @@ const cost = (inputTokens * p.input + outputTokens * p.output) / 1e6; // 币种�
 请开 issue 或 PR，附上官网链接。模型出现在厂商价格页上就收录，从价格页上撤下就删除。
 
 **数据多新？**
-每个模型都有 `verified` 日期。每天的检查会在一天内发现页面变化，但每次改数据前都有人核对。
+每个模型都有 `verified` 日期。每小时的检查会在一小时内发现页面变化，但每次改数据前都有人核对。
 
 **可以商用吗？**
 可以。数据是 CC BY 4.0，代码是 MIT，见下方许可证。

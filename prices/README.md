@@ -38,7 +38,7 @@ source link for every price.
 - `models.json` holds only the makers' own official prices.
 - `offers.json` holds prices that cloud platforms and API routers publish for other companies' models. Each offer
   has `canonical` (maker/id) pointing at the model in `models.json`. These are reference prices from each platform's
-  own page or price API. OpenRouter and DeepInfra are synced from their official price APIs every 6 hours.
+  own page or price API. OpenRouter and DeepInfra are synced from their official price APIs every 30 minutes.
 - Open-weight models whose maker sells no API of its own (gpt-oss, Gemma) are listed in `data/open-weights.yaml`
   and in `offers.json` under `weights_only`, so platform offers can point at them. `/prices/hosting.html` compares
   every open-weight model across platforms. Only OpenRouter and DeepInfra publish a price API that needs no key;
@@ -153,9 +153,9 @@ If you would rather not edit YAML, [open an issue](https://github.com/LynShen-Te
 with the official link. Values from resellers, aggregators, blog posts or screenshots without a source cannot be
 accepted. The full format is in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## How the daily check works
+## How the hourly check works
 
-[`prices-watch.yml`](../.github/workflows/prices-watch.yml) runs every day. It opens each URL in `pricing_pages` with a headless browser,
+[`prices-watch.yml`](../.github/workflows/prices-watch.yml) runs every hour. It opens each URL in `pricing_pages` with a headless browser,
 keeps the lines that contain numbers, and compares them with the snapshot in [`watch/snapshots/`](watch/snapshots/).
 
 - A page changed: the new snapshot is pushed to the branch `watch/price-pages` and an issue labelled
@@ -207,7 +207,7 @@ Please open an issue or pull request with the official link. Models are added wh
 pricing page and removed when they leave it.
 
 **How fresh is the data?**
-Each model has a `verified` date. The daily check flags page changes within a day; a person still reviews every change
+Each model has a `verified` date. The hourly check flags page changes within an hour; a person still reviews every change
 before the data is updated.
 
 **Can I use this commercially?**

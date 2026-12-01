@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://loop.firmiana.si/news/v1/events-source.schema.json",
+  "title": "news/data/events.yaml: events copied from official event pages",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["id", "provider", "host", "kind", "title", "starts_at", "timezone", "source_url", "checked"],
+    "properties": {
+      "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+      "provider": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+      "host": { "type": "string" },
+      "host_zh": { "type": "string" },
+      "kind": { "enum": ["keynote", "livestream", "conference", "launch"] },
+      "title": { "type": "object", "additionalProperties": false, "required": ["en", "zh"], "properties": { "en": { "type": "string" }, "zh": { "type": "string" } } },
+      "starts_at": { "type": "string", "format": "date-time" },
+      "ends_at": { "type": "string", "format": "date-time" },
+      "date_only": { "type": "boolean" },
+      "timezone": { "type": "string" },
+      "location": { "type": "object", "additionalProperties": false, "required": ["en", "zh"], "properties": { "en": { "type": "string" }, "zh": { "type": "string" } } },
+      "source_url": { "type": "string", "format": "uri" },
+      "watch_url": { "type": "string", "format": "uri" },
+      "replay_url": { "type": "string", "format": "uri" },
+      "embed": { "$ref": "#/$defs/embed" },
+      "checked": { "type": "string", "format": "date" }
+    }
+  },
+  "$defs": {
+    "embed": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["platform", "id"],
+      "description": "Official embed player: YouTube (youtube-nocookie.com) or Bilibili (player.bilibili.com). Loaded only after a click",
+      "properties": { "platform": { "enum": ["youtube", "bilibili"] }, "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{6,20}$" } }
+    }
+  }
+}

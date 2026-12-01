@@ -35,11 +35,36 @@ curl -s https://loop.firmiana.si/prices/v1/models.json \
 
 另外还有一份和 [models.dev](https://models.dev) 格式相同的导出：`prices/v1/models-dev.json`，用它那套格式的工具可以直接读。
 
+### 接口、变动记录和订阅
+
+https://loop.firmiana.si/api/zh/ 是一套基于同样数据的接口说明，仍然都是静态文件：每个模型、每家厂商一个文件，各家 API
+的当前状态和可用率，变动记录（模型新增和下架、调价的旧价和新价、预告调价、套餐变动、重大故障），在官方来源和模型目录上发现的新模型，官方发布说明，以及
+AI 直播和发布会。另有 Atom、RSS、JSON 订阅源和一个 iCalendar 活动日历。
+
+```sh
+curl -s https://loop.firmiana.si/api/v1/changes.json | jq '.items[:5][] | [.published_at, .type, .title]'
+```
+
+只在模型目录或论坛上出现的新模型标为 `unconfirmed`（待确认），等厂商官网列出后才算确认。
+
 ## 数据从哪来
 
 - API 价格只取厂商自己的价格页和文档，每条都带来源网址和核对日期。云平台和路由平台的价格单独放在 `offers.json`，只作参考。
 - 会员套餐取各家官网的定价页和帮助中心。
-- 故障记录取各家官方状态页。没有状态页的厂商会写明，不猜。
+- 故障记录取各家官方状态页。没有状态页的厂商会写明，不猜。AI21 Labs（status.ai21.com）和 Inception
+  （status.inceptionlabs.ai）通过这两个状态页公开的 Status API 读取。
+- 新模型和发布说明，取厂商自己的来源：Gemini API 文档索引和发布说明（aistudio.google.com/llms.txt、changelog.md.txt）、
+  xAI 文档索引和模型页（docs.x.ai）、Mistral 文档索引（docs.mistral.ai/llms.txt）、DeepSeek API 更新日志
+  （api-docs.deepseek.com/updates.md）、智谱发布记录（docs.bigmodel.cn）、MiniMax 模型发布记录（platform.minimaxi.com）、
+  Kimi API 文档索引（platform.kimi.com/docs/llms.txt）、阿里云百炼的模型上架记录（help.aliyun.com），OpenAI、Anthropic、
+  Google、Mistral、xAI 官方 Python SDK 在 GitHub 上的发布订阅源，OpenAI 新闻订阅源，Google AI 博客和开发者博客订阅源，
+  通义千问博客订阅源。读的都是这些网站专门给程序读的 Markdown、llms.txt 和订阅源。
+- 新模型的早期线索，在厂商官网列出之前标为待确认：OpenRouter 的公开模型列表（openrouter.ai/api/v1/models）、
+  models.dev（models.dev/api.json）、厂商自己的 Hugging Face 组织下的新仓库（huggingface.co/api/models），以及
+  Hacker News 上提到模型名、60 分以上的帖子（通过公开的 Algolia 接口 hn.algolia.com）。只记名字、时间和链接。
+  Reddit 不读：它的 robots.txt 不允许。
+- 直播和发布会：取主办方自己的活动页，人工录入并写明核对日期（例如 aws.amazon.com/events/reinvent、nvidia.com/gtc）。
+  YouTube 订阅源不读：robots.txt 不允许。视频只通过平台官方的嵌入播放器播放，点了才加载。
 
 官网上找不到的值留空，并列进 `unverified`。
 
@@ -50,10 +75,22 @@ Discord 和通用 Webhook（JSON，带 HMAC 签名）。推送服务在 [`push/s
 
 ## 多久更新
 
-- 故障：每 30 分钟读一遍状态页。
-- 价格页和套餐页：每天抓一次，和上次的快照比；有变化就开 issue，人核对官网后再改数据，不会自动改价格。
-- OpenRouter、DeepInfra 这类有官方价格接口的平台：每 6 小时同步一次。
-- 网站每天重建一次，已公布的调价到日子自动生效。
+| 来源 | 频率 | 原因 |
+|---|---|---|
+| 状态页的当前状态 | 每 1 到 5 分钟，在网页服务器上 | Statuspage 和 incident.io 的状态页是小 JSON；Google Cloud、xAI、火山引擎、DeepSeek 每 2 到 3 分钟，阿里云每 5 分钟 |
+| 状态页的故障记录 | 每 5 分钟，GitHub Actions | 有故障变化才提交、才重建网站 |
+| 模型列表、文档索引、发布说明 | 网页服务器每 10 分钟，GitHub 每 15 分钟 | 文件小，用条件请求；新模型一般最先出现在这里 |
+| SDK 发布订阅源、官方博客订阅源 | 每 15 分钟 | 一天只变几次 |
+| models.dev、阿里云模型上架页 | 每 30 分钟 | 文件大 |
+| Hacker News | 每 10 分钟 | 只看 60 分以上的帖子 |
+| 平台价格接口（OpenRouter、DeepInfra） | 每 30 分钟 | 价格变了才提交 |
+| 价格页（快照） | 每小时 | 要用浏览器渲染，不宜更频繁；有变化开 issue，人核对官网后才改价格 |
+| 套餐和帮助页（快照） | 每 12 小时 | 很少变；同样人工核对 |
+| 直播活动页 | 每小时；开始前两小时起每 5 分钟 | 看观看页是否上线 |
+| 整个网站 | 数据一变就重建，另外每天一次 | 已公布的调价到日子自动生效 |
+
+所有读取都带普通的 User-Agent，遵守 robots.txt，同一网站一次只发一个请求，使用 ETag 和 Last-Modified，出错后退避重试。
+唯一的例外是 Atlassian Statuspage 状态页的 Status API：这些页面在 robots.txt 里不让爬虫进 `/api/`，但在同一页面上公开说明了这个接口供程序使用。
 
 ## 纠错
 

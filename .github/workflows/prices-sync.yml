@@ -1,11 +1,11 @@
 name: Sync platform price APIs
 
 # Reference prices from platforms that publish an official machine-readable price API (OpenRouter, DeepInfra)
-# are regenerated every 6 hours and committed when they change. Makers' official prices are never touched here;
+# are regenerated every 30 minutes and committed when they change; the Pages build then records the changes. Makers' official prices are never touched here;
 # those change only through reviewed pull requests.
 on:
   schedule:
-    - cron: "37 */6 * * *"
+    - cron: "12,42 * * * *"
   workflow_dispatch:
 
 permissions:

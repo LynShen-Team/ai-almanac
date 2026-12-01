@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://loop.firmiana.si/api/v1/schemas/live.schema.json",
+  "title": "Live files written by the web server's reader: api/v1/status/live.json and api/v1/news/live.json",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": ["version", "generated_at", "providers"],
+      "properties": {
+        "version": { "const": 1 },
+        "generated_at": { "type": "string", "format": "date-time" },
+        "providers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "state", "checked_at", "incidents"],
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "status_page": { "type": "string" },
+              "state": { "enum": ["ok", "degraded", "outage", "maintenance", "unknown"] },
+              "checked_at": { "type": ["string", "null"], "format": "date-time" },
+              "fetch_ok": { "type": ["boolean", "null"] },
+              "incidents": { "type": "array" }
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": ["version", "generated_at", "models", "posts", "events"],
+      "properties": {
+        "version": { "const": 1 },
+        "generated_at": { "type": "string", "format": "date-time" },
+        "models": { "type": "array", "description": "New-model signals of the last 7 days (same fields as news/data/signals.json)" },
+        "posts": { "type": "array" },
+        "events": { "type": "array", "description": "Events around their start: id, state, checked_at, page_ok" }
+      }
+    }
+  ]
+}

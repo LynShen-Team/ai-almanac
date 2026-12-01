@@ -2,8 +2,8 @@ name: Watch price pages
 
 on:
   schedule:
-    # Every day at 01:23 UTC (09:23 in Beijing).
-    - cron: "23 1 * * *"
+    # Every hour at :23. Pricing pages are heavy and rendered in a browser, so not more often.
+    - cron: "23 * * * *"
   workflow_dispatch:
 
 permissions:

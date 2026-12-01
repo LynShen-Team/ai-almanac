@@ -1,0 +1,42 @@
+{
+  "provider": "ai21",
+  "source": {
+    "type": "statuspage",
+    "url": "https://status.ai21.com/"
+  },
+  "incidents": [
+    {
+      "id": "rcmpyxbvxl9j",
+      "title": "Maintenance - J1-Jumbo",
+      "url": "https://status.ai21.com/incidents/rcmpyxbvxl9j",
+      "started_at": "2023-03-11T22:00:00Z",
+      "resolved_at": "2023-03-11T22:00:00Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [],
+      "updated_at": "2023-05-23T10:16:23Z"
+    },
+    {
+      "id": "td4xd3w5vpyr",
+      "title": "Maintenance - J1-Jumbo",
+      "url": "https://status.ai21.com/incidents/td4xd3w5vpyr",
+      "started_at": "2023-03-09T22:00:00Z",
+      "resolved_at": "2023-03-09T22:00:00Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [],
+      "updated_at": "2023-05-23T10:15:05Z"
+    },
+    {
+      "id": "jrw6kvvkh0dt",
+      "title": "Maintenance - J1-Jumbo",
+      "url": "https://status.ai21.com/incidents/jrw6kvvkh0dt",
+      "started_at": "2023-03-09T00:00:00Z",
+      "resolved_at": "2023-03-09T00:00:00Z",
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [],
+      "updated_at": "2023-05-23T10:13:55Z"
+    }
+  ]
+}

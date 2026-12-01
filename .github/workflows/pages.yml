@@ -1,7 +1,8 @@
 name: Pages
 
-# Deploys after a push, and once a day so dated price changes take effect and display exchange rates refresh.
-# The status update workflow also deploys, every 30 minutes.
+# Deploys after a push, when another workflow asks (platform price sync, news signals), and once a day so dated
+# price changes take effect and display exchange rates refresh. The build records the change log (news/data/) and
+# commits it. The status update workflow also deploys when an incident changes.
 on:
   push:
     branches: [main]
@@ -29,7 +30,16 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: node scripts/build.mjs --live-fx
+      - name: Build (records the change log of prices and plans)
+        run: node scripts/build.mjs --live-fx --record
+      - name: Commit the change log
+        run: |
+          git add news/data/changes.json news/data/state.json
+          git diff --cached --quiet && { echo "No new changes."; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "news: record changes ($(date -u +%Y-%m-%dT%H:%MZ))"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
       - name: Publish the build to the site-dist branch (pulled by the web server)
         run: deploy/publish-dist.sh dist
         env:

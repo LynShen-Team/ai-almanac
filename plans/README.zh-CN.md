@@ -27,9 +27,9 @@
 - **`quota`**：官网写了具体数目的（如每月 300 次高级请求、1,000 点），另记成 `{ amount, unit, per }`，用于编程工具对比和排序；只给倍数的不填。
 - **同一个订阅两个产品**：ChatGPT 和 Codex、Claude 和 Claude Code 是同一份会员，两边各列一次、价格相同，方便按“聊天/编程”分别筛选。
 
-## 每天检查
+## 每 12 小时检查
 
-GitHub Actions 每天北京时间 09:47 打开所有官方页面，只保留带数字的行，和 `watch/snapshots/` 里昨天的快照比较。有变化就开 `page-change` 标签的 issue 并附差异；打不开的页面开 `watch-failure` issue。**它不会改数据**，由人看过官网后再改 YAML。
+GitHub Actions 每 12 小时（北京时间 09:47 和 21:47）打开所有官方页面，只保留带数字的行，和 `watch/snapshots/` 里上一次的快照比较。有变化就开 `page-change` 标签的 issue 并附差异；打不开的页面开 `watch-failure` issue。**它不会改数据**，由人看过官网后再改 YAML。
 
 ## 常见问题
 

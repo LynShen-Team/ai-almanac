@@ -8,7 +8,7 @@ Volcengine, Kimi, MiniMax and more), collected from each provider's official sta
 - Only official status pages are read. Nothing is probed, measured or guessed.
 - Every incident keeps its start and end time, duration, affected components or models, the provider's own
   severity label, and a link to the official page.
-- A GitHub Actions job reads every page every 30 minutes and commits new or changed incidents. A page that cannot be
+- A GitHub Actions job reads every page every 5 minutes and commits new or changed incidents. A page that cannot be
   read opens an issue; it is never skipped silently.
 
 ## Use the data
@@ -116,7 +116,7 @@ list of providers, their status pages and which components count as API is in [`
 
 **Is OpenAI (or Claude, Gemini, DeepSeek…) down right now?**
 Look at "Last 24 hours" at the top of the site, or `jq '.incidents[] | select(.ongoing)'` on the JSON. It shows what
-the provider has posted; the data is at most about 30 minutes behind the official page. If the official page shows
+the provider has posted; the data is at most about 5 minutes behind the official page (the live file at /api/v1/status/live.json about 1 minute). If the official page shows
 nothing, your problem may be local, regional or not yet acknowledged.
 
 **Which provider is the most reliable?**

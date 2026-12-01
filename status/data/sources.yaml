@@ -109,6 +109,22 @@
   host: status.minimaxi.com
   api: "."
 
+- id: ai21
+  name: AI21 Labs
+  region: intl
+  status_page: https://status.ai21.com/
+  adapter: statuspage
+  host: status.ai21.com
+  api: "."
+
+- id: inception
+  name: Inception
+  region: intl
+  status_page: https://status.inceptionlabs.ai/
+  adapter: statuspage
+  host: status.inceptionlabs.ai
+  api: "."
+
 - id: zhipu
   name: 智谱 Zhipu (GLM)
   region: cn

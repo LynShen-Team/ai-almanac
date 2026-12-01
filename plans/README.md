@@ -94,7 +94,7 @@ page and adds regional rows only when the vendor publishes them.
 
 **How current is it?**
 Each price row and each plan carries a `verified` date — the day a person last checked it on the source page. The
-daily check flags page changes within a day; the data is updated after review.
+check every 12 hours flags page changes within half a day; the data is updated after review.
 
 **Can I use the data?**
 Yes. Data: [CC BY 4.0](../DATA_LICENSE.md) — credit “AI Plans, https://github.com/LynShen-Team/ai-almanac”. Code:
@@ -108,7 +108,7 @@ data/fx.yaml                 fallback ECB rates for the display conversion
 schema/                      JSON Schema of the source files and of plans.json
 scripts/validate.mjs         schema + cross-field checks (CI)
 scripts/build.mjs            builds dist/v1/plans.{json,csv} and the bilingual static site
-scripts/watch.mjs            the daily page check
+scripts/watch.mjs            the page check (every 12 hours)
 ```
 
 ```bash

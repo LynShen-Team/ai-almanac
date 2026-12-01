@@ -34,7 +34,11 @@ jobs:
                    push/index.html push/zh/index.html push/v1/events.json push/v1/events.xml \
                    opensource/index.html opensource/zh/index.html opensource/v1/opensource.json opensource/v1/github-stars.csv opensource/v1/news-items.json \
                    capabilities/index.html capabilities/zh/index.html capabilities/v1/capabilities.json capabilities/v1/models.csv capabilities/v1/rate-limits.csv \
-                   filings/index.html filings/zh/index.html filings/v1/filings.json filings/v1/filings.csv; do
+                   filings/index.html filings/zh/index.html filings/v1/filings.json filings/v1/filings.csv \
+                   news/index.html news/zh/index.html news/v1/news.json news/v1/changes.json news/v1/events.json news/v1/events.ics \
+                   api/index.html api/zh/index.html api/v1/index.json api/v1/openapi.json api/v1/models.json api/v1/providers.json \
+                   api/v1/status.json api/v1/incidents/recent.json api/v1/changes.json api/v1/news.json api/v1/plans.json \
+                   api/v1/feeds/all.atom api/v1/feeds/all.rss api/v1/feeds/all.json; do
             test -s "dist/$f" || { echo "missing dist/$f"; exit 1; }
           done
           node -e "
@@ -46,3 +50,13 @@ jobs:
           node packages/build.mjs
           (cd packages/npm && node --test test.mjs)
           PYTHONPATH=packages/python/src:packages/python/tests python3 -c "import test_basic as t; [getattr(t, n)() for n in dir(t) if n.startswith('test_')]; print('python package ok')"
+      - name: Feeds are well-formed XML, the live reader compiles
+        run: |
+          python3 -m py_compile deploy/server/almanac-live.py
+          python3 - <<'PY'
+          import glob, xml.etree.ElementTree as ET
+          files = glob.glob('dist/api/v1/feeds/**/*.atom', recursive=True) + glob.glob('dist/api/v1/feeds/**/*.rss', recursive=True)
+          for f in files:
+              ET.parse(f)
+          print(len(files), 'feeds parsed')
+          PY

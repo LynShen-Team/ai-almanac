@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://loop.firmiana.si/api/v1/schemas/status-provider.schema.json",
+  "title": "One provider's state, daily availability for 90 days and incidents (api/v1/status/<provider>.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "version", "generated_at", "license", "provider", "daily", "monthly", "incidents"],
+  "properties": {
+    "schema": { "type": "string", "format": "uri" }, "version": { "const": 1 }, "generated_at": { "type": "string", "format": "date-time" }, "license": { "const": "CC-BY-4.0" },
+    "provider": { "$ref": "status.schema.json#/$defs/provider" },
+    "daily": { "type": "array", "items": { "$ref": "https://loop.firmiana.si/status/v1/incidents.schema.json#/$defs/daily" } },
+    "monthly": { "type": "array", "items": { "$ref": "https://loop.firmiana.si/status/v1/incidents.schema.json#/$defs/monthly" } },
+    "incidents": { "type": "array", "items": { "$ref": "https://loop.firmiana.si/status/v1/incidents.schema.json#/$defs/incident" } }
+  }
+}

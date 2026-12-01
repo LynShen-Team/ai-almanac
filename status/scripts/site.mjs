@@ -44,7 +44,7 @@ const S = {
     ],
     method: [
       'Only official status pages are read. Nothing is measured or guessed.',
-      'Checked every 30 minutes by GitHub Actions; a page that cannot be read opens an issue.',
+      'Read every 5 minutes by GitHub Actions (the current state every minute or so by the web server); a page that cannot be read opens an issue.',
       'Severity is the provider’s own label. Providers label differently, so compare with care.',
     ],
     license: 'Code MIT · Data CC BY 4.0',
@@ -99,7 +99,7 @@ const S = {
     ],
     method: [
       '只读官方状态页，不自己探测，也不猜。',
-      'GitHub Actions 每 30 分钟检查一次；读不到的页面会自动开 issue。',
+      'GitHub Actions 每 5 分钟读取一次（当前状态由网页服务器约每分钟读取）；读不到的页面会自动开 issue。',
       '严重程度用厂商自己的标注。各家标准不同，比较时要注意。',
     ],
     license: '代码 MIT · 数据 CC BY 4.0',

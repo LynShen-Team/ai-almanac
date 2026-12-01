@@ -1,0 +1,88 @@
+name: News signals
+
+# New-model signals, official release notes and notable discussions, read from the sources in
+# news/data/sources.json every 15 minutes (the web server reads the same sources every 10 minutes for the live file).
+# The durable copy (news/data/signals.json) is committed only when something changed, and the site is rebuilt only
+# when a new model or post was found. Prices never change here.
+on:
+  schedule:
+    - cron: "4,19,34,49 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: news-signals
+  cancel-in-progress: false
+
+jobs:
+  signals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Models already in the dataset
+        run: node news/scripts/known.mjs > "$RUNNER_TEMP/known.json"
+      - name: Read the sources
+        id: read
+        run: |
+          python3 deploy/server/almanac-live.py --config news/data/sources.json --known "$RUNNER_TEMP/known.json" \
+            --state news/data/detector-state.json --signals news/data/signals.json --only signals --ignore-intervals \
+            --budget 600 --github-output "$GITHUB_OUTPUT" --report "$RUNNER_TEMP/report.json"
+      - name: Validate
+        run: node news/scripts/validate.mjs
+      - name: Commit
+        if: steps.read.outputs.changed == '1'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add news/data/signals.json news/data/detector-state.json
+          git diff --cached --quiet && exit 0
+          git commit -m "news: signals ($(date -u +%Y-%m-%dT%H:%MZ))"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+      - name: Rebuild the site when a new model or post was found
+        if: steps.read.outputs.content == '1'
+        run: gh workflow run pages.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Report sources that could not be read
+        if: always()
+        uses: actions/github-script@v9
+        env:
+          REPORT: ${{ runner.temp }}/report.json
+        with:
+          script: |
+            const fs = require('fs');
+            const { owner, repo } = context.repo;
+            const r = fs.existsSync(process.env.REPORT)
+              ? JSON.parse(fs.readFileSync(process.env.REPORT, 'utf8'))
+              : { date: new Date().toISOString(), checked: 0, failed: [{ source: 'all', error: 'the run stopped before the report was written; see the run log' }] };
+            const label = 'news-fetch-failure';
+            const run = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            const { data: open } = await github.rest.issues.listForRepo({ owner, repo, state: 'open', labels: label, per_page: 10 });
+            if (r.failed.length) {
+              const names = r.failed.map((f) => f.source).join(', ');
+              const body = `The news check at ${r.date} could not read these sources:\n\n${r.failed.map((f) => `- **${f.source}** \`${f.error}\``).join('\n')}\n\nRun: ${run}\n\nSources are listed in \`news/data/sources.json\`. This issue closes itself when every source reads again.`;
+              if (open.length) {
+                const prev = open[0].title.split(': ').pop();
+                if (prev !== names) {
+                  await github.rest.issues.update({ owner, repo, issue_number: open[0].number, title: `News sources could not be read: ${names}` });
+                  await github.rest.issues.createComment({ owner, repo, issue_number: open[0].number, body });
+                }
+              } else {
+                await github.rest.issues.create({ owner, repo, title: `News sources could not be read: ${names}`, body, labels: [label] });
+              }
+            } else {
+              for (const issue of open) {
+                await github.rest.issues.createComment({ owner, repo, issue_number: issue.number, body: `All ${r.checked} sources were read at ${r.date}. Closing. Run: ${run}` });
+                await github.rest.issues.update({ owner, repo, issue_number: issue.number, state: 'closed' });
+              }
+            }

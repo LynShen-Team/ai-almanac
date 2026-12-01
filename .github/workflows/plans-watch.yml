@@ -2,8 +2,8 @@ name: Watch plan pages
 
 on:
   schedule:
-    # Every day at 01:47 UTC (09:47 in Beijing).
-    - cron: "47 1 * * *"
+    # Every 12 hours (01:47 and 13:47 UTC). Plan and help pages change rarely.
+    - cron: "47 1,13 * * *"
   workflow_dispatch:
 
 permissions:

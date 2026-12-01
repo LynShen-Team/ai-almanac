@@ -70,12 +70,39 @@ export const SECTIONS = [
     zh: { name: '能力与限制', line: '各家模型和 API 支持什么、怎么对待数据、速率限制多少。只收官方文档。' },
     data: [['v1/capabilities.json', 'JSON'], ['v1/models.csv', 'CSV · models'], ['v1/rate-limits.csv', 'CSV · rate limits'], ['v1/capabilities.schema.json', 'Schema']],
   },
+  {
+    // The Latest page: change log, new models, official posts, livestreams. No home card (the home page has its own
+    // latest block). Built after the data sections because it reads their output.
+    id: 'news',
+    liveFx: false,
+    card: false,
+    late: 1,
+    en: { name: 'Latest', short: 'Latest', line: 'New models, price changes, major incidents, official release notes and livestreams.' },
+    zh: { name: '最新动态', short: '动态', line: '新模型、调价、重大故障、官方发布和直播。' },
+    data: [['v1/news.json', 'JSON'], ['v1/changes.json', 'JSON · changes'], ['v1/events.ics', 'iCalendar']],
+  },
+  {
+    // API documentation and the re-exported static API under /api/v1/. Built last.
+    id: 'api',
+    liveFx: false,
+    card: false,
+    late: 2,
+    en: { name: 'API', short: 'API', line: 'The open API: every dataset as static JSON, feeds and a calendar. No key.' },
+    zh: { name: '开放接口', short: '接口', line: '开放接口：全部数据的静态 JSON、订阅源和日历，无需密钥。' },
+    data: [['v1/index.json', 'JSON · endpoints'], ['v1/openapi.json', 'OpenAPI'], ['v1/feeds/all.atom', 'Atom']],
+  },
 ];
+SECTIONS[0].en.short = 'Prices';
+SECTIONS[0].zh.short = '价格';
+SECTIONS[1].en.short = 'Plans';
+SECTIONS[1].zh.short = '套餐';
+SECTIONS[2].en.short = 'Status';
+SECTIONS[2].zh.short = '状态';
 
 const T = {
   en: {
     lang: 'en',
-    title: 'AI Almanac — LLM API prices, AI plans and API status',
+    title: 'Home · AI Almanac',
     brand: 'AI Almanac',
     h1: 'AI Almanac',
     lede: 'Official LLM API prices, consumer AI plans, and API incidents and uptime. Official sources only, all open data.',
@@ -98,7 +125,7 @@ const T = {
     stats: {
       prices: (d) => `${d.providers.length} providers · ${d.models.length} models`,
       plans: (d) => `${d.vendors.length} vendors · ${d.plans.length} plans`,
-      status: (d) => `${d.providers.filter((p) => p.status_page).length} status pages · every 30 min`,
+      status: (d) => `${d.providers.filter((p) => p.status_page).length} status pages · every 5 min`,
       papers: (d) => `${d.hf_daily[0]?.papers.length ?? 0} on Daily Papers · ${d.arxiv.papers.length} new on arXiv`,
       deprecations: (d) => `${d.records.filter((r) => r.status === 'upcoming' && r.kind === 'model').length} upcoming · ${d.vendors.length} vendors`,
       push: (d) => `${d.events.filter((e) => e.phase !== 'resolved').length} events in 30 days · Feishu, DingTalk, WeCom, Telegram, Discord, webhook`,
@@ -115,7 +142,7 @@ const T = {
   },
   zh: {
     lang: 'zh-CN',
-    title: 'AI 年鉴 — 大模型 API 价格、AI 会员套餐和服务状态',
+    title: '首页 · AI 年鉴',
     brand: 'AI 年鉴',
     h1: 'AI 年鉴',
     lede: '大模型 API 官方价格、AI 会员套餐、API 故障与可用率。只收官方来源，数据全部开放。',
@@ -138,7 +165,7 @@ const T = {
     stats: {
       prices: (d) => `${d.providers.length} 家厂商 · ${d.models.length} 个模型`,
       plans: (d) => `${d.vendors.length} 家厂商 · ${d.plans.length} 个套餐`,
-      status: (d) => `${d.providers.filter((p) => p.status_page).length} 个官方状态页 · 每 30 分钟更新`,
+      status: (d) => `${d.providers.filter((p) => p.status_page).length} 个官方状态页 · 每 5 分钟更新`,
       papers: (d) => `每日论文 ${d.hf_daily[0]?.papers.length ?? 0} 篇 · arXiv 新论文 ${d.arxiv.papers.length} 篇`,
       deprecations: (d) => `${d.records.filter((r) => r.status === 'upcoming' && r.kind === 'model').length} 项即将停用 · ${d.vendors.length} 家厂商`,
       push: (d) => `近 30 天 ${d.events.filter((e) => e.phase !== 'resolved').length} 条 · 飞书、钉钉、企业微信、Telegram、Discord、Webhook`,
@@ -219,7 +246,46 @@ html{scrollbar-color:var(--aa-rule-2) transparent;accent-color:var(--aa-ink);car
 ::view-transition-group(aa-ind){animation-duration:.5s;animation-timing-function:var(--aa-ease)}
 @keyframes aa-vt-out{to{opacity:0;transform:translateY(-6px)}}
 @keyframes aa-vt-in{from{opacity:0;transform:translateY(14px)}}
-@media (prefers-reduced-motion:reduce){.aa-mist{animation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}.aa-ind{transition:none}}`;
+.aa-tick{position:relative;z-index:50;padding:8px 0 0;transition:opacity .26s var(--aa-ease),transform .26s var(--aa-ease)}
+.aa-tick.is-closing{opacity:0;transform:translateY(-6px)}
+.aa-tick__in{width:min(var(--aa-maxw),100% - 2 * var(--aa-gutter));margin-inline:auto;display:flex;align-items:center;gap:4px;height:36px;padding:0 4px 0 4px;border-radius:999px;border:1px solid var(--aa-rule);background:color-mix(in srgb,var(--aa-card) 72%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:13px/1 var(--aa-sans);box-shadow:0 1px 2px rgb(60 45 25 / 4%)}
+.aa-tick__lab{flex:none;height:28px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;background:var(--aa-ink);color:var(--aa-bg);font-weight:600;text-decoration:none;letter-spacing:.02em}
+.aa-tick.has-live .aa-tick__lab{background:var(--aa-st3);color:#fff}
+.aa-tick__vp{position:relative;flex:1;min-width:0;overflow:hidden;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.aa-tick__track{display:flex;width:max-content;height:100%;animation:aa-tick var(--aa-tick-dur,60s) linear infinite}
+.aa-tick__run{display:flex;align-items:center;height:100%;padding-right:28px;flex:none}
+.aa-tick:hover .aa-tick__track,.aa-tick:focus-within .aa-tick__track{animation-play-state:paused}
+@keyframes aa-tick{to{transform:translate3d(-50%,0,0)}}
+.aa-tick.is-short .aa-tick__track{animation:none}.aa-tick.is-short .aa-tick__run[aria-hidden]{display:none}
+.aa-tick__it{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 10px;border-radius:999px;color:var(--aa-ink);text-decoration:none;white-space:nowrap;transition:background-color .2s var(--aa-ease)}
+.aa-tick__it:hover{background:var(--aa-hover)}
+.aa-tick__it b{font-weight:600;font-size:12px;color:var(--aa-ink-3)}
+.aa-tick__it.is-hot b{color:var(--aa-st2)}
+.aa-tick__it i{font-style:normal;font-size:11.5px;font-weight:600;padding:2px 6px;border-radius:999px;background:var(--aa-warn-bg);color:var(--aa-warn-ink)}
+.aa-tick__it time{font-size:12px;color:var(--aa-ink-3);font-variant-numeric:tabular-nums}
+.aa-tick__it.is-live{background:color-mix(in srgb,var(--aa-st3) 12%,transparent)}
+.aa-tick__it.is-live b{color:var(--aa-st3)}.aa-tick__it.is-live b::before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:var(--aa-st3);vertical-align:1px;animation:aa-blink 1.6s ease-in-out infinite}
+@keyframes aa-blink{50%{opacity:.2}}
+.aa-tick__sep{flex:none;width:4px;height:4px;border-radius:50%;background:var(--aa-rule-2);margin:0 6px}
+.aa-tick__x{flex:none;width:28px;height:28px;display:inline-grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--aa-ink-3);cursor:pointer}
+.aa-tick__x:hover{background:var(--aa-hover);color:var(--aa-ink)}
+.aa-player{width:min(960px,100vw - 24px);max-height:calc(100vh - 24px);padding:0;border:1px solid var(--aa-rule);border-radius:16px;background:var(--aa-card);color:var(--aa-ink);box-shadow:0 30px 80px -30px rgb(0 0 0 / 45%)}
+.aa-player::backdrop{background:rgb(30 25 18 / 55%)}
+.aa-player__bar,.aa-player__foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;font:14px var(--aa-sans)}
+.aa-player__bar b{font:600 16px/1.3 var(--aa-serif)}
+.aa-player__x{border:1px solid var(--aa-rule);background:none;color:var(--aa-ink-2);border-radius:999px;height:30px;padding:0 12px;cursor:pointer;font:inherit}
+.aa-player__box{aspect-ratio:16/9;background:#14110d;display:grid;place-items:center}
+.aa-player__box iframe{width:100%;height:100%;border:0;display:block}
+.aa-player__face{display:flex;flex-direction:column;align-items:center;gap:10px;color:#ede6da;text-align:center;padding:16px}
+.aa-player__face p{margin:0;font-size:12.5px;opacity:.7}
+.aa-player__go{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px;border-radius:999px;border:1px solid rgb(255 255 255 / 35%);background:rgb(255 255 255 / 8%);color:#fff;font:600 15px var(--aa-sans);cursor:pointer}
+.aa-player__go:hover{background:rgb(255 255 255 / 16%)}
+.aa-player__foot a{color:var(--aa-ink-2)}
+.aa-live-line{margin:0 0 12px;font:13px/1.5 var(--aa-sans);color:var(--aa-ink-2)}
+.aa-live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px;background:var(--aa-ink-3)}.aa-live-dot.ok{background:var(--aa-ok)}.aa-live-dot.deg{background:var(--aa-st1)}.aa-live-dot.out{background:var(--aa-st3)}
+@media (max-width:480px){.aa-nav a{padding:0 6px!important;font-size:13px}.aa-gh{display:none!important}.aa-tick__in{height:34px}.aa-tick__lab{padding:0 10px}}
+@media (prefers-reduced-motion:reduce){.aa-mist{animation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}.aa-ind{transition:none}
+.aa-tick__track{animation:none!important}.aa-tick__vp{overflow-x:auto;scrollbar-width:none}.aa-tick__run[aria-hidden]{display:none}.aa-tick__it.is-live b::before{animation:none}.aa-tick{transition:none}}`;
 
 // Runs in <head>: the stored theme applies before the first paint.
 export const THEME_HEAD_JS = `(function(){try{var t=localStorage.getItem('aa-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}})();`;
@@ -244,9 +310,93 @@ const THEME_ICONS = `<svg class="aa-ico aa-moon" viewBox="0 0 16 16" aria-hidden
 export function topBar(lang, current) {
   const t = T[lang];
   const other = lang === 'zh' ? 'en' : 'zh';
-  const links = SECTIONS.map((s) => `<a href="${rel(lang, current, lang, s.id)}"${s.id === current ? ' aria-current="page"' : ''}>${esc(s[lang].name)}</a>`).join('');
-  return `<div class="aa-mist" aria-hidden="true"></div><header class="aa-bar"><div class="aa-bar__in"><a class="aa-brand" href="${rel(lang, current, lang, null)}">${MARK}<span>${esc(t.brand)}</span></a><nav class="aa-nav" aria-label="${esc(t.brand)}">${links}<span class="aa-ind" aria-hidden="true"></span></nav><span class="aa-sp"></span><div class="aa-side"><button type="button" class="aa-theme" aria-label="${esc(t.theme)}" title="${esc(t.theme)}">${THEME_ICONS}</button><a class="lang" href="${rel(lang, current, other, current)}" hreflang="${other === 'zh' ? 'zh-CN' : 'en'}" data-lang="${other}"><span class="aa-long">${t.other}</span><span class="aa-short">${t.otherShort}</span></a><a class="aa-gh" href="${REPO_URL}">${GH}<span>GitHub</span></a></div></div></header><script>${BAR_JS}</script>`;
+  const links = SECTIONS.map((s) => `<a href="${rel(lang, current, lang, s.id)}"${s.id === current ? ' aria-current="page"' : ''}><span class="aa-long">${esc(s[lang].name)}</span><span class="aa-short">${esc(s[lang].short || s[lang].name)}</span></a>`).join('');
+  return `<div class="aa-mist" aria-hidden="true"></div><header class="aa-bar"><div class="aa-bar__in"><a class="aa-brand" href="${rel(lang, current, lang, null)}">${MARK}<span>${esc(t.brand)}</span></a><nav class="aa-nav" aria-label="${esc(t.brand)}">${links}<span class="aa-ind" aria-hidden="true"></span></nav><span class="aa-sp"></span><div class="aa-side"><button type="button" class="aa-theme" aria-label="${esc(t.theme)}" title="${esc(t.theme)}">${THEME_ICONS}</button><a class="lang" href="${rel(lang, current, other, current)}" hreflang="${other === 'zh' ? 'zh-CN' : 'en'}" data-lang="${other}"><span class="aa-long">${t.other}</span><span class="aa-short">${t.otherShort}</span></a><a class="aa-gh" href="${REPO_URL}">${GH}<span>GitHub</span></a></div></div></header><script>${BAR_JS}</script>${tickerHtml(lang, current)}`;
 }
+
+// ---------------------------------------------------------------- ticker
+// A thin bar under the navigation on every page, slowly scrolling through the latest few items. In the page flow
+// (never over content); pauses on hover and focus; the close button is remembered until something newer arrives;
+// static under reduced motion. A live event becomes the first item and links to the official stream.
+let TICKER = [];
+export function setTicker(items) {
+  TICKER = items || [];
+}
+const TICK_T = {
+  en: { label: 'Latest', close: 'Hide the latest bar', live: 'Live now', soon: 'Starts', un: 'unconfirmed', all: 'All' },
+  zh: { label: '最新', close: '关闭最新动态条', live: '正在直播', soon: '即将开始', un: '待确认', all: '全部' },
+};
+const TICK_KIND = {
+  'new-model': ['New model', '新模型'],
+  'price-change': ['Price', '调价'],
+  'upcoming-price': ['Price ahead', '预告调价'],
+  'incident-opened': ['Incident', '故障'],
+  'incident-resolved': ['Resolved', '恢复'],
+  'release-note': ['Official', '官方'],
+  event: ['Event', '活动'],
+};
+const anchorOf = (id) => id.replace(/[^A-Za-z0-9_-]/g, '_');
+// Changes whenever the set of items changes, so a closed bar comes back when there is something new.
+const hashIds = (items) => {
+  let h = 2166136261;
+  for (const ch of items.map((i) => i.id).join('|')) h = Math.imul(h ^ ch.codePointAt(0), 16777619);
+  return (h >>> 0).toString(36);
+};
+function tickerHtml(lang, current) {
+  if (!TICKER.length) return '';
+  const t = TICK_T[lang];
+  const news = rel(lang, current, lang, 'news');
+  const fmt = (iso) => new Intl.DateTimeFormat(lang === 'zh' ? 'zh-CN' : 'en-GB', { timeZone: lang === 'zh' ? 'Asia/Shanghai' : 'UTC', month: lang === 'zh' ? 'numeric' : 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(iso)).replace(',', '') + (lang === 'zh' ? '' : ' UTC');
+  const one = (i) => {
+    const [ke, kz] = TICK_KIND[i.type] || [i.type, i.type];
+    const title = (lang === 'zh' && i.title_zh) || i.title;
+    const ev = i.type === 'event' && i.metrics && !i.metrics.date_only;
+    const href = ev ? `${news}#ev-${i.id.replace(/^news:event:/, '')}` : `${news}#${anchorOf(i.id)}`;
+    const attrs = ev
+      ? ` data-s="${esc(i.metrics.starts_at)}" data-e="${esc(i.metrics.ends_at || '')}" data-watch="${esc(i.links?.find((l) => l.label === 'watch')?.url || i.source_url || '')}"${i.metrics.embed ? ` data-play="${esc(i.metrics.embed.platform)}:${esc(i.metrics.embed.id)}" data-title="${esc(title)}"` : ''}`
+      : '';
+    const when = ev ? fmt(i.metrics.starts_at) : fmt(i.published_at);
+    return `<a class="aa-tick__it${i.type === 'incident-opened' ? ' is-hot' : ''}" href="${href}"${attrs}><b>${esc(ev ? t.soon : lang === 'zh' ? kz : ke)}</b>${i.status === 'unconfirmed' ? `<i>${t.un}</i>` : ''}<span>${esc(title)}</span><time>${esc(when)}</time></a>`;
+  };
+  const items = TICKER.map(one).join('<span class="aa-tick__sep" aria-hidden="true"></span>');
+  return `<div class="aa-tick" id="aa-tick" data-newest="${hashIds(TICKER)}"><div class="aa-tick__in"><a class="aa-tick__lab" href="${news}">${t.label}</a><div class="aa-tick__vp"><div class="aa-tick__track"><div class="aa-tick__run">${items}</div><div class="aa-tick__run" aria-hidden="true">${items}</div></div></div><button type="button" class="aa-tick__x" aria-label="${t.close}" title="${t.close}"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div></div><script>${TICK_JS}</script>`;
+}
+
+const TICK_JS = `(function(){var el=document.getElementById('aa-tick');if(!el)return;var key='aa-tick-off';
+try{if(localStorage.getItem(key)===el.dataset.newest){el.remove();return}}catch(e){}
+var lang=document.documentElement.lang.indexOf('zh')===0?'zh':'en',L=lang==='zh'?'正在直播':'Live now';
+var runs=el.querySelectorAll('.aa-tick__run'),now=Date.now(),live=0;
+runs.forEach(function(run){run.querySelectorAll('[data-s]').forEach(function(a){var s=Date.parse(a.dataset.s),e=a.dataset.e?Date.parse(a.dataset.e):s+7200000;if(now>=s&&now<=e){live=1;a.classList.add('is-live');a.querySelector('b').textContent=L;var t=a.querySelector('time');if(t)t.remove();if(a.dataset.watch&&!a.dataset.play){a.href=a.dataset.watch;a.target='_blank';a.rel='noopener'}var sep=a.nextElementSibling;run.insertBefore(a,run.firstChild);if(sep&&sep.classList.contains('aa-tick__sep')){run.insertBefore(sep,a.nextSibling)}}else if(now>e){a.style.display='none';var n=a.nextElementSibling;if(n&&n.classList.contains('aa-tick__sep'))n.style.display='none'}})});
+if(live)el.classList.add('has-live');
+var track=el.querySelector('.aa-tick__track'),w=runs[0].scrollWidth;track.style.setProperty('--aa-tick-dur',Math.max(30,Math.round(w/38))+'s');
+if(el.querySelector('.aa-tick__vp').clientWidth>=w)el.classList.add('is-short');
+el.querySelector('.aa-tick__x').addEventListener('click',function(){try{localStorage.setItem(key,el.dataset.newest)}catch(e){}el.classList.add('is-closing');setTimeout(function(){el.remove()},matchMedia('(prefers-reduced-motion: reduce)').matches?0:260)});
+})();`;
+
+// ---------------------------------------------------------------- player
+// Official embed players (YouTube via youtube-nocookie.com, Bilibili's external player), loaded only after a click
+// inside a dialog; nothing is requested from the platform before that. Muted autoplay at most.
+export const PLAYER_JS = `(function(){if(window.aaPlay)return;var lang=document.documentElement.lang.indexOf('zh')===0?'zh':'en';
+var T=lang==='zh'?{load:'加载官方播放器',note:function(h){return '点击后会从 '+h+' 加载播放器。'},watch:function(h){return '在 '+h+' 观看'},close:'关闭'}:{load:'Load the official player',note:function(h){return 'Clicking loads the player from '+h+'.'},watch:function(h){return 'Watch on '+h},close:'Close'};
+var SRC={youtube:function(id){return 'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&mute=1&rel=0'},bilibili:function(id){return 'https://player.bilibili.com/player.html?bvid='+encodeURIComponent(id)+'&autoplay=0&muted=1'}};
+var HOST={youtube:'youtube-nocookie.com',bilibili:'player.bilibili.com'};
+function host(u){try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return u}}
+window.aaPlay=function(spec,title,watch){var p=spec.split(':'),pf=p[0],id=p.slice(1).join(':');if(!SRC[pf]){if(watch)open(watch,'_blank','noopener');return}
+var d=document.createElement('dialog');d.className='aa-player';d.innerHTML='<div class="aa-player__bar"><b></b><button type="button" class="aa-player__x"></button></div><div class="aa-player__box"><div class="aa-player__face"><button type="button" class="aa-player__go"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span></span></button><p></p></div></div><div class="aa-player__foot"><a target="_blank" rel="noopener"></a></div>';
+d.querySelector('b').textContent=title||'';var x=d.querySelector('.aa-player__x');x.textContent=T.close;d.querySelector('.aa-player__go span').textContent=T.load;d.querySelector('.aa-player__face p').textContent=T.note(HOST[pf]);
+var a=d.querySelector('.aa-player__foot a');if(watch){a.href=watch;a.textContent=T.watch(host(watch))}else a.remove();
+d.querySelector('.aa-player__go').addEventListener('click',function(){var f=document.createElement('iframe');f.src=SRC[pf](id);f.title=title||'';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';var box=d.querySelector('.aa-player__box');box.innerHTML='';box.appendChild(f)});
+x.addEventListener('click',function(){d.close()});d.addEventListener('close',function(){d.remove()});d.addEventListener('click',function(e){if(e.target===d)d.close()});document.body.appendChild(d);d.showModal()};
+document.addEventListener('click',function(e){var b=e.target.closest('[data-play]');if(!b)return;if(b.tagName==='A'&&!b.classList.contains('is-live')&&!b.closest('.ev'))return;e.preventDefault();window.aaPlay(b.dataset.play,b.dataset.title,b.dataset.watch||b.getAttribute('href'))});})();`;
+
+// ---------------------------------------------------------------- live status
+// Pages that show the current API state read the web server's live file (written every minute or so) and fall
+// back to the build-time data when it is missing or older than ten minutes.
+export const LIVE_STATUS_JS = (root) => `(function(){var box=document.querySelector('[data-live-status]');if(!box||!window.fetch)return;var zh=document.documentElement.lang.indexOf('zh')===0;
+fetch('${root}api/v1/status/live.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||Date.now()-Date.parse(d.generated_at)>600000)return;
+var bad=d.providers.filter(function(p){return p.state==='degraded'||p.state==='outage'});var t=new Intl.DateTimeFormat(zh?'zh-CN':'en-GB',{hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(d.generated_at));
+box.textContent='';var dot=document.createElement('i');dot.className='aa-live-dot '+(bad.length?(bad.some(function(p){return p.state==='outage'})?'out':'deg'):'ok');box.appendChild(dot);
+var s=document.createElement('span');s.textContent=(zh?'实时 '+t+' · ':'Live '+t+' · ')+(bad.length?bad.map(function(p){return p.name+(zh?(p.state==='outage'?' 故障':' 性能下降'):(p.state==='outage'?' outage':' degraded'))}).join(zh?'、':', '):(zh?'官方状态页都显示正常':'official status pages show normal'))+(function(n){return n?(zh?'（'+n+' 家暂未读到）':' ('+n+' not read just now)'):''})(d.providers.filter(function(p){return p.state==='unknown'}).length);box.appendChild(s);box.hidden=false}).catch(function(){})})();`;
 
 // ---------------------------------------------------------------- home
 const CSS = `*{box-sizing:border-box}body{margin:0;color:var(--aa-ink);font:15px/1.55 var(--aa-sans);-webkit-font-smoothing:antialiased}
@@ -274,6 +424,19 @@ h1{font:600 clamp(40px,6vw,68px)/1.02 var(--aa-serif);letter-spacing:-.02em;marg
 .dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none;background:var(--aa-ink-3)}.dot.ok{background:var(--aa-ok)}.dot.minor{background:var(--aa-st1)}.dot.major{background:var(--aa-st2)}.dot.critical{background:var(--aa-st3)}
 .live{color:var(--aa-st3);font-size:12px;font-weight:600}
 .calm{display:flex;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--aa-rule);font-size:15px}
+.live-st{margin:10px 0 0;font-size:12.5px;color:var(--aa-ink-2)}
+.latest{margin-top:28px}
+.latest .lh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.latest h2{font:600 22px/1.2 var(--aa-serif);margin:0}
+.latest .lh p{margin:0;display:flex;gap:16px;font-size:13.5px}.latest .lh a{color:var(--aa-ink-2);text-decoration:none}.latest .lh a:hover{color:var(--aa-ink)}
+.latest ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--aa-rule)}
+.latest li a{display:flex;align-items:baseline;gap:10px;padding:10px 4px;border-bottom:1px solid var(--aa-rule);text-decoration:none;transition:background-color .2s var(--aa-ease)}
+.latest li a:hover{background:var(--aa-hover)}
+.latest time{flex:none;width:58px;color:var(--aa-ink-3);font-size:13px;font-variant-numeric:tabular-nums}.latest .kd,.latest .un{flex:none}
+.latest .kd{font-size:12px;font-weight:600;color:var(--aa-ink-2)}.latest .kd-new-model{color:var(--aa-s-a)}.latest .kd-incident-opened{color:var(--aa-st2)}.latest .kd-price-change,.latest .kd-upcoming-price{color:var(--aa-s-b)}
+.latest .un{font-style:normal;font-size:11.5px;font-weight:600;padding:2px 6px;border-radius:999px;background:var(--aa-warn-bg);color:var(--aa-warn-ink)}
+.latest li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:640px){.latest time{width:48px}}
 details.data{margin-top:22px;border-top:1px solid var(--aa-rule)}
 details.data summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:14px 0;color:var(--aa-ink-2);font-size:14px}
 details.data summary::-webkit-details-marker{display:none}
@@ -324,6 +487,7 @@ export function renderHome(data, lang) {
           .map(([id, h]) => `<li><span><i class="dot ${h.sev}"></i>${esc(names.get(id))}${h.live ? ` <em class="live">${t.ongoing}</em>` : ''}</span><b>${h.n}</b></li>`)
           .join('')}</ul>`
       : `<p class="k">${t.now}</p><div class="calm"><i class="dot ok"></i>${t.calm}</div>`;
+    status += `<p class="live-st" data-live-status hidden></p>`;
   }
 
   // Prices card: the three cheapest flagships.
@@ -419,7 +583,7 @@ export function renderHome(data, lang) {
   }
 
   const body = { prices, plans, status, papers, deprecations, push, opensource, capabilities, filings };
-  const secs = SECTIONS.map((s, i) => {
+  const secs = SECTIONS.filter((s) => s.card !== false).map((s, i) => {
     const d = data[s.id];
     const n = d ? t.stats[s.id](d) : '';
     return `<a class="sec enter" style="--i:${i + 1}" href="${link(s.id)}"><h2>${esc(s[lang].name)}${ARROW}</h2><p class="l">${esc(s[lang].line)}</p>${body[s.id] || ''}<span class="n">${esc(n)}</span></a>`;
@@ -464,13 +628,46 @@ ${topBar(lang, null)}
 <main class="wrap">
 <div class="hero"><div class="enter"><h1>${esc(t.h1)}</h1><p class="lede">${esc(t.lede)}</p></div><p class="upd enter">${t.updated} ${esc(updated.slice(0, 16).replace('T', ' '))} UTC</p></div>
 <div class="cards">${secs}</div>
-<details class="data enter" style="--i:4"><summary><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>${t.data}</summary><div class="data-in"><table>${rows}</table></div></details>
+${latestBlock(data.news, lang)}
+<details class="data enter" style="--i:5"><summary><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>${t.data}</summary><div class="data-in"><table>${rows}</table></div></details>
 </main>
 <footer><div class="wrap"><span>${t.license}</span><a href="${REPO_URL}">GitHub</a><span>${t.updated} ${esc(updated.slice(0, 16).replace('T', ' '))} UTC</span><span>Made by LynShen-Team</span></div></footer>
 <script>${DETAILS_JS}</script>
+<script>${PLAYER_JS}</script>
+<script>${LIVE_STATUS_JS(root)}</script>
 </body>
 </html>
 `;
+}
+
+// Latest changes on the home page: the newest few items, with the unconfirmed ones labelled.
+const LATEST_T = {
+  en: { h: 'Latest changes', all: 'All news', feed: 'Feed', un: 'unconfirmed' },
+  zh: { h: '最新动态', all: '全部动态', feed: '订阅', un: '待确认' },
+};
+function latestBlock(news, lang) {
+  if (!news?.items?.length) return '';
+  const t = LATEST_T[lang];
+  // Changes first (incidents have their own card), then the next livestream and the newest official posts.
+  const now = Date.parse(news.generated_at);
+  const changes = news.items.filter((i) => ['new-model', 'price-change', 'upcoming-price', 'removed', 'deprecation', 'plan-change'].includes(i.type) && i.metrics?.scope !== 'platform').slice(0, 4);
+  const next = news.items
+    .filter((i) => i.type === 'event' && i.metrics && !i.metrics.date_only && Date.parse(i.metrics.ends_at || i.metrics.starts_at) >= now)
+    .sort((a, b) => (a.metrics.starts_at < b.metrics.starts_at ? -1 : 1))
+    .slice(0, 1);
+  const posts = news.items.filter((i) => i.type === 'release-note').slice(0, 7 - changes.length - next.length);
+  const pick = [...next, ...changes, ...posts];
+  const link = rel(lang, null, lang, 'news');
+  const fmt = (iso) => new Intl.DateTimeFormat(lang === 'zh' ? 'zh-CN' : 'en-GB', { timeZone: lang === 'zh' ? 'Asia/Shanghai' : 'UTC', month: 'short', day: 'numeric' }).format(new Date(iso));
+  const rows = pick
+    .map((i) => {
+      const [ke, kz] = TICK_KIND[i.type] || (i.type === 'plan-change' ? ['Plan', '套餐'] : i.type === 'removed' ? ['Removed', '下架'] : i.type === 'deprecation' ? ['Status', '状态'] : [i.type, i.type]);
+      const title = (lang === 'zh' && i.title_zh) || i.title;
+      const href = i.type === 'event' ? `${link}#ev-${i.id.replace(/^news:event:/, '')}` : `${link}#${anchorOf(i.id)}`;
+      return `<li><a href="${href}"><time>${esc(fmt(i.type === 'event' ? i.metrics.starts_at : i.published_at))}</time><b class="kd kd-${esc(i.type)}">${esc(lang === 'zh' ? kz : ke)}</b>${i.status === 'unconfirmed' ? `<i class="un">${t.un}</i>` : ''}<span>${esc(title)}</span></a></li>`;
+    })
+    .join('');
+  return `<section class="latest enter" style="--i:4"><div class="lh"><h2>${t.h}</h2><p><a href="${link}">${t.all}</a><a href="${rootOf(lang, null)}api/v1/feeds/${lang === 'zh' ? 'zh/' : ''}all.atom">${t.feed}</a></p></div><ul>${rows}</ul></section>`;
 }
 
 // Smooth open and close for <details> (height + fade), used on several pages. Does nothing under reduced motion.

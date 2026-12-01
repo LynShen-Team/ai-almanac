@@ -1,0 +1,31 @@
+{
+  "provider": "inception",
+  "source": {
+    "type": "statuspage",
+    "url": "https://status.inceptionlabs.ai/"
+  },
+  "incidents": [
+    {
+      "id": "01M5X8168M48EKJJVY1HHHTGSD",
+      "title": "Degraded availability for API",
+      "url": "https://status.inceptionlabs.ai/incidents/01M5X8168M48EKJJVY1HHHTGSD",
+      "started_at": "2026-10-26T20:36:00Z",
+      "resolved_at": "2026-10-26T20:59:00Z",
+      "severity": "critical",
+      "severity_raw": "critical",
+      "components": [],
+      "updated_at": "2026-10-26T23:16:50Z"
+    },
+    {
+      "id": "01M05YC1PS8CBWDDRYBP8N0MT6",
+      "title": "Elevated Error rates for Inception API",
+      "url": "https://status.inceptionlabs.ai/incidents/01M05YC1PS8CBWDDRYBP8N0MT6",
+      "started_at": "2026-08-16T17:05:00Z",
+      "resolved_at": "2026-08-16T17:30:00Z",
+      "severity": "major",
+      "severity_raw": "major",
+      "components": [],
+      "updated_at": "2026-08-16T18:46:59Z"
+    }
+  ]
+}

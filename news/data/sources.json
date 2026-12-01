@@ -1,0 +1,358 @@
+{
+  "$comment": "Sources read by deploy/server/live-poller.mjs to spot new models, official posts and release notes. class: official = the maker's own site, docs, SDK or feed; aggregator = a public model catalogue; forum = a public discussion site. A model seen only on aggregator or forum sources stays 'unconfirmed' until an official source lists it. Prices never change from these sources. every = seconds between reads.",
+  "user_agent": "AI-Almanac/1.0 (+https://loop.firmiana.si/)",
+  "providers": {
+    "openai": {
+      "name": "OpenAI",
+      "ids": "\\b(?:gpt-\\d[\\w.-]*|o\\d(?:-(?:mini|pro|deep-research))*|gpt-oss-[\\w.-]+|gpt-image-[\\w.-]+|gpt-realtime[\\w.-]*|sora-[\\w.-]+|codex-[\\w.-]+)\\b",
+      "names": "\\bGPT-\\d+(?:\\.\\d+)?(?:[- ](?:mini|nano|pro|codex|oss))?\\b"
+    },
+    "anthropic": {
+      "name": "Anthropic",
+      "ids": "\\bclaude-(?:opus|sonnet|haiku|fable|mythos|\\d)[\\w.-]*\\b",
+      "names": "\\bClaude (?:Opus|Sonnet|Haiku|Fable|Mythos) \\d+(?:\\.\\d+)?\\b"
+    },
+    "google": {
+      "name": "Google",
+      "ids": "\\b(?:gemini-\\d[\\w.-]*|gemma-?\\d[\\w.-]*|imagen-\\d[\\w.-]*|veo-\\d[\\w.-]*)\\b",
+      "names": "\\bGemini \\d+(?:\\.\\d+)? (?:Pro|Flash(?:-Lite)?|Ultra|Nano)\\b|\\bGemma \\d+n?\\b|\\bVeo \\d+(?:\\.\\d+)?\\b"
+    },
+    "xai": {
+      "name": "xAI",
+      "ids": "\\bgrok-\\d[\\w.-]*\\b",
+      "names": "\\bGrok[- ]\\d+(?:\\.\\d+)?(?: (?:mini|fast|heavy|code))?\\b"
+    },
+    "deepseek": {
+      "name": "DeepSeek",
+      "ids": "\\bdeepseek-(?:v\\d|r\\d|chat|reasoner|coder|vl|ocr|math|prover)[\\w.-]*\\b",
+      "names": "\\bDeepSeek[- ](?:V\\d+(?:\\.\\d+)?(?:-[A-Za-z]+)*|R\\d+)\\b"
+    },
+    "alibaba": {
+      "name": "Alibaba (Qwen)",
+      "ids": "\\b(?:qwen\\d[\\w.-]*|qwen-(?:max|plus|turbo|flash|long|coder|vl|omni|image|mt)[\\w.-]*|qwq-[\\w.-]+|qvq-[\\w.-]+)\\b",
+      "names": "\\bQwen\\d+(?:\\.\\d+)?(?:[- ](?:Max|Plus|Coder|VL|Omni|Next|Image|\\d+B))*\\b"
+    },
+    "moonshot": {
+      "name": "Moonshot (Kimi)",
+      "ids": "\\b(?:kimi-k\\d[\\w.-]*|kimi-(?:latest|thinking)[\\w.-]*)\\b",
+      "names": "\\bKimi[- ]K\\d+(?:\\.\\d+)?(?: (?:Pro|Thinking|Instruct))?\\b"
+    },
+    "zhipu": {
+      "name": "Zhipu (GLM)",
+      "ids": "\\bglm-\\d[\\w.-]*\\b",
+      "names": "\\bGLM-\\d+(?:\\.\\d+)?V?(?:-(?:Flash|Air|Turbo))?\\b"
+    },
+    "minimax": {
+      "name": "MiniMax",
+      "ids": "\\bminimax-[mhst]\\d[\\w.-]*\\b",
+      "names": "\\bMiniMax[- ][MH]\\d+(?:\\.\\d+)?(?: (?:Flash|Image|Pro))?\\b"
+    },
+    "mistral": {
+      "name": "Mistral",
+      "ids": "\\b(?:mistral-(?:large|medium|small|tiny|nemo|saba|ocr)[\\w.-]*|magistral-[\\w.-]+|devstral-[\\w.-]+|codestral-[\\w.-]+|ministral-[\\w.-]+|pixtral-[\\w.-]+|voxtral-[\\w.-]+)\\b",
+      "names": "\\b(?:Mistral|Magistral|Devstral|Codestral|Ministral|Pixtral|Voxtral)(?: (?:Large|Medium|Small))? \\d+(?:\\.\\d+)?\\b"
+    },
+    "meta": {
+      "name": "Meta",
+      "ids": "\\bllama-?\\d[\\w.-]*\\b",
+      "names": "\\bLlama \\d+(?:\\.\\d+)?\\b"
+    },
+    "tencent": {
+      "name": "Tencent",
+      "ids": "\\bhunyuan-[\\w.-]+\\b",
+      "names": "\\bHunyuan[- ][\\w.]+\\b"
+    },
+    "baidu": {
+      "name": "Baidu",
+      "ids": "\\bernie-\\d[\\w.-]*\\b",
+      "names": "\\bERNIE[- ]\\d+(?:\\.\\d+)?\\b"
+    },
+    "xiaomi": {
+      "name": "Xiaomi",
+      "ids": "\\bmimo-[\\w.-]+\\b",
+      "names": "\\bMiMo[- ][\\w.]+\\b"
+    },
+    "stepfun": {
+      "name": "StepFun",
+      "ids": "\\bstep-\\d[\\w.-]*\\b",
+      "names": "\\bStep[- ]\\d+(?:\\.\\d+)?\\b"
+    },
+    "cohere": {
+      "name": "Cohere",
+      "ids": "\\bcommand-[a-z][\\w.-]*\\b",
+      "names": "\\bCommand (?:A|R\\+?)(?: [\\w]+)?\\b"
+    }
+  },
+  "signals": [
+    {
+      "id": "google-models-index",
+      "kind": "page",
+      "class": "official",
+      "provider": "google",
+      "url": "https://aistudio.google.com/llms.txt",
+      "every": 600,
+      "note": "Gemini API documentation index (llms.txt); a new model gets its own page here."
+    },
+    {
+      "id": "google-gemini-changelog",
+      "kind": "page",
+      "class": "official",
+      "provider": "google",
+      "url": "https://aistudio.google.com/docs/changelog.md.txt",
+      "every": 600,
+      "posts": true,
+      "note": "Gemini API release notes, Markdown version.",
+      "page": "https://ai.google.dev/gemini-api/docs/changelog"
+    },
+    {
+      "id": "xai-docs-index",
+      "kind": "page",
+      "class": "official",
+      "provider": "xai",
+      "url": "https://docs.x.ai/llms.txt",
+      "every": 600,
+      "note": "xAI developer docs index (llms.txt)."
+    },
+    {
+      "id": "xai-models-page",
+      "kind": "page",
+      "class": "official",
+      "provider": "xai",
+      "url": "https://docs.x.ai/docs/models.md",
+      "every": 600,
+      "note": "xAI models page, Markdown version.",
+      "page": "https://docs.x.ai/docs/models"
+    },
+    {
+      "id": "mistral-docs-index",
+      "kind": "page",
+      "class": "official",
+      "provider": "mistral",
+      "url": "https://docs.mistral.ai/llms.txt",
+      "every": 900,
+      "note": "Mistral docs index (llms.txt)."
+    },
+    {
+      "id": "deepseek-updates",
+      "kind": "page",
+      "class": "official",
+      "provider": "deepseek",
+      "url": "https://api-docs.deepseek.com/updates.md",
+      "every": 600,
+      "posts": true,
+      "note": "DeepSeek API change log, Markdown version.",
+      "page": "https://api-docs.deepseek.com/updates"
+    },
+    {
+      "id": "zhipu-releases",
+      "kind": "page",
+      "class": "official",
+      "provider": "zhipu",
+      "url": "https://docs.bigmodel.cn/cn/update/new-releases.md",
+      "every": 600,
+      "posts": true,
+      "note": "Zhipu BigModel release notes, Markdown version.",
+      "page": "https://docs.bigmodel.cn/cn/update/new-releases"
+    },
+    {
+      "id": "minimax-releases",
+      "kind": "page",
+      "class": "official",
+      "provider": "minimax",
+      "url": "https://platform.minimaxi.com/docs/release-notes/models.md",
+      "every": 600,
+      "posts": true,
+      "note": "MiniMax model release notes, Markdown version.",
+      "page": "https://platform.minimaxi.com/docs/release-notes/models"
+    },
+    {
+      "id": "moonshot-docs-index",
+      "kind": "page",
+      "class": "official",
+      "provider": "moonshot",
+      "url": "https://platform.kimi.com/docs/llms.txt",
+      "every": 600,
+      "note": "Kimi API docs index (llms.txt)."
+    },
+    {
+      "id": "alibaba-new-models",
+      "kind": "page",
+      "class": "official",
+      "provider": "alibaba",
+      "url": "https://help.aliyun.com/zh/model-studio/newly-released-models.md",
+      "every": 1800,
+      "note": "Alibaba Cloud Model Studio list of newly released models, Markdown version (large page, read every 30 minutes).",
+      "page": "https://help.aliyun.com/zh/model-studio/newly-released-models"
+    },
+    {
+      "id": "openai-python-releases",
+      "kind": "feed",
+      "class": "official",
+      "provider": "openai",
+      "url": "https://github.com/openai/openai-python/releases.atom",
+      "every": 900,
+      "note": "Releases of OpenAI's official Python SDK; new model ids are added here."
+    },
+    {
+      "id": "anthropic-python-releases",
+      "kind": "feed",
+      "class": "official",
+      "provider": "anthropic",
+      "url": "https://github.com/anthropics/anthropic-sdk-python/releases.atom",
+      "every": 900,
+      "note": "Releases of Anthropic's official Python SDK."
+    },
+    {
+      "id": "google-genai-releases",
+      "kind": "feed",
+      "class": "official",
+      "provider": "google",
+      "url": "https://github.com/googleapis/python-genai/releases.atom",
+      "every": 900,
+      "note": "Releases of Google's official Gen AI Python SDK."
+    },
+    {
+      "id": "mistral-python-releases",
+      "kind": "feed",
+      "class": "official",
+      "provider": "mistral",
+      "url": "https://github.com/mistralai/client-python/releases.atom",
+      "every": 900,
+      "note": "Releases of Mistral's official Python SDK."
+    },
+    {
+      "id": "xai-sdk-releases",
+      "kind": "feed",
+      "class": "official",
+      "provider": "xai",
+      "url": "https://github.com/xai-org/xai-sdk-python/releases.atom",
+      "every": 900,
+      "note": "Releases of xAI's official Python SDK."
+    },
+    {
+      "id": "openai-news",
+      "kind": "feed",
+      "class": "official",
+      "provider": "openai",
+      "url": "https://openai.com/news/rss.xml",
+      "every": 900,
+      "posts": true,
+      "note": "OpenAI news RSS."
+    },
+    {
+      "id": "google-ai-blog",
+      "kind": "feed",
+      "class": "official",
+      "provider": "google",
+      "url": "https://blog.google/technology/ai/rss/",
+      "every": 900,
+      "posts": true,
+      "note": "Google's AI blog RSS."
+    },
+    {
+      "id": "google-developers-blog",
+      "kind": "feed",
+      "class": "official",
+      "provider": "google",
+      "url": "https://developers.googleblog.com/feeds/posts/default",
+      "every": 900,
+      "posts": true,
+      "note": "Google Developers Blog RSS."
+    },
+    {
+      "id": "qwen-blog",
+      "kind": "feed",
+      "class": "official",
+      "provider": "alibaba",
+      "url": "https://qwenlm.github.io/blog/index.xml",
+      "every": 900,
+      "posts": true,
+      "note": "Qwen team blog RSS."
+    },
+    {
+      "id": "openrouter-models",
+      "kind": "openrouter",
+      "class": "aggregator",
+      "url": "https://openrouter.ai/api/v1/models",
+      "every": 600,
+      "note": "OpenRouter public model list (no key).",
+      "map": {
+        "openai": "openai",
+        "anthropic": "anthropic",
+        "google": "google",
+        "x-ai": "xai",
+        "deepseek": "deepseek",
+        "qwen": "alibaba",
+        "moonshotai": "moonshot",
+        "z-ai": "zhipu",
+        "minimax": "minimax",
+        "mistralai": "mistral",
+        "meta-llama": "meta",
+        "tencent": "tencent",
+        "baidu": "baidu",
+        "xiaomi": "xiaomi",
+        "stepfun-ai": "stepfun",
+        "cohere": "cohere"
+      }
+    },
+    {
+      "id": "models-dev",
+      "kind": "modelsdev",
+      "class": "aggregator",
+      "url": "https://models.dev/api.json",
+      "every": 1800,
+      "note": "models.dev open model catalogue (large file, read every 30 minutes).",
+      "map": {
+        "openai": "openai",
+        "anthropic": "anthropic",
+        "google": "google",
+        "xai": "xai",
+        "deepseek": "deepseek",
+        "alibaba": "alibaba",
+        "moonshotai": "moonshot",
+        "zhipuai": "zhipu",
+        "minimax": "minimax",
+        "mistral": "mistral",
+        "meta": "meta",
+        "xiaomi": "xiaomi",
+        "stepfun": "stepfun",
+        "cohere": "cohere"
+      },
+      "server": false
+    },
+    {
+      "id": "huggingface-orgs",
+      "kind": "hf",
+      "class": "aggregator",
+      "url": "https://huggingface.co/api/models",
+      "every": 600,
+      "note": "Newest repositories of the makers' own Hugging Face organisations (public API).",
+      "orgs": {
+        "deepseek-ai": "deepseek",
+        "Qwen": "alibaba",
+        "moonshotai": "moonshot",
+        "zai-org": "zhipu",
+        "MiniMaxAI": "minimax",
+        "mistralai": "mistral",
+        "google": "google",
+        "meta-llama": "meta",
+        "openai": "openai",
+        "xai-org": "xai",
+        "tencent": "tencent",
+        "baidu": "baidu",
+        "XiaomiMiMo": "xiaomi",
+        "stepfun-ai": "stepfun",
+        "CohereLabs": "cohere"
+      }
+    },
+    {
+      "id": "hacker-news",
+      "kind": "hn",
+      "class": "forum",
+      "url": "https://hn.algolia.com/api/v1/search",
+      "every": 600,
+      "min_points": 60,
+      "note": "Hacker News stories via the public Algolia API, only stories with 60+ points that name a tracked model or maker."
+    }
+  ]
+}

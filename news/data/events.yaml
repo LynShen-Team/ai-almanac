@@ -1,0 +1,118 @@
+# Livestreams, keynotes and launch events, copied from the organiser's official event page (source_url) and checked
+# on the `checked` date. Times are UTC; `timezone` is the organiser's own. `date_only: true` when the page gives
+# dates but no times (the event then never shows as "live" in the ticker).
+# `embed` is set only when the organiser publishes the stream on a platform with an official embed player
+# (YouTube: {platform: youtube, id: <video id>}; Bilibili: {platform: bilibili, id: <BV id>}); otherwise the page
+# links to the official watch page. Never copy or rebroadcast a stream.
+
+- id: aws-reinvent-2026-developer-keynote
+  provider: amazon
+  host: AWS
+  host_zh: 亚马逊云科技
+  kind: keynote
+  title: { en: "AWS re:Invent 2026: Developer Keynote", zh: "AWS re:Invent 2026：开发者主题演讲" }
+  starts_at: 2026-12-01T03:30:00Z
+  ends_at: 2026-12-01T04:45:00Z
+  timezone: America/Los_Angeles
+  location: { en: Las Vegas and online, zh: 拉斯维加斯及线上 }
+  source_url: https://aws.amazon.com/events/reinvent/sessions/keynotes/
+  watch_url: https://aws.amazon.com/events/reinvent/livestream/
+  checked: 2026-12-02
+
+- id: aws-reinvent-2026-ceo-keynote
+  provider: amazon
+  host: AWS
+  host_zh: 亚马逊云科技
+  kind: keynote
+  title: { en: "AWS re:Invent 2026: CEO Keynote with Matt Garman", zh: "AWS re:Invent 2026：CEO Matt Garman 主题演讲" }
+  starts_at: 2026-12-01T16:30:00Z
+  ends_at: 2026-12-01T18:45:00Z
+  timezone: America/Los_Angeles
+  location: { en: Las Vegas and online, zh: 拉斯维加斯及线上 }
+  source_url: https://aws.amazon.com/events/reinvent/sessions/keynotes/
+  watch_url: https://aws.amazon.com/events/reinvent/livestream/
+  checked: 2026-12-02
+
+- id: aws-reinvent-2026-data-ai-keynote
+  provider: amazon
+  host: AWS
+  host_zh: 亚马逊云科技
+  kind: keynote
+  title: { en: "AWS re:Invent 2026: Data & AI Keynote", zh: "AWS re:Invent 2026：数据与 AI 主题演讲" }
+  starts_at: 2026-12-02T16:30:00Z
+  ends_at: 2026-12-02T18:00:00Z
+  timezone: America/Los_Angeles
+  location: { en: Las Vegas and online, zh: 拉斯维加斯及线上 }
+  source_url: https://aws.amazon.com/events/reinvent/sessions/keynotes/
+  watch_url: https://aws.amazon.com/events/reinvent/livestream/
+  checked: 2026-12-02
+
+- id: aws-reinvent-2026-partner-keynote
+  provider: amazon
+  host: AWS
+  host_zh: 亚马逊云科技
+  kind: keynote
+  title: { en: "AWS re:Invent 2026: Partner Keynote", zh: "AWS re:Invent 2026：合作伙伴主题演讲" }
+  starts_at: 2026-12-02T23:00:00Z
+  ends_at: 2026-12-03T00:00:00Z
+  timezone: America/Los_Angeles
+  location: { en: Las Vegas and online, zh: 拉斯维加斯及线上 }
+  source_url: https://aws.amazon.com/events/reinvent/sessions/keynotes/
+  watch_url: https://aws.amazon.com/events/reinvent/livestream/
+  checked: 2026-12-02
+
+- id: aws-reinvent-2026-technical-innovations-keynote
+  provider: amazon
+  host: AWS
+  host_zh: 亚马逊云科技
+  kind: keynote
+  title: { en: "AWS re:Invent 2026: Technical Innovations Keynote", zh: "AWS re:Invent 2026：技术创新主题演讲" }
+  starts_at: 2026-12-03T16:30:00Z
+  ends_at: 2026-12-03T18:00:00Z
+  timezone: America/Los_Angeles
+  location: { en: Las Vegas and online, zh: 拉斯维加斯及线上 }
+  source_url: https://aws.amazon.com/events/reinvent/sessions/keynotes/
+  watch_url: https://aws.amazon.com/events/reinvent/livestream/
+  checked: 2026-12-02
+
+- id: nvidia-gtc-dc-2026
+  provider: nvidia
+  host: NVIDIA
+  host_zh: 英伟达
+  kind: conference
+  title: { en: "NVIDIA GTC Washington, D.C. 2026", zh: "NVIDIA GTC 华盛顿 2026" }
+  starts_at: 2026-11-30T05:00:00Z
+  ends_at: 2026-12-04T04:59:00Z
+  date_only: true
+  timezone: America/New_York
+  location: { en: "Washington, D.C.", zh: 华盛顿 }
+  source_url: https://www.nvidia.com/gtc/dc/
+  checked: 2026-12-02
+
+- id: nvidia-gtc-2027
+  provider: nvidia
+  host: NVIDIA
+  host_zh: 英伟达
+  kind: conference
+  title: { en: "NVIDIA GTC 2027", zh: "NVIDIA GTC 2027 大会" }
+  starts_at: 2027-03-15T07:00:00Z
+  ends_at: 2027-03-19T06:59:00Z
+  date_only: true
+  timezone: America/Los_Angeles
+  location: { en: San Jose, zh: 圣何塞 }
+  source_url: https://www.nvidia.com/gtc/
+  checked: 2026-12-02
+
+- id: microsoft-ignite-2026
+  provider: microsoft
+  host: Microsoft
+  host_zh: 微软
+  kind: conference
+  title: { en: "Microsoft Ignite 2026", zh: "Microsoft Ignite 2026 大会" }
+  starts_at: 2026-11-16T08:00:00Z
+  ends_at: 2026-11-20T23:00:00Z
+  date_only: true
+  timezone: America/Los_Angeles
+  location: { en: San Francisco and online, zh: 旧金山及线上 }
+  source_url: https://ignite.microsoft.com/en-US/home
+  checked: 2026-12-02

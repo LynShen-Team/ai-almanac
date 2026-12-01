@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://loop.firmiana.si/api/v1/schemas/incidents.schema.json",
+  "title": "Incidents of the last 30 days, every provider, newest first (api/v1/incidents/recent.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "version", "generated_at", "license", "days", "incidents"],
+  "properties": {
+    "schema": { "type": "string", "format": "uri" }, "version": { "const": 1 }, "generated_at": { "type": "string", "format": "date-time" }, "license": { "const": "CC-BY-4.0" },
+    "days": { "const": 30 },
+    "incidents": { "type": "array", "items": { "$ref": "https://loop.firmiana.si/status/v1/incidents.schema.json#/$defs/incident" } }
+  }
+}
