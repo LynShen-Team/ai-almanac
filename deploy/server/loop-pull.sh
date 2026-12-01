@@ -7,7 +7,7 @@ set -euo pipefail
 BASE=${BASE:-/srv/loop-firmiana}
 REPO=${REPO:-LynShen-Team/loop}
 cd "$BASE"
-sha=$(curl -fsS --max-time 30 -H 'Accept: application/vnd.github.sha' "https://api.github.com/repos/$REPO/commits/site-dist")
+sha=$(curl -fsSL --max-time 30 -H 'Accept: application/vnd.github.sha' "https://api.github.com/repos/$REPO/commits/site-dist")
 [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || { echo "could not read site-dist commit" >&2; exit 1; }
 [ "$(readlink current 2>/dev/null || true)" = "releases/$sha" ] && exit 0
 tmp="releases/.tmp-$sha"
