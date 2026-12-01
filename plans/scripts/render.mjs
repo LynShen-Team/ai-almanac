@@ -442,7 +442,7 @@ function page({ lang, dataset, siteUrl, repoUrl, css, js }) {
   <section class="hero" id="tier">
     <div class="phead">
       <div class="rise"><h1>${esc(S.heroTitle)}</h1><p class="sub">${esc(S.heroSub(tier.length, TIER_LOW, TIER_HIGH))}</p></div>
-      <nav class="subnav rise" style="--i:1" aria-label="${esc(S.brand)}"><a href="#tier">${esc(S.navTier)}</a><a href="#coding">${esc(S.navCoding)}</a><a href="#all">${esc(S.navAll)}</a><a href="#data">${esc(S.navData)}</a></nav>
+      <nav class="subnav rise" style="--i:1" aria-label="${esc(S.brand)}"><a href="#tier">${esc(S.navTier)}</a><a href="#coding">${esc(S.navCoding)}</a><a href="#all">${esc(S.navAll)}</a></nav>
     </div>
     <div class="fold" id="fold"><div class="cards">${tier.map((p, i) => card(p, lang, S, fxDate, twin(p), i)).join('\n')}</div></div>
     <button type="button" class="more-btn" id="foldBtn" hidden data-more="${esc(S.showAll(tier.length))}" data-less="${esc(S.showLess)}"><span>${esc(S.showAll(tier.length))}</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -460,9 +460,6 @@ function page({ lang, dataset, siteUrl, repoUrl, css, js }) {
     </div>
     <p class="none" id="none" hidden>${esc(S.none)}</p>
     <button type="button" class="more-btn" id="pageBtn" hidden>${esc(S.loadMore)}</button>
-  </section>
-  <section class="dataline" id="data">
-    <span>${esc(S.data)}</span><a href="${base}v1/plans.json"><code>v1/plans.json</code></a><a href="${base}v1/plans.csv"><code>v1/plans.csv</code></a><a href="${base}v1/plans.schema.json"><code>v1/plans.schema.json</code></a>
   </section>
 </main>
 <footer class="foot wrap">

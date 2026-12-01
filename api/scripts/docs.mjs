@@ -1,6 +1,7 @@
 // API documentation pages: /api/ (English) and /api/zh/ (Chinese). Pre-rendered; the build adds the bar and theme.
 import { GROUPS } from './endpoints.mjs';
 import { copyButtonHtml } from '../../scripts/ui.mjs';
+import { SECTIONS } from '../../scripts/home.mjs';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -126,6 +127,10 @@ export function renderDocs({ endpoints, feeds, providers, sources, site, ranking
     return `<section class="grp" id="g-${gid}"><h2>${esc(lang === 'zh' ? zh : en)}</h2>${rows}</section>`;
   }).join('');
 
+  // Every section's own data files, the ones the section pages used to list: all endpoints live on this page only.
+  const datasets = SECTIONS.filter((x) => x.data?.length).map((x) => `<div class="ds"><h3>${esc(x[lang].name)}</h3><ul>${x.data
+    .map(([path, kind]) => `<li><span class="fmt">${esc(kind)}</span><a href="${rel}${x.id}/${path}"><code>/${esc(x.id + '/' + path)}</code></a>${copyButtonHtml(L.copy, L.copied, `data-k-copy="${esc(site + x.id + '/' + path)}" aria-label="${esc(L.copy)}: ${esc(x.id + '/' + path)}"`, 'k-copy k-copy--bare dcp')}</li>`)
+    .join('')}</ul></div>`).join('');
   const feedRows = feeds
     .map(([name, en, zh]) => {
       const pre = lang === 'zh' ? 'zh/' : '';
@@ -143,6 +148,7 @@ export function renderDocs({ endpoints, feeds, providers, sources, site, ranking
 
   const toc = [
     ['quick', L.quick],
+    ['datasets', lang === 'zh' ? '各栏目数据文件' : 'Section datasets'],
     ...GROUPS.filter(([g]) => g !== 'feeds' && endpoints.some((e) => e.group === g)).map(([g, en, zh]) => [`g-${g}`, lang === 'zh' ? zh : en]),
     ['feeds', L.feeds],
     ['rules', L.rules],
@@ -175,6 +181,7 @@ export function renderDocs({ endpoints, feeds, providers, sources, site, ranking
 <div class="layout"><nav class="toc" aria-label="${esc(L.toc)}"><p>${L.toc}</p>${toc}<p class="sep"></p><a href="${rel}api/v1/openapi.json">${L.openapi}</a><a href="${rel}api/v1/index.json">${L.more}</a></nav>
 <div class="body">
 <section id="quick" class="grp"><h2>${L.quick}</h2>${quick.map((c, i) => `<p class="q">${esc(L.quickItems[i])}</p>${code(c)}`).join('')}</section>
+<section id="datasets" class="grp"><h2>${lang === 'zh' ? '各栏目数据文件' : 'Section datasets'}</h2><p class="d">${lang === 'zh' ? '每个栏目的完整数据：JSON、CSV、Schema、订阅源和日历，地址都以 ' + esc(site) + ' 开头。复制得到完整地址。' : 'The full data of each section: JSON, CSV, schemas, feeds and calendars, all under ' + esc(site) + '. Copy gives the full URL.'}</p><div class="dss">${datasets}</div></section>
 ${groups}
 <section id="feeds" class="grp"><h2>${L.feeds}</h2><p class="d">${esc(L.feedsLede)}</p><div class="tw"><table class="ft">${feedRows}</table></div><p class="d">${L.perProvider}</p><p class="pf">${provFeeds}</p><p class="d">${lang === 'zh' ? '活动日历' : 'Events calendar'}: <a href="${rel}api/v1/events.ics"><code>/api/v1/events.ics</code></a></p></section>
 <section id="rules" class="grp"><h2>${L.rules}</h2><dl class="rules">${L.rulesItems.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${b}</dd>`).join('')}</dl></section>
@@ -230,7 +237,14 @@ th{position:sticky;top:0;background:var(--aa-card);font-weight:600;font-size:12.
 .rules code{padding:1px 5px;border-radius:5px;background:var(--aa-bg-2)}
 footer{margin-top:40px;border-top:1px solid var(--aa-rule);padding:18px 0 36px;color:var(--aa-ink-3);font-size:13px}footer .wrap{display:flex;gap:6px 22px;flex-wrap:wrap}footer a{text-decoration:none}
 .rise{animation:rise .6s var(--aa-ease) both}@keyframes rise{from{opacity:0;transform:translateY(12px)}}
-@media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr);gap:0}.toc{display:none}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ds{padding:14px 16px 8px;border:1px solid var(--aa-rule);border-radius:14px;background:var(--aa-card)}
+.ds h3{font:600 16px/1.3 var(--aa-serif);margin:0 0 6px}
+.ds ul{list-style:none;margin:0;padding:0}
+.ds li{display:grid;grid-template-columns:78px minmax(0,1fr) auto;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--aa-rule)}
+.ds .fmt{font-size:12px;color:var(--aa-ink-3)}.ds a{text-decoration:none;min-width:0}.ds code{font-size:12px;word-break:break-all;color:var(--aa-ink-2)}.ds a:hover code{color:var(--aa-ink)}
+.dcp{min-height:28px!important;padding:0 10px!important;font-size:12px!important}
+@media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr);gap:0}.toc{position:sticky;top:var(--aa-bar-h);z-index:5;flex-direction:row;gap:6px;max-height:none;overflow-x:auto;padding:10px 0;margin:0 -2px;background:color-mix(in srgb,var(--aa-bg) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);scrollbar-width:none}.toc p,.toc .sep{display:none}.toc a{flex:none;padding:5px 12px;border:1px solid var(--aa-rule);border-radius:999px;background:var(--aa-card);font-size:13px;white-space:nowrap}.dss{grid-template-columns:minmax(0,1fr)}.ds li{grid-template-columns:minmax(0,1fr) auto}.ds .fmt{grid-column:1/-1}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.rise{animation:none}}`;
 
 // Copying is the control kit's (data-k-copy-from on the button, scripts/ui/kit.js).

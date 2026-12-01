@@ -46,6 +46,11 @@ const S = {
     soonNone: 'No livestream or event scheduled in the coming weeks.',
     live: 'Live now',
     upcoming: 'Starts in',
+    sideWeek: 'Last 7 days',
+    sideH: 'Last 30 days by kind',
+    sideNew: 'new models',
+    sidePrice: 'price changes',
+    sideInc: 'incidents',
     dates: 'Dates',
     beijing: 'Beijing',
     yours: 'your time',
@@ -75,6 +80,11 @@ const S = {
     soonNone: '近期没有已公布的直播或发布会。',
     live: '正在直播',
     upcoming: '距开始',
+    sideWeek: '近 7 天',
+    sideH: '近 30 天，按类别',
+    sideNew: '新模型',
+    sidePrice: '调价',
+    sideInc: '故障',
     dates: '日期',
     beijing: '北京时间',
     yours: '你的时间',
@@ -167,7 +177,7 @@ export function renderNews({ items, events, generated_at, now }, lang) {
     const [te, tz] = TYPE_LABEL[i.type] || [i.type, i.type];
     const badge = i.status === 'unconfirmed' ? `<span class="st un">${L.unconfirmed}</span>` : i.type === 'new-model' && i.metrics?.scope === 'signal' ? `<span class="st ok">${L.confirmed}</span>` : '';
     const links = (i.links || [])
-      .filter((l) => l.url !== i.source_url)
+      .filter((l) => l.url !== i.source_url && l.label !== 'API')
       .slice(0, 4)
       .map((l) => `<a href="${esc(l.url)}" rel="noopener nofollow">${esc(l.label === 'API' ? 'JSON' : host(l.url) || l.label)}</a>`)
       .join('');
@@ -178,6 +188,12 @@ export function renderNews({ items, events, generated_at, now }, lang) {
     );
   }
 
+  // Side summary (wide screens): how the last 30 days split by kind, and the last seven days in three figures.
+  // A row filters the list like its chip.
+  const maxC = Math.max(1, ...Object.values(counts));
+  const week = items.filter((i) => now - Date.parse(i.published_at) < 7 * 864e5);
+  const wk = (types) => week.filter((i) => types.includes(i.type)).length;
+  const side = `<aside class="nside" aria-label="${esc(L.sideH)}"><h2>${esc(L.sideWeek)}</h2><div class="wk"><div><b>${wk(['new-model'])}</b><span>${esc(L.sideNew)}</span></div><div><b>${wk(['price-change', 'upcoming-price'])}</b><span>${esc(L.sidePrice)}</span></div><div><b>${wk(['incident-opened'])}</b><span>${esc(L.sideInc)}</span></div></div><h2>${esc(L.sideH)}</h2><ul class="mix">${GROUPS.filter(([id]) => id !== 'all' && counts[id]).map(([id, en, zh]) => `<li><button type="button" data-side-f="${id}"><span>${esc(lang === 'zh' ? zh : en)}</span><i style="--w:${Math.round((counts[id] / maxC) * 100)}%"></i><b>${counts[id]}</b></button></li>`).join('')}</ul></aside>`;
   const feeds = [
     ['Atom', `${apiRoot}feeds/${lang === 'zh' ? 'zh/' : ''}all.atom`],
     ['RSS', `${apiRoot}feeds/all.rss`],
@@ -207,10 +223,13 @@ export function renderNews({ items, events, generated_at, now }, lang) {
 <main class="wrap">
 <div class="phead rise"><div><h1>${L.h1}</h1><p class="lede">${L.lede}</p></div><p class="meta">${L.updated} ${esc(generated_at.slice(0, 16).replace('T', ' '))} UTC</p></div>
 <section class="soon rise" style="--i:1" aria-labelledby="soon-h"><h2 id="soon-h">${L.soon}</h2>${soonHtml}</section>
+<div class="nlay"><div class="nmain">
 <div class="chips rise" style="--i:2" role="tablist" aria-label="${esc(L.h1)}">${chips}</div>
 <ol class="feed rise" style="--i:3">${rows.join('\n')}</ol>
 <p class="none" id="empty" hidden>${L.empty}</p>
-<section class="follow"><h2>${L.feeds}</h2><p>${L.feedsLine} <a href="${apiRoot}events.ics">events.ics</a></p><p class="fl">${feeds.map(([n, h]) => `<a href="${h}">${n}</a>`).join('')}<a href="${api}">${L.api}</a></p><p class="small">${L.more(list.length)} <a href="${apiRoot}news.json">news.json</a>.</p></section>
+</div>
+${side}</div>
+
 </main>
 <footer><div class="wrap"><span>${L.license}</span><a href="https://github.com/LynShen-Team/loop">${L.source}</a><span>Made by LynShen-Team</span></div></footer>
 <script>${JS}</script>
@@ -256,7 +275,18 @@ h2{font:600 22px/1.2 var(--aa-serif);margin:0 0 12px}
 .it h4{font:500 15.5px/1.4 var(--aa-sans);margin:0}.it h4 a{text-decoration:none}.it h4 a:hover{text-decoration:underline;text-underline-offset:3px}
 .sm{margin:3px 0 0;color:var(--aa-ink-2);font-size:13.5px}
 .ln{margin:4px 0 0;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--aa-ink-3)}.ln a{text-decoration:none}.ln a:hover{color:var(--aa-ink)}
-.follow{margin:36px 0 0;padding-top:18px;border-top:1px solid var(--aa-rule)}.follow p{margin:0 0 8px;color:var(--aa-ink-2);font-size:14px}
+.nlay{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:40px;align-items:start}
+.nside{position:sticky;top:calc(var(--aa-bar-h) + 16px);padding-top:10px}
+.nside h2{font:600 15px/1.3 var(--aa-serif);margin:0 0 10px}
+.wk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 26px}
+.wk div{display:flex;flex-direction:column;padding:10px 12px;border-radius:14px;background:var(--aa-card);border:1px solid var(--aa-rule)}
+.wk b{font:500 30px/1.1 var(--aa-disp);font-variant-numeric:tabular-nums}.wk span{font-size:12px;color:var(--aa-ink-3)}
+.mix{list-style:none;margin:0;padding:0}
+.mix button{display:grid;grid-template-columns:96px minmax(0,1fr) 30px;align-items:center;gap:10px;width:100%;padding:6px 0;border:0;background:none;font:inherit;font-size:13px;color:var(--aa-ink-2);cursor:pointer;text-align:left}
+.mix button:hover{color:var(--aa-ink)}.mix i{display:block;height:6px;border-radius:3px;background:var(--aa-track);position:relative;overflow:hidden}
+.mix i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:3px;background:var(--aa-ink-3);transition:background-color .2s}
+.mix button:hover i::after,.mix button.on i::after{background:var(--aa-ink)}.mix b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:1000px){.nlay{grid-template-columns:minmax(0,1fr)}.nside{display:none}}
 .fl{display:flex;flex-wrap:wrap;gap:8px}.fl a{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--aa-rule);text-decoration:none;font-size:13px}.fl a:hover{background:var(--aa-hover)}
 .small{font-size:12.5px!important;color:var(--aa-ink-3)!important}
 footer{margin-top:40px;border-top:1px solid var(--aa-rule);padding:18px 0 36px;color:var(--aa-ink-3);font-size:13px}footer .wrap{display:flex;gap:6px 22px;flex-wrap:wrap}footer a{text-decoration:none}
@@ -277,5 +307,6 @@ var chips=document.querySelectorAll('.chips button'),items=document.querySelecto
 function show(g){var any=0;chips.forEach(function(c){c.setAttribute('aria-selected',c.dataset.f===g?'true':'false')});var day=null,dayHas=0;
 items.forEach(function(li){if(li.classList.contains('day')){if(day)day.classList.toggle('hide',!dayHas);day=li;dayHas=0;return}var on=g==='all'||li.dataset.g===g;li.classList.toggle('hide',!on);if(on){dayHas=1;any=1}});if(day)day.classList.toggle('hide',!dayHas);empty.hidden=!!any}
 chips.forEach(function(c){c.addEventListener('click',function(){show(c.dataset.f);try{history.replaceState(null,'',c.dataset.f==='all'?location.pathname:'#'+c.dataset.f)}catch(e){}})});
+document.querySelectorAll('[data-side-f]').forEach(function(b){b.addEventListener('click',function(){var c=document.querySelector('.chips [data-f="'+b.dataset.sideF+'"]');if(!c)return;var on=c.getAttribute('aria-selected')==='true';(on?document.querySelector('.chips [data-f="all"]'):c).click();document.querySelectorAll('[data-side-f]').forEach(function(x){x.classList.toggle('on',!on&&x===b)})})});
 var h=location.hash.slice(1);if(h&&document.querySelector('.chips [data-f="'+h+'"]'))show(h);
 })();`;

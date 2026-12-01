@@ -347,7 +347,7 @@ export function renderPage(feed, lang) {
 </head>
 <body>
 <main class="wrap">
-<div class="phead"><div class="rise"><h1>${L.h1}</h1><p class="lede">${L.lede}</p></div><div class="pmeta rise" style="--i:1"><nav class="sub" aria-label="${L.h1}"><a href="#subscribe">${L.navSub}</a><a href="#recent">${L.navRecent}</a><a href="#data">${L.navData}</a></nav><p class="meta">${L.updated} <time datetime="${feed.generated_at}" data-l>${feed.generated_at.slice(0, 16).replace('T', ' ')} UTC</time></p></div></div>
+<div class="phead"><div class="rise"><h1>${L.h1}</h1><p class="lede">${L.lede}</p></div><div class="pmeta rise" style="--i:1"><nav class="sub" aria-label="${L.h1}"><a href="#subscribe">${L.navSub}</a><a href="#recent">${L.navRecent}</a></nav><p class="meta">${L.updated} <time datetime="${feed.generated_at}" data-l>${feed.generated_at.slice(0, 16).replace('T', ' ')} UTC</time></p></div></div>
 <section id="subscribe" class="grid rise" style="--i:2">
 <form id="pf" class="card" action="${base}api/subscribe" method="post" novalidate>
 <div class="f"><span class="lab">${L.channel}</span><div class="seg" role="radiogroup">${seg}</div></div>
@@ -363,7 +363,7 @@ export function renderPage(feed, lang) {
 <aside class="how card"><h3>${L.howH}</h3>${how}${PUBLIC_CHANNEL ? `<p class="pub">${L.publicCh} <a href="${esc(PUBLIC_CHANNEL)}" rel="noopener">${esc(PUBLIC_CHANNEL.replace(/^https:\/\//, ''))}</a></p>` : ''}</aside>
 </section>
 <section id="recent"><h2>${L.recentH}</h2><p class="note">${L.recentNote}</p><div class="card">${recent ? `<ul class="ev">${recent}</ul>` : `<p class="empty">${L.none}</p>`}</div></section>
-<section id="data"><details class="fold card"><summary><span>${L.dataH}<small>JSON · Atom · Go</small></span><span class="chev"></span></summary><div class="fin"><table class="data">${dataRows}</table><ul class="method">${L.method.map((m) => `<li>${m.replace('REPO', REPO_URL)}</li>`).join('')}</ul></div></details></section>
+<section id="data"><details class="fold card"><summary><span>${lang === 'zh' ? '说明' : 'Notes'}</span><span class="chev"></span></summary><div class="fin"><ul class="method">${L.method.map((m) => `<li>${m.replace('REPO', REPO_URL)}</li>`).join('')}</ul></div></details></section>
 </main>
 <footer><div class="wrap"><span>${L.license}</span><a href="${REPO_URL}">${L.source}</a><span>Made by LynShen-Team</span></div></footer>
 <script>${js(L)}</script>
