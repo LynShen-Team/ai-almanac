@@ -3,7 +3,7 @@
 把各家大模型 API（OpenAI、Anthropic、Google Gemini、xAI、Mistral、DeepSeek、阿里云、火山引擎、Kimi、MiniMax 等）
 官方状态页上的事故汇总成一份开放数据。
 
-**网站：** https://lynshen-team.github.io/ai-almanac/status/zh/ · **English:** [README.md](README.md)
+**网站：** https://loop.firmiana.si/status/zh/ · **English:** [README.md](README.md)
 
 - 只读官方状态页，不自己探测，不测量，也不猜。
 - 每条事故都有开始和结束时间、持续多久、影响的组件或模型、厂商自己标的严重程度，以及官方链接。
@@ -13,18 +13,18 @@
 
 | 文件 | 固定网址 |
 |---|---|
-| JSON（厂商、每天和每月数据、全部事故） | `https://lynshen-team.github.io/ai-almanac/status/v1/incidents.json` |
-| CSV，每条事故一行 | `https://lynshen-team.github.io/ai-almanac/status/v1/incidents.csv` |
-| CSV，每家每天的可用率（近 90 天，UTC） | `https://lynshen-team.github.io/ai-almanac/status/v1/daily.csv` |
-| CSV，每家每月的可用率 | `https://lynshen-team.github.io/ai-almanac/status/v1/monthly.csv` |
-| `incidents.json` 的 JSON Schema | `https://lynshen-team.github.io/ai-almanac/status/v1/incidents.schema.json` |
-| 单家原始文件的 JSON Schema | `https://lynshen-team.github.io/ai-almanac/status/v1/provider.schema.json` |
+| JSON（厂商、每天和每月数据、全部事故） | `https://loop.firmiana.si/status/v1/incidents.json` |
+| CSV，每条事故一行 | `https://loop.firmiana.si/status/v1/incidents.csv` |
+| CSV，每家每天的可用率（近 90 天，UTC） | `https://loop.firmiana.si/status/v1/daily.csv` |
+| CSV，每家每月的可用率 | `https://loop.firmiana.si/status/v1/monthly.csv` |
+| `incidents.json` 的 JSON Schema | `https://loop.firmiana.si/status/v1/incidents.schema.json` |
+| 单家原始文件的 JSON Schema | `https://loop.firmiana.si/status/v1/provider.schema.json` |
 
 `v1` 路径下的格式不会做不兼容的改动；真要改会放到 `v2`，`v1` 保留。字段说明见 [README.md](README.md#shape-of-incidentsjson)。
 
 ```sh
 # 现在还没结束的事故
-curl -s https://lynshen-team.github.io/ai-almanac/status/v1/incidents.json | jq '.incidents[] | select(.ongoing)'
+curl -s https://loop.firmiana.si/status/v1/incidents.json | jq '.incidents[] | select(.ongoing)'
 ```
 
 原始数据在仓库里，每家一个文件：[`data/incidents/<厂商>.json`](data/incidents)。厂商列表、状态页地址、哪些组件算 API，

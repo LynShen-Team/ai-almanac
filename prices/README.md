@@ -5,7 +5,7 @@ ByteDance (Doubao), Zhipu (GLM), Moonshot (Kimi), MiniMax, StepFun and more, plu
 and API routers (Amazon Bedrock, Alibaba Cloud, Tencent Cloud, OpenRouter, SiliconFlow …), as an open dataset with a
 source link for every price.
 
-**Site:** https://lynshen-team.github.io/ai-almanac/prices/ · **中文:** [README.zh-CN.md](README.zh-CN.md)
+**Site:** https://loop.firmiana.si/prices/ · **中文:** [README.zh-CN.md](README.zh-CN.md)
 
 - Prices come only from each provider's own pricing page or docs. Each model records the page it came from and the
   date it was last checked.
@@ -18,14 +18,14 @@ source link for every price.
 
 | file | stable URL |
 |---|---|
-| JSON (all models) | `https://lynshen-team.github.io/ai-almanac/prices/v1/models.json` |
-| CSV (one row per price) | `https://lynshen-team.github.io/ai-almanac/prices/v1/models.csv` |
-| JSON Schema for `models.json` | `https://lynshen-team.github.io/ai-almanac/prices/v1/models.schema.json` |
-| JSON Schema for source files | `https://lynshen-team.github.io/ai-almanac/prices/v1/provider.schema.json` |
-| Platform reference prices (JSON) | `https://lynshen-team.github.io/ai-almanac/prices/v1/offers.json` |
-| Platform reference prices (CSV) | `https://lynshen-team.github.io/ai-almanac/prices/v1/offers.csv` |
-| JSON Schema for `offers.json` | `https://lynshen-team.github.io/ai-almanac/prices/v1/offers.schema.json` |
-| models.dev-compatible export | `https://lynshen-team.github.io/ai-almanac/prices/v1/models-dev.json` |
+| JSON (all models) | `https://loop.firmiana.si/prices/v1/models.json` |
+| CSV (one row per price) | `https://loop.firmiana.si/prices/v1/models.csv` |
+| JSON Schema for `models.json` | `https://loop.firmiana.si/prices/v1/models.schema.json` |
+| JSON Schema for source files | `https://loop.firmiana.si/prices/v1/provider.schema.json` |
+| Platform reference prices (JSON) | `https://loop.firmiana.si/prices/v1/offers.json` |
+| Platform reference prices (CSV) | `https://loop.firmiana.si/prices/v1/offers.csv` |
+| JSON Schema for `offers.json` | `https://loop.firmiana.si/prices/v1/offers.schema.json` |
+| models.dev-compatible export | `https://loop.firmiana.si/prices/v1/models-dev.json` |
 
 - `models.json` holds only the makers' own official prices.
 - `offers.json` holds prices that cloud platforms and API routers publish for other companies' models. Each offer
@@ -37,12 +37,12 @@ source link for every price.
 The `v1` path will not change shape in a breaking way. A breaking change would ship under `v2` with `v1` kept.
 
 ```sh
-curl -s https://lynshen-team.github.io/ai-almanac/prices/v1/models.json \
+curl -s https://loop.firmiana.si/prices/v1/models.json \
   | jq '.models[] | select(.id == "deepseek-flash") | .prices[0]'
 ```
 
 ```js
-const data = await fetch('https://lynshen-team.github.io/ai-almanac/prices/v1/models.json').then((r) => r.json());
+const data = await fetch('https://loop.firmiana.si/prices/v1/models.json').then((r) => r.json());
 const model = data.models.find((m) => m.provider === 'openai' && (m.id === id || m.aliases.includes(id)));
 const p = model.prices[0]; // main price: standard tier, no region
 const cost = (inputTokens * p.input + outputTokens * p.output) / 1e6; // in p.currency

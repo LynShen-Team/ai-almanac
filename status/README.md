@@ -3,7 +3,7 @@
 Incidents and uptime of LLM APIs (OpenAI, Anthropic, Google Gemini, xAI, Mistral, DeepSeek, Alibaba Cloud,
 Volcengine, Kimi, MiniMax and more), collected from each provider's official status page into one open dataset.
 
-**Site:** https://lynshen-team.github.io/ai-almanac/status/ · **中文:** [README.zh-CN.md](README.zh-CN.md)
+**Site:** https://loop.firmiana.si/status/ · **中文:** [README.zh-CN.md](README.zh-CN.md)
 
 - Only official status pages are read. Nothing is probed, measured or guessed.
 - Every incident keeps its start and end time, duration, affected components or models, the provider's own
@@ -15,21 +15,21 @@ Volcengine, Kimi, MiniMax and more), collected from each provider's official sta
 
 | file | stable URL |
 |---|---|
-| JSON (providers, daily and monthly figures, all incidents) | `https://lynshen-team.github.io/ai-almanac/status/v1/incidents.json` |
-| CSV, one row per incident | `https://lynshen-team.github.io/ai-almanac/status/v1/incidents.csv` |
-| CSV, availability per provider per day (last 90 days, UTC) | `https://lynshen-team.github.io/ai-almanac/status/v1/daily.csv` |
-| CSV, availability per provider per month | `https://lynshen-team.github.io/ai-almanac/status/v1/monthly.csv` |
-| JSON Schema for `incidents.json` | `https://lynshen-team.github.io/ai-almanac/status/v1/incidents.schema.json` |
-| JSON Schema for the per-provider files | `https://lynshen-team.github.io/ai-almanac/status/v1/provider.schema.json` |
+| JSON (providers, daily and monthly figures, all incidents) | `https://loop.firmiana.si/status/v1/incidents.json` |
+| CSV, one row per incident | `https://loop.firmiana.si/status/v1/incidents.csv` |
+| CSV, availability per provider per day (last 90 days, UTC) | `https://loop.firmiana.si/status/v1/daily.csv` |
+| CSV, availability per provider per month | `https://loop.firmiana.si/status/v1/monthly.csv` |
+| JSON Schema for `incidents.json` | `https://loop.firmiana.si/status/v1/incidents.schema.json` |
+| JSON Schema for the per-provider files | `https://loop.firmiana.si/status/v1/provider.schema.json` |
 
 The `v1` path will not change shape in a breaking way. A breaking change would ship under `v2` with `v1` kept.
 
 ```sh
 # Open incidents right now
-curl -s https://lynshen-team.github.io/ai-almanac/status/v1/incidents.json | jq '.incidents[] | select(.ongoing)'
+curl -s https://loop.firmiana.si/status/v1/incidents.json | jq '.incidents[] | select(.ongoing)'
 
 # 90-day API availability per provider
-curl -s https://lynshen-team.github.io/ai-almanac/status/v1/incidents.json \
+curl -s https://loop.firmiana.si/status/v1/incidents.json \
   | jq -r '.providers[] | select(.status_page) | "\(.name)\t\(.window.availability)"'
 ```
 

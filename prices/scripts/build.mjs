@@ -9,7 +9,7 @@ import addFormats from 'ajv-formats';
 import { ROOT, loadAll, PRICE_FIELDS, effectiveRows, utcToday } from './lib.mjs';
 import { renderSite, providerRank } from './render.mjs';
 
-export const SITE_URL = (process.env.SITE_URL || 'https://lynshen-team.github.io/ai-almanac/prices/').replace(/\/?$/, '/');
+export const SITE_URL = (process.env.SITE_URL || 'https://loop.firmiana.si/prices/').replace(/\/?$/, '/');
 export const REPO_URL = 'https://github.com/LynShen-Team/ai-almanac';
 const DIST = join(ROOT, 'dist');
 const ECB_XML = 'https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml';
@@ -237,7 +237,7 @@ async function main() {
   platforms.sort((a, b) => a.provider.id.localeCompare(b.provider.id));
   const { models: offers, providerList: platformList } = normalize(platforms, fx);
   const dataset = {
-    schema: 'https://lynshen-team.github.io/ai-almanac/prices/v1/models.schema.json',
+    schema: 'https://loop.firmiana.si/prices/v1/models.schema.json',
     version: 1,
     generated_at: new Date().toISOString().replace(/\.\d+Z$/, 'Z'),
     unit: 'per 1M tokens',
@@ -258,7 +258,7 @@ async function main() {
     process.exit(1);
   }
   const offersSet = {
-    schema: 'https://lynshen-team.github.io/ai-almanac/prices/v1/offers.schema.json',
+    schema: 'https://loop.firmiana.si/prices/v1/offers.schema.json',
     version: 1,
     generated_at: dataset.generated_at,
     unit: 'per 1M tokens',

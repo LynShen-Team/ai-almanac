@@ -2,16 +2,16 @@
 
 **面向个人的 AI 会员套餐开放数据：ChatGPT、Claude、Gemini、Grok、Perplexity、Cursor、GitHub Copilot、Kimi、通义/百炼、智谱、MiniMax 等的价格、包含模型和用量额度，每一项都链接到厂商官网。**
 
-[English](README.md) · 网站：**https://lynshen-team.github.io/ai-almanac/plans/zh/**
+[English](README.md) · 网站：**https://loop.firmiana.si/plans/zh/**
 
 ## 固定网址
 
 | 文件 | 网址 |
 |---|---|
-| 全部套餐（JSON） | https://lynshen-team.github.io/ai-almanac/plans/v1/plans.json |
-| 全部套餐（CSV，每个价格一行） | https://lynshen-team.github.io/ai-almanac/plans/v1/plans.csv |
-| `plans.json` 的 Schema | https://lynshen-team.github.io/ai-almanac/plans/v1/plans.schema.json |
-| 源文件 Schema | https://lynshen-team.github.io/ai-almanac/plans/v1/vendor.schema.json |
+| 全部套餐（JSON） | https://loop.firmiana.si/plans/v1/plans.json |
+| 全部套餐（CSV，每个价格一行） | https://loop.firmiana.si/plans/v1/plans.csv |
+| `plans.json` 的 Schema | https://loop.firmiana.si/plans/v1/plans.schema.json |
+| 源文件 Schema | https://loop.firmiana.si/plans/v1/vendor.schema.json |
 
 `v1` 网址结构不变：只会加字段，不改名、不删字段。字段说明见 [README.md](README.md#fixed-urls)。
 

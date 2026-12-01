@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://lynshen-team.github.io/ai-almanac/plans/v1/plans.schema.json",
+  "$id": "https://loop.firmiana.si/plans/v1/plans.schema.json",
   "title": "AI subscription plans dataset (v1/plans.json)",
   "type": "object",
   "additionalProperties": false,

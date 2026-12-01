@@ -2,27 +2,27 @@
 
 Official LLM API prices, consumer AI subscription plans, and LLM API incidents and uptime, as open data and one site.
 
-**Site:** https://lynshen-team.github.io/ai-almanac/ · **中文:** [README.zh-CN.md](README.zh-CN.md)
+**Site:** https://loop.firmiana.si/ · **中文:** [README.zh-CN.md](README.zh-CN.md)
 
 | section | what it answers | page | data |
 |---|---|---|---|
-| [API prices](prices/) | What does each model cost per token? | [/prices/](https://lynshen-team.github.io/ai-almanac/prices/) | `prices/v1/models.json`, `models.csv` |
-| [AI plans](plans/) | What do ChatGPT Plus, Claude Pro, Cursor, Kimi… give for the money? | [/plans/](https://lynshen-team.github.io/ai-almanac/plans/) | `plans/v1/plans.json`, `plans.csv` |
-| [API status](status/) | Is OpenAI (or Claude, DeepSeek…) down? Which API was most reliable? | [/status/](https://lynshen-team.github.io/ai-almanac/status/) | `status/v1/incidents.json`, `incidents.csv`, `daily.csv`, `monthly.csv` |
+| [API prices](prices/) | What does each model cost per token? | [/prices/](https://loop.firmiana.si/prices/) | `prices/v1/models.json`, `models.csv` |
+| [AI plans](plans/) | What do ChatGPT Plus, Claude Pro, Cursor, Kimi… give for the money? | [/plans/](https://loop.firmiana.si/plans/) | `plans/v1/plans.json`, `plans.csv` |
+| [API status](status/) | Is OpenAI (or Claude, DeepSeek…) down? Which API was most reliable? | [/status/](https://loop.firmiana.si/status/) | `status/v1/incidents.json`, `incidents.csv`, `daily.csv`, `monthly.csv` |
 
 Every number comes from the provider's own pricing page, plan page or status page, with a link to it. Nothing is
-measured or guessed. Data URLs live under `https://lynshen-team.github.io/ai-almanac/<section>/v1/` and will not change
+measured or guessed. Data URLs live under `https://loop.firmiana.si/<section>/v1/` and will not change
 shape in a breaking way; each section's README documents its fields and JSON Schema.
 
 ```sh
 # Price of one model
-curl -s https://lynshen-team.github.io/ai-almanac/prices/v1/models.json | jq '.models[] | select(.id == "deepseek-flash") | .prices[0]'
+curl -s https://loop.firmiana.si/prices/v1/models.json | jq '.models[] | select(.id == "deepseek-flash") | .prices[0]'
 
 # Plans around 20 USD a month
-curl -s https://lynshen-team.github.io/ai-almanac/plans/v1/plans.json | jq '.plans[] | select(.monthly_usd_equiv >= 15 and .monthly_usd_equiv <= 25) | .key'
+curl -s https://loop.firmiana.si/plans/v1/plans.json | jq '.plans[] | select(.monthly_usd_equiv >= 15 and .monthly_usd_equiv <= 25) | .key'
 
 # API incidents open right now
-curl -s https://lynshen-team.github.io/ai-almanac/status/v1/incidents.json | jq '.incidents[] | select(.ongoing and .api)'
+curl -s https://loop.firmiana.si/status/v1/incidents.json | jq '.incidents[] | select(.ongoing and .api)'
 ```
 
 ## How it stays current
@@ -60,15 +60,15 @@ This repository combines three earlier projects, with their history: `llm-priceb
 ## FAQ
 
 **Is OpenAI / Claude / Gemini / DeepSeek down right now?**
-The home page and the [status section](https://lynshen-team.github.io/ai-almanac/status/) show every incident providers
+The home page and the [status section](https://loop.firmiana.si/status/) show every incident providers
 posted in the last 24 hours, at most about 30 minutes behind their status pages.
 
 **Which LLM API is cheapest?**
-The [prices section](https://lynshen-team.github.io/ai-almanac/prices/) sorts flagship models by price and lets you
+The [prices section](https://loop.firmiana.si/prices/) sorts flagship models by price and lets you
 compare any models, in USD or CNY, with the official source for each price.
 
 **Is ChatGPT Plus or Claude Pro better value?**
-The [plans section](https://lynshen-team.github.io/ai-almanac/plans/) puts plans of the same price side by side: models,
+The [plans section](https://loop.firmiana.si/plans/) puts plans of the same price side by side: models,
 usage limits and what is included, each with its official source.
 
 **Can I use the data commercially?**

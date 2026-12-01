@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://lynshen-team.github.io/ai-almanac/plans/v1/vendor.schema.json",
+  "$id": "https://loop.firmiana.si/plans/v1/vendor.schema.json",
   "title": "AI subscription plans of one vendor (source file data/vendors/<id>.yaml)",
   "type": "object",
   "additionalProperties": false,

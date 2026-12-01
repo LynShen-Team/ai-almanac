@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://lynshen-team.github.io/ai-almanac/status/v1/provider.schema.json",
+  "$id": "https://loop.firmiana.si/status/v1/provider.schema.json",
   "title": "Incidents of one provider, as read from its official status page (data/incidents/<provider>.json)",
   "type": "object",
   "additionalProperties": false,

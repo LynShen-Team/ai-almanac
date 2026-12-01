@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://lynshen-team.github.io/ai-almanac/status/v1/incidents.schema.json",
+  "$id": "https://loop.firmiana.si/status/v1/incidents.schema.json",
   "title": "LLM API incidents and uptime (v1/incidents.json)",
   "type": "object",
   "additionalProperties": false,

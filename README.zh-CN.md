@@ -2,16 +2,16 @@
 
 大模型 API 官方价格、AI 会员套餐、各家 API 的故障与可用率，一份开放数据，一个网站。
 
-**网站：** https://lynshen-team.github.io/ai-almanac/zh/ · **English:** [README.md](README.md)
+**网站：** https://loop.firmiana.si/zh/ · **English:** [README.md](README.md)
 
 | 栏目 | 回答什么 | 网页 | 数据 |
 |---|---|---|---|
-| [API 价格](prices/) | 每个模型每百万 token 多少钱？ | [/prices/zh/](https://lynshen-team.github.io/ai-almanac/prices/zh/) | `prices/v1/models.json`、`models.csv` |
-| [会员套餐](plans/) | ChatGPT Plus、Claude Pro、Cursor、Kimi 会员……花同样的钱各给什么？ | [/plans/zh/](https://lynshen-team.github.io/ai-almanac/plans/zh/) | `plans/v1/plans.json`、`plans.csv` |
-| [服务状态](status/) | OpenAI（或 Claude、DeepSeek……）是不是挂了？哪家 API 最稳？ | [/status/zh/](https://lynshen-team.github.io/ai-almanac/status/zh/) | `status/v1/incidents.json`、`incidents.csv`、`daily.csv`、`monthly.csv` |
+| [API 价格](prices/) | 每个模型每百万 token 多少钱？ | [/prices/zh/](https://loop.firmiana.si/prices/zh/) | `prices/v1/models.json`、`models.csv` |
+| [会员套餐](plans/) | ChatGPT Plus、Claude Pro、Cursor、Kimi 会员……花同样的钱各给什么？ | [/plans/zh/](https://loop.firmiana.si/plans/zh/) | `plans/v1/plans.json`、`plans.csv` |
+| [服务状态](status/) | OpenAI（或 Claude、DeepSeek……）是不是挂了？哪家 API 最稳？ | [/status/zh/](https://loop.firmiana.si/status/zh/) | `status/v1/incidents.json`、`incidents.csv`、`daily.csv`、`monthly.csv` |
 
 每个数字都来自厂商自己的价格页、套餐页或状态页，并附链接；不自己测，也不猜。数据网址都在
-`https://lynshen-team.github.io/ai-almanac/<栏目>/v1/` 下，不会做不兼容的改动；字段和 JSON Schema 见各栏目的 README。
+`https://loop.firmiana.si/<栏目>/v1/` 下，不会做不兼容的改动；字段和 JSON Schema 见各栏目的 README。
 
 ## 怎么保持更新
 
@@ -30,13 +30,13 @@
 ## 常见问题
 
 **OpenAI / Claude / Gemini / DeepSeek 是不是挂了？**
-首页和[服务状态](https://lynshen-team.github.io/ai-almanac/status/zh/)列出各家过去 24 小时在官方状态页发布的事故，最多晚约 30 分钟。
+首页和[服务状态](https://loop.firmiana.si/status/zh/)列出各家过去 24 小时在官方状态页发布的事故，最多晚约 30 分钟。
 
 **哪家大模型 API 最便宜？**
-[API 价格](https://lynshen-team.github.io/ai-almanac/prices/zh/)按价格排出各家旗舰模型，可以任选模型对比，美元、人民币都能看，每个价格附官方来源。
+[API 价格](https://loop.firmiana.si/prices/zh/)按价格排出各家旗舰模型，可以任选模型对比，美元、人民币都能看，每个价格附官方来源。
 
 **ChatGPT Plus 和 Claude Pro 哪个划算？**
-[会员套餐](https://lynshen-team.github.io/ai-almanac/plans/zh/)把同价位的套餐放在一起：能用哪些模型、用量限制、包含什么，都附官方来源。
+[会员套餐](https://loop.firmiana.si/plans/zh/)把同价位的套餐放在一起：能用哪些模型、用量限制、包含什么，都附官方来源。
 
 **能商用吗？**
 可以。数据 CC BY 4.0，代码 MIT。
