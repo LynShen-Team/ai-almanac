@@ -5,6 +5,7 @@ import Hero from './components/Hero.jsx';
 import PriceTable from './components/PriceTable.jsx';
 import Compare from './components/Compare.jsx';
 import DataSection from './components/DataSection.jsx';
+import Calculator from './components/Calculator.jsx';
 import Footer from './components/Footer.jsx';
 
 export const DEFAULT_FILTERS = {
@@ -96,6 +97,7 @@ export default function App({ lang, dataset, base, siteUrl, repoUrl, platform = 
         <Hero lang={lang} data={data} base={base} enter={enter} onFind={update} onReveal={reveal} />
         <Compare lang={lang} data={data} base={base} platform={platform} onReveal={reveal} />
         <PriceTable lang={lang} data={data} base={base} filters={filters} update={update} open={open} setOpen={setOpen} />
+        <Calculator lang={lang} data={data} base={base} />
         <DataSection lang={lang} data={data} siteUrl={siteUrl} repoUrl={repoUrl} base={base} />
       </main>
       <Footer lang={lang} data={data} repoUrl={repoUrl} />
