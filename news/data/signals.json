@@ -1240,6 +1240,18 @@
    "seen_at": "2026-12-01T21:19:19Z"
   },
   {
+   "id": "news:release-note:e01eb054af",
+   "type": "release-note",
+   "title": "MiniMax H3 Image",
+   "summary": null,
+   "provider": "minimax",
+   "published_at": "2026-11-10T00:00:00Z",
+   "source_url": "https://platform.minimaxi.com/docs/release-notes/models",
+   "source": "minimax-releases",
+   "class": "official",
+   "seen_at": "2026-12-01T22:19:32Z"
+  },
+  {
    "id": "news:release-note:9d64951e70",
    "type": "release-note",
    "title": "Gemini Embedding 2 Preview deprecation",
@@ -1394,6 +1406,18 @@
    "source": "google-gemini-changelog",
    "class": "official",
    "seen_at": "2026-12-01T21:19:19Z"
+  },
+  {
+   "id": "news:release-note:d6fa79b2e3",
+   "type": "release-note",
+   "title": "MiniMax M3.1 Flash",
+   "summary": null,
+   "provider": "minimax",
+   "published_at": "2026-10-19T00:00:00Z",
+   "source_url": "https://platform.minimaxi.com/docs/release-notes/models",
+   "source": "minimax-releases",
+   "class": "official",
+   "seen_at": "2026-12-01T22:19:32Z"
   },
   {
    "id": "news:release-note:1350fbfdf7",
@@ -1708,5 +1732,5 @@
    "seen_at": "2026-12-01T21:19:19Z"
   }
  ],
- "updated_at": "2026-12-01T22:04:35Z"
+ "updated_at": "2026-12-01T22:19:48Z"
 }

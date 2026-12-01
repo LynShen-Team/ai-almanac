@@ -54,7 +54,7 @@
     "veo31generatepreviewmd",
     "veo31litegeneratepreviewmd"
    ],
-   "last": 1796162657.391844,
+   "last": 1796163570.2525916,
    "fails": 0,
    "ok": true,
    "error": null
@@ -154,7 +154,7 @@
     "veo31generate",
     "veo31litegenerate"
    ],
-   "last": 1796162658.536183,
+   "last": 1796163571.5223372,
    "fails": 0,
    "ok": true,
    "error": null
@@ -165,7 +165,7 @@
     "grok46md",
     "grok47md"
    ],
-   "last": 1796162657.4043336,
+   "last": 1796163570.5067623,
    "fails": 0,
    "ok": true,
    "error": null
@@ -181,7 +181,7 @@
     "grok46",
     "grok47"
    ],
-   "last": 1796162658.6539516,
+   "last": 1796163571.4048195,
    "fails": 0,
    "ok": true,
    "error": null
@@ -190,7 +190,7 @@
    "seen": [
     "voxtral2"
    ],
-   "last": 1796162657.270002,
+   "last": 1796163570.0515704,
    "fails": 0,
    "ok": true,
    "error": null
@@ -213,7 +213,7 @@
     "deepseekv4flashvision",
     "deepseekv4pro"
    ],
-   "last": 1796162658.4935288,
+   "last": 1796163570.1809127,
    "fails": 0,
    "ok": true,
    "error": null
@@ -244,7 +244,7 @@
     "glm5turbo",
     "glm5vturbo"
    ],
-   "last": 1796162657.511042,
+   "last": 1796163570.1789663,
    "fails": 0,
    "ok": true,
    "error": null
@@ -262,7 +262,7 @@
     "minimaxm3",
     "minimaxm31f"
    ],
-   "last": 1796162659.5002391,
+   "last": 1796163572.2153764,
    "fails": 0,
    "ok": true,
    "error": null
@@ -274,7 +274,7 @@
     "kimik3toolcallingbestpracticemd",
     "kimik3tosetupagentmd"
    ],
-   "last": 1796162659.3493237,
+   "last": 1796163571.91885,
    "fails": 0,
    "ok": true,
    "error": null
@@ -406,7 +406,7 @@
     "qwenplus20251201us",
     "qwenvlocr"
    ],
-   "last": 1796162660.5289583,
+   "last": 1796163573.5745065,
    "fails": 0,
    "ok": true,
    "error": null
@@ -415,7 +415,7 @@
    "seen": [
     "gpt62"
    ],
-   "last": 1796162659.982209,
+   "last": 1796163571.7026033,
    "fails": 0,
    "ok": true,
    "error": null
@@ -427,7 +427,7 @@
     "claudeopus45",
     "claudesonnet45"
    ],
-   "last": 1796162660.7761006,
+   "last": 1796163572.4309165,
    "fails": 0,
    "ok": true,
    "error": null
@@ -438,13 +438,13 @@
     "gemini4carbon",
     "gemini4hydrogen"
    ],
-   "last": 1796162661.8442063,
+   "last": 1796163573.5062459,
    "fails": 0,
    "ok": true,
    "error": null
   },
   "signal:mistral-python-releases": {
-   "last": 1796162662.8548038,
+   "last": 1796163574.5333734,
    "fails": 0,
    "ok": true,
    "error": null
@@ -453,7 +453,7 @@
    "seen": [
     "grok46"
    ],
-   "last": 1796162663.9465382,
+   "last": 1796163575.6970944,
    "fails": 0,
    "ok": true,
    "error": null
@@ -464,13 +464,13 @@
     "gpt61",
     "gpt62"
    ],
-   "last": 1796162659.6777697,
+   "last": 1796163572.7860298,
    "fails": 0,
    "ok": true,
    "error": null
   },
   "signal:google-ai-blog": {
-   "last": 1796162659.94782,
+   "last": 1796163572.720472,
    "fails": 0,
    "ok": true,
    "error": null
@@ -480,7 +480,7 @@
     "gemini25flash",
     "gemma4"
    ],
-   "last": 1796162660.878722,
+   "last": 1796163573.2192738,
    "fails": 0,
    "ok": true,
    "error": null
@@ -536,7 +536,7 @@
     "qwenmax",
     "qwq32b"
    ],
-   "last": 1796162660.5089276,
+   "last": 1796163573.2425747,
    "fails": 0,
    "ok": true,
    "error": null
@@ -841,7 +841,7 @@
     "qwenplus",
     "voxtralsmall24b"
    ],
-   "last": 1796162660.7374067,
+   "last": 1796163573.7840278,
    "fails": 0,
    "ok": true,
    "error": null
@@ -1032,7 +1032,7 @@
     "voxtralminitts",
     "voxtralsmall"
    ],
-   "last": 1796162661.0680351,
+   "last": 1796163573.8930526,
    "fails": 0,
    "ok": true,
    "error": null
@@ -1206,7 +1206,7 @@
     "voxtralmini4brealtime",
     "voxtralmini4brealtimearabic"
    ],
-   "last": 1796162675.5959628,
+   "last": 1796163588.4345841,
    "fails": 0,
    "ok": true,
    "error": null
@@ -1216,7 +1216,7 @@
     "gpt6",
     "llama31"
    ],
-   "last": 1796162661.9337962,
+   "last": 1796163574.6277025,
    "fails": 0,
    "ok": true,
    "error": null
@@ -1229,7 +1229,7 @@
   },
   "https://docs.bigmodel.cn/cn/update/new-releases.md": {
    "etag": null,
-   "last_modified": "Tue, 01 Dec 2026 19:28:34 GMT"
+   "last_modified": "Tue, 01 Dec 2026 19:29:02 GMT"
   },
   "https://docs.mistral.ai/llms.txt": {
    "etag": "W/\"b47f0bb23d1b4c140c57e9ca868812a2-ssl\"",
@@ -1237,7 +1237,7 @@
   },
   "https://platform.minimaxi.com/docs/release-notes/models.md": {
    "etag": null,
-   "last_modified": "Tue, 01 Dec 2026 19:30:25 GMT"
+   "last_modified": "Tue, 01 Dec 2026 22:06:44 GMT"
   },
   "https://platform.kimi.com/docs/llms.txt": {
    "etag": "W/\"eRetvvHjR2Q6mji37DUFq_LUO80q4h05NIvRYj-2FuQ\"",
@@ -1272,11 +1272,11 @@
    "last_modified": null
   },
   "https://huggingface.co/api/models?author=Qwen&sort=createdAt&direction=-1&limit=30": {
-   "etag": "W/\"36cb-9Y0/7UO6Gd/u5HT7PesGOdIywEo\"",
+   "etag": "W/\"36cb-OgLR0eqvFVMQSfTGFchY0AKfCF4\"",
    "last_modified": null
   },
   "https://huggingface.co/api/models?author=moonshotai&sort=createdAt&direction=-1&limit=30": {
-   "etag": "W/\"24ef-6VSEmcEpUg/YlCN50d6Lspbz2xc\"",
+   "etag": "W/\"24ef-RoSFTd/8IcZ3mJgahzstJk7OOB8\"",
    "last_modified": null
   },
   "https://huggingface.co/api/models?author=zai-org&sort=createdAt&direction=-1&limit=30": {
@@ -1288,7 +1288,7 @@
    "last_modified": null
   },
   "https://huggingface.co/api/models?author=mistralai&sort=createdAt&direction=-1&limit=30": {
-   "etag": "W/\"397c-jWfsQXD3DHTxoEQMC4o9vGBfvzQ\"",
+   "etag": "W/\"397c-4e2ZQjKCXX+cgZsrK5VgofU6f/8\"",
    "last_modified": null
   },
   "https://huggingface.co/api/models?author=google&sort=createdAt&direction=-1&limit=30": {
@@ -1316,7 +1316,7 @@
    "last_modified": null
   },
   "https://huggingface.co/api/models?author=baidu&sort=createdAt&direction=-1&limit=30": {
-   "etag": "W/\"33e5-xJ8B9bGoCppGDEA8Ae2VJSLJwYQ\"",
+   "etag": "W/\"33e5-mB1WFeeIe1z1QfO6y4d0IrhZzEI\"",
    "last_modified": null
   },
   "https://huggingface.co/api/models?author=XiaomiMiMo&sort=createdAt&direction=-1&limit=30": {
@@ -1332,5 +1332,5 @@
    "last_modified": null
   }
  },
- "updated_at": "2026-12-01T22:04:35Z"
+ "updated_at": "2026-12-01T22:19:48Z"
 }
