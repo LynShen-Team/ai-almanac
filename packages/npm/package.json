@@ -1,0 +1,49 @@
+{
+  "name": "ai-almanac-data",
+  "version": "0.0.0",
+  "description": "Official LLM API prices and AI subscription plans as data, with a few lookup and cost helpers.",
+  "keywords": [
+    "llm",
+    "pricing",
+    "openai",
+    "anthropic",
+    "gemini",
+    "deepseek",
+    "tokens",
+    "cost",
+    "ai-plans"
+  ],
+  "license": "(MIT AND CC-BY-4.0)",
+  "homepage": "https://loop.firmiana.si/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LynShen-Team/ai-almanac.git",
+    "directory": "packages/npm"
+  },
+  "bugs": "https://github.com/LynShen-Team/ai-almanac/issues",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./data/models.json": "./data/models.json",
+    "./data/plans.json": "./data/plans.json",
+    "./data/meta.json": "./data/meta.json"
+  },
+  "types": "./index.d.ts",
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "data/",
+    "LICENSE",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18.20"
+  },
+  "scripts": {
+    "test": "node --test test.mjs"
+  }
+}
