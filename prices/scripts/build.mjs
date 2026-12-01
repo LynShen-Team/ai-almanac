@@ -1,7 +1,7 @@
 // Build the dataset and the static site into dist/.
 //   node scripts/build.mjs             uses data/fx.yaml for display conversion
 //   node scripts/build.mjs --live-fx   fetches the latest ECB reference rates first (falls back to data/fx.yaml)
-import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import YAML from 'yaml';
 import Ajv2020 from 'ajv/dist/2020.js';
@@ -292,10 +292,41 @@ async function main() {
     join(DIST, 'v1', 'models-dev.json'),
     JSON.stringify(toModelsDev([...models, ...offers], [...providerList, ...platformList], makerIndex)) + '\n',
   );
-  await renderSite({ dataset, offers: offersSet, dist: DIST, siteUrl: SITE_URL, repoUrl: REPO_URL });
+  // Price history (data/history.json, rebuilt from git history by scripts/history.mjs).
+  const histFile = join(ROOT, 'data', 'history.json');
+  let recent = [];
+  if (existsSync(histFile)) {
+    const history = { ...JSON.parse(readFileSync(histFile, 'utf8')), generated_at: dataset.generated_at };
+    const validHist = ajv.compile(JSON.parse(readFileSync(join(ROOT, 'schema', 'history.schema.json'), 'utf8')));
+    if (!validHist(history)) {
+      for (const e of validHist.errors.slice(0, 50)) console.error(`✗ history.json ${e.instancePath} ${e.message}`);
+      process.exit(1);
+    }
+    writeFileSync(join(DIST, 'v1', 'history.json'), JSON.stringify(history) + '\n');
+    cpSync(join(ROOT, 'schema', 'history.schema.json'), join(DIST, 'v1', 'history.schema.json'));
+    const hcols = ['model', 'date', 'field', 'currency', 'before', 'after', 'change_pct', 'basis', 'commit', 'source'];
+    const cell = (v) => (v === null || v === undefined ? '' : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
+    writeFileSync(join(DIST, 'v1', 'history.csv'), [hcols.join(','), ...history.changes.map((c) => hcols.map((k) => cell(c[k])).join(','))].join('\n') + '\n');
+    recent = recentChanges(history, models);
+  }
+  await renderSite({ dataset, offers: offersSet, dist: DIST, siteUrl: SITE_URL, repoUrl: REPO_URL, recent });
 
   const rows = models.reduce((n, m) => n + m.prices.length, 0);
   console.log(`built: ${providerList.length} makers, ${models.length} models, ${rows} price rows; ${platformList.length} platforms, ${offers.length} offers → dist/`);
+}
+
+// The latest price changes of current models, one entry per model and day, for the "recent changes" list.
+function recentChanges(history, models) {
+  const current = new Map(models.map((m) => [m.key, m]));
+  const groups = new Map();
+  for (const c of history.changes) {
+    const m = current.get(c.model);
+    if (!m) continue;
+    const k = `${c.model}|${c.date}`;
+    if (!groups.has(k)) groups.set(k, { key: c.model, provider: m.provider, name: m.name, date: c.date, currency: c.currency, basis: c.basis, source: c.source, fields: {} });
+    groups.get(k).fields[c.field] = { before: c.before, after: c.after, pct: c.change_pct };
+  }
+  return [...groups.values()].slice(0, 12);
 }
 
 main().catch((e) => {

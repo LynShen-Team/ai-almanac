@@ -42,6 +42,7 @@ export default function Hero({ lang, data, base, enter, onFind, onReveal }) {
             </p>
             <nav className="subnav" aria-label={S.title} data-enter-item>
               <a href="#compare">{S.navCompare}</a>
+              <a href="#changes">{S.tabRecent}</a>
               <a href="#prices">{S.navAll}</a>
               <a href="#data">{S.navData}</a>
             </nav>

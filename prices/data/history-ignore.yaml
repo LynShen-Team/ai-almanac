@@ -1,0 +1,4 @@
+# Commits that only corrected a data error, so their "change" is not a price change. history.mjs skips them.
+# - commit: abc1234
+#   why: input price had a typo
+[]

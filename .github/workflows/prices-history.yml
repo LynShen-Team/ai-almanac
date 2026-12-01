@@ -1,0 +1,38 @@
+name: Prices history
+
+# Rebuilds prices/data/history.json from the git history whenever official price data changes on main.
+on:
+  push:
+    branches: [main]
+    paths: ["prices/data/providers/**", "prices/data/history-ignore.yaml", "prices/scripts/history.mjs"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prices-history
+  cancel-in-progress: false
+
+jobs:
+  history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node prices/scripts/history.mjs
+      - name: Commit the rebuilt history
+        run: |
+          git add prices/data/history.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "prices: rebuild price history"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done

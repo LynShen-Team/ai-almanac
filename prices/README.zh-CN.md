@@ -22,6 +22,14 @@ OpenRouter、硅基流动等）的参考价，开放数据，每个价格都附�
 | 平台参考价（CSV） | `https://loop.firmiana.si/prices/v1/offers.csv` |
 | `offers.json` 的 JSON Schema | `https://loop.firmiana.si/prices/v1/offers.schema.json` |
 | 和 models.dev 同格式的导出 | `https://loop.firmiana.si/prices/v1/models-dev.json` |
+| 价格历史和调价记录（JSON） | `https://loop.firmiana.si/prices/v1/history.json` |
+| 调价记录（CSV，每个字段一行） | `https://loop.firmiana.si/prices/v1/history.csv` |
+| `history.json` 的 JSON Schema | `https://loop.firmiana.si/prices/v1/history.schema.json` |
+
+`history.json` 是每个模型主价格（输入、输出、缓存命中）随时间的变化，由 `scripts/history.mjs` 从本仓库的 git 历史重建：
+每次提交里记录的价格，加上数据自己写明的日期（已公布调价的 `from`、`until`）。每个点都是一次有据可查的变动，两点之间不补数。
+标 `recorded` 的日期是这次变动进入本数据的日子，可能晚于厂商实际调价的日子。今天之后的日期是已公布、还没生效的调价。
+只是改正录入错误的提交写在 `data/history-ignore.yaml` 里，不算调价。
 
 - `models.json` 只放厂商自己的官方价。
 - `offers.json` 放云平台和路由平台为别家模型公布的价格，每条用 `canonical`（厂商/模型 id）对应到 `models.json` 里的模型。

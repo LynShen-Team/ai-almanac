@@ -54,15 +54,15 @@ async function bundle(dist) {
   return { js: entry.file, css: entry.css || [], fonts, render };
 }
 
-function page({ lang, dataset, siteUrl, repoUrl, assets, models, providers, platform }) {
+function page({ lang, dataset, siteUrl, repoUrl, assets, models, providers, platform, recent }) {
   const S = STR[lang];
   const base = lang === 'en' ? '' : '../';
   const url = lang === 'en' ? siteUrl : siteUrl + 'zh/';
   const desc = lang === 'en'
     ? `Official API prices of ${models.length} large language models from ${providers.length} providers (Anthropic, OpenAI, Google, DeepSeek, Qwen and more), per 1M tokens, with source links. Free JSON and CSV.`
     : `${providers.length} 家厂商 ${models.length} 个大模型的官方 API 价格（Anthropic、OpenAI、Google、DeepSeek、通义千问等），每百万 token，附官网来源，可下载 JSON 和 CSV。`;
-  const body = assets.render({ lang, dataset, base, siteUrl, repoUrl, platform });
-  const boot = JSON.stringify({ platform }).replace(/</g, '\\u003c');
+  const body = assets.render({ lang, dataset, base, siteUrl, repoUrl, platform, recent });
+  const boot = JSON.stringify({ platform, recent }).replace(/</g, '\\u003c');
   const ld = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'Dataset',
@@ -125,6 +125,7 @@ function llmsTxt({ dataset, siteUrl, repoUrl, providers, models }) {
     `- Dataset (JSON): ${siteUrl}v1/models.json`,
     `- Dataset (CSV): ${siteUrl}v1/models.csv`,
     `- JSON Schema: ${siteUrl}v1/models.schema.json`,
+    `- Price history and recent price changes (JSON): ${siteUrl}v1/history.json`,
     `- Source and docs: ${repoUrl}`,
     `- Generated: ${dataset.generated_at}`,
     '',
@@ -142,11 +143,11 @@ function llmsTxt({ dataset, siteUrl, repoUrl, providers, models }) {
   return lines.join('\n');
 }
 
-export async function renderSite({ dataset, offers, dist, siteUrl, repoUrl }) {
+export async function renderSite({ dataset, offers, dist, siteUrl, repoUrl, recent = [] }) {
   const { providers, models } = prepare(dataset);
   const platform = platformBoard(models, offers);
   const assets = await bundle(dist);
-  const args = { dataset, siteUrl, repoUrl, providers, models, assets, platform };
+  const args = { dataset, siteUrl, repoUrl, providers, models, assets, platform, recent };
   writeFileSync(join(dist, 'index.html'), page({ lang: 'en', ...args }));
   mkdirSync(join(dist, 'zh'), { recursive: true });
   writeFileSync(join(dist, 'zh', 'index.html'), page({ lang: 'zh', ...args }));
