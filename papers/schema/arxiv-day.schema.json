@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://loop.firmiana.si/papers/v1/arxiv-day.schema.json",
+  "title": "New arXiv papers in cs.AI, cs.CL and cs.LG from the latest announcement, as stored in papers/data/arxiv/latest.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["announced", "source", "fetched_at", "papers"],
+  "properties": {
+    "announced": { "type": "string", "format": "date" },
+    "source": { "type": "string", "format": "uri" },
+    "fetched_at": { "type": "string", "format": "date-time" },
+    "papers": { "type": "array", "items": { "$ref": "#/$defs/paper" } }
+  },
+  "$defs": {
+    "paper": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "authors", "authors_total", "categories", "summary", "license", "url"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[0-9]{4}\\.[0-9]{4,5}$" },
+        "title": { "type": "string", "minLength": 1 },
+        "authors": { "type": "array", "items": { "type": "string" }, "maxItems": 6 },
+        "authors_total": { "type": "integer", "minimum": 0 },
+        "categories": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "summary": { "type": "string", "maxLength": 300 },
+        "license": { "type": ["string", "null"] },
+        "url": { "type": "string", "format": "uri" }
+      }
+    }
+  }
+}
