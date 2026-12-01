@@ -284,7 +284,7 @@ export function renderPage(data, lang) {
   const hot = [];
   const quiet = [];
   for (const p of tracked) {
-    const recent = byProv.get(p.id).filter((i) => i.severity !== 'none' && (i.ongoing || Date.parse(i.resolved_at) > now - 86400000));
+    const recent = byProv.get(p.id).filter((i) => i.api && i.severity !== 'none' && (i.ongoing || Date.parse(i.resolved_at) > now - 86400000));
     if (recent.length) hot.push({ p, recent });
     else quiet.push(p);
   }

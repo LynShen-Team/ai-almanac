@@ -327,6 +327,11 @@ const XAI_SEVERITY = { info: 'none', degraded: 'minor', degradation: 'minor', di
 
 export async function xai() {
   const xml = await get('https://status.x.ai/feed.xml', { as: 'text', browser: true });
+  return parseXai(xml);
+}
+
+// Parse the status.x.ai RSS feed. Exported for tests.
+export function parseXai(xml) {
   const items = rssItems(xml);
   need(items.length > 0, 'status.x.ai: feed has no items');
   const byGuid = new Map();

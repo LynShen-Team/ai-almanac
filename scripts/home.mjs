@@ -500,7 +500,9 @@ export function renderHome(data, lang) {
     const rank = { critical: 3, major: 2, minor: 1 };
     const hot = new Map();
     for (const i of st.incidents) {
-      if (i.severity === 'none') continue;
+      // Only incidents on API components count here; other products of the same company (consoles, apps, IDE
+      // integrations) are listed on the status page with a non-API tag.
+      if (i.severity === 'none' || !i.api) continue;
       if (!(i.ongoing || Date.parse(i.resolved_at) > since)) continue;
       const h = hot.get(i.provider) || { n: 0, sev: 'unknown', live: false };
       h.n++;

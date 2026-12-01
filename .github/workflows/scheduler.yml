@@ -1,0 +1,33 @@
+name: Scheduler
+
+# GitHub's cron triggers run late or not at all on this repository. This job stays up for about six hours, starts
+# every other workflow on its own cron line (workflow_dispatch), then starts a fresh copy of itself. The cron line
+# below only restarts the chain if it ever stops.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */3 * * *"
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: scheduler
+  cancel-in-progress: false
+
+jobs:
+  schedule:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Start workflows when their cron line is due
+        run: node scripts/ops/scheduler.mjs --minutes 340
+        env:
+          GH_TOKEN: ${{ github.token }}
