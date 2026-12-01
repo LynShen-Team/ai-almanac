@@ -9,7 +9,7 @@ const anchor = (id) => id.replace(/[^A-Za-z0-9_-]/g, '_');
 const pageOf = (site, lang, i) => `${site}news/${lang === 'zh' ? 'zh/' : ''}#${anchor(i.id)}`;
 const label = (i, lang) => (i.status === 'unconfirmed' ? (lang === 'zh' ? '[待确认] ' : '[unconfirmed] ') : '');
 const updatedOf = (items, fallback) => items.reduce((m, i) => (i.published_at > m ? i.published_at : m), items[0]?.published_at || fallback);
-const NAME = { en: 'AI Almanac', zh: 'AI 年鉴' };
+const NAME = { en: 'Loop', zh: 'Loop' };
 
 export function atom({ title, items, lang, path, api, site }) {
   const self = api + path;
@@ -25,7 +25,7 @@ export function atom({ title, items, lang, path, api, site }) {
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="${lang === 'zh' ? 'zh-CN' : 'en'}">
 <id>${x(self)}</id><title>${x(`${NAME[lang]} — ${title}`)}</title><updated>${updatedOf(items, now)}</updated>
 <link rel="self" type="application/atom+xml" href="${x(self)}"/><link rel="alternate" type="text/html" href="${site}news/${lang === 'zh' ? 'zh/' : ''}"/>
-<rights>CC BY 4.0</rights><generator>AI Almanac</generator>
+<rights>CC BY 4.0</rights><generator>Loop</generator>
 ${entries}
 </feed>
 `;

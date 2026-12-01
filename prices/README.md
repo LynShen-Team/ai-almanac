@@ -221,4 +221,4 @@ Yes. The data is CC BY 4.0 and the code is MIT. See the licence section.
   Inter and DM Mono fonts (OFL, `site/src/fonts/`), and two components adapted from React Bits
   (MIT + Commons Clause, `site/src/vendor/react-bits/LICENSE.md`).
 
-Part of [AI Almanac](../README.md).
+Part of [Loop](../README.md).

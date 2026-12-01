@@ -1,4 +1,4 @@
-# Working on AI Almanac in parallel
+# Working on Loop in parallel
 
 This is for the people and agents adding sections and features at the same time. Read it before you start. One
 person merges (the "merger"); everyone else opens pull requests.
@@ -71,10 +71,10 @@ Put your entry at the end of the list; the merger decides the final order. If yo
 ## Pages
 
 - Two languages: `/<section>/` (English) and `/<section>/zh/` (Chinese), pre-rendered HTML so the content is readable
-  without JavaScript. Page titles: `页面名 · AI 年鉴` and `Page · AI Almanac`.
+  without JavaScript. Page titles: `页面名 · Loop` and `Page · Loop`.
 - Do not add your own top bar, logo, footer credit or theme switch; the build injects them. Use the shared CSS tokens
   from `scripts/home.mjs` (`--aa-bg`, `--aa-card`, `--aa-ink`, `--aa-ink-2`, `--aa-ink-3`, `--aa-rule`, `--aa-hover`,
-  `--aa-s-a`/`--aa-s-b` for the two data colours, `--aa-ok`/`--aa-st1..3`/`--aa-nodata` for status, `--aa-serif` for
+  `--aa-s-a`/`--aa-s-b` for the two data colours, `--aa-ok`/`--aa-st1..3`/`--aa-nodata` for status, `--aa-disp` for the Latin display serif (the wordmark, big numbers), `--aa-acc`/`--aa-acc-rgb` for the one accent, `--aa-ink-rgb` for ink at any opacity (canvas drawing), `--aa-serif` for
   headings, `--aa-sans`, `--aa-mono` for code, `--aa-ease`, `--aa-maxw`, `--aa-gutter`). Both themes come from these
   tokens; never hard-code a colour that only works in one theme.
 - Style: paper and ink, strong hierarchy, little text, no emoji, no glow or sci-fi decoration, no large blue or

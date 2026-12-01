@@ -146,4 +146,4 @@ const cost = (inputTokens * p.input + outputTokens * p.output) / 1e6; // 币种�
 - 代码（脚本、网站、工作流）：[MIT](../LICENSE)。
 - 网站里的第三方文件保留各自的许可证：厂商图标来自 LobeHub Icons（MIT，`site/icons/LICENSE.md`），Inter 和 DM Mono 字体（OFL，`site/src/fonts/`），两个改编自 React Bits 的组件（MIT + Commons Clause，`site/src/vendor/react-bits/LICENSE.md`）。
 
-属于 [AI 年鉴](../README.zh-CN.md)。
+属于 [Loop](../README.zh-CN.md)。

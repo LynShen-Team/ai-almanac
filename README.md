@@ -1,4 +1,4 @@
-# AI Almanac
+# Loop
 
 Official LLM API prices, consumer AI subscription plans, and LLM API incidents, as open data with a small site on top.
 

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://loop.firmiana.si/prices/v1/history.schema.json",
-  "title": "AI Almanac: price history of official LLM API list prices, rebuilt from the dataset's git history",
+  "title": "Loop: price history of official LLM API list prices, rebuilt from the dataset's git history",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema", "version", "license", "unit", "through_commit", "through_date", "fields", "models", "changes"],

@@ -160,4 +160,4 @@ npm run build          # write dist/ (all sections and the site)
 Incident texts are the providers' own words and are linked to their source. Provider and product names belong to
 their owners.
 
-Part of [AI Almanac](../README.md).
+Part of [Loop](../README.md).
