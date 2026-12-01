@@ -1,0 +1,25 @@
+# One entry per vendor. `adapter` names the reader in scripts/adapters.mjs for vendors whose official page is read
+# automatically every day; `manual` vendors are entered by hand in data/manual/<id>.yaml from their official notices.
+# `url` is what gets fetched (the page's Markdown version where the vendor publishes one); `page` is what people read.
+# Ids match prices/data/providers so the vendor icons can be shared.
+
+- id: openai
+  name: OpenAI
+  name_zh: OpenAI
+  adapter: openai
+  url: https://developers.openai.com/api/docs/deprecations.md
+  page: https://developers.openai.com/api/docs/deprecations
+
+- id: anthropic
+  name: Anthropic
+  name_zh: Anthropic
+  adapter: anthropic
+  url: https://platform.claude.com/docs/en/about-claude/model-deprecations.md
+  page: https://platform.claude.com/docs/en/about-claude/model-deprecations
+
+- id: google
+  name: Google Gemini API
+  name_zh: Google Gemini API
+  adapter: google
+  url: https://aistudio.google.com/docs/deprecations.md
+  page: https://ai.google.dev/gemini-api/docs/deprecations

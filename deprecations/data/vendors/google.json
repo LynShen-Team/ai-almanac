@@ -1,0 +1,1082 @@
+{
+  "vendor": "google",
+  "source": {
+    "adapter": "google",
+    "url": "https://aistudio.google.com/docs/deprecations.md",
+    "page": "https://ai.google.dev/gemini-api/docs/deprecations"
+  },
+  "http": {
+    "etag": null,
+    "last_modified": null
+  },
+  "checked_at": "2026-12-01",
+  "records": [
+    {
+      "key": "gemini-3.1-flash-lite",
+      "kind": "model",
+      "models": [
+        "gemini-3.1-flash-lite"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2027-05-07",
+      "precision": "earliest",
+      "replacement": [
+        "gemini-3.5-flash-lite"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gemini-3.1-flash-tts-preview",
+      "kind": "model",
+      "models": [
+        "gemini-3.1-flash-tts-preview"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2026-12-18",
+      "precision": "earliest",
+      "replacement": [
+        "gemini-3.8-flash-tts",
+        "gemini-3.8-flash-lite-tts"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gemini-3-pro-preview",
+      "kind": "model",
+      "models": [
+        "gemini-3-pro-preview"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2026-03-09",
+      "precision": "exact",
+      "replacement": [
+        "gemini-3.1-pro-preview"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gemini-3.1-flash-lite-preview",
+      "kind": "model",
+      "models": [
+        "gemini-3.1-flash-lite-preview"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2026-05-25",
+      "precision": "exact",
+      "replacement": [
+        "gemini-3.1-flash-lite"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gemini-2.5-pro",
+      "kind": "model",
+      "models": [
+        "gemini-2.5-pro"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2026-12-01",
+      "precision": "earliest",
+      "replacement": [
+        "gemini-3.8-flash"
+      ],
+      "replacement_text": null,
+      "note": "gemini-2.5-pro is deprecated and is no longer available in Google AI Studio. Effective December 1, 2026, the endpoint automatically routes API requests to gemini-3.8-flash.",
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gemini-2.5-computer-use-preview-10-2025",
+      "kind": "model",
+      "models": [
+        "gemini-2.5-computer-use-preview-10-2025"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2026-07-28",
+      "precision": "exact",
+      "replacement": [
+        "gemini-3.8-flash"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gemini-2.5-pro-preview-03-25",
+      "kind": "model",
+      "models": [
+        "gemini-2.5-pro-preview-03-25"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2025-12-02",
+      "precision": "exact",
+      "replacement": [
+        "gemini-3.8-flash"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gemini-2.5-pro-preview-05-06",
+      "kind": "model",
+      "models": [
+        "gemini-2.5-pro-preview-05-06"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2025-12-02",
+      "precision": "exact",
+      "replacement": [
+        "gemini-3.8-flash"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gemini-2.5-pro-preview-06-05",
+      "kind": "model",
+      "models": [
+        "gemini-2.5-pro-preview-06-05"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2025-12-02",
+      "precision": "exact",
+      "replacement": [
+        "gemini-3.8-flash"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gemini-2.5-flash",
+      "kind": "model",
+      "models": [
+        "gemini-2.5-flash"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2026-12-01",
+      "precision": "earliest",
+      "replacement": [
+        "gemini-3.5-flash-lite"
+      ],
+      "replacement_text": null,
+      "note": "gemini-2.5-flash is deprecated and is no longer available in Google AI Studio. Effective December 1, 2026, the endpoint automatically routes API requests to gemini-3.5-flash-lite.",
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gemini-2.5-flash-lite-preview-09-2025",
+      "kind": "model",
+      "models": [
+        "gemini-2.5-flash-lite-preview-09-2025"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2026-03-31",
+      "precision": "exact",
+      "replacement": [
+        "gemini-3.1-flash-lite"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gemini-2.5-flash-preview-05-20",
+      "kind": "model",
+      "models": [
+        "gemini-2.5-flash-preview-05-20"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2025-11-18",
+      "precision": "exact",
+      "replacement": [
+        "gemini-3.6-flash"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gemini-2.5-flash-preview-09-2025",
+      "kind": "model",
+      "models": [
+        "gemini-2.5-flash-preview-09-2025"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2026-02-17",
+      "precision": "exact",
+      "replacement": [
+        "gemini-3.5-flash-lite"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gemini-2.0-flash",
+      "kind": "model",
+      "models": [
+        "gemini-2.0-flash"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2026-06-01",
+      "precision": "exact",
+      "replacement": [
+        "gemini-3.6-flash"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gemini-2.0-flash-001",
+      "kind": "model",
+      "models": [
+        "gemini-2.0-flash-001"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2026-06-01",
+      "precision": "exact",
+      "replacement": [
+        "gemini-3.6-flash"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gemini-2.0-flash-lite",
+      "kind": "model",
+      "models": [
+        "gemini-2.0-flash-lite"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2026-06-01",
+      "precision": "exact",
+      "replacement": [
+        "gemini-3.1-flash-lite"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gemini-2.0-flash-lite-001",
+      "kind": "model",
+      "models": [
+        "gemini-2.0-flash-lite-001"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2026-06-01",
+      "precision": "exact",
+      "replacement": [
+        "gemini-3.1-flash-lite"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gemini-2.0-flash-lite-preview",
+      "kind": "model",
+      "models": [
+        "gemini-2.0-flash-lite-preview"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2025-12-09",
+      "precision": "exact",
+      "replacement": [
+        "gemini-3.1-flash-lite"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gemini-2.0-flash-lite-preview-02-05",
+      "kind": "model",
+      "models": [
+        "gemini-2.0-flash-lite-preview-02-05"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2025-12-09",
+      "precision": "exact",
+      "replacement": [
+        "gemini-3.1-flash-lite"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gemini-2.5-flash-native-audio-preview-12-2025",
+      "kind": "model",
+      "models": [
+        "gemini-2.5-flash-native-audio-preview-12-2025"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2027-03-31",
+      "precision": "earliest",
+      "replacement": [
+        "gemini-3.8-live"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gemini-live-2.5-flash-preview",
+      "kind": "model",
+      "models": [
+        "gemini-live-2.5-flash-preview"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2025-12-09",
+      "precision": "exact",
+      "replacement": [
+        "gemini-3.8-live"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gemini-2.0-flash-live-001",
+      "kind": "model",
+      "models": [
+        "gemini-2.0-flash-live-001"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2025-12-09",
+      "precision": "exact",
+      "replacement": [
+        "gemini-3.8-live"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gemini-2.5-flash-preview-tts",
+      "kind": "model",
+      "models": [
+        "gemini-2.5-flash-preview-tts"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2026-12-18",
+      "precision": "earliest",
+      "replacement": [
+        "gemini-3.8-flash-tts",
+        "gemini-3.8-flash-lite-tts"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gemini-2.5-pro-preview-tts",
+      "kind": "model",
+      "models": [
+        "gemini-2.5-pro-preview-tts"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2026-12-18",
+      "precision": "earliest",
+      "replacement": [
+        "gemini-3.8-flash-tts",
+        "gemini-3.8-flash-lite-tts"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gemini-embedding-001",
+      "kind": "model",
+      "models": [
+        "gemini-embedding-001"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2028-05-14",
+      "precision": "earliest",
+      "replacement": [
+        "gemini-embedding-2"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gemini-embedding-2-preview",
+      "kind": "model",
+      "models": [
+        "gemini-embedding-2-preview"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2026-11-06",
+      "precision": "exact",
+      "replacement": [
+        "gemini-embedding-2"
+      ],
+      "replacement_text": null,
+      "note": "effective November 6, 2026, API requests to gemini-embedding-2-preview route to gemini-embedding-2",
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "text-embedding-004",
+      "kind": "model",
+      "models": [
+        "text-embedding-004"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2026-01-14",
+      "precision": "exact",
+      "replacement": [
+        "gemini-embedding-2"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "embedding-001",
+      "kind": "model",
+      "models": [
+        "embedding-001"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2025-10-30",
+      "precision": "exact",
+      "replacement": [
+        "gemini-embedding-2"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "embedding-gecko-001",
+      "kind": "model",
+      "models": [
+        "embedding-gecko-001"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2025-10-30",
+      "precision": "exact",
+      "replacement": [
+        "gemini-embedding-2"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gemini-embedding-exp",
+      "kind": "model",
+      "models": [
+        "gemini-embedding-exp"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2025-10-30",
+      "precision": "exact",
+      "replacement": [
+        "gemini-embedding-2"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gemini-embedding-exp-03-07",
+      "kind": "model",
+      "models": [
+        "gemini-embedding-exp-03-07"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2025-10-30",
+      "precision": "exact",
+      "replacement": [
+        "gemini-embedding-2"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gemini-2.5-flash-image",
+      "kind": "model",
+      "models": [
+        "gemini-2.5-flash-image"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2027-03-15",
+      "precision": "earliest",
+      "replacement": [
+        "gemini-3.1-flash-lite-image"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gemini-3.1-flash-image-preview",
+      "kind": "model",
+      "models": [
+        "gemini-3.1-flash-image-preview"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2026-06-25",
+      "precision": "exact",
+      "replacement": [
+        "gemini-nano-banana-2.1"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gemini-3-pro-image-preview",
+      "kind": "model",
+      "models": [
+        "gemini-3-pro-image-preview"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2026-06-25",
+      "precision": "exact",
+      "replacement": [
+        "gemini-3-pro-image"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gemini-2.5-flash-image-preview",
+      "kind": "model",
+      "models": [
+        "gemini-2.5-flash-image-preview"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2026-01-15",
+      "precision": "exact",
+      "replacement": [
+        "gemini-nano-banana-2.1"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gemini-2.0-flash-preview-image-generation",
+      "kind": "model",
+      "models": [
+        "gemini-2.0-flash-preview-image-generation"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2025-11-14",
+      "precision": "exact",
+      "replacement": [
+        "gemini-nano-banana-2.1"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "imagen-4.0-generate-001",
+      "kind": "model",
+      "models": [
+        "imagen-4.0-generate-001"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2026-08-17",
+      "precision": "exact",
+      "replacement": [
+        "gemini-nano-banana-2.1"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "imagen-4.0-ultra-generate-001",
+      "kind": "model",
+      "models": [
+        "imagen-4.0-ultra-generate-001"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2026-08-17",
+      "precision": "exact",
+      "replacement": [
+        "gemini-nano-banana-2.1"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "imagen-4.0-fast-generate-001",
+      "kind": "model",
+      "models": [
+        "imagen-4.0-fast-generate-001"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2026-08-17",
+      "precision": "exact",
+      "replacement": [
+        "gemini-nano-banana-2.1"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "imagen-4.0-generate-preview-06-06",
+      "kind": "model",
+      "models": [
+        "imagen-4.0-generate-preview-06-06"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2026-02-17",
+      "precision": "exact",
+      "replacement": [
+        "gemini-nano-banana-2.1"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "imagen-4.0-ultra-generate-preview-06-06",
+      "kind": "model",
+      "models": [
+        "imagen-4.0-ultra-generate-preview-06-06"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2026-02-17",
+      "precision": "exact",
+      "replacement": [
+        "gemini-nano-banana-2.1"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "imagen-3.0-generate-002",
+      "kind": "model",
+      "models": [
+        "imagen-3.0-generate-002"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2025-11-10",
+      "precision": "exact",
+      "replacement": [
+        "gemini-nano-banana-2.1"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "veo-3.1-lite-generate-preview",
+      "kind": "model",
+      "models": [
+        "veo-3.1-lite-generate-preview"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2026-10-22",
+      "precision": "exact",
+      "replacement": [
+        "gemini-omni-1.2-flash"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "veo-3.1-generate-preview",
+      "kind": "model",
+      "models": [
+        "veo-3.1-generate-preview"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2026-10-22",
+      "precision": "exact",
+      "replacement": [
+        "gemini-omni-1.2-flash"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "veo-3.1-fast-generate-preview",
+      "kind": "model",
+      "models": [
+        "veo-3.1-fast-generate-preview"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2026-10-22",
+      "precision": "exact",
+      "replacement": [
+        "gemini-omni-1.2-flash"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "veo-3.0-generate-001",
+      "kind": "model",
+      "models": [
+        "veo-3.0-generate-001"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2026-06-30",
+      "precision": "exact",
+      "replacement": [
+        "gemini-omni-1.2-flash"
+      ],
+      "replacement_text": "gemini-omni-1.2-flash or the GA models on the [Gemini Enterprise Agent Platform]",
+      "note": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/veo/3-1-generate",
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "veo-3.0-fast-generate-001",
+      "kind": "model",
+      "models": [
+        "veo-3.0-fast-generate-001"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2026-06-30",
+      "precision": "exact",
+      "replacement": [
+        "gemini-omni-1.2-flash"
+      ],
+      "replacement_text": "gemini-omni-1.2-flash or the GA models on the [Gemini Enterprise Agent Platform]",
+      "note": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/veo/3-1-generate",
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "veo-2.0-generate-001",
+      "kind": "model",
+      "models": [
+        "veo-2.0-generate-001"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2026-06-30",
+      "precision": "exact",
+      "replacement": [
+        "gemini-omni-1.2-flash"
+      ],
+      "replacement_text": "gemini-omni-1.2-flash or the GA models on the [Gemini Enterprise Agent Platform]",
+      "note": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/veo/3-1-generate",
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "veo-3.0-generate-preview",
+      "kind": "model",
+      "models": [
+        "veo-3.0-generate-preview"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2025-11-12",
+      "precision": "exact",
+      "replacement": [
+        "gemini-omni-1.2-flash"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "veo-3.0-fast-generate-preview",
+      "kind": "model",
+      "models": [
+        "veo-3.0-fast-generate-preview"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2025-11-12",
+      "precision": "exact",
+      "replacement": [
+        "gemini-omni-1.2-flash"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gemini-omni-1.1-flash",
+      "kind": "model",
+      "models": [
+        "gemini-omni-1.1-flash"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2026-12-03",
+      "precision": "earliest",
+      "replacement": [
+        "gemini-omni-1.2-flash"
+      ],
+      "replacement_text": null,
+      "note": "Effective December 3, 2026, the endpoint is automatically routing API requests to gemini-omni-1.2-flash",
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gemini-omni-flash-preview",
+      "kind": "model",
+      "models": [
+        "gemini-omni-flash-preview"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2026-10-22",
+      "precision": "exact",
+      "replacement": [
+        "gemini-omni-1.2-flash"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gemini-robotics-er-1.6-preview",
+      "kind": "model",
+      "models": [
+        "gemini-robotics-er-1.6-preview"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2026-08-31",
+      "precision": "exact",
+      "replacement": [
+        "gemini-robotics-er-2-preview"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gemini-robotics-er-1.5-preview",
+      "kind": "model",
+      "models": [
+        "gemini-robotics-er-1.5-preview"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2026-04-30",
+      "precision": "exact",
+      "replacement": [
+        "gemini-robotics-er-2-preview"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "deep-research-pro-preview-12-2025",
+      "kind": "feature",
+      "models": [
+        "deep-research-pro-preview-12-2025"
+      ],
+      "label": "deep-research-pro-preview-12-2025",
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2026-10-23",
+      "precision": "exact",
+      "replacement": [
+        "deep-research-preview-04-2026"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "antigravity-preview-05-2026",
+      "kind": "feature",
+      "models": [
+        "antigravity-preview-05-2026"
+      ],
+      "label": "antigravity-preview-05-2026",
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2026-10-05",
+      "precision": "exact",
+      "replacement": [
+        "antigravity-preview-09-2026"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "vendor": "anthropic",
+  "source": {
+    "adapter": "anthropic",
+    "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+    "page": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+  },
+  "http": {
+    "etag": null,
+    "last_modified": null
+  },
+  "checked_at": "2026-12-01",
+  "records": [
+    {
+      "key": "claude-mythos-preview",
+      "kind": "model",
+      "models": [
+        "claude-mythos-preview"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": "2026-06-09",
+      "shutdown": null,
+      "precision": "tba",
+      "replacement": [],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "claude-opus-4-5-20251101",
+      "kind": "model",
+      "models": [
+        "claude-opus-4-5-20251101"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": "2026-11-23",
+      "shutdown": "2027-01-22",
+      "precision": "exact",
+      "replacement": [
+        "claude-opus-5-5"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "claude-opus-4-1-20250805",
+      "kind": "model",
+      "models": [
+        "claude-opus-4-1-20250805"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-06-05",
+      "shutdown": "2026-08-05",
+      "precision": "exact",
+      "replacement": [
+        "claude-opus-4-8"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "claude-opus-4-20250514",
+      "kind": "model",
+      "models": [
+        "claude-opus-4-20250514"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-04-14",
+      "shutdown": "2026-06-15",
+      "precision": "exact",
+      "replacement": [
+        "claude-opus-4-8"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "claude-sonnet-4-5-20250929",
+      "kind": "model",
+      "models": [
+        "claude-sonnet-4-5-20250929"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-09-30",
+      "shutdown": "2026-11-30",
+      "precision": "exact",
+      "replacement": [
+        "claude-sonnet-5-5"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "claude-sonnet-4-20250514",
+      "kind": "model",
+      "models": [
+        "claude-sonnet-4-20250514"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-04-14",
+      "shutdown": "2026-06-15",
+      "precision": "exact",
+      "replacement": [
+        "claude-sonnet-5-5"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "claude-3-7-sonnet-20250219",
+      "kind": "model",
+      "models": [
+        "claude-3-7-sonnet-20250219"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2025-10-28",
+      "shutdown": "2026-02-19",
+      "precision": "exact",
+      "replacement": [
+        "claude-sonnet-5-5"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "claude-3-5-haiku-20241022",
+      "kind": "model",
+      "models": [
+        "claude-3-5-haiku-20241022"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2025-12-19",
+      "shutdown": "2026-02-19",
+      "precision": "exact",
+      "replacement": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "claude-3-haiku-20240307",
+      "kind": "model",
+      "models": [
+        "claude-3-haiku-20240307"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-02-19",
+      "shutdown": "2026-04-20",
+      "precision": "exact",
+      "replacement": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "first_seen": "2026-12-01"
+    }
+  ]
+}
