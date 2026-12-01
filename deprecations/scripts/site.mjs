@@ -403,7 +403,7 @@ export function renderPage(data, lang) {
 <details class="fold card" data-anim open><summary><span>${L.subscribe}<small>ICS · Atom · JSON · CSV</small></span>${CHEV}</summary><div class="fin"><table class="data">${subRows}</table><ul class="method">${L.method.map((m) => `<li>${m}</li>`).join('')}</ul><div class="srcs"><span>${L.sources}:</span>${srcs}</div></div></details>
 </section>
 </main>
-<footer><div class="wrap"><span>${L.license}</span><a href="${REPO_URL}">${L.repo}</a><span>Made by LynShen-Team</span></div></footer>
+<footer><div class="wrap"><span>${L.license}</span><a href="${REPO_URL}">${L.repo}</a></div></footer>
 <script>${JS(L)}</script>
 </body>
 </html>
