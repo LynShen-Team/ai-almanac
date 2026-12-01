@@ -650,9 +650,9 @@ models:
       output: [text]
     prices:
       - currency: USD
-        input: 0.888188
-        output: 1.5082
-        cache_read: 0.2
+        input: 0.76571
+        output: 1.5722
+        cache_read: 0.21
     sources:
       pricing: https://openrouter.ai/deepseek/deepseek-v4-pro
     verified: 2026-12-01
@@ -727,26 +727,6 @@ models:
     verified: 2026-12-01
     notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
 
-  - id: google/gemini-2.5-flash
-    name: Gemini 2.5 Flash
-    canonical: google/gemini-2.5-flash
-    status: deprecated
-    context_window: 1048576
-    max_output: 65535
-    modalities:
-      input: [file, image, text, audio, video]
-      output: [text]
-    prices:
-      - currency: USD
-        input: 0.3
-        output: 2.5
-        cache_write: 0.0833333333
-        cache_read: 0.03
-    sources:
-      pricing: https://openrouter.ai/google/gemini-2.5-flash
-    verified: 2026-12-01
-    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens). OpenRouter lists expiration date 2026-12-01.
-
   - id: google/gemini-2.5-flash-lite
     name: Gemini 2.5 Flash Lite
     canonical: google/gemini-2.5-flash-lite
@@ -766,34 +746,6 @@ models:
       pricing: https://openrouter.ai/google/gemini-2.5-flash-lite
     verified: 2026-12-01
     notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
-
-  - id: google/gemini-2.5-pro
-    name: Gemini 2.5 Pro
-    canonical: google/gemini-2.5-pro
-    status: deprecated
-    context_window: 1048576
-    max_output: 65536
-    modalities:
-      input: [text, image, file, audio, video]
-      output: [text]
-    prices:
-      - currency: USD
-        input: 1.25
-        output: 10
-        cache_write: 0.375
-        cache_read: 0.125
-        when:
-          input_tokens_lte: 200000
-      - currency: USD
-        input: 2.5
-        output: 15
-        cache_read: 0.25
-        when:
-          input_tokens_gt: 200000
-    sources:
-      pricing: https://openrouter.ai/google/gemini-2.5-pro
-    verified: 2026-12-01
-    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens). OpenRouter lists expiration date 2026-12-01.
 
   - id: google/gemini-3-flash-preview
     name: Gemini 3 Flash Preview
@@ -979,16 +931,16 @@ models:
       output: [text]
     prices:
       - currency: USD
-        input: 2
-        output: 10
-        cache_write: 0.1875
-        cache_read: 0.1
+        input: 4
+        output: 20
+        cache_write: 0.375
+        cache_read: 0.2
       - tier: batch
         currency: USD
-        input: 1
-        output: 5
-        cache_write: 0.1875
-        cache_read: 0.05
+        input: 2
+        output: 10
+        cache_write: 0.375
+        cache_read: 0.1
         note: Batch variant google/gemini-4-argon:batch.
     sources:
       pricing: https://openrouter.ai/google/gemini-4-argon
@@ -1006,16 +958,16 @@ models:
       output: [text]
     prices:
       - currency: USD
-        input: 2
-        output: 10
-        cache_write: 0.1875
-        cache_read: 0.1
+        input: 4
+        output: 20
+        cache_write: 0.375
+        cache_read: 0.2
       - tier: batch
         currency: USD
-        input: 1
-        output: 5
-        cache_write: 0.1875
-        cache_read: 0.05
+        input: 2
+        output: 10
+        cache_write: 0.375
+        cache_read: 0.1
         note: Batch variant google/gemini-4-carbon:batch.
     sources:
       pricing: https://openrouter.ai/google/gemini-4-carbon
@@ -1075,6 +1027,98 @@ models:
       pricing: https://openrouter.ai/google/gemini-4-neon
     verified: 2026-12-01
     notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: google/gemma-3-12b-it
+    name: Gemma 3 12B
+    canonical: google/gemma-3-12b-it
+    status: active
+    context_window: 131072
+    max_output: 16384
+    modalities:
+      input: [text, image]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.05
+        output: 0.15
+    sources:
+      pricing: https://openrouter.ai/google/gemma-3-12b-it
+    verified: 2026-12-01
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: google/gemma-3-27b-it
+    name: Gemma 3 27B
+    canonical: google/gemma-3-27b-it
+    status: active
+    context_window: 131072
+    max_output: 117964
+    modalities:
+      input: [text, image]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.08
+        output: 0.45
+        cache_read: 0.04
+    sources:
+      pricing: https://openrouter.ai/google/gemma-3-27b-it
+    verified: 2026-12-01
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: google/gemma-3-4b-it
+    name: Gemma 3 4B
+    canonical: google/gemma-3-4b-it
+    status: active
+    context_window: 131072
+    max_output: 16384
+    modalities:
+      input: [text, image]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.05
+        output: 0.1
+    sources:
+      pricing: https://openrouter.ai/google/gemma-3-4b-it
+    verified: 2026-12-01
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: google/gemma-4-26b-a4b-it
+    name: Gemma 4 26B A4B 
+    canonical: google/gemma-4-26b-a4b-it
+    status: active
+    context_window: 262144
+    max_output: 235929
+    modalities:
+      input: [image, text, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.0765
+        output: 0.255
+        cache_read: 0.0425
+    sources:
+      pricing: https://openrouter.ai/google/gemma-4-26b-a4b-it
+    verified: 2026-12-01
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens). A free variant google/gemma-4-26b-a4b-it:free is also listed.
+
+  - id: google/gemma-4-31b-it
+    name: Gemma 4 31B
+    canonical: google/gemma-4-31b-it
+    status: active
+    context_window: 262144
+    max_output: 16384
+    modalities:
+      input: [image, text, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.2
+        output: 0.4
+    sources:
+      pricing: https://openrouter.ai/google/gemma-4-31b-it
+    verified: 2026-12-01
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens). A free variant google/gemma-4-31b-it:free is also listed.
 
   - id: inclusionai/ling-3.0-flash
     name: Ling 3.0 Flash
@@ -2271,34 +2315,34 @@ models:
       output: [text]
     prices:
       - currency: USD
-        input: 4
-        output: 20
-        cache_write: 5
-        cache_read: 0.4
+        input: 5
+        output: 30
+        cache_write: 6.25
+        cache_read: 0.5
         when:
           input_tokens_lte: 272000
       - currency: USD
-        input: 8
-        output: 30
-        cache_write: 10
-        cache_read: 0.8
+        input: 10
+        output: 45
+        cache_write: 12.5
+        cache_read: 1
         when:
           input_tokens_gt: 272000
       - tier: batch
         currency: USD
-        input: 2
-        output: 10
-        cache_write: 2.5
-        cache_read: 0.2
+        input: 2.5
+        output: 15
+        cache_write: 3.125
+        cache_read: 0.25
         when:
           input_tokens_lte: 272000
         note: Batch variant openai/gpt-5.6-sol:batch.
       - tier: batch
         currency: USD
-        input: 4
-        output: 15
-        cache_write: 5
-        cache_read: 0.4
+        input: 5
+        output: 22.5
+        cache_write: 6.25
+        cache_read: 0.5
         when:
           input_tokens_gt: 272000
         note: Batch variant openai/gpt-5.6-sol:batch.
@@ -2697,6 +2741,54 @@ models:
         cache_read: 0.5
     sources:
       pricing: https://openrouter.ai/openai/gpt-chat-latest
+    verified: 2026-12-01
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: openai/gpt-oss-120b
+    name: gpt-oss-120b
+    canonical: openai/gpt-oss-120b
+    status: active
+    context_window: 131072
+    max_output: 117964
+    modalities:
+      input: [text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.05
+        output: 0.25
+        cache_read: 0.05
+      - tier: batch
+        currency: USD
+        input: 0.0296
+        output: 0.136
+        note: Batch variant openai/gpt-oss-120b:batch.
+    sources:
+      pricing: https://openrouter.ai/openai/gpt-oss-120b
+    verified: 2026-12-01
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: openai/gpt-oss-20b
+    name: gpt-oss-20b
+    canonical: openai/gpt-oss-20b
+    status: active
+    context_window: 131072
+    max_output: 65536
+    modalities:
+      input: [text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.17
+        output: 0.36
+        cache_read: 0.09
+      - tier: batch
+        currency: USD
+        input: 0.024
+        output: 0.112
+        note: Batch variant openai/gpt-oss-20b:batch.
+    sources:
+      pricing: https://openrouter.ai/openai/gpt-oss-20b
     verified: 2026-12-01
     notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
 

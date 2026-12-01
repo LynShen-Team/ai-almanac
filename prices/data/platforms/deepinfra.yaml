@@ -592,6 +592,126 @@ models:
     verified: 2026-12-01
     notes: Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate.
 
+  - id: google/gemma-3-12b-it
+    name: gemma-3-12b-it
+    canonical: google/gemma-3-12b-it
+    status: active
+    context_window: 131072
+    prices:
+      - currency: USD
+        input: 0.05
+        output: 0.15
+      - tier: flex
+        currency: USD
+        input: 0.04
+        output: 0.12
+        note: "flex service tier: API rate multiplier 0.8 x standard."
+      - tier: priority
+        currency: USD
+        input: 0.075
+        output: 0.225
+        note: "priority service tier: API rate multiplier 1.5 x standard."
+    sources:
+      pricing: https://deepinfra.com/google/gemma-3-12b-it
+    verified: 2026-12-01
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: bfloat16."
+
+  - id: google/gemma-3-27b-it
+    name: gemma-3-27b-it
+    canonical: google/gemma-3-27b-it
+    status: active
+    context_window: 131072
+    prices:
+      - currency: USD
+        input: 0.08
+        output: 0.16
+      - tier: flex
+        currency: USD
+        input: 0.064
+        output: 0.128
+        note: "flex service tier: API rate multiplier 0.8 x standard."
+      - tier: priority
+        currency: USD
+        input: 0.12
+        output: 0.24
+        note: "priority service tier: API rate multiplier 1.5 x standard."
+    sources:
+      pricing: https://deepinfra.com/google/gemma-3-27b-it
+    verified: 2026-12-01
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
+
+  - id: google/gemma-3-4b-it
+    name: gemma-3-4b-it
+    canonical: google/gemma-3-4b-it
+    status: active
+    context_window: 131072
+    prices:
+      - currency: USD
+        input: 0.05
+        output: 0.1
+      - tier: flex
+        currency: USD
+        input: 0.04
+        output: 0.08
+        note: "flex service tier: API rate multiplier 0.8 x standard."
+      - tier: priority
+        currency: USD
+        input: 0.075
+        output: 0.15
+        note: "priority service tier: API rate multiplier 1.5 x standard."
+    sources:
+      pricing: https://deepinfra.com/google/gemma-3-4b-it
+    verified: 2026-12-01
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: bfloat16."
+
+  - id: google/gemma-4-26B-A4B-it
+    name: gemma-4-26B-A4B-it
+    canonical: google/gemma-4-26b-a4b-it
+    status: active
+    context_window: 262144
+    prices:
+      - currency: USD
+        input: 0.07
+        output: 0.34
+      - tier: flex
+        currency: USD
+        input: 0.056
+        output: 0.272
+        note: "flex service tier: API rate multiplier 0.8 x standard."
+      - tier: priority
+        currency: USD
+        input: 0.105
+        output: 0.51
+        note: "priority service tier: API rate multiplier 1.5 x standard."
+    sources:
+      pricing: https://deepinfra.com/google/gemma-4-26B-A4B-it
+    verified: 2026-12-01
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
+
+  - id: google/gemma-4-31B-it
+    name: gemma-4-31B-it
+    canonical: google/gemma-4-31b-it
+    status: active
+    context_window: 262144
+    prices:
+      - currency: USD
+        input: 0.2
+        output: 0.4
+      - tier: flex
+        currency: USD
+        input: 0.16
+        output: 0.32
+        note: "flex service tier: API rate multiplier 0.8 x standard."
+      - tier: priority
+        currency: USD
+        input: 0.3
+        output: 0.6
+        note: "priority service tier: API rate multiplier 1.5 x standard."
+    sources:
+      pricing: https://deepinfra.com/google/gemma-4-31B-it
+    verified: 2026-12-01
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
+
   - id: inclusionAI/Ling-3.0-flash
     name: Ling-3.0-flash
     canonical: ant/Ling-3.0-flash
@@ -790,6 +910,48 @@ models:
       pricing: https://deepinfra.com/nvidia/NVIDIA-Nemotron-3.5-Super-VL
     verified: 2026-12-01
     notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp4."
+
+  - id: openai/gpt-oss-120b
+    name: gpt-oss-120b
+    canonical: openai/gpt-oss-120b
+    status: active
+    context_window: 131072
+    prices:
+      - currency: USD
+        input: 0.037
+        output: 0.17
+        cache_read: 0.0185
+    sources:
+      pricing: https://deepinfra.com/openai/gpt-oss-120b
+    verified: 2026-12-01
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: bfloat16."
+
+  - id: openai/gpt-oss-20b
+    name: gpt-oss-20b
+    canonical: openai/gpt-oss-20b
+    status: active
+    context_window: 131072
+    prices:
+      - currency: USD
+        input: 0.03
+        output: 0.14
+        cache_read: 0.015
+      - tier: flex
+        currency: USD
+        input: 0.024
+        output: 0.112
+        cache_read: 0.012
+        note: "flex service tier: API rate multiplier 0.8 x standard."
+      - tier: priority
+        currency: USD
+        input: 0.045
+        output: 0.21
+        cache_read: 0.0225
+        note: "priority service tier: API rate multiplier 1.5 x standard."
+    sources:
+      pricing: https://deepinfra.com/openai/gpt-oss-20b
+    verified: 2026-12-01
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: bfloat16."
 
   - id: tencent/Hy4
     name: Hy4
