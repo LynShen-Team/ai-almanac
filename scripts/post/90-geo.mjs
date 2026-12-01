@@ -355,7 +355,7 @@ export default async function geo({ dist, baseUrl: base }) {
   };
   const dataFiles = walk(dist)
     .map(rel)
-    .filter((p) => /\/v1\/[^/]+\.(json|csv)$/.test(p) && !p.includes('schema'));
+    .filter((p) => /\/v1\/[^/]+\.(json|csv)$/.test(p) && !p.includes('schema') && !p.startsWith('embed/'));
   const urls = [
     ...pages.flatMap((p) => [p, p + 'index.md']),
     'llms.txt',
