@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Logo from './Logo.jsx';
+import History from './History.jsx';
 import { gsap } from 'gsap';
 import { STR, t } from '../lib/strings.js';
 import { priceValue, priceText, bandText, hostOf } from '../lib/format.js';
@@ -143,6 +144,7 @@ export function Detail({ m, cur, lang, base }) {
           </tbody>
         </table>
       </div>
+      {base !== undefined ? <History m={m} lang={lang} base={base} /> : null}
       {base !== undefined ? <Offers m={m} cur={cur} lang={lang} base={base} /> : null}
       {m.notes ? <p className="dline">{m.notes}</p> : null}
       {m.unverified.length ? <p className="dline pending">{t(lang, 'unverifiedFields', { f: m.unverified.join(', ') })}</p> : null}

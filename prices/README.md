@@ -26,11 +26,20 @@ source link for every price.
 | Platform reference prices (CSV) | `https://loop.firmiana.si/prices/v1/offers.csv` |
 | JSON Schema for `offers.json` | `https://loop.firmiana.si/prices/v1/offers.schema.json` |
 | models.dev-compatible export | `https://loop.firmiana.si/prices/v1/models-dev.json` |
+| Price history and changes (JSON) | `https://loop.firmiana.si/prices/v1/history.json` |
+| Price changes (CSV, one row per field) | `https://loop.firmiana.si/prices/v1/history.csv` |
+| JSON Schema for `history.json` | `https://loop.firmiana.si/prices/v1/history.schema.json` |
 
 - `models.json` holds only the makers' own official prices.
 - `offers.json` holds prices that cloud platforms and API routers publish for other companies' models. Each offer
   has `canonical` (maker/id) pointing at the model in `models.json`. These are reference prices from each platform's
   own page or price API. OpenRouter and DeepInfra are synced from their official price APIs every 6 hours.
+- `history.json` is the main price (input, output, cache read) of each model over time, rebuilt from this
+  repository's git history by `scripts/history.mjs`: the price as recorded in each commit, plus the dates the data
+  gives itself (`from` and `until` on announced changes). One point per documented change; nothing between two points
+  is filled in. A `recorded` date is when the change reached this dataset, which can be later than the vendor's own
+  date. Dates after today are announced changes. Commits that only fixed a data error are listed in
+  `data/history-ignore.yaml` and skipped.
 - `models-dev.json` has the same shape as `https://models.dev/api.json` (costs in USD; non-USD prices converted at
   the `fx` rate), so tools built on that format can read this dataset.
 
