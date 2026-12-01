@@ -6,38 +6,21 @@ Page: https://loop.firmiana.si/push/ · [中文](README.zh-CN.md)
 
 ## The feed
 
-`https://loop.firmiana.si/push/v1/events.json` (schema: `v1/events.schema.json`, Atom copy: `v1/events.xml`).
-Last 30 days, newest first.
+Push events are the site's change list, [`news/v1/changes.json`](https://loop.firmiana.si/news/v1/changes.json)
+(also at `api/v1/changes.json`), with the rules below. The push service reads that list; this section writes the
+same events to `https://loop.firmiana.si/push/v1/events.json` (schema `v1/events.schema.json`, Atom
+`v1/events.xml`) for the page and for anyone who wants them in this shape. Last 30 days, newest first; `id` is the
+change list's id.
 
-```json
-{
-  "id": "price:google/gemini-3.8-flash:3f0a9c1e2b",
-  "type": "price",
-  "time": "2026-12-01T00:10:00Z",
-  "vendor": "google",
-  "vendor_name": { "en": "Google", "zh": "谷歌" },
-  "title": { "en": "Gemini 3.8 Flash price cut", "zh": "Gemini 3.8 Flash 降价" },
-  "summary": { "en": "input $1.5 → $0.75 per 1M tokens", "zh": "输入 $1.5 → $0.75 / 百万 token" },
-  "url": "https://ai.google.dev/gemini-api/docs/pricing",
-  "page": "https://loop.firmiana.si/prices/#google%2Fgemini-3.8-flash"
-}
-```
-
-`id` is stable: the same change always has the same id, so a reader can remember which ids it has seen.
-
-| type | when |
+| type | from the change list |
 |---|---|
-| `new` | a model shows up in the price data (released in the last 30 days), or a plan from a vendor already covered |
-| `price` | the main price of a model or plan changes, or a future price is announced |
-| `retire` | a new official deprecation notice (from the deprecations section; a source's first read is history, not news), or a model marked deprecated |
-| `outage` | the provider's status page marks an incident critical, or major and touching the API; its end is a second event with `phase: "resolved"` |
-| `live` | a vendor's official livestream starts (written by other sections, see below) |
+| `new` | `new-model`, `platform-listing`, `plan-change` added |
+| `price` | `price-change`, `upcoming-price`, `plan-change` price (`change`: `cut`, `increase` or `change`, from the old and new price) |
+| `retire` | `removed`, `deprecation`, `plan-change` removed |
+| `outage` | `incident-opened` that the provider marked critical, or major with an API among the affected parts; `incident-resolved` as `phase: "resolved"` |
+| `live` | `event` (a livestream), dated by when it starts |
 
-Prices and plans are compared with the copy that is live on the site, every time the site builds. Outages and
-deprecation notices carry their own dates.
-
-Another section can add events by writing `<section>/dist/v1/push-events.json` as `{ "events": [ … ] }` with the
-same fields. It is read when this section builds, so `push` stays after the other sections in `SECTIONS`.
+Only items marked `confirmed` count. To add events of a new kind, add them to the change list (see `news/`).
 
 ## Messages
 

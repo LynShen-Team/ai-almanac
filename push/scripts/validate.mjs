@@ -1,18 +1,26 @@
-// The push section has no hand-edited data. Check that the schema compiles and that a sample feed passes it.
+// The push section has no hand-edited data. Check that the schema compiles and that sample change-list items
+// become the expected push events.
 import { checkFeed } from './lib.mjs';
 import { buildFeed } from './events.mjs';
 
 const now = Date.parse('2026-12-01T12:00:00Z');
-const model = (price) => ({ key: 'acme/one', provider: 'acme', name: 'One', release_date: '2026-11-30', context_window: 128000, status: 'active', sources: { pricing: 'https://acme.example/pricing' }, prices: [{ tier: 'standard', region: null, when: null, currency: 'USD', input: price, output: price * 4, source: 'https://acme.example/pricing' }] });
+const item = (o) => ({ status: 'confirmed', provider: 'acme', source_url: 'https://acme.example/pricing', links: [], summary: null, summary_zh: null, title_zh: null, published_at: '2026-12-01T10:00:00Z', metrics: null, ...o });
 const feed = buildFeed({
   now,
-  cur: { prices: { providers: [{ id: 'acme', name: 'Acme', name_zh: 'Acme' }], models: [model(1)] } },
-  prev: { prices: { models: [model(2)] } },
-  base: 'https://loop.firmiana.si/',
   generatedAt: '2026-12-01T12:00:00Z',
+  data: { prices: { providers: [{ id: 'acme', name: 'Acme', name_zh: 'Acme' }] } },
+  changes: {
+    items: [
+      item({ id: 'prices:price-change:acme/one', type: 'price-change', title: 'One: price changed', title_zh: 'One 调价', metrics: { old: { input: 2, output: 8 }, new: { input: 1, output: 8 } } }),
+      item({ id: 'status:incident-opened:acme/1', type: 'incident-opened', title: 'Acme: errors', metrics: { severity: 'major', components: ['Chat'] } }),
+      item({ id: 'status:incident-opened:acme/2', type: 'incident-opened', title: 'Acme: API errors', metrics: { severity: 'major', components: ['Acme API'] } }),
+      item({ id: 'u1', type: 'new-model', title: 'Seen', status: 'unconfirmed' }),
+    ],
+  },
 });
 const errors = checkFeed(feed);
-if (feed.events.length !== 1 || feed.events[0].type !== 'price' || !feed.events[0].title.zh.includes('降价')) errors.push('sample price cut not found');
+const got = feed.events.map((e) => `${e.id}:${e.type}:${e.change ?? e.phase}`).sort().join(' ');
+if (got !== 'prices:price-change:acme/one:price:cut status:incident-opened:acme/2:outage:opened') errors.push(`unexpected events: ${got}`);
 if (errors.length) {
   for (const e of errors) console.error('✗ ' + e);
   process.exit(1);

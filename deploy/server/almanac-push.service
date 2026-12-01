@@ -11,7 +11,7 @@ Group=loopdeploy
 EnvironmentFile=/etc/loop-firmiana/push.env
 Environment=PUSH_DB=/var/lib/almanac-push/push.db
 Environment=PUSH_LISTEN=127.0.0.1:8796
-Environment=PUSH_FEED=/srv/loop-firmiana/current/push/v1/events.json
+Environment=PUSH_FEED=/srv/loop-firmiana/current/api/v1/changes.json
 ExecStart=/srv/loop-firmiana/bin/almanac-push
 Restart=on-failure
 RestartSec=5

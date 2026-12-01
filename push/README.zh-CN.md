@@ -6,23 +6,20 @@ Loop 里的变化，做成一份 Feed，也能直接发到你自己的群和频�
 
 ## Feed
 
-`https://loop.firmiana.si/push/v1/events.json`（Schema：`v1/events.schema.json`，Atom：`v1/events.xml`）。
-只留近 30 天，新的在前。字段见英文 README 的例子。
+推送事件就是网站的变更列表 [`news/v1/changes.json`](https://loop.firmiana.si/news/v1/changes.json)（也在
+`api/v1/changes.json`），按下面的规则取。推送服务直接读这份列表；本栏目把同样的事件写到
+`https://loop.firmiana.si/push/v1/events.json`（Schema `v1/events.schema.json`，Atom `v1/events.xml`），给页面和想要这种格式的人用。
+只留近 30 天，新的在前；`id` 沿用变更列表的 id。
 
-`id` 是稳定的：同一个变化永远是同一个 id，读的人记住看过哪些 id 就行。
-
-| type | 什么时候有 |
+| type | 来自变更列表 |
 |---|---|
-| `new` 上新 | 价格数据里出现新模型（30 天内发布的），或已收录厂商出了新套餐 |
-| `price` 调价 | 模型或套餐的主价格变了，或公布了以后的新价格 |
-| `retire` 下架 | 停用日历里出现新的官方停用公告，或模型被标为弃用 |
-| `outage` 重大故障 | 厂商状态页标为严重，或标为较重且影响 API；结束时另有一条 `phase: "resolved"` |
-| `live` 直播开播 | 厂商官方直播开始（由其他栏目写入，见下） |
+| `new` 上新 | `new-model`、`platform-listing`、`plan-change` 新增 |
+| `price` 调价 | `price-change`、`upcoming-price`、`plan-change` 改价（按新旧价格分 `cut` 降价、`increase` 涨价、`change` 调价） |
+| `retire` 下架 | `removed`、`deprecation`、`plan-change` 移除 |
+| `outage` 重大故障 | `incident-opened` 中厂商标为严重、或标为较重且影响 API 的；`incident-resolved` 记为 `phase: "resolved"` |
+| `live` 直播开播 | `event`（直播），按开始时间 |
 
-价格和套餐是每次网站构建时，跟网站上现在那一版比出来的。故障和停用公告自带日期。
-
-其他栏目想加事件，就写 `<栏目>/dist/v1/push-events.json`，格式 `{ "events": [ … ] }`，字段一样。本栏目构建时读，
-所以 `SECTIONS` 里 `push` 要排在它们后面。
+只取标为 `confirmed` 的。想加新的事件，加到变更列表里（见 `news/`）。
 
 ## 推送
 
