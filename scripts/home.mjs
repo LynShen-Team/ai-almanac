@@ -45,6 +45,7 @@ export const SECTIONS = [
   },
   {
     id: 'filings',
+    more: true,
     liveFx: false,
     en: { name: 'China filings', line: 'Generative AI services filed or registered with the Cyberspace Administration of China.' },
     zh: { name: '备案清单', line: '国家网信办公布的生成式人工智能服务备案和登记信息。' },
@@ -61,6 +62,7 @@ export const SECTIONS = [
   },
   {
     id: 'opensource',
+    more: true,
     liveFx: false,
     en: { name: 'Open source', line: 'AI repositories gaining the most GitHub stars, and new models on Hugging Face and Ollama.' },
     zh: { name: '开源动态', line: 'GitHub 涨星最快的 AI 仓库，Hugging Face 和 Ollama 的新模型。' },
@@ -68,6 +70,7 @@ export const SECTIONS = [
   },
   {
     id: 'capabilities',
+    more: true,
     liveFx: false,
     en: { name: 'Capabilities', line: 'What each LLM API supports, how it treats your data, and its rate limits. Official docs only.' },
     zh: { name: '能力与限制', line: '各家模型和 API 支持什么、怎么对待数据、速率限制多少。只收官方文档。' },
