@@ -27,8 +27,8 @@ curl -s https://loop.firmiana.si/papers/v1/papers.json | jq -r '.hf_daily[0].pap
 
 | source | how | how often |
 |---|---|---|
-| [Hugging Face Daily Papers](https://huggingface.co/papers) | public API `huggingface.co/api/daily_papers?date=…`; the last 3 days are read again so upvotes stay current | every 3 hours |
-| [arXiv](https://arxiv.org/) cs.AI, cs.CL, cs.LG | official RSS `rss.arxiv.org/rss/cs.AI+cs.CL+cs.LG`, new submissions only (no cross-lists or revisions), with ETag | every 3 hours; arXiv announces once a day, Sunday to Thursday |
+| [Hugging Face Daily Papers](https://huggingface.co/papers) | public API `huggingface.co/api/daily_papers?date=…`; the last 3 days are read again so upvotes stay current | every 6 hours |
+| [arXiv](https://arxiv.org/) cs.AI, cs.CL, cs.LG | official RSS `rss.arxiv.org/rss/cs.AI+cs.CL+cs.LG`, new submissions only (no cross-lists or revisions), with ETag | every 6 hours; arXiv announces once a day, Sunday to Thursday |
 
 The arXiv API at `export.arxiv.org` is not used because its robots.txt disallows all robots; the RSS listing is
 what arXiv publishes for daily new papers. arXiv metadata is CC0.

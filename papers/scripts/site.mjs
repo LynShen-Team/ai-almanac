@@ -31,8 +31,8 @@ const S = {
       ['JSON Schema', 'v1/papers.schema.json'],
     ],
     method: [
-      'Hugging Face Daily Papers through its public API, checked every 3 hours.',
-      'arXiv through its official RSS listing of new announcements, checked every 3 hours.',
+      'Hugging Face Daily Papers through its public API, checked every 6 hours.',
+      'arXiv through its official RSS listing of new announcements, checked every 6 hours.',
       'Titles, author names, upvotes and the opening of each abstract only; read the paper at its source.',
     ],
     license: 'Code MIT · Data CC BY 4.0',
@@ -69,8 +69,8 @@ const S = {
       ['JSON Schema', 'v1/papers.schema.json'],
     ],
     method: [
-      'Hugging Face 每日论文走公开 API，每 3 小时检查一次。',
-      'arXiv 走官方 RSS 新论文列表，每 3 小时检查一次。',
+      'Hugging Face 每日论文走公开 API，每 6 小时检查一次。',
+      'arXiv 走官方 RSS 新论文列表，每 6 小时检查一次。',
       '只收标题、作者、点赞数和摘要开头，全文请到原站看。',
     ],
     license: '代码 MIT · 数据 CC BY 4.0',

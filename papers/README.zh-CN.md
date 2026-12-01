@@ -20,7 +20,7 @@ Hugging Face 每日论文里每天点赞最多的论文，和 arXiv 最近一次
 
 | 来源 | 怎么取 | 多久一次 |
 |---|---|---|
-| [Hugging Face 每日论文](https://huggingface.co/papers) | 公开 API；最近 3 天每次重读，点赞数保持最新 | 每 3 小时 |
-| [arXiv](https://arxiv.org/) cs.AI、cs.CL、cs.LG | 官方 RSS，只收新投稿，不含交叉投稿和修订版，带 ETag | 每 3 小时；arXiv 周日到周四每天公布一次 |
+| [Hugging Face 每日论文](https://huggingface.co/papers) | 公开 API；最近 3 天每次重读，点赞数保持最新 | 每 6 小时 |
+| [arXiv](https://arxiv.org/) cs.AI、cs.CL、cs.LG | 官方 RSS，只收新投稿，不含交叉投稿和修订版，带 ETag | 每 6 小时；arXiv 周日到周四每天公布一次 |
 
 没用 `export.arxiv.org` 的 API，因为它的 robots.txt 禁止所有爬虫；RSS 是 arXiv 自己给每日新论文提供的列表。arXiv 元数据是 CC0。
