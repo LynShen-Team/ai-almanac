@@ -1,0 +1,54 @@
+id: deepseek
+name: DeepSeek
+checked_at: 2026-12-02
+docs: https://api-docs.deepseek.com/
+
+api:
+  openai_compatible: { v: true, src: "https://api-docs.deepseek.com/", note: "base URL https://api.deepseek.com" }
+  anthropic_compatible: { v: true, src: "https://api-docs.deepseek.com/", note: "base URL https://api.deepseek.com/anthropic" }
+  streaming: { v: true, src: "https://api-docs.deepseek.com/api/create-chat-completion", note: "stream parameter, SSE" }
+  prompt_caching: { v: auto, src: "https://api-docs.deepseek.com/guides/kv_cache", note: "disk context caching on by default for all users; best-effort" }
+  structured_output: { v: json_mode, src: "https://api-docs.deepseek.com/api/create-chat-completion", note: "response_format type is text or json_object only" }
+  unverified: [batch_api]
+
+data_policy:
+  unverified: [trains_on_api_data, retention_days, zdr]
+  # Open Platform Terms (cdn.deepseek.com/policies/en-US/deepseek-open-platform-terms-of-service.html) and the
+  # Privacy Policy do not state API-specific training, retention period, or ZDR.
+
+rate_limits:
+  source: https://api-docs.deepseek.com/quick_start/rate_limit
+  unit_note: "concurrency limits per account (not per key); no RPM/TPM published; expansion can be requested at no extra cost"
+  tiers:
+    - tier: "Default"
+      limits:
+        - model: deepseek-flash
+          note: "2500 concurrent requests; HTTP 429 when exceeded"
+        - model: deepseek-v4-pro
+          note: "500 concurrent requests; HTTP 429 when exceeded"
+
+models:
+  - id: deepseek-flash
+    name: DeepSeek-V4.1-Flash-1017
+    src: https://api-docs.deepseek.com/quick_start/pricing
+    context_window: { v: 1000000, src: "https://api-docs.deepseek.com/quick_start/pricing", note: "stated as 1M" }
+    max_output_tokens: { v: 384000, src: "https://api-docs.deepseek.com/quick_start/pricing", note: "stated as 384K (maximum)" }
+    tools: { v: true, src: "https://api-docs.deepseek.com/quick_start/pricing" }
+    structured_output: { v: json_mode, src: "https://api-docs.deepseek.com/quick_start/pricing", note: "JSON output" }
+    vision: { v: true, src: "https://api-docs.deepseek.com/quick_start/pricing" }
+    prompt_caching: { v: true, src: "https://api-docs.deepseek.com/guides/kv_cache" }
+    streaming: { v: true, src: "https://api-docs.deepseek.com/api/create-chat-completion" }
+    reasoning: { v: true, src: "https://api-docs.deepseek.com/quick_start/pricing", note: "thinking (default) and non-thinking modes; legacy names deepseek-v4-flash* route here" }
+    unverified: [knowledge_cutoff, audio_in, audio_out, batch]
+  - id: deepseek-v4-pro
+    name: DeepSeek-V4-Pro-0813
+    src: https://api-docs.deepseek.com/quick_start/pricing
+    context_window: { v: 1000000, src: "https://api-docs.deepseek.com/quick_start/pricing", note: "stated as 1M" }
+    max_output_tokens: { v: 384000, src: "https://api-docs.deepseek.com/quick_start/pricing", note: "stated as 384K (maximum)" }
+    tools: { v: true, src: "https://api-docs.deepseek.com/quick_start/pricing" }
+    structured_output: { v: json_mode, src: "https://api-docs.deepseek.com/quick_start/pricing", note: "JSON output" }
+    vision: { v: false, src: "https://api-docs.deepseek.com/quick_start/pricing", note: "listed as not supported" }
+    prompt_caching: { v: true, src: "https://api-docs.deepseek.com/guides/kv_cache" }
+    streaming: { v: true, src: "https://api-docs.deepseek.com/api/create-chat-completion" }
+    reasoning: { v: true, src: "https://api-docs.deepseek.com/quick_start/pricing", note: "thinking (default) and non-thinking modes" }
+    unverified: [knowledge_cutoff, audio_in, audio_out, batch]

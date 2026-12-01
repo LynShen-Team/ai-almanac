@@ -1,0 +1,107 @@
+id: groq
+name: Groq
+checked_at: 2026-12-02
+docs: https://console.groq.com/docs
+
+api:
+  openai_compatible: { v: true, src: https://console.groq.com/docs/openai, note: "base URL https://api.groq.com/openai/v1; logprobs, logit_bias, n>1 not supported" }
+  batch_api: { v: true, src: https://console.groq.com/docs/batch, note: "50% off; window 24h to 7d; does not stack with caching discount" }
+  streaming: { v: true, src: https://console.groq.com/docs/text-chat }
+  prompt_caching: { v: auto, src: https://console.groq.com/docs/prompt-caching, note: "automatic, cannot be disabled; 50% off cached input; gpt-oss models only" }
+  structured_output: { v: json_schema, src: https://console.groq.com/docs/structured-outputs, note: "strict json_schema on gpt-oss and qwen3.8-27b; json_object on all models" }
+  unverified: [anthropic_compatible]
+
+data_policy:
+  trains_on_api_data: { v: false, src: https://console.groq.com/docs/legal/services-agreement, note: "Services Agreement s.4: no training on inputs/outputs unless customer permits" }
+  retention_days: { v: 0, src: https://console.groq.com/docs/your-data, note: "inference data not retained by default; may log up to 30 days for reliability/abuse investigation; batch files kept up to 30 days" }
+  zdr: { v: "yes", src: https://console.groq.com/docs/your-data, note: "self-serve toggle in Data Controls; disables batch and fine-tuning" }
+  unverified: []
+
+rate_limits:
+  source: https://console.groq.com/docs/rate-limits
+  unit_note: "per model, per organization; Developer values are base limits"
+  tiers:
+    - tier: "Free"
+      limits:
+        - { model: openai/gpt-oss-120b, rpm: 30, rpd: 1000, tpm: 8000, tpd: 200000 }
+        - { model: openai/gpt-oss-20b, rpm: 30, rpd: 1000, tpm: 8000, tpd: 200000 }
+        - { model: qwen/qwen3.8-27b, rpm: 30, rpd: 1000, tpm: 8000, tpd: 200000 }
+        - { model: openai/gpt-oss-safeguard-20b, rpm: 3, rpd: 1000, tpm: 2000, tpd: 200000 }
+        - { model: whisper-large-v3, rpm: 20, rpd: 2000, note: "7.2K audio s/hour, 28.8K audio s/day" }
+        - { model: whisper-large-v3-turbo, rpm: 20, rpd: 2000, note: "7.2K audio s/hour, 28.8K audio s/day" }
+    - tier: "Developer"
+      qualification: "paid Developer plan"
+      limits:
+        - { model: openai/gpt-oss-120b, rpm: 1000, rpd: 500000, tpm: 250000 }
+        - { model: openai/gpt-oss-20b, rpm: 1000, rpd: 500000, tpm: 250000 }
+        - { model: qwen/qwen3.8-27b, rpm: 1000, rpd: 500000, tpm: 250000 }
+        - { model: openai/gpt-oss-safeguard-20b, rpm: 1000, rpd: 500000, tpm: 150000 }
+        - { model: whisper-large-v3, rpm: 300, rpd: 200000, note: "200K audio s/hour, 4M audio s/day" }
+        - { model: whisper-large-v3-turbo, rpm: 400, rpd: 200000, note: "400K audio s/hour, 4M audio s/day" }
+
+models:
+  - id: openai/gpt-oss-120b
+    name: GPT-OSS 120B
+    src: https://console.groq.com/docs/model/openai/gpt-oss-120b
+    context_window: { v: 131072, src: https://console.groq.com/docs/model/openai/gpt-oss-120b }
+    max_output_tokens: { v: 65536, src: https://console.groq.com/docs/model/openai/gpt-oss-120b }
+    tools: { v: true, src: https://console.groq.com/docs/tool-use }
+    structured_output: { v: json_schema, src: https://console.groq.com/docs/structured-outputs, note: "strict mode supported" }
+    vision: { v: false, src: https://console.groq.com/docs/vision, note: "not in vision supported-model list" }
+    prompt_caching: { v: true, src: https://console.groq.com/docs/prompt-caching }
+    batch: { v: true, src: https://console.groq.com/docs/batch }
+    reasoning: { v: true, src: https://console.groq.com/docs/reasoning }
+    unverified: [knowledge_cutoff, audio_in, audio_out, streaming]
+  - id: openai/gpt-oss-20b
+    name: GPT-OSS 20B
+    src: https://console.groq.com/docs/model/openai/gpt-oss-20b
+    context_window: { v: 131072, src: https://console.groq.com/docs/model/openai/gpt-oss-20b }
+    max_output_tokens: { v: 65536, src: https://console.groq.com/docs/model/openai/gpt-oss-20b }
+    tools: { v: true, src: https://console.groq.com/docs/tool-use }
+    structured_output: { v: json_schema, src: https://console.groq.com/docs/structured-outputs, note: "strict mode supported" }
+    vision: { v: false, src: https://console.groq.com/docs/vision, note: "not in vision supported-model list" }
+    prompt_caching: { v: true, src: https://console.groq.com/docs/prompt-caching }
+    batch: { v: true, src: https://console.groq.com/docs/batch }
+    reasoning: { v: true, src: https://console.groq.com/docs/reasoning }
+    unverified: [knowledge_cutoff, audio_in, audio_out, streaming]
+  - id: llama-3.3-70b-versatile
+    name: Llama 3.3 70B Versatile
+    src: https://console.groq.com/docs/model/llama-3.3-70b-versatile
+    context_window: { v: 131072, src: https://console.groq.com/docs/model/llama-3.3-70b-versatile }
+    max_output_tokens: { v: 32768, src: https://console.groq.com/docs/model/llama-3.3-70b-versatile }
+    tools: { v: true, src: https://console.groq.com/docs/tool-use }
+    structured_output: { v: json_mode, src: https://console.groq.com/docs/structured-outputs, note: "JSON object mode only" }
+    vision: { v: false, src: https://console.groq.com/docs/vision, note: "not in vision supported-model list" }
+    prompt_caching: { v: false, src: https://console.groq.com/docs/prompt-caching, note: "not in caching supported-model list" }
+    batch: { v: true, src: https://console.groq.com/docs/batch }
+    reasoning: { v: false, src: https://console.groq.com/docs/reasoning, note: "not in reasoning supported-model list" }
+    unverified: [knowledge_cutoff, audio_in, audio_out, streaming]
+  - id: llama-3.1-8b-instant
+    name: Llama 3.1 8B Instant
+    src: https://console.groq.com/docs/model/llama-3.1-8b-instant
+    context_window: { v: 131072, src: https://console.groq.com/docs/model/llama-3.1-8b-instant }
+    max_output_tokens: { v: 131072, src: https://console.groq.com/docs/model/llama-3.1-8b-instant }
+    tools: { v: true, src: https://console.groq.com/docs/tool-use }
+    structured_output: { v: json_mode, src: https://console.groq.com/docs/structured-outputs, note: "JSON object mode only" }
+    vision: { v: false, src: https://console.groq.com/docs/vision, note: "not in vision supported-model list" }
+    prompt_caching: { v: false, src: https://console.groq.com/docs/prompt-caching, note: "not in caching supported-model list" }
+    batch: { v: true, src: https://console.groq.com/docs/batch }
+    reasoning: { v: false, src: https://console.groq.com/docs/reasoning, note: "not in reasoning supported-model list" }
+    unverified: [knowledge_cutoff, audio_in, audio_out, streaming]
+  - id: qwen/qwen3.8-27b
+    name: Qwen3.8 27B
+    src: https://console.groq.com/docs/model/qwen/qwen3.8-27b
+    context_window: { v: 131072, src: https://console.groq.com/docs/model/qwen/qwen3.8-27b }
+    max_output_tokens: { v: 16384, src: https://console.groq.com/docs/model/qwen/qwen3.8-27b, note: "preview model" }
+    tools: { v: true, src: https://console.groq.com/docs/tool-use }
+    structured_output: { v: json_schema, src: https://console.groq.com/docs/structured-outputs, note: "strict mode supported" }
+    vision: { v: true, src: https://console.groq.com/docs/vision }
+    prompt_caching: { v: false, src: https://console.groq.com/docs/prompt-caching, note: "not in caching supported-model list" }
+    reasoning: { v: true, src: https://console.groq.com/docs/reasoning }
+    unverified: [knowledge_cutoff, audio_in, audio_out, batch, streaming]
+  - id: whisper-large-v3-turbo
+    name: Whisper Large v3 Turbo
+    src: https://console.groq.com/docs/models
+    audio_in: { v: true, src: https://console.groq.com/docs/batch, note: "speech-to-text; transcriptions endpoint" }
+    batch: { v: true, src: https://console.groq.com/docs/batch }
+    unverified: [context_window, max_output_tokens, knowledge_cutoff, tools, structured_output, vision, audio_out, prompt_caching, streaming, reasoning]

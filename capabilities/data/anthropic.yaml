@@ -1,0 +1,65 @@
+id: anthropic
+name: Anthropic
+checked_at: 2026-12-02
+docs: https://platform.claude.com/docs   # docs.claude.com / docs.anthropic.com redirect here
+# platform.claude.com/docs could not be fetched from here on 2026-12-02. Context window, max output, knowledge
+# cutoff, vision and tools come from the models overview and pricing pages as captured on 2026-11-30 by this
+# repository's own price watcher (prices/watch/snapshots/anthropic--platform-claude-com-docs-en-about-claude-*.txt).
+# Rate limits and the feature guides could not be read; they stay unverified.
+
+api:
+  anthropic_compatible: { v: true, src: https://platform.claude.com/docs, note: "native Messages API" }
+  batch_api: { v: true, src: https://platform.claude.com/docs/en/about-claude/pricing, note: "50% off input and output" }
+  prompt_caching: { v: explicit, src: https://platform.claude.com/docs/en/about-claude/pricing, note: "5-minute and 1-hour cache writes; reads 0.1x input" }
+  unverified: [openai_compatible, streaming, structured_output]
+
+data_policy:
+  trains_on_api_data: { v: false, src: https://www.anthropic.com/legal/commercial-terms, note: "commercial terms: no training on Customer Content" }
+  retention_days: { v: 30, src: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data, note: "API inputs/outputs deleted within 30 days; exceptions e.g. Files API, policy enforcement, legal" }
+  zdr: { v: on_request, src: https://privacy.claude.com/en/articles/8956058-i-have-a-zero-data-retention-agreement-with-anthropic-what-products-does-it-apply-to, note: "subject to approval, per organization; not for Covered Models (Fable/Mythos), see support.claude.com/en/articles/15425695-covered-models" }
+  unverified: []
+
+# rate_limits omitted: https://platform.claude.com/docs/en/api/rate-limits could not be read (HTTP 404 to fetcher).
+
+models:
+  - id: claude-fable-5-2
+    name: Claude Fable 5.2
+    src: https://www.anthropic.com/claude/fable
+    context_window: { v: 1000000, src: https://platform.claude.com/docs/en/about-claude/models/overview, note: "1M tokens" }
+    max_output_tokens: { v: 128000, src: https://platform.claude.com/docs/en/about-claude/models/overview, note: "128K tokens" }
+    knowledge_cutoff: { v: "2026-06", src: https://platform.claude.com/docs/en/about-claude/models/overview, note: "reliable knowledge cutoff" }
+    tools: { v: true, src: https://www.anthropic.com/claude/fable }
+    vision: { v: true, src: https://www.anthropic.com/claude/fable, note: "reads images and PDFs" }
+    unverified: [structured_output, audio_in, audio_out, prompt_caching, batch, streaming, reasoning]
+
+  - id: claude-opus-5-5
+    name: Claude Opus 5.5
+    src: https://www.anthropic.com/claude/opus
+    context_window: { v: 1000000, src: https://platform.claude.com/docs/en/about-claude/models/overview, note: "1M tokens" }
+    max_output_tokens: { v: 128000, src: https://platform.claude.com/docs/en/about-claude/models/overview, note: "128K tokens" }
+    knowledge_cutoff: { v: "2026-06", src: https://platform.claude.com/docs/en/about-claude/models/overview, note: "reliable knowledge cutoff" }
+    tools: { v: true, src: https://www.anthropic.com/claude/opus }
+    vision: { v: true, src: https://www.anthropic.com/claude/opus }
+    reasoning: { v: true, src: https://www.anthropic.com/claude/opus, note: "hybrid reasoning model" }
+    unverified: [structured_output, audio_in, audio_out, prompt_caching, batch, streaming]
+
+  - id: claude-sonnet-5-5
+    name: Claude Sonnet 5.5
+    src: https://www.anthropic.com/claude/sonnet
+    context_window: { v: 1000000, src: https://platform.claude.com/docs/en/about-claude/models/overview, note: "1M tokens" }
+    max_output_tokens: { v: 128000, src: https://platform.claude.com/docs/en/about-claude/models/overview, note: "128K tokens" }
+    knowledge_cutoff: { v: "2026-06", src: https://platform.claude.com/docs/en/about-claude/models/overview, note: "reliable knowledge cutoff" }
+    vision: { v: true, src: https://platform.claude.com/docs/en/about-claude/models/overview, note: "all current models: text and image input" }
+    tools: { v: true, src: https://www.anthropic.com/claude/sonnet }
+    reasoning: { v: true, src: https://www.anthropic.com/claude/sonnet, note: "hybrid reasoning; thinking effort control" }
+    unverified: [structured_output, audio_in, audio_out, prompt_caching, batch, streaming]
+
+  - id: claude-haiku-5-5
+    name: Claude Haiku 5.5
+    src: https://www.anthropic.com/claude/haiku
+    context_window: { v: 1000000, src: https://platform.claude.com/docs/en/about-claude/models/overview, note: "1M tokens" }
+    max_output_tokens: { v: 128000, src: https://platform.claude.com/docs/en/about-claude/models/overview, note: "128K tokens" }
+    knowledge_cutoff: { v: "2026-06", src: https://platform.claude.com/docs/en/about-claude/models/overview, note: "reliable knowledge cutoff" }
+    vision: { v: true, src: https://platform.claude.com/docs/en/about-claude/models/overview, note: "all current models: text and image input" }
+    tools: { v: true, src: https://www.anthropic.com/claude/haiku, note: "multi-step tool use" }
+    unverified: [structured_output, audio_in, audio_out, prompt_caching, batch, streaming, reasoning]

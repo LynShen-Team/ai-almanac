@@ -1,0 +1,103 @@
+id: zhipu
+name: Zhipu AI (BigModel Open Platform)
+checked_at: 2026-12-02
+docs: https://docs.bigmodel.cn/cn/guide/start/introduction
+
+api:
+  openai_compatible: { v: true, src: "https://docs.bigmodel.cn/cn/guide/develop/openai/introduction", note: "base URL https://open.bigmodel.cn/api/paas/v4" }
+  anthropic_compatible: { v: true, src: "https://docs.bigmodel.cn/cn/guide/develop/claude/introduction", note: "base URL https://open.bigmodel.cn/api/anthropic" }
+  batch_api: { v: true, src: "https://docs.bigmodel.cn/cn/guide/tools/batch", note: "50% of standard price; expected within 24 h, cancelled after 7 days; real-name verification required" }
+  streaming: { v: true, src: "https://docs.bigmodel.cn/cn/guide/capabilities/streaming" }
+  prompt_caching: { v: auto, src: "https://docs.bigmodel.cn/cn/guide/capabilities/cache", note: "implicit, no manual setup" }
+  structured_output: { v: json_mode, src: "https://docs.bigmodel.cn/cn/guide/capabilities/struct-output", note: "response_format json_object; no json_schema mode documented" }
+
+data_policy:
+  trains_on_api_data: { v: false, src: "https://docs.bigmodel.cn/cn/terms/privacy-policy", note: "not used for training without separate consent, unless required by law or needed to provide the service" }
+  retention_days: { v: "shortest period necessary", src: "https://docs.bigmodel.cn/cn/terms/privacy-policy", note: "no fixed period; legal retention requirements may apply" }
+  unverified: [zdr]
+
+rate_limits:
+  source: https://docs.bigmodel.cn/cn/guide/platform/equity-explain
+  unit_note: "concurrency limits per model, scaled by user tier (points = cash spend 1:1, best of last 3 months); actual per-model numbers are shown only in the logged-in console (bigmodel.cn/usercenter/proj-mgmt/rate-limits); see also https://docs.bigmodel.cn/cn/api/rate-limit"
+  tiers:
+    - tier: "V0"
+      qualification: "0-2,000 points"
+      limits:
+        - model: "*"
+          note: "basic service; numbers not published"
+    - tier: "V1"
+      qualification: "2,000-10,000 points"
+      limits:
+        - model: "*"
+          note: "higher concurrency; numbers not published"
+    - tier: "V2"
+      qualification: "10,000-50,000 points"
+      limits:
+        - model: "*"
+          note: "higher concurrency; numbers not published"
+    - tier: "V3"
+      qualification: ">= 50,000 points"
+      limits:
+        - model: "*"
+          note: "highest concurrency; numbers not published"
+
+models:
+  - id: glm-5.4
+    name: GLM-5.4
+    src: https://docs.bigmodel.cn/cn/guide/models/glm-5.4
+    context_window: { v: 1000000, src: "https://docs.bigmodel.cn/cn/guide/models/glm-5.4", note: "stated as 1M; API not yet open (pending safety review); GLM Coding Plan only as of check date" }
+    max_output_tokens: { v: 128000, src: "https://docs.bigmodel.cn/cn/guide/models/glm-5.4", note: "stated as 128K" }
+    tools: { v: true, src: "https://docs.bigmodel.cn/cn/guide/models/glm-5.4" }
+    structured_output: { v: json_mode, src: "https://docs.bigmodel.cn/cn/guide/models/glm-5.4" }
+    vision: { v: true, src: "https://docs.bigmodel.cn/cn/guide/models/glm-5.4", note: "image and video input" }
+    prompt_caching: { v: true, src: "https://docs.bigmodel.cn/cn/guide/models/glm-5.4" }
+    streaming: { v: true, src: "https://docs.bigmodel.cn/cn/guide/models/glm-5.4" }
+    reasoning: { v: true, src: "https://docs.bigmodel.cn/cn/guide/models/glm-5.4", note: "thinking modes" }
+    unverified: [knowledge_cutoff, audio_in, audio_out, batch]
+  - id: glm-5.3
+    name: GLM-5.3
+    src: https://docs.bigmodel.cn/cn/guide/models/text/glm-5.3
+    context_window: { v: 1000000, src: "https://docs.bigmodel.cn/cn/guide/models/text/glm-5.3", note: "stated as 1M" }
+    max_output_tokens: { v: 128000, src: "https://docs.bigmodel.cn/cn/guide/models/text/glm-5.3", note: "stated as 128K" }
+    tools: { v: true, src: "https://docs.bigmodel.cn/cn/guide/models/text/glm-5.3" }
+    structured_output: { v: json_mode, src: "https://docs.bigmodel.cn/cn/guide/models/text/glm-5.3" }
+    vision: { v: false, src: "https://docs.bigmodel.cn/cn/guide/models/text/glm-5.3", note: "text only" }
+    prompt_caching: { v: true, src: "https://docs.bigmodel.cn/cn/guide/models/text/glm-5.3" }
+    streaming: { v: true, src: "https://docs.bigmodel.cn/cn/guide/models/text/glm-5.3" }
+    reasoning: { v: true, src: "https://docs.bigmodel.cn/cn/guide/models/text/glm-5.3", note: "always on; reasoning_effort low/high/max (default max)" }
+    unverified: [knowledge_cutoff, audio_in, audio_out, batch]
+  - id: glm-5.3-flash
+    name: GLM-5.3-Flash
+    src: https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5.3-flash
+    context_window: { v: 1000000, src: "https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5.3-flash", note: "stated as 1M" }
+    max_output_tokens: { v: 128000, src: "https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5.3-flash", note: "stated as 128K" }
+    tools: { v: true, src: "https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5.3-flash" }
+    structured_output: { v: json_mode, src: "https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5.3-flash" }
+    vision: { v: true, src: "https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5.3-flash", note: "image, video, file input" }
+    prompt_caching: { v: true, src: "https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5.3-flash" }
+    streaming: { v: true, src: "https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5.3-flash" }
+    reasoning: { v: true, src: "https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5.3-flash", note: "thinking cannot be disabled" }
+    unverified: [knowledge_cutoff, audio_in, audio_out, batch]
+  - id: glm-5.3-flashx
+    name: GLM-5.3-FlashX
+    src: https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5.3-flash
+    context_window: { v: 1000000, src: "https://docs.bigmodel.cn/cn/guide/start/model-overview", note: "stated as 1M" }
+    max_output_tokens: { v: 128000, src: "https://docs.bigmodel.cn/cn/guide/start/model-overview", note: "stated as 128K" }
+    tools: { v: true, src: "https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5.3-flash" }
+    structured_output: { v: json_mode, src: "https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5.3-flash" }
+    vision: { v: true, src: "https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5.3-flash", note: "faster variant of GLM-5.3-Flash (~200 tokens/s)" }
+    prompt_caching: { v: true, src: "https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5.3-flash" }
+    streaming: { v: true, src: "https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5.3-flash" }
+    reasoning: { v: true, src: "https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5.3-flash" }
+    unverified: [knowledge_cutoff, audio_in, audio_out, batch]
+  - id: glm-5.2
+    name: GLM-5.2
+    src: https://docs.bigmodel.cn/cn/guide/models/text/glm-5.2
+    context_window: { v: 1000000, src: "https://docs.bigmodel.cn/cn/guide/models/text/glm-5.2", note: "stated as 1M" }
+    max_output_tokens: { v: 128000, src: "https://docs.bigmodel.cn/cn/guide/models/text/glm-5.2", note: "stated as 128K" }
+    tools: { v: true, src: "https://docs.bigmodel.cn/cn/guide/models/text/glm-5.2" }
+    structured_output: { v: json_mode, src: "https://docs.bigmodel.cn/cn/guide/models/text/glm-5.2" }
+    vision: { v: false, src: "https://docs.bigmodel.cn/cn/guide/models/text/glm-5.2", note: "text input only" }
+    prompt_caching: { v: true, src: "https://docs.bigmodel.cn/cn/guide/models/text/glm-5.2" }
+    reasoning: { v: true, src: "https://docs.bigmodel.cn/cn/guide/models/text/glm-5.2", note: "thinking modes" }
+    unverified: [knowledge_cutoff, audio_in, audio_out, batch, streaming]
