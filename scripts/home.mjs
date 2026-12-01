@@ -42,6 +42,13 @@ export const SECTIONS = [
     data: [['v1/deprecations.json', 'JSON'], ['v1/deprecations.csv', 'CSV'], ['v1/deprecations.ics', 'iCalendar'], ['v1/feed.xml', 'Atom'], ['v1/deprecations.schema.json', 'Schema']],
   },
   {
+    id: 'filings',
+    liveFx: false,
+    en: { name: 'China filings', line: 'Generative AI services filed or registered with the Cyberspace Administration of China.' },
+    zh: { name: '备案清单', line: '国家网信办公布的生成式人工智能服务备案和登记信息。' },
+    data: [['v1/filings.json', 'JSON'], ['v1/filings.csv', 'CSV'], ['v1/filings.schema.json', 'Schema']],
+  },
+  {
     // Keep after the sections it reads (prices, plans, status, deprecations): it builds its feed from their output.
     id: 'push',
     liveFx: false,
@@ -76,6 +83,7 @@ const T = {
       papers: (d) => `${d.hf_daily[0]?.papers.length ?? 0} on Daily Papers · ${d.arxiv.papers.length} new on arXiv`,
       deprecations: (d) => `${d.records.filter((r) => r.status === 'upcoming' && r.kind === 'model').length} upcoming · ${d.vendors.length} vendors`,
       push: (d) => `${d.events.length} events in 30 days · Feishu, DingTalk, WeCom, Telegram, Discord, webhook`,
+      filings: (d) => `${d.totals.filing} filed · ${d.totals.registration} registered`,
     },
     soon: 'Next shutdowns',
     inDays: (n) => (n === 0 ? 'today' : `${n} d`),
@@ -108,6 +116,7 @@ const T = {
       papers: (d) => `每日论文 ${d.hf_daily[0]?.papers.length ?? 0} 篇 · arXiv 新论文 ${d.arxiv.papers.length} 篇`,
       deprecations: (d) => `${d.records.filter((r) => r.status === 'upcoming' && r.kind === 'model').length} 项即将停用 · ${d.vendors.length} 家厂商`,
       push: (d) => `近 30 天 ${d.events.length} 条 · 飞书、钉钉、企业微信、Telegram、Discord、Webhook`,
+      filings: (d) => `备案 ${d.totals.filing} 款 · 登记 ${d.totals.registration} 款`,
     },
     soon: '最近要停用的模型',
     inDays: (n) => (n === 0 ? '今天' : `${n} 天`),
@@ -350,7 +359,15 @@ export function renderHome(data, lang) {
       .join('')}</ul>`;
   }
 
-  const body = { prices, plans, status, papers, deprecations, push };
+  // Filings card: the newest filed models.
+  let filings = '';
+  if (data.filings) {
+    const b = data.filings.batches[0];
+    const rows = data.filings.records.filter((r) => r.batch === b.batch && r.kind === 'filing').slice(0, 4);
+    filings = `<p class="k">${esc(b.period)} · +${b.filing}</p><ul>${rows.map((r) => `<li><span>${esc(r.name)}</span><b>${esc(r.region)}</b></li>`).join('')}</ul>`;
+  }
+
+  const body = { prices, plans, status, papers, deprecations, push, filings };
   const secs = SECTIONS.map((s, i) => {
     const d = data[s.id];
     const n = d ? t.stats[s.id](d) : '';
