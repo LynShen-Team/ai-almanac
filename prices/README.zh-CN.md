@@ -33,6 +33,8 @@ OpenRouter、硅基流动等）的参考价，开放数据，每个价格都附�
 | 图像、视频、语音、向量、重排价格（JSON） | `https://loop.firmiana.si/prices/v1/media.json` |
 | 同上，CSV | `https://loop.firmiana.si/prices/v1/media.csv` |
 | `media.json` 的 JSON Schema | `https://loop.firmiana.si/prices/v1/media.schema.json` |
+| 免费额度（JSON） | `https://loop.firmiana.si/prices/v1/free.json` |
+| `free.json` 的 JSON Schema | `https://loop.firmiana.si/prices/v1/free.schema.json` |
 
 - `models.json` 只放厂商自己的官方价。
 - `offers.json` 放云平台和路由平台为别家模型公布的价格，每条用 `canonical`（厂商/模型 id）对应到 `models.json` 里的模型。
@@ -43,6 +45,8 @@ OpenRouter、硅基流动等）的参考价，开放数据，每个价格都附�
 - `media.json` 放非文本模型。每行价格自带计费单位 `unit`（`image` 张、`second` 秒、`video` 条、`minute` 分钟、`hour` 小时、
   `1m_chars` 百万字符、`1m_tokens` 百万 token、`1k_requests` 千次），并写明适用的规格（分辨率、质量档、时长、是否带音频、模式、计量项）。
   单位统一过：按万字符标价的乘 100 记成百万字符，原价写在 `note`。源文件在 `data/media/`。页面：`/prices/zh/media.html`。
+- `free.json` 收各家 API 的免费额度：新用户赠额、免费档、免费模型和限时活动，连同限制和条件（手机号或实名、数据是否用于训练、地区）。
+  每条链接到官方页面，各有核对日期；过了 `until` 的活动下次构建时自动下线。源文件在 `data/free/`，页面 `/prices/zh/free.html`。
 - `models-dev.json` 和 `https://models.dev/api.json` 结构相同（价格为美元，非美元价按 `fx` 汇率换算），用那个格式的工具可以直接读。
 
 `v1` 路径下的结构不会做不兼容的改动；真要改会放到 `v2`，`v1` 继续保留。
@@ -71,7 +75,7 @@ const cost = (inputTokens * p.input + outputTokens * p.output) / 1e6; // 币种�
 - **收哪些模型：** 厂商通过自家 API 销售的文本生成模型，包括推理、编程和支持图片输入的模型。图像和视频生成、语音合成与识别、
   向量和重排放在 `media.json`。暂不收：实时音频、微调和部署费用、内置工具费用，以及厂商代售的第三方模型。
 - **收哪些价格：** 按量付费的公开价。输入、输出、缓存写入（默认时长和 1 小时）、缓存命中、长上下文分档、批处理等服务档位、
-  地区差价、思考与非思考模式、闲时价。不收：商务折扣、免费额度、优惠券、税费。
+  地区差价、思考与非思考模式、闲时价。不收：商务折扣、优惠券、税费。免费额度单独放在 `free.json`。
 - **币种：** 以官网标价为准。国内厂商公布人民币价的，记人民币；海外站另有美元价的，作为单独一行，标 `region: intl`。
 - **换算：** 展示用的换算按欧洲央行参考汇率（经欧元交叉换算），汇率和日期写在 `fx` 和每个 `converted` 里。换算价不是官方价。
 - **规格：** 上下文窗口、最大输出和能力取自厂商的模型文档；文档没写的就标「待核实」。
@@ -99,6 +103,7 @@ const cost = (inputTokens * p.input + outputTokens * p.output) / 1e6; // 币种�
 | `data/providers/`、手工维护的 `data/platforms/` | 上面的每日页面检查，人工核对后改 | 每天 |
 | OpenRouter、DeepInfra | 官方价格接口，`prices-sync.yml` | 每 6 小时 |
 | `data/media/` | 对照各家价格页人工复核；暂未接入每日检查 | 有变化时 |
+| `data/free/` | 人工复核；带 `until` 的活动到期自动下线 | 有变化时 |
 
 ## 常见问题
 

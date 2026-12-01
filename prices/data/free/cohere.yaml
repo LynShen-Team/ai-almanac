@@ -1,0 +1,23 @@
+# Cohere trial API key. Source: Cohere docs.
+provider:
+  id: cohere
+  name: Cohere
+  region: intl
+  website: https://cohere.com
+  domains: [cohere.com]
+offers:
+  - id: cohere-trial-key
+    kind: free_tier
+    title: { en: "Trial API key", zh: "试用 API 密钥" }
+    amount: 1000
+    amount_unit: requests
+    per: month
+    validity_days: null
+    limits:
+      - { en: "1,000 API calls per month", zh: "每月 1000 次调用" }
+      - { en: "Chat 20 RPM, Rerank 10 RPM, Embed 2,000 inputs/min", zh: "对话每分钟 20 次，Rerank 10 次，Embed 每分钟 2000 条" }
+    conditions:
+      - { en: "Free on sign-up; meant for testing and proofs of concept", zh: "注册即可免费使用；用于测试和概念验证" }
+    until: null
+    source: https://docs.cohere.com/docs/rate-limits
+    verified: 2026-12-02

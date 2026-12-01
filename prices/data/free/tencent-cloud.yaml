@@ -1,0 +1,24 @@
+# Tencent Cloud TokenHub new-user trial pack (incl. Hunyuan). Source: TokenHub docs.
+provider:
+  id: tencent-cloud
+  name: Tencent Cloud TokenHub
+  name_zh: 腾讯云 TokenHub
+  region: cn
+  website: https://cloud.tencent.com/product/tokenhub
+  domains: [tencent.com]
+offers:
+  - id: tokenhub-new-user-pack
+    kind: signup_credit
+    title: { en: "TokenHub new-user free trial pack", zh: "TokenHub 新人免费体验包" }
+    amount: 1000000
+    amount_unit: tokens
+    per: once
+    validity_days: 365
+    limits:
+      - { en: "1M tokens per language or multimodal-understanding model (incl. Hunyuan), valid 1 year", zh: "每个语言/多模态理解模型（含混元）100 万 tokens，1 年有效" }
+      - { en: "Hy3D models 100 credits each; YT-Video-HumanActor 50 credits", zh: "Hy3D 模型各 100 积分；YT-Video-HumanActor 50 积分" }
+    conditions:
+      - { en: "Once per model per main account; service stops when used up unless pay-as-you-go is on", zh: "每主账号每模型限领一次；用完未开后付费则停服" }
+    until: 2026-12-31
+    source: https://cloud.tencent.com/document/product/1823/130053
+    verified: 2026-12-02

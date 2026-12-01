@@ -32,6 +32,8 @@ source link for every price.
 | Image, video, speech, embedding, rerank prices (JSON) | `https://loop.firmiana.si/prices/v1/media.json` |
 | The same, CSV | `https://loop.firmiana.si/prices/v1/media.csv` |
 | JSON Schema for `media.json` | `https://loop.firmiana.si/prices/v1/media.schema.json` |
+| Free quotas (JSON) | `https://loop.firmiana.si/prices/v1/free.json` |
+| JSON Schema for `free.json` | `https://loop.firmiana.si/prices/v1/free.schema.json` |
 
 - `models.json` holds only the makers' own official prices.
 - `offers.json` holds prices that cloud platforms and API routers publish for other companies' models. Each offer
@@ -51,6 +53,10 @@ source link for every price.
   `hour`, `1m_chars`, `1m_tokens`, `1k_requests`) and the option it applies to (`resolution`, `quality`, `duration`,
   `audio`, `mode`, `meter`). Units are normalised: a price per 10K characters is stored per 1M, with the original in
   `note`. Source files are in `data/media/`. Page: `/prices/media.html` (Chinese `/prices/zh/media.html`).
+- `free.json` lists free API quotas: sign-up credits, free tiers, free models and time-limited offers, with their
+  limits and conditions (phone or ID checks, data used for training, regions). Each offer links to the provider's page
+  and has its own check date. Offers past their `until` date drop out at the next build. Source files: `data/free/`.
+  Page: `/prices/free.html`.
 - `models-dev.json` has the same shape as `https://models.dev/api.json` (costs in USD; non-USD prices converted at
   the `fx` rate), so tools built on that format can read this dataset.
 
@@ -128,7 +134,7 @@ Rules that help when computing cost:
   models a provider resells.
 - **Prices:** list prices for pay-as-you-go API use. Input, output, cache write (default TTL and 1 hour), cache read,
   long-context bands, batch and other service tiers, regional prices, thinking and non-thinking modes, off-peak prices.
-  Not included: negotiated or volume discounts, free tiers, coupons, taxes.
+  Not included: negotiated or volume discounts, coupons, taxes. Free quotas are in `free.json`.
 - **Currency:** the currency on the official page. Chinese providers that publish RMB prices are recorded in CNY even
   if an international site exists. When an international site publishes its own USD price for the same model, it is
   added as a separate row with `region: intl`.
@@ -163,6 +169,7 @@ keeps the lines that contain numbers, and compares them with the snapshot in [`w
 | `data/providers/`, hand-kept `data/platforms/` | daily page check above, then a reviewed edit | daily |
 | OpenRouter, DeepInfra | official price APIs, `prices-sync.yml` | every 6 hours |
 | `data/media/` | re-checked by hand against each vendor's pricing page; not in the daily check yet | on change |
+| `data/free/` | re-checked by hand; promotions with an `until` date drop out by themselves | on change |
 
 ## FAQ
 

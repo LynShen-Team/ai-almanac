@@ -1,0 +1,50 @@
+# SiliconFlow new-user credit and free models. Source: SiliconFlow site.
+provider:
+  id: siliconflow
+  name: SiliconFlow
+  name_zh: "硅基流动"
+  region: cn
+  website: https://siliconflow.cn
+  domains: [siliconflow.cn, siliconflow.com]
+offers:
+  - id: siliconflow-verification-voucher
+    kind: signup_credit
+    title: { en: "New-user credit (CNY 16 / USD 1)", zh: "新用户赠金（16 元 / 1 美元）" }
+    amount: 16
+    amount_unit: CNY
+    per: once
+    validity_days: null
+    limits:
+      - { en: "Voucher usable platform-wide, including Pro and high-speed models", zh: "代金券全平台通用，含 Pro 和高速版模型" }
+      - { en: "International site grants USD 1", zh: "国际站为 1 美元" }
+    conditions:
+      - { en: "Real-name verification (Alipay face check, 18+); claim manually in Activity Center", zh: "需实名认证（支付宝人脸，18 岁以上）；在活动中心手动领取" }
+    until: null
+    source: https://www.siliconflow.cn/news/od7wj9rr23p95uhihmhrombp
+    verified: 2026-12-02
+  - id: siliconflow-free-models
+    kind: free_model
+    title: { en: "Free models", zh: "免费模型" }
+    amount: null
+    amount_unit: null
+    per: null
+    validity_days: null
+    models:
+      - THUDM/GLM-Z1-9B-0414
+      - tencent/Hunyuan-MT-7B
+      - PaddlePaddle/PaddleOCR-VL-1.5
+      - XingChenAGI/Xing4.1-Preview
+      - XingChenAGI/Xing4.0-29B
+      - BAAI/bge-m3
+      - BAAI/bge-reranker-v2-m3
+      - BAAI/bge-large-en-v1.5
+      - BAAI/bge-large-zh-v1.5
+      - Kwai-Kolors/Kolors
+      - FunAudioLLM/SenseVoiceSmall
+      - XingChenAGI/XingChenASR-V3.2
+    limits:
+      - { en: "Marked free on the China price page; rate limits per account level", zh: "国内价格页标为免费；限速按账户等级" }
+    conditions: []
+    until: null
+    source: https://siliconflow.cn/pricing
+    verified: 2026-12-02

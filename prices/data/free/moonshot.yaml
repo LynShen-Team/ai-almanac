@@ -1,0 +1,25 @@
+# Moonshot (Kimi) new-user voucher. Source: Kimi platform docs and help center.
+provider:
+  id: moonshot
+  name: Moonshot AI
+  name_zh: 月之暗面
+  region: cn
+  website: https://www.moonshot.cn
+  domains: [moonshot.cn, moonshot.ai, kimi.com, kimi.ai]
+offers:
+  - id: kimi-new-user-voucher
+    kind: signup_credit
+    title: { en: "CNY 15 new-user voucher (China site)", zh: "国内站新用户 15 元代金券" }
+    amount: 15
+    amount_unit: CNY
+    per: once
+    validity_days: 90
+    models: [kimi-k3.1-pro, kimi-k3]
+    limits:
+      - { en: "Not usable for Kimi K3.1 Pro Highspeed; valid 3 months from issue", zh: "不可用于 K3.1 Pro 高速版；发放后 3 个月有效" }
+      - { en: "Vouchers do not count toward recharge tier (rate limits)", zh: "代金券不计入累计充值（不提升限速等级）" }
+    conditions:
+      - { en: "Mainland China phone number and real-name verification", zh: "需国内手机号注册并完成实名认证" }
+    until: null
+    source: https://platform.kimi.com/docs/pricing/promotion
+    verified: 2026-12-02

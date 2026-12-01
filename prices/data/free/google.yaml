@@ -1,0 +1,54 @@
+# Google Gemini API free quotas. Source: AI Studio pricing and rate-limit docs.
+provider:
+  id: google
+  name: Google
+  name_zh: 谷歌
+  region: intl
+  website: https://ai.google.dev
+  domains: [ai.google.dev, deepmind.google, aistudio.google.com]
+offers:
+  - id: gemini-api-free-tier
+    kind: free_tier
+    title: { en: "Gemini API free tier", zh: "Gemini API 免费档" }
+    amount: null
+    amount_unit: null
+    per: null
+    validity_days: null
+    models:
+      - gemini-3.8-flash
+      - gemini-3.6-flash
+      - gemini-4-hydrogen
+      - gemini-3.5-flash-lite
+      - gemini-3.1-flash-lite
+      - gemini-3-flash-preview
+      - gemini-2.5-flash-lite
+      - gemini-3.8-live
+      - gemini-3.8-flash-tts
+      - gemini-3.5-transcribe
+      - gemini-embedding-2
+      - gemini-embedding-001
+      - gemini-decision-1
+    limits:
+      - { en: "Per-model rate limits are shown per project in AI Studio and are not guaranteed", zh: "各模型限速在 AI Studio 按项目显示，不作保证" }
+      - { en: "Pro, image, Omni, Lyria and Genie models are not on the free tier", zh: "Pro、图像、Omni、Lyria、Genie 模型不在免费档" }
+    conditions:
+      - { en: "Content on the free tier is used to improve Google products", zh: "免费档内容会被用于改进谷歌产品" }
+      - { en: "Needs an active project or free trial; some projects need verification", zh: "需有效项目或试用；部分项目需验证" }
+    until: null
+    source: https://aistudio.google.com/docs/pricing
+    verified: 2026-12-02
+  - id: gemini-decision-1-free
+    kind: free_model
+    title: { en: "Gemini Decision 1 free tier", zh: "Gemini Decision 1 免费档" }
+    amount: 10000
+    amount_unit: requests
+    per: day
+    validity_days: null
+    models: [gemini-decision-1]
+    limits:
+      - { en: "200 RPM, 50,000 TPM, 10,000 requests per day", zh: "每分钟 200 次、5 万 tokens，每天 1 万次" }
+    conditions:
+      - { en: "Content on the free tier is used to improve Google products", zh: "免费档内容会被用于改进谷歌产品" }
+    until: null
+    source: https://aistudio.google.com/docs/rate-limits
+    verified: 2026-12-02
