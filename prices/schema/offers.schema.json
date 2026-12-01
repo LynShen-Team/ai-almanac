@@ -146,6 +146,62 @@
       "items": {
         "$ref": "#/$defs/offer"
       }
+    },
+    "weights_only": {
+      "description": "Open-weight models whose maker publishes weights but sells no API for them. Offers may point at these keys in `canonical`.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "name",
+          "family",
+          "license",
+          "context_window",
+          "release_date",
+          "source",
+          "verified"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "family": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "license": {
+            "type": "string"
+          },
+          "context_window": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "release_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          },
+          "verified": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
     }
   },
   "$defs": {

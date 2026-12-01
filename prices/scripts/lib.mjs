@@ -175,6 +175,33 @@ export function checkProvider(doc, file, today = new Date(Date.now() + 864e5).to
   return errors;
 }
 
+export const OPEN_WEIGHTS_FILE = join(ROOT, 'data', 'open-weights.yaml');
+
+// data/open-weights.yaml: open-weight models whose maker sells no API for them. Returns { models, errors }.
+export function loadOpenWeights(makerIds = null) {
+  const errors = [];
+  let doc;
+  try {
+    doc = loadFile(OPEN_WEIGHTS_FILE);
+  } catch (e) {
+    if (e.code === 'ENOENT') return { models: [], errors };
+    return { models: [], errors: [`open-weights.yaml: YAML error: ${e.message}`] };
+  }
+  const ajv = new Ajv2020({ allErrors: true, strict: true });
+  addFormats(ajv);
+  const v = ajv.compile(JSON.parse(readFileSync(join(ROOT, 'schema', 'open-weights.schema.json'), 'utf8')));
+  if (!v(doc)) return { models: [], errors: v.errors.map((e) => `open-weights.yaml: ${e.instancePath || '/'} ${e.message}`) };
+  const seen = new Set();
+  for (const m of doc.models) {
+    if (seen.has(m.key)) errors.push(`open-weights.yaml: ${m.key} is listed twice`);
+    seen.add(m.key);
+    const [maker, ...rest] = m.key.split('/');
+    if (makerIds?.get(maker)?.has(rest.join('/'))) errors.push(`open-weights.yaml: ${m.key} is already in data/providers/${maker}.yaml`);
+    if (m.verified > new Date(Date.now() + 864e5).toISOString().slice(0, 10)) errors.push(`open-weights.yaml: ${m.key}: verified date is in the future`);
+  }
+  return { models: doc.models, errors };
+}
+
 export function loadAll() {
   const errors = [];
   const providers = [];
@@ -200,13 +227,17 @@ export function loadAll() {
   // allowed, but reported as warnings so they can be checked.
   const warnings = [];
   const makers = new Map(providers.map((d) => [d.provider.id, new Set(d.models.flatMap((m) => [m.id, ...(m.aliases || [])]))]));
+  const open = loadOpenWeights(makers);
+  errors.push(...open.errors);
+  const openKeys = new Set(open.models.map((m) => m.key));
   for (const d of platforms) {
     for (const m of d.models) {
+      if (openKeys.has(m.canonical)) continue;
       const [maker, ...rest] = m.canonical.split('/');
       const id = rest.join('/');
       if (makers.has(maker) && !makers.get(maker).has(id))
         warnings.push(`${d.provider.id}.yaml: ${m.id}: canonical ${m.canonical} is not listed in data/providers/${maker}.yaml`);
     }
   }
-  return { providers, platforms, errors, warnings };
+  return { providers, platforms, openWeights: open.models, errors, warnings };
 }

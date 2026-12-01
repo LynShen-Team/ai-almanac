@@ -226,7 +226,7 @@ function toModelsDev(entries, providerList, makerIndex) {
 
 async function main() {
   const live = process.argv.includes('--live-fx');
-  const { providers, platforms, errors: dataErrors } = loadAll();
+  const { providers, platforms, openWeights, errors: dataErrors } = loadAll();
   const errors = [...dataErrors, ...validateExtras().errors];
   if (errors.length) {
     for (const e of errors) console.error('✗ ' + e);
@@ -269,6 +269,16 @@ async function main() {
     fx,
     platforms: platformList,
     offers,
+    weights_only: openWeights.map((w) => ({
+      key: w.key,
+      name: w.name,
+      family: w.family ?? null,
+      license: w.license,
+      context_window: w.context_window ?? null,
+      release_date: w.release_date ?? null,
+      source: w.source,
+      verified: w.verified,
+    })),
   };
   const validOffers = ajv.compile(JSON.parse(readFileSync(join(ROOT, 'schema', 'offers.schema.json'), 'utf8')));
   if (!validOffers(offersSet)) {
@@ -312,7 +322,7 @@ async function main() {
     recent = recentChanges(history, models);
   }
   await renderSite({ dataset, offers: offersSet, dist: DIST, siteUrl: SITE_URL, repoUrl: REPO_URL, recent });
-  const extras = buildExtras({ ajv, fx, dist: DIST, siteUrl: SITE_URL, repoUrl: REPO_URL, generatedAt: dataset.generated_at, rank: providerRank });
+  const extras = buildExtras({ ajv, fx, models, offersSet, openWeights, dist: DIST, siteUrl: SITE_URL, repoUrl: REPO_URL, generatedAt: dataset.generated_at, rank: providerRank });
 
   const rows = models.reduce((n, m) => n + m.prices.length, 0);
   console.log(`built: ${providerList.length} makers, ${models.length} models, ${rows} price rows; ${platformList.length} platforms, ${offers.length} offers; ${extras} → dist/`);

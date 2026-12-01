@@ -37,6 +37,10 @@ source link for every price.
 - `offers.json` holds prices that cloud platforms and API routers publish for other companies' models. Each offer
   has `canonical` (maker/id) pointing at the model in `models.json`. These are reference prices from each platform's
   own page or price API. OpenRouter and DeepInfra are synced from their official price APIs every 6 hours.
+- Open-weight models whose maker sells no API of its own (gpt-oss, Gemma) are listed in `data/open-weights.yaml`
+  and in `offers.json` under `weights_only`, so platform offers can point at them. `/prices/hosting.html` compares
+  every open-weight model across platforms. Only OpenRouter and DeepInfra publish a price API that needs no key;
+  the other platform files are kept by hand from their docs pages.
 - `history.json` is the main price (input, output, cache read) of each model over time, rebuilt from this
   repository's git history by `scripts/history.mjs`: the price as recorded in each commit, plus the dates the data
   gives itself (`from` and `until` on announced changes). One point per documented change; nothing between two points

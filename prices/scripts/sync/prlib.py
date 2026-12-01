@@ -6,10 +6,14 @@ import os
 REPO = os.environ.get('PRICEBOOK_ROOT') or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 
 def maker_ids(repo=REPO):
-    """{maker: {id_or_alias_lower: exact_id_or_alias}} read from data/providers/*.yaml via the repo's yaml lib."""
+    """{maker: {id_or_alias_lower: exact_id_or_alias}} read from data/providers/*.yaml and data/open-weights.yaml."""
     js = ("const fs=require('fs'),Y=require('yaml');const o={};"
           "for(const f of fs.readdirSync('data/providers').sort()){const d=Y.parse(fs.readFileSync('data/providers/'+f,'utf8'));"
-          "o[d.provider.id]=d.models.flatMap(m=>[m.id,...(m.aliases||[])])}console.log(JSON.stringify(o))")
+          "o[d.provider.id]=d.models.flatMap(m=>[m.id,...(m.aliases||[])])}"
+          # Open-weight models without a maker API count as maker models for matching.
+          "if(fs.existsSync('data/open-weights.yaml'))for(const m of Y.parse(fs.readFileSync('data/open-weights.yaml','utf8')).models){"
+          "const [k,...r]=m.key.split('/');(o[k]=o[k]||[]).push(r.join('/'))}"
+          "console.log(JSON.stringify(o))")
     out = subprocess.run(['node', '-e', js], cwd=repo, capture_output=True, text=True, check=True).stdout
     return {k: {x.lower(): x for x in v} for k, v in json.loads(out).items()}
 

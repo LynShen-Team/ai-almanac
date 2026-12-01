@@ -34,6 +34,53 @@ models:
       specs: https://console.groq.com/docs/model/qwen/qwen3.8-27b
     verified: 2026-11-30
     notes: >-
-      Preview model on GroqCloud. Not in Groq's prompt-caching model list, so no cached-input price. Other Groq text
-      models are either outside the covered makers' lineups (gpt-oss) or Enterprise "Contact Sales" only (Llama 3.1 8B,
-      Llama 3.3 70B, Muse Spark Open, MiniMax M2.7).
+      Preview model on GroqCloud. Not in Groq's prompt-caching model list, so no cached-input price. Llama 3.1 8B,
+      Llama 3.3 70B, Muse Spark Open and MiniMax M2.7 are Enterprise "Contact Sales" only.
+
+  - id: openai/gpt-oss-120b
+    name: GPT OSS 120B
+    canonical: openai/gpt-oss-120b
+    status: active
+    context_window: 131072
+    max_output: 65536
+    modalities:
+      input: [text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.33
+        output: 0.71
+      - tier: batch
+        currency: USD
+        input: 0.165
+        output: 0.355
+        note: Batch API is 50% of synchronous pricing (stated on the Batch docs page).
+        source: https://console.groq.com/docs/batch
+    sources:
+      pricing: https://console.groq.com/docs/models.md
+      specs: https://console.groq.com/docs/model/openai/gpt-oss-120b
+    verified: 2026-12-02
+
+  - id: openai/gpt-oss-20b
+    name: GPT OSS 20B
+    canonical: openai/gpt-oss-20b
+    status: active
+    context_window: 131072
+    max_output: 65536
+    modalities:
+      input: [text]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 0.17
+        output: 0.36
+      - tier: batch
+        currency: USD
+        input: 0.085
+        output: 0.18
+        note: Batch API is 50% of synchronous pricing (stated on the Batch docs page).
+        source: https://console.groq.com/docs/batch
+    sources:
+      pricing: https://console.groq.com/docs/models.md
+      specs: https://console.groq.com/docs/model/openai/gpt-oss-20b
+    verified: 2026-12-02
