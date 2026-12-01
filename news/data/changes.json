@@ -1,10 +1,562 @@
 {
  "schema": "https://loop.firmiana.si/news/v1/news.schema.json",
  "version": 1,
- "generated_at": "2026-12-01T20:14:22Z",
+ "generated_at": "2026-12-01T21:42:43Z",
  "license": "CC-BY-4.0",
  "description": "Recorded change log (prices and plans), newest first. Seeded from git history after cc6bbb4.",
  "items": [
+  {
+   "id": "prices:platform-listing:deepinfra/google/gemma-3-12b-it:2026-12-01",
+   "type": "platform-listing",
+   "title": "DeepInfra lists gemma-3-12b-it",
+   "title_zh": "DeepInfra 上架 gemma-3-12b-it",
+   "summary": "Reference price on DeepInfra: $0.05 in / $0.15 out per 1M tokens.",
+   "summary_zh": "DeepInfra 参考价：每百万 token 输入 $0.05，输出 $0.15。",
+   "provider": "deepinfra",
+   "published_at": "2026-12-01T21:42:43Z",
+   "source_url": "https://deepinfra.com/google/gemma-3-12b-it",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "platform",
+    "model": "deepinfra/google/gemma-3-12b-it",
+    "canonical": "google/gemma-3-12b-it",
+    "price": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.05,
+     "output": 0.15,
+     "cache_read": null,
+     "cache_write": null
+    }
+   }
+  },
+  {
+   "id": "prices:platform-listing:deepinfra/google/gemma-3-27b-it:2026-12-01",
+   "type": "platform-listing",
+   "title": "DeepInfra lists gemma-3-27b-it",
+   "title_zh": "DeepInfra 上架 gemma-3-27b-it",
+   "summary": "Reference price on DeepInfra: $0.08 in / $0.16 out per 1M tokens.",
+   "summary_zh": "DeepInfra 参考价：每百万 token 输入 $0.08，输出 $0.16。",
+   "provider": "deepinfra",
+   "published_at": "2026-12-01T21:42:43Z",
+   "source_url": "https://deepinfra.com/google/gemma-3-27b-it",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "platform",
+    "model": "deepinfra/google/gemma-3-27b-it",
+    "canonical": "google/gemma-3-27b-it",
+    "price": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.08,
+     "output": 0.16,
+     "cache_read": null,
+     "cache_write": null
+    }
+   }
+  },
+  {
+   "id": "prices:platform-listing:deepinfra/google/gemma-3-4b-it:2026-12-01",
+   "type": "platform-listing",
+   "title": "DeepInfra lists gemma-3-4b-it",
+   "title_zh": "DeepInfra 上架 gemma-3-4b-it",
+   "summary": "Reference price on DeepInfra: $0.05 in / $0.1 out per 1M tokens.",
+   "summary_zh": "DeepInfra 参考价：每百万 token 输入 $0.05，输出 $0.1。",
+   "provider": "deepinfra",
+   "published_at": "2026-12-01T21:42:43Z",
+   "source_url": "https://deepinfra.com/google/gemma-3-4b-it",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "platform",
+    "model": "deepinfra/google/gemma-3-4b-it",
+    "canonical": "google/gemma-3-4b-it",
+    "price": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.05,
+     "output": 0.1,
+     "cache_read": null,
+     "cache_write": null
+    }
+   }
+  },
+  {
+   "id": "prices:platform-listing:deepinfra/google/gemma-4-26B-A4B-it:2026-12-01",
+   "type": "platform-listing",
+   "title": "DeepInfra lists gemma-4-26B-A4B-it",
+   "title_zh": "DeepInfra 上架 gemma-4-26B-A4B-it",
+   "summary": "Reference price on DeepInfra: $0.07 in / $0.34 out per 1M tokens.",
+   "summary_zh": "DeepInfra 参考价：每百万 token 输入 $0.07，输出 $0.34。",
+   "provider": "deepinfra",
+   "published_at": "2026-12-01T21:42:43Z",
+   "source_url": "https://deepinfra.com/google/gemma-4-26B-A4B-it",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "platform",
+    "model": "deepinfra/google/gemma-4-26B-A4B-it",
+    "canonical": "google/gemma-4-26b-a4b-it",
+    "price": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.07,
+     "output": 0.34,
+     "cache_read": null,
+     "cache_write": null
+    }
+   }
+  },
+  {
+   "id": "prices:platform-listing:deepinfra/google/gemma-4-31B-it:2026-12-01",
+   "type": "platform-listing",
+   "title": "DeepInfra lists gemma-4-31B-it",
+   "title_zh": "DeepInfra 上架 gemma-4-31B-it",
+   "summary": "Reference price on DeepInfra: $0.2 in / $0.4 out per 1M tokens.",
+   "summary_zh": "DeepInfra 参考价：每百万 token 输入 $0.2，输出 $0.4。",
+   "provider": "deepinfra",
+   "published_at": "2026-12-01T21:42:43Z",
+   "source_url": "https://deepinfra.com/google/gemma-4-31B-it",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "platform",
+    "model": "deepinfra/google/gemma-4-31B-it",
+    "canonical": "google/gemma-4-31b-it",
+    "price": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.2,
+     "output": 0.4,
+     "cache_read": null,
+     "cache_write": null
+    }
+   }
+  },
+  {
+   "id": "prices:platform-listing:deepinfra/openai/gpt-oss-120b:2026-12-01",
+   "type": "platform-listing",
+   "title": "DeepInfra lists gpt-oss-120b",
+   "title_zh": "DeepInfra 上架 gpt-oss-120b",
+   "summary": "Reference price on DeepInfra: $0.037 in / $0.17 out per 1M tokens.",
+   "summary_zh": "DeepInfra 参考价：每百万 token 输入 $0.037，输出 $0.17。",
+   "provider": "deepinfra",
+   "published_at": "2026-12-01T21:42:43Z",
+   "source_url": "https://deepinfra.com/openai/gpt-oss-120b",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "platform",
+    "model": "deepinfra/openai/gpt-oss-120b",
+    "canonical": "openai/gpt-oss-120b",
+    "price": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.037,
+     "output": 0.17,
+     "cache_read": 0.0185,
+     "cache_write": null
+    }
+   }
+  },
+  {
+   "id": "prices:platform-listing:deepinfra/openai/gpt-oss-20b:2026-12-01",
+   "type": "platform-listing",
+   "title": "DeepInfra lists gpt-oss-20b",
+   "title_zh": "DeepInfra 上架 gpt-oss-20b",
+   "summary": "Reference price on DeepInfra: $0.03 in / $0.14 out per 1M tokens.",
+   "summary_zh": "DeepInfra 参考价：每百万 token 输入 $0.03，输出 $0.14。",
+   "provider": "deepinfra",
+   "published_at": "2026-12-01T21:42:43Z",
+   "source_url": "https://deepinfra.com/openai/gpt-oss-20b",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "platform",
+    "model": "deepinfra/openai/gpt-oss-20b",
+    "canonical": "openai/gpt-oss-20b",
+    "price": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.03,
+     "output": 0.14,
+     "cache_read": 0.015,
+     "cache_write": null
+    }
+   }
+  },
+  {
+   "id": "prices:platform-listing:openrouter/google/gemma-3-12b-it:2026-12-01",
+   "type": "platform-listing",
+   "title": "OpenRouter lists Gemma 3 12B",
+   "title_zh": "OpenRouter 上架 Gemma 3 12B",
+   "summary": "Reference price on OpenRouter: $0.05 in / $0.15 out per 1M tokens.",
+   "summary_zh": "OpenRouter 参考价：每百万 token 输入 $0.05，输出 $0.15。",
+   "provider": "openrouter",
+   "published_at": "2026-12-01T21:42:43Z",
+   "source_url": "https://openrouter.ai/google/gemma-3-12b-it",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "platform",
+    "model": "openrouter/google/gemma-3-12b-it",
+    "canonical": "google/gemma-3-12b-it",
+    "price": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.05,
+     "output": 0.15,
+     "cache_read": null,
+     "cache_write": null
+    }
+   }
+  },
+  {
+   "id": "prices:platform-listing:openrouter/google/gemma-3-27b-it:2026-12-01",
+   "type": "platform-listing",
+   "title": "OpenRouter lists Gemma 3 27B",
+   "title_zh": "OpenRouter 上架 Gemma 3 27B",
+   "summary": "Reference price on OpenRouter: $0.08 in / $0.45 out per 1M tokens.",
+   "summary_zh": "OpenRouter 参考价：每百万 token 输入 $0.08，输出 $0.45。",
+   "provider": "openrouter",
+   "published_at": "2026-12-01T21:42:43Z",
+   "source_url": "https://openrouter.ai/google/gemma-3-27b-it",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "platform",
+    "model": "openrouter/google/gemma-3-27b-it",
+    "canonical": "google/gemma-3-27b-it",
+    "price": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.08,
+     "output": 0.45,
+     "cache_read": 0.04,
+     "cache_write": null
+    }
+   }
+  },
+  {
+   "id": "prices:platform-listing:openrouter/google/gemma-3-4b-it:2026-12-01",
+   "type": "platform-listing",
+   "title": "OpenRouter lists Gemma 3 4B",
+   "title_zh": "OpenRouter 上架 Gemma 3 4B",
+   "summary": "Reference price on OpenRouter: $0.05 in / $0.1 out per 1M tokens.",
+   "summary_zh": "OpenRouter 参考价：每百万 token 输入 $0.05，输出 $0.1。",
+   "provider": "openrouter",
+   "published_at": "2026-12-01T21:42:43Z",
+   "source_url": "https://openrouter.ai/google/gemma-3-4b-it",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "platform",
+    "model": "openrouter/google/gemma-3-4b-it",
+    "canonical": "google/gemma-3-4b-it",
+    "price": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.05,
+     "output": 0.1,
+     "cache_read": null,
+     "cache_write": null
+    }
+   }
+  },
+  {
+   "id": "prices:platform-listing:openrouter/google/gemma-4-26b-a4b-it:2026-12-01",
+   "type": "platform-listing",
+   "title": "OpenRouter lists Gemma 4 26B A4B",
+   "title_zh": "OpenRouter 上架 Gemma 4 26B A4B",
+   "summary": "Reference price on OpenRouter: $0.0765 in / $0.255 out per 1M tokens.",
+   "summary_zh": "OpenRouter 参考价：每百万 token 输入 $0.0765，输出 $0.255。",
+   "provider": "openrouter",
+   "published_at": "2026-12-01T21:42:43Z",
+   "source_url": "https://openrouter.ai/google/gemma-4-26b-a4b-it",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "platform",
+    "model": "openrouter/google/gemma-4-26b-a4b-it",
+    "canonical": "google/gemma-4-26b-a4b-it",
+    "price": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.0765,
+     "output": 0.255,
+     "cache_read": 0.0425,
+     "cache_write": null
+    }
+   }
+  },
+  {
+   "id": "prices:platform-listing:openrouter/google/gemma-4-31b-it:2026-12-01",
+   "type": "platform-listing",
+   "title": "OpenRouter lists Gemma 4 31B",
+   "title_zh": "OpenRouter 上架 Gemma 4 31B",
+   "summary": "Reference price on OpenRouter: $0.2 in / $0.4 out per 1M tokens.",
+   "summary_zh": "OpenRouter 参考价：每百万 token 输入 $0.2，输出 $0.4。",
+   "provider": "openrouter",
+   "published_at": "2026-12-01T21:42:43Z",
+   "source_url": "https://openrouter.ai/google/gemma-4-31b-it",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "platform",
+    "model": "openrouter/google/gemma-4-31b-it",
+    "canonical": "google/gemma-4-31b-it",
+    "price": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.2,
+     "output": 0.4,
+     "cache_read": null,
+     "cache_write": null
+    }
+   }
+  },
+  {
+   "id": "prices:platform-listing:openrouter/openai/gpt-oss-120b:2026-12-01",
+   "type": "platform-listing",
+   "title": "OpenRouter lists gpt-oss-120b",
+   "title_zh": "OpenRouter 上架 gpt-oss-120b",
+   "summary": "Reference price on OpenRouter: $0.05 in / $0.25 out per 1M tokens.",
+   "summary_zh": "OpenRouter 参考价：每百万 token 输入 $0.05，输出 $0.25。",
+   "provider": "openrouter",
+   "published_at": "2026-12-01T21:42:43Z",
+   "source_url": "https://openrouter.ai/openai/gpt-oss-120b",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "platform",
+    "model": "openrouter/openai/gpt-oss-120b",
+    "canonical": "openai/gpt-oss-120b",
+    "price": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.05,
+     "output": 0.25,
+     "cache_read": 0.05,
+     "cache_write": null
+    }
+   }
+  },
+  {
+   "id": "prices:platform-listing:openrouter/openai/gpt-oss-20b:2026-12-01",
+   "type": "platform-listing",
+   "title": "OpenRouter lists gpt-oss-20b",
+   "title_zh": "OpenRouter 上架 gpt-oss-20b",
+   "summary": "Reference price on OpenRouter: $0.17 in / $0.36 out per 1M tokens.",
+   "summary_zh": "OpenRouter 参考价：每百万 token 输入 $0.17，输出 $0.36。",
+   "provider": "openrouter",
+   "published_at": "2026-12-01T21:42:43Z",
+   "source_url": "https://openrouter.ai/openai/gpt-oss-20b",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "platform",
+    "model": "openrouter/openai/gpt-oss-20b",
+    "canonical": "openai/gpt-oss-20b",
+    "price": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.17,
+     "output": 0.36,
+     "cache_read": 0.09,
+     "cache_write": null
+    }
+   }
+  },
+  {
+   "id": "prices:price-change:openrouter/deepseek/deepseek-v4-pro:2026-12-01T21:42:43Z",
+   "type": "price-change",
+   "title": "OpenRouter: DeepSeek V4 Pro 0423 price changed",
+   "title_zh": "OpenRouter：DeepSeek V4 Pro 0423 调价",
+   "summary": "input $0.888188 → $0.76571, output $1.5082 → $1.5722, cache read $0.2 → $0.21 (per 1M tokens).",
+   "summary_zh": "输入 $0.888188 → $0.76571，输出 $1.5082 → $1.5722，缓存读取 $0.2 → $0.21（每百万 token）。",
+   "provider": "openrouter",
+   "published_at": "2026-12-01T21:42:43Z",
+   "source_url": "https://openrouter.ai/deepseek/deepseek-v4-pro",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "platform",
+    "model": "openrouter/deepseek/deepseek-v4-pro",
+    "old": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.888188,
+     "output": 1.5082,
+     "cache_read": 0.2,
+     "cache_write": null
+    },
+    "new": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.76571,
+     "output": 1.5722,
+     "cache_read": 0.21,
+     "cache_write": null
+    }
+   }
+  },
+  {
+   "id": "prices:price-change:openrouter/google/gemini-4-argon:2026-12-01T21:42:43Z",
+   "type": "price-change",
+   "title": "OpenRouter: Gemini 4 Argon price changed",
+   "title_zh": "OpenRouter：Gemini 4 Argon 调价",
+   "summary": "input $2 → $4, output $10 → $20, cache read $0.1 → $0.2, cache write $0.1875 → $0.375 (per 1M tokens).",
+   "summary_zh": "输入 $2 → $4，输出 $10 → $20，缓存读取 $0.1 → $0.2，缓存写入 $0.1875 → $0.375（每百万 token）。",
+   "provider": "openrouter",
+   "published_at": "2026-12-01T21:42:43Z",
+   "source_url": "https://openrouter.ai/google/gemini-4-argon",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "platform",
+    "model": "openrouter/google/gemini-4-argon",
+    "old": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 2,
+     "output": 10,
+     "cache_read": 0.1,
+     "cache_write": 0.1875
+    },
+    "new": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 4,
+     "output": 20,
+     "cache_read": 0.2,
+     "cache_write": 0.375
+    }
+   }
+  },
+  {
+   "id": "prices:price-change:openrouter/google/gemini-4-carbon:2026-12-01T21:42:43Z",
+   "type": "price-change",
+   "title": "OpenRouter: Gemini 4 Carbon price changed",
+   "title_zh": "OpenRouter：Gemini 4 Carbon 调价",
+   "summary": "input $2 → $4, output $10 → $20, cache read $0.1 → $0.2, cache write $0.1875 → $0.375 (per 1M tokens).",
+   "summary_zh": "输入 $2 → $4，输出 $10 → $20，缓存读取 $0.1 → $0.2，缓存写入 $0.1875 → $0.375（每百万 token）。",
+   "provider": "openrouter",
+   "published_at": "2026-12-01T21:42:43Z",
+   "source_url": "https://openrouter.ai/google/gemini-4-carbon",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "platform",
+    "model": "openrouter/google/gemini-4-carbon",
+    "old": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 2,
+     "output": 10,
+     "cache_read": 0.1,
+     "cache_write": 0.1875
+    },
+    "new": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 4,
+     "output": 20,
+     "cache_read": 0.2,
+     "cache_write": 0.375
+    }
+   }
+  },
+  {
+   "id": "prices:price-change:openrouter/openai/gpt-5.6-sol:2026-12-01T21:42:43Z",
+   "type": "price-change",
+   "title": "OpenRouter: GPT-5.6 Sol price changed",
+   "title_zh": "OpenRouter：GPT-5.6 Sol 调价",
+   "summary": "input $4 → $5, output $20 → $30, cache read $0.4 → $0.5, cache write $5 → $6.25 (per 1M tokens).",
+   "summary_zh": "输入 $4 → $5，输出 $20 → $30，缓存读取 $0.4 → $0.5，缓存写入 $5 → $6.25（每百万 token）。",
+   "provider": "openrouter",
+   "published_at": "2026-12-01T21:42:43Z",
+   "source_url": "https://openrouter.ai/openai/gpt-5.6-sol",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "platform",
+    "model": "openrouter/openai/gpt-5.6-sol",
+    "old": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 4,
+     "output": 20,
+     "cache_read": 0.4,
+     "cache_write": 5
+    },
+    "new": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 5,
+     "output": 30,
+     "cache_read": 0.5,
+     "cache_write": 6.25
+    }
+   }
+  },
+  {
+   "id": "prices:removed:openrouter/google/gemini-2.5-flash:2026-12-01",
+   "type": "removed",
+   "title": "OpenRouter no longer lists Gemini 2.5 Flash",
+   "title_zh": "OpenRouter 下架 Gemini 2.5 Flash",
+   "summary": "No longer in the platform's price list.",
+   "summary_zh": "已不在该平台的价格表里。",
+   "provider": "openrouter",
+   "published_at": "2026-12-01T21:42:43Z",
+   "source_url": "https://openrouter.ai/google/gemini-2.5-flash",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "platform",
+    "model": "openrouter/google/gemini-2.5-flash"
+   }
+  },
+  {
+   "id": "prices:removed:openrouter/google/gemini-2.5-pro:2026-12-01",
+   "type": "removed",
+   "title": "OpenRouter no longer lists Gemini 2.5 Pro",
+   "title_zh": "OpenRouter 下架 Gemini 2.5 Pro",
+   "summary": "No longer in the platform's price list.",
+   "summary_zh": "已不在该平台的价格表里。",
+   "provider": "openrouter",
+   "published_at": "2026-12-01T21:42:43Z",
+   "source_url": "https://openrouter.ai/google/gemini-2.5-pro",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "platform",
+    "model": "openrouter/google/gemini-2.5-pro"
+   }
+  },
   {
    "id": "plans:plan-change:alibaba/qoder/free:added",
    "type": "plan-change",
