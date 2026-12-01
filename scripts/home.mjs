@@ -34,6 +34,13 @@ export const SECTIONS = [
     zh: { name: '论文', line: 'Hugging Face 每日热门论文，和 arXiv 上 AI 方向的新论文。' },
     data: [['v1/papers.json', 'JSON'], ['v1/hf-daily.csv', 'CSV · Daily Papers'], ['v1/arxiv.csv', 'CSV · arXiv'], ['v1/papers.schema.json', 'Schema']],
   },
+  {
+    id: 'deprecations',
+    liveFx: false,
+    en: { name: 'Deprecations', line: 'When each LLM API model shuts down and what to move to, from official deprecation pages.' },
+    zh: { name: '停用日历', line: '各家大模型 API 的下线日期和替代模型，只取官方停用公告。' },
+    data: [['v1/deprecations.json', 'JSON'], ['v1/deprecations.csv', 'CSV'], ['v1/deprecations.ics', 'iCalendar'], ['v1/feed.xml', 'Atom'], ['v1/deprecations.schema.json', 'Schema']],
+  },
 ];
 
 const T = {
@@ -59,7 +66,10 @@ const T = {
       plans: (d) => `${d.vendors.length} vendors · ${d.plans.length} plans`,
       status: (d) => `${d.providers.filter((p) => p.status_page).length} status pages · every 30 min`,
       papers: (d) => `${d.hf_daily[0]?.papers.length ?? 0} on Daily Papers · ${d.arxiv.papers.length} new on arXiv`,
+      deprecations: (d) => `${d.records.filter((r) => r.status === 'upcoming' && r.kind === 'model').length} upcoming · ${d.vendors.length} vendors`,
     },
+    soon: 'Next shutdowns',
+    inDays: (n) => (n === 0 ? 'today' : `${n} d`),
     data: 'Data URLs: JSON and CSV',
     updated: 'Updated',
     license: 'Code MIT · Data CC BY 4.0',
@@ -87,7 +97,10 @@ const T = {
       plans: (d) => `${d.vendors.length} 家厂商 · ${d.plans.length} 个套餐`,
       status: (d) => `${d.providers.filter((p) => p.status_page).length} 个官方状态页 · 每 30 分钟更新`,
       papers: (d) => `每日论文 ${d.hf_daily[0]?.papers.length ?? 0} 篇 · arXiv 新论文 ${d.arxiv.papers.length} 篇`,
+      deprecations: (d) => `${d.records.filter((r) => r.status === 'upcoming' && r.kind === 'model').length} 项即将停用 · ${d.vendors.length} 家厂商`,
     },
+    soon: '最近要停用的模型',
+    inDays: (n) => (n === 0 ? '今天' : `${n} 天`),
     data: '数据地址：JSON 和 CSV',
     updated: '更新于',
     license: '代码 MIT · 数据 CC BY 4.0',
@@ -307,11 +320,20 @@ export function renderHome(data, lang) {
       .join('')}</ul>`;
   }
 
-  const body = { prices, plans, status, papers };
+  // Deprecations card: the next models to shut down.
+  let deprecations = '';
+  if (data.deprecations) {
+    const rows = data.deprecations.records.filter((r) => r.status === 'upcoming' && r.kind === 'model').slice(0, 4);
+    deprecations = `<p class="k">${t.soon}</p><ul>${rows
+      .map((r) => `<li><span><img src="${root}prices/icons/${r.vendor}.svg" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">${esc(r.models[0])}</span><b>${esc(t.inDays(r.days_left))}</b></li>`)
+      .join('')}</ul>`;
+  }
+
+  const body = { prices, plans, status, papers, deprecations };
   const secs = SECTIONS.map((s, i) => {
     const d = data[s.id];
     const n = d ? t.stats[s.id](d) : '';
-    return `<a class="sec enter" style="--i:${i + 1}" href="${link(s.id)}"><h2>${esc(s[lang].name)}${ARROW}</h2><p class="l">${esc(s[lang].line)}</p>${body[s.id]}<span class="n">${esc(n)}</span></a>`;
+    return `<a class="sec enter" style="--i:${i + 1}" href="${link(s.id)}"><h2>${esc(s[lang].name)}${ARROW}</h2><p class="l">${esc(s[lang].line)}</p>${body[s.id] || ''}<span class="n">${esc(n)}</span></a>`;
   }).join('');
   const rows = SECTIONS.flatMap((s) =>
     s.data.map(([p, kind]) => `<tr><td>${esc(s[lang].name)} · ${esc(kind)}</td><td><a href="${root}${s.id}/${p}"><code>${BASE_URL}${s.id}/${p}</code></a></td></tr>`),

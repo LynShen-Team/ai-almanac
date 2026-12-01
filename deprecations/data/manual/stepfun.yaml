@@ -1,0 +1,8 @@
+vendor: stepfun
+records:
+  - models: [step-2x-large, step-image-edit-2]
+    shutdown: 2026-10-10
+    replacement_text: 未指定替代模型
+    note: 文生图、图生图和图像编辑接口同日停止
+    source: https://platform.stepfun.com/docs/zh/announcements/image-model-retirement
+    checked_at: 2026-12-02

@@ -1,0 +1,2933 @@
+{
+  "vendor": "openai",
+  "source": {
+    "adapter": "openai",
+    "url": "https://developers.openai.com/api/docs/deprecations.md",
+    "page": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "http": {
+    "etag": "W/\"5d8cc49585e27bb2ba575a7d96d3852c\"",
+    "last_modified": "Tue, 01 Dec 2026 18:58:46 GMT"
+  },
+  "checked_at": "2026-12-01",
+  "records": [
+    {
+      "key": "gpt-5",
+      "kind": "model",
+      "models": [
+        "gpt-5",
+        "gpt-5-2025-08-07"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": "2026-06-11",
+      "shutdown": "2026-12-11",
+      "precision": "exact",
+      "replacement": [
+        "gpt-6.2-sol"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-5-mini",
+      "kind": "model",
+      "models": [
+        "gpt-5-mini",
+        "gpt-5-mini-2025-08-07"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": "2026-06-11",
+      "shutdown": "2026-12-11",
+      "precision": "exact",
+      "replacement": [
+        "gpt-6.1-terra"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-5-nano",
+      "kind": "model",
+      "models": [
+        "gpt-5-nano",
+        "gpt-5-nano-2025-08-07"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": "2026-06-11",
+      "shutdown": "2026-12-11",
+      "precision": "exact",
+      "replacement": [
+        "gpt-6-luna"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-5-pro",
+      "kind": "model",
+      "models": [
+        "gpt-5-pro",
+        "gpt-5-pro-2025-10-06"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": "2026-06-11",
+      "shutdown": "2026-12-11",
+      "precision": "exact",
+      "replacement": [
+        "gpt-6.2-sol"
+      ],
+      "replacement_text": "gpt-6.2-sol (reasoning.mode: pro) in the Responses API",
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "o3",
+      "kind": "model",
+      "models": [
+        "o3",
+        "o3-2025-04-16"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": "2026-06-11",
+      "shutdown": "2026-12-11",
+      "precision": "exact",
+      "replacement": [
+        "gpt-6.2-sol"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "o3-pro",
+      "kind": "model",
+      "models": [
+        "o3-pro",
+        "o3-pro-2025-06-10"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": "2026-06-11",
+      "shutdown": "2026-12-11",
+      "precision": "exact",
+      "replacement": [
+        "gpt-6.2-sol"
+      ],
+      "replacement_text": "gpt-6.2-sol (reasoning.mode: pro) in the Responses API",
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "tts-1",
+      "kind": "model",
+      "models": [
+        "tts-1"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": "2026-10-01",
+      "shutdown": "2027-01-06",
+      "precision": "exact",
+      "replacement": [
+        "gpt-realtime-2.1-mini"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "tts-1-hd",
+      "kind": "model",
+      "models": [
+        "tts-1-hd"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": "2026-10-01",
+      "shutdown": "2027-01-06",
+      "precision": "exact",
+      "replacement": [
+        "gpt-realtime-2.1-mini"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-4o-mini-tts",
+      "kind": "model",
+      "models": [
+        "gpt-4o-mini-tts",
+        "gpt-4o-mini-tts-2025-03-20",
+        "gpt-4o-mini-tts-2025-12-15"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": "2026-10-01",
+      "shutdown": "2027-01-06",
+      "precision": "exact",
+      "replacement": [
+        "gpt-realtime-2.1-mini"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-4o-2024-08-06",
+      "kind": "model",
+      "models": [
+        "gpt-4o-2024-08-06",
+        "gpt-4o-2024-11-20"
+      ],
+      "label": "GPT-4o",
+      "state": "deprecated",
+      "announced": "2026-10-14",
+      "shutdown": "2027-01-14",
+      "precision": "exact",
+      "replacement": [
+        "gpt-6-luna"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-4o-mini-2024-07-18",
+      "kind": "model",
+      "models": [
+        "gpt-4o-mini-2024-07-18"
+      ],
+      "label": "GPT-4o mini",
+      "state": "deprecated",
+      "announced": "2026-10-14",
+      "shutdown": "2027-01-14",
+      "precision": "exact",
+      "replacement": [
+        "gpt-6-luna"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-4.1-2025-04-14",
+      "kind": "model",
+      "models": [
+        "gpt-4.1-2025-04-14"
+      ],
+      "label": "GPT-4.1",
+      "state": "deprecated",
+      "announced": "2026-10-14",
+      "shutdown": "2027-01-14",
+      "precision": "exact",
+      "replacement": [
+        "gpt-6-luna"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-4.1-mini-2025-04-14",
+      "kind": "model",
+      "models": [
+        "gpt-4.1-mini-2025-04-14"
+      ],
+      "label": "GPT-4.1 mini",
+      "state": "deprecated",
+      "announced": "2026-10-14",
+      "shutdown": "2027-01-14",
+      "precision": "exact",
+      "replacement": [
+        "gpt-6-luna"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-realtime",
+      "kind": "model",
+      "models": [
+        "gpt-realtime",
+        "gpt-realtime-2025-08-28"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": "2026-07-20",
+      "shutdown": "2027-01-20",
+      "precision": "exact",
+      "replacement": [
+        "gpt-realtime-2.1"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-audio",
+      "kind": "model",
+      "models": [
+        "gpt-audio",
+        "gpt-audio-2025-08-28"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": "2026-07-20",
+      "shutdown": "2027-01-20",
+      "precision": "exact",
+      "replacement": [
+        "gpt-audio-1.5"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-4o-audio",
+      "kind": "model",
+      "models": [
+        "gpt-4o-audio"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": "2026-07-20",
+      "shutdown": "2027-01-20",
+      "precision": "exact",
+      "replacement": [
+        "gpt-audio-1.5"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-4o-realtime",
+      "kind": "model",
+      "models": [
+        "gpt-4o-realtime"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": "2026-07-20",
+      "shutdown": "2027-01-20",
+      "precision": "exact",
+      "replacement": [
+        "gpt-realtime-2.1"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-realtime-mini",
+      "kind": "model",
+      "models": [
+        "gpt-realtime-mini",
+        "gpt-realtime-mini-2025-12-15"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": "2026-07-20",
+      "shutdown": "2027-01-20",
+      "precision": "exact",
+      "replacement": [
+        "gpt-realtime-2.1-mini"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-audio-mini",
+      "kind": "model",
+      "models": [
+        "gpt-audio-mini",
+        "gpt-audio-mini-2025-12-15"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": "2026-07-20",
+      "shutdown": "2027-01-20",
+      "precision": "exact",
+      "replacement": [
+        "gpt-audio-1.5"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-4o-mini-realtime",
+      "kind": "model",
+      "models": [
+        "gpt-4o-mini-realtime"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": "2026-07-20",
+      "shutdown": "2027-01-20",
+      "precision": "exact",
+      "replacement": [
+        "gpt-realtime-2.1-mini"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-4o-mini-audio",
+      "kind": "model",
+      "models": [
+        "gpt-4o-mini-audio"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": "2026-07-20",
+      "shutdown": "2027-01-20",
+      "precision": "exact",
+      "replacement": [
+        "gpt-audio-1.5"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-4o-mini-transcribe-2025-03-20",
+      "kind": "model",
+      "models": [
+        "gpt-4o-mini-transcribe-2025-03-20"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": "2026-07-20",
+      "shutdown": "2027-01-20",
+      "precision": "exact",
+      "replacement": [
+        "gpt-4o-mini-transcribe-2025-12-15"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-5.5-cyber-preview",
+      "kind": "model",
+      "models": [
+        "gpt-5.5-cyber-preview"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": "2026-11-05",
+      "shutdown": "2027-02-01",
+      "precision": "exact",
+      "replacement": [],
+      "replacement_text": "The most capable cyber model available to you.",
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-image-2",
+      "kind": "model",
+      "models": [
+        "gpt-image-2",
+        "gpt-image-2-2026-04-21"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": "2026-11-10",
+      "shutdown": "2027-02-10",
+      "precision": "exact",
+      "replacement": [
+        "gpt-image-2.6-sunburst",
+        "gpt-image-2.6-flare"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "whisper-1",
+      "kind": "model",
+      "models": [
+        "whisper-1"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": "2026-08-26",
+      "shutdown": "2027-02-26",
+      "precision": "exact",
+      "replacement": [
+        "gpt-live-transcribe",
+        "gpt-transcribe"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-4o-transcribe",
+      "kind": "model",
+      "models": [
+        "gpt-4o-transcribe"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": "2026-08-26",
+      "shutdown": "2027-02-26",
+      "precision": "exact",
+      "replacement": [
+        "gpt-live-transcribe",
+        "gpt-transcribe"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-4o-mini-transcribe",
+      "kind": "model",
+      "models": [
+        "gpt-4o-mini-transcribe",
+        "gpt-4o-mini-transcribe-2025-12-15"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": "2026-08-26",
+      "shutdown": "2027-02-26",
+      "precision": "exact",
+      "replacement": [
+        "gpt-live-transcribe",
+        "gpt-transcribe"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-4o-transcribe-diarize",
+      "kind": "model",
+      "models": [
+        "gpt-4o-transcribe-diarize"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": "2026-08-26",
+      "shutdown": "2027-02-26",
+      "precision": "exact",
+      "replacement": [
+        "gpt-live-transcribe",
+        "gpt-transcribe"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-5.3-codex",
+      "kind": "model",
+      "models": [
+        "gpt-5.3-codex"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": "2026-10-01",
+      "shutdown": "2027-04-01",
+      "precision": "exact",
+      "replacement": [
+        "gpt-6.2-sol"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-5.4-nano",
+      "kind": "model",
+      "models": [
+        "gpt-5.4-nano",
+        "gpt-5.4-nano-2026-03-17"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": "2026-10-01",
+      "shutdown": "2027-04-01",
+      "precision": "exact",
+      "replacement": [
+        "gpt-6-luna"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-5.1",
+      "kind": "model",
+      "models": [
+        "gpt-5.1",
+        "gpt-5.1-2025-11-13"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": "2026-10-01",
+      "shutdown": "2027-04-01",
+      "precision": "exact",
+      "replacement": [
+        "gpt-6.2-sol"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "self-serve-fine-tuning-job-creation",
+      "kind": "feature",
+      "models": [],
+      "label": "Self-serve fine-tuning job creation",
+      "state": "restricted",
+      "announced": "2026-05-07",
+      "shutdown": "2026-12-15",
+      "precision": "exact",
+      "replacement": [],
+      "replacement_text": "See the fine-tuning timeline.",
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-5-2-gpt-5-4-and-gpt-5-4-mini-with-eu-data-residency-and-",
+      "kind": "feature",
+      "models": [],
+      "label": "GPT-5.2, GPT-5.4, and GPT-5.4 mini with EU data residency and service_tier: fast or priority",
+      "state": "deprecated",
+      "announced": "2026-11-18",
+      "shutdown": "2027-01-11",
+      "precision": "exact",
+      "replacement": [],
+      "replacement_text": "The same models with EU data residency and Standard processing (service_tier: default), or the GPT-6.2 model family.",
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "v1-audio-translations",
+      "kind": "feature",
+      "models": [],
+      "label": "/v1/audio/translations",
+      "state": "deprecated",
+      "announced": "2026-08-26",
+      "shutdown": "2027-02-26",
+      "precision": "exact",
+      "replacement": [],
+      "replacement_text": "/v1/realtime/translations",
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-image-1-mini",
+      "kind": "model",
+      "models": [
+        "gpt-image-1-mini"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-06-02",
+      "shutdown": "2026-12-01",
+      "precision": "exact",
+      "replacement": [
+        "gpt-image-2.6-sunburst",
+        "gpt-image-2.6-flare"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-image-1.5",
+      "kind": "model",
+      "models": [
+        "gpt-image-1.5",
+        "gpt-image-1.5-2025-12-16"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-06-02",
+      "shutdown": "2026-12-01",
+      "precision": "exact",
+      "replacement": [
+        "gpt-image-2.6-sunburst",
+        "gpt-image-2.6-flare"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "chatgpt-image-latest",
+      "kind": "model",
+      "models": [
+        "chatgpt-image-latest"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-06-02",
+      "shutdown": "2026-12-01",
+      "precision": "exact",
+      "replacement": [
+        "gpt-image-2.6-sunburst",
+        "gpt-image-2.6-flare"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "v1-prompts-and-reusable-prompt-objects",
+      "kind": "feature",
+      "models": [],
+      "label": "/v1/prompts and reusable prompt objects",
+      "state": "retired",
+      "announced": "2026-06-03",
+      "shutdown": "2026-11-30",
+      "precision": "exact",
+      "replacement": [],
+      "replacement_text": "Move prompts into code",
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "evals-api-and-dashboard-datasets-prompt-optimizer-and-grader",
+      "kind": "feature",
+      "models": [],
+      "label": "Evals API and dashboard, Datasets, prompt optimizer, and graders for eval workflows",
+      "state": "retired",
+      "announced": "2026-06-03",
+      "shutdown": "2026-11-30",
+      "precision": "exact",
+      "replacement": [],
+      "replacement_text": "Promptfoo. Fine-tuning",
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "agent-builder",
+      "kind": "feature",
+      "models": [],
+      "label": "Agent Builder",
+      "state": "retired",
+      "announced": "2026-06-03",
+      "shutdown": "2026-11-30",
+      "precision": "exact",
+      "replacement": [],
+      "replacement_text": "Agents SDK or ChatGPT Workspace Agents",
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-3.5-turbo-0125",
+      "kind": "model",
+      "models": [
+        "gpt-3.5-turbo-0125",
+        "gpt-3.5-turbo",
+        "gpt-3.5-turbo-completions"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-04-22",
+      "shutdown": "2026-10-23",
+      "precision": "exact",
+      "replacement": [
+        "gpt-5.6-terra"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-4-0613",
+      "kind": "model",
+      "models": [
+        "gpt-4-0613",
+        "gpt-4",
+        "gpt-4-0613-completions",
+        "gpt-4-completions"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-04-22",
+      "shutdown": "2026-10-23",
+      "precision": "exact",
+      "replacement": [
+        "gpt-5.6-sol"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-4-1106-preview",
+      "kind": "model",
+      "models": [
+        "gpt-4-1106-preview"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-04-22",
+      "shutdown": "2026-10-23",
+      "precision": "exact",
+      "replacement": [
+        "gpt-5.6-sol"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-4-turbo",
+      "kind": "model",
+      "models": [
+        "gpt-4-turbo",
+        "gpt-4-turbo-2024-04-09",
+        "gpt-4-turbo-completions"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-04-22",
+      "shutdown": "2026-10-23",
+      "precision": "exact",
+      "replacement": [
+        "gpt-5.6-sol"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-4.1-nano",
+      "kind": "model",
+      "models": [
+        "gpt-4.1-nano",
+        "gpt-4.1-nano-2025-04-14"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-04-22",
+      "shutdown": "2026-10-23",
+      "precision": "exact",
+      "replacement": [
+        "gpt-5.6-luna"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-4o-2024-05-13",
+      "kind": "model",
+      "models": [
+        "gpt-4o-2024-05-13"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-04-22",
+      "shutdown": "2026-10-23",
+      "precision": "exact",
+      "replacement": [
+        "gpt-5.6-sol"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-image-1",
+      "kind": "model",
+      "models": [
+        "gpt-image-1"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-04-22",
+      "shutdown": "2026-10-23",
+      "precision": "exact",
+      "replacement": [
+        "gpt-image-2.5-sunburst",
+        "gpt-image-2.5-flare"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "o1-2024-12-17",
+      "kind": "model",
+      "models": [
+        "o1-2024-12-17",
+        "o1"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-04-22",
+      "shutdown": "2026-10-23",
+      "precision": "exact",
+      "replacement": [
+        "gpt-5.6-sol"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "o1-pro-2025-03-19",
+      "kind": "model",
+      "models": [
+        "o1-pro-2025-03-19",
+        "o1-pro"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-04-22",
+      "shutdown": "2026-10-23",
+      "precision": "exact",
+      "replacement": [
+        "gpt-5.6-sol"
+      ],
+      "replacement_text": "gpt-5.6-sol (reasoning.mode: pro)",
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "o3-mini-2025-01-31",
+      "kind": "model",
+      "models": [
+        "o3-mini-2025-01-31",
+        "o3-mini"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-04-22",
+      "shutdown": "2026-10-23",
+      "precision": "exact",
+      "replacement": [
+        "gpt-5.6-sol"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "ft-o4-mini-2025-04-16",
+      "kind": "model",
+      "models": [
+        "ft-o4-mini-2025-04-16"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-04-22",
+      "shutdown": "2026-10-23",
+      "precision": "exact",
+      "replacement": [
+        "gpt-5.6-terra"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "o4-mini-2025-04-16",
+      "kind": "model",
+      "models": [
+        "o4-mini-2025-04-16",
+        "o4-mini"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-04-22",
+      "shutdown": "2026-10-23",
+      "precision": "exact",
+      "replacement": [
+        "gpt-5.6-terra"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-5.4-cyber",
+      "kind": "model",
+      "models": [
+        "gpt-5.4-cyber"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-09-11",
+      "shutdown": "2026-10-01",
+      "precision": "exact",
+      "replacement": [],
+      "replacement_text": "The most capable cyber model available to you.",
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-3.5-turbo-instruct",
+      "kind": "model",
+      "models": [
+        "gpt-3.5-turbo-instruct"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2025-09-26",
+      "shutdown": "2026-09-28",
+      "precision": "exact",
+      "replacement": [
+        "gpt-5.6-terra"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "babbage-002",
+      "kind": "model",
+      "models": [
+        "babbage-002"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2025-09-26",
+      "shutdown": "2026-09-28",
+      "precision": "exact",
+      "replacement": [
+        "gpt-5.6-terra"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "davinci-002",
+      "kind": "model",
+      "models": [
+        "davinci-002"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2025-09-26",
+      "shutdown": "2026-09-28",
+      "precision": "exact",
+      "replacement": [
+        "gpt-5.6-terra"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-3.5-turbo-1106",
+      "kind": "model",
+      "models": [
+        "gpt-3.5-turbo-1106"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2025-09-26",
+      "shutdown": "2026-09-28",
+      "precision": "exact",
+      "replacement": [
+        "gpt-5.6-terra"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "videos-api",
+      "kind": "feature",
+      "models": [],
+      "label": "Videos API",
+      "state": "retired",
+      "announced": "2026-03-24",
+      "shutdown": "2026-09-24",
+      "precision": "exact",
+      "replacement": [],
+      "replacement_text": "No one-to-one replacement",
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "sora-2",
+      "kind": "model",
+      "models": [
+        "sora-2"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-03-24",
+      "shutdown": "2026-09-24",
+      "precision": "exact",
+      "replacement": [],
+      "replacement_text": "No one-to-one replacement",
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "sora-2-pro",
+      "kind": "model",
+      "models": [
+        "sora-2-pro"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-03-24",
+      "shutdown": "2026-09-24",
+      "precision": "exact",
+      "replacement": [],
+      "replacement_text": "No one-to-one replacement",
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "sora-2-2025-10-06",
+      "kind": "model",
+      "models": [
+        "sora-2-2025-10-06"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-03-24",
+      "shutdown": "2026-09-24",
+      "precision": "exact",
+      "replacement": [],
+      "replacement_text": "No one-to-one replacement",
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "sora-2-2025-12-08",
+      "kind": "model",
+      "models": [
+        "sora-2-2025-12-08"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-03-24",
+      "shutdown": "2026-09-24",
+      "precision": "exact",
+      "replacement": [],
+      "replacement_text": "No one-to-one replacement",
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "sora-2-pro-2025-10-06",
+      "kind": "model",
+      "models": [
+        "sora-2-pro-2025-10-06"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-03-24",
+      "shutdown": "2026-09-24",
+      "precision": "exact",
+      "replacement": [],
+      "replacement_text": "No one-to-one replacement",
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "assistants-api",
+      "kind": "feature",
+      "models": [],
+      "label": "Assistants API",
+      "state": "retired",
+      "announced": "2025-08-26",
+      "shutdown": "2026-08-26",
+      "precision": "exact",
+      "replacement": [],
+      "replacement_text": "Responses API and Conversations API (migration guide)",
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-5.2-chat-latest",
+      "kind": "model",
+      "models": [
+        "gpt-5.2-chat-latest"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-05-08",
+      "shutdown": "2026-08-10",
+      "precision": "exact",
+      "replacement": [
+        "gpt-5.6-sol"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-5.3-chat-latest",
+      "kind": "model",
+      "models": [
+        "gpt-5.3-chat-latest"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-05-08",
+      "shutdown": "2026-08-10",
+      "precision": "exact",
+      "replacement": [
+        "gpt-5.6-sol"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "computer-use-preview-2025-03-11",
+      "kind": "model",
+      "models": [
+        "computer-use-preview-2025-03-11",
+        "computer-use-preview"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-04-22",
+      "shutdown": "2026-07-23",
+      "precision": "exact",
+      "replacement": [
+        "gpt-5.6-terra"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-4o-mini-search-preview-2025-03-11",
+      "kind": "model",
+      "models": [
+        "gpt-4o-mini-search-preview-2025-03-11"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-04-22",
+      "shutdown": "2026-07-23",
+      "precision": "exact",
+      "replacement": [
+        "gpt-5.6-terra"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-4o-search-preview-2025-03-11",
+      "kind": "model",
+      "models": [
+        "gpt-4o-search-preview-2025-03-11"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-04-22",
+      "shutdown": "2026-07-23",
+      "precision": "exact",
+      "replacement": [
+        "gpt-5.6-terra"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-5-chat-latest",
+      "kind": "model",
+      "models": [
+        "gpt-5-chat-latest"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-04-22",
+      "shutdown": "2026-07-23",
+      "precision": "exact",
+      "replacement": [
+        "gpt-5.6-sol"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-5-codex",
+      "kind": "model",
+      "models": [
+        "gpt-5-codex"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-04-22",
+      "shutdown": "2026-07-23",
+      "precision": "exact",
+      "replacement": [
+        "gpt-5.6-sol"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-5.1-chat-latest",
+      "kind": "model",
+      "models": [
+        "gpt-5.1-chat-latest"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-04-22",
+      "shutdown": "2026-07-23",
+      "precision": "exact",
+      "replacement": [
+        "gpt-5.6-sol"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-5.1-codex",
+      "kind": "model",
+      "models": [
+        "gpt-5.1-codex"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-04-22",
+      "shutdown": "2026-07-23",
+      "precision": "exact",
+      "replacement": [
+        "gpt-5.6-sol"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-5.1-codex-max",
+      "kind": "model",
+      "models": [
+        "gpt-5.1-codex-max"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-04-22",
+      "shutdown": "2026-07-23",
+      "precision": "exact",
+      "replacement": [
+        "gpt-5.6-sol"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-5.1-codex-mini",
+      "kind": "model",
+      "models": [
+        "gpt-5.1-codex-mini"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-04-22",
+      "shutdown": "2026-07-23",
+      "precision": "exact",
+      "replacement": [
+        "gpt-5.6-terra"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-audio-mini-2025-10-06",
+      "kind": "model",
+      "models": [
+        "gpt-audio-mini-2025-10-06"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-04-22",
+      "shutdown": "2026-07-23",
+      "precision": "exact",
+      "replacement": [
+        "gpt-audio-1.5"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-realtime-mini-2025-10-06",
+      "kind": "model",
+      "models": [
+        "gpt-realtime-mini-2025-10-06"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-04-22",
+      "shutdown": "2026-07-23",
+      "precision": "exact",
+      "replacement": [
+        "gpt-realtime-2.1-mini"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "o3-deep-research-2025-06-26",
+      "kind": "model",
+      "models": [
+        "o3-deep-research-2025-06-26",
+        "o3-deep-research"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-04-22",
+      "shutdown": "2026-07-23",
+      "precision": "exact",
+      "replacement": [
+        "gpt-5.6-sol"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "o4-mini-deep-research-2025-06-26",
+      "kind": "model",
+      "models": [
+        "o4-mini-deep-research-2025-06-26",
+        "o4-mini-deep-research"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-04-22",
+      "shutdown": "2026-07-23",
+      "precision": "exact",
+      "replacement": [
+        "gpt-5.6-sol"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-5.2-codex",
+      "kind": "model",
+      "models": [
+        "gpt-5.2-codex"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2026-04-22",
+      "shutdown": "2026-07-23",
+      "precision": "exact",
+      "replacement": [
+        "gpt-5.6-sol"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "dall-e-2",
+      "kind": "model",
+      "models": [
+        "dall-e-2"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2025-11-14",
+      "shutdown": "2026-05-12",
+      "precision": "exact",
+      "replacement": [],
+      "replacement_text": "Image generation guide",
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "dall-e-3",
+      "kind": "model",
+      "models": [
+        "dall-e-3"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2025-11-14",
+      "shutdown": "2026-05-12",
+      "precision": "exact",
+      "replacement": [],
+      "replacement_text": "Image generation guide",
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "openai-beta-realtime-v1",
+      "kind": "feature",
+      "models": [],
+      "label": "OpenAI-Beta: realtime=v1",
+      "state": "retired",
+      "announced": "2025-09-15",
+      "shutdown": "2026-05-12",
+      "precision": "exact",
+      "replacement": [],
+      "replacement_text": "Realtime API migration guide",
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-4o-realtime-preview",
+      "kind": "model",
+      "models": [
+        "gpt-4o-realtime-preview"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2025-09-15",
+      "shutdown": "2026-05-07",
+      "precision": "exact",
+      "replacement": [
+        "gpt-realtime-1.5"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-4o-realtime-preview-2025-06-03",
+      "kind": "model",
+      "models": [
+        "gpt-4o-realtime-preview-2025-06-03"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2025-09-15",
+      "shutdown": "2026-05-07",
+      "precision": "exact",
+      "replacement": [
+        "gpt-realtime-1.5"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-4o-realtime-preview-2024-12-17",
+      "kind": "model",
+      "models": [
+        "gpt-4o-realtime-preview-2024-12-17"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2025-09-15",
+      "shutdown": "2026-05-07",
+      "precision": "exact",
+      "replacement": [
+        "gpt-realtime-1.5"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-4o-mini-realtime-preview",
+      "kind": "model",
+      "models": [
+        "gpt-4o-mini-realtime-preview"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2025-09-15",
+      "shutdown": "2026-05-07",
+      "precision": "exact",
+      "replacement": [
+        "gpt-realtime-mini"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-4o-audio-preview",
+      "kind": "model",
+      "models": [
+        "gpt-4o-audio-preview"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2025-09-15",
+      "shutdown": "2026-05-07",
+      "precision": "exact",
+      "replacement": [
+        "gpt-audio-1.5"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-4o-mini-audio-preview",
+      "kind": "model",
+      "models": [
+        "gpt-4o-mini-audio-preview"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2025-09-15",
+      "shutdown": "2026-05-07",
+      "precision": "exact",
+      "replacement": [
+        "gpt-audio-mini"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-4-0314",
+      "kind": "model",
+      "models": [
+        "gpt-4-0314"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2025-09-26",
+      "shutdown": "2026-03-26",
+      "precision": "exact",
+      "replacement": [
+        "gpt-5",
+        "gpt-4.1"
+      ],
+      "replacement_text": "gpt-5, or gpt-4.1 for latency-sensitive tasks that don't require reasoning",
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-4-0125-preview",
+      "kind": "model",
+      "models": [
+        "gpt-4-0125-preview",
+        "gpt-4-turbo-preview",
+        "gpt-4-turbo-preview-completions"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2025-09-26",
+      "shutdown": "2026-03-26",
+      "precision": "exact",
+      "replacement": [
+        "gpt-5",
+        "gpt-4.1"
+      ],
+      "replacement_text": "gpt-5, or gpt-4.1 for latency-sensitive tasks that don't require reasoning",
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "chatgpt-4o-latest",
+      "kind": "model",
+      "models": [
+        "chatgpt-4o-latest"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2025-11-18",
+      "shutdown": "2026-02-17",
+      "precision": "exact",
+      "replacement": [
+        "gpt-5.1-chat-latest"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "codex-mini-latest",
+      "kind": "model",
+      "models": [
+        "codex-mini-latest"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2025-11-17",
+      "shutdown": "2026-02-12",
+      "precision": "exact",
+      "replacement": [
+        "gpt-5-codex-mini"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "text-moderation-007",
+      "kind": "model",
+      "models": [
+        "text-moderation-007"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2025-04-28",
+      "shutdown": "2025-10-27",
+      "precision": "exact",
+      "replacement": [
+        "omni-moderation"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "text-moderation-stable",
+      "kind": "model",
+      "models": [
+        "text-moderation-stable"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2025-04-28",
+      "shutdown": "2025-10-27",
+      "precision": "exact",
+      "replacement": [
+        "omni-moderation"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "text-moderation-latest",
+      "kind": "model",
+      "models": [
+        "text-moderation-latest"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2025-04-28",
+      "shutdown": "2025-10-27",
+      "precision": "exact",
+      "replacement": [
+        "omni-moderation"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "o1-mini",
+      "kind": "model",
+      "models": [
+        "o1-mini"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2025-04-28",
+      "shutdown": "2025-10-27",
+      "precision": "exact",
+      "replacement": [
+        "o4-mini"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-4o-realtime-preview-2024-10-01",
+      "kind": "model",
+      "models": [
+        "gpt-4o-realtime-preview-2024-10-01"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2025-06-10",
+      "shutdown": "2025-10-10",
+      "precision": "exact",
+      "replacement": [
+        "gpt-realtime-1.5"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-4o-audio-preview-2024-10-01",
+      "kind": "model",
+      "models": [
+        "gpt-4o-audio-preview-2024-10-01"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2025-06-10",
+      "shutdown": "2025-10-10",
+      "precision": "exact",
+      "replacement": [
+        "gpt-audio-1.5"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "o1-preview",
+      "kind": "model",
+      "models": [
+        "o1-preview"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2025-04-28",
+      "shutdown": "2025-07-28",
+      "precision": "exact",
+      "replacement": [
+        "o3"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-4.5-preview",
+      "kind": "model",
+      "models": [
+        "gpt-4.5-preview"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2025-04-14",
+      "shutdown": "2025-07-14",
+      "precision": "exact",
+      "replacement": [
+        "gpt-4.1"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-4-32k",
+      "kind": "model",
+      "models": [
+        "gpt-4-32k"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2024-06-06",
+      "shutdown": "2025-06-06",
+      "precision": "exact",
+      "replacement": [
+        "gpt-4o"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-4-32k-0613",
+      "kind": "model",
+      "models": [
+        "gpt-4-32k-0613"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2024-06-06",
+      "shutdown": "2025-06-06",
+      "precision": "exact",
+      "replacement": [
+        "gpt-4o"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-4-32k-0314",
+      "kind": "model",
+      "models": [
+        "gpt-4-32k-0314"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2023-06-13",
+      "shutdown": "2025-06-06",
+      "precision": "exact",
+      "replacement": [
+        "gpt-4o"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "openai-beta-assistants-v1",
+      "kind": "feature",
+      "models": [],
+      "label": "OpenAI-Beta: assistants=v1",
+      "state": "retired",
+      "announced": "2024-10-02",
+      "shutdown": "2024-12-18",
+      "precision": "exact",
+      "replacement": [],
+      "replacement_text": "OpenAI-Beta: assistants=v2 (migration guide)",
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-4-vision-preview",
+      "kind": "model",
+      "models": [
+        "gpt-4-vision-preview"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2024-06-06",
+      "shutdown": "2024-12-06",
+      "precision": "exact",
+      "replacement": [
+        "gpt-4o"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-4-1106-vision-preview",
+      "kind": "model",
+      "models": [
+        "gpt-4-1106-vision-preview"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2024-06-06",
+      "shutdown": "2024-12-06",
+      "precision": "exact",
+      "replacement": [
+        "gpt-4o"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "new-fine-tuning-training-on-babbage-002",
+      "kind": "feature",
+      "models": [],
+      "label": "New fine-tuning training on babbage-002",
+      "state": "retired",
+      "announced": "2024-08-29",
+      "shutdown": "2024-10-28",
+      "precision": "exact",
+      "replacement": [
+        "gpt-4o-mini"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "new-fine-tuning-training-on-davinci-002",
+      "kind": "feature",
+      "models": [],
+      "label": "New fine-tuning training on davinci-002",
+      "state": "retired",
+      "announced": "2024-08-29",
+      "shutdown": "2024-10-28",
+      "precision": "exact",
+      "replacement": [
+        "gpt-4o-mini"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-3.5-turbo-0613",
+      "kind": "model",
+      "models": [
+        "gpt-3.5-turbo-0613"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2023-11-06",
+      "shutdown": "2024-09-13",
+      "precision": "exact",
+      "replacement": [
+        "gpt-3.5-turbo"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-3.5-turbo-16k-0613",
+      "kind": "model",
+      "models": [
+        "gpt-3.5-turbo-16k-0613"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2023-11-06",
+      "shutdown": "2024-09-13",
+      "precision": "exact",
+      "replacement": [
+        "gpt-3.5-turbo"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-3.5-turbo-0301",
+      "kind": "model",
+      "models": [
+        "gpt-3.5-turbo-0301"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2023-06-13",
+      "shutdown": "2024-09-13",
+      "precision": "exact",
+      "replacement": [
+        "gpt-3.5-turbo"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-4-0314@2024-06-13",
+      "kind": "model",
+      "models": [
+        "gpt-4-0314"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2023-06-13",
+      "shutdown": "2024-06-13",
+      "precision": "earliest",
+      "replacement": [
+        "gpt-4o"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "v1-fine-tunes",
+      "kind": "feature",
+      "models": [],
+      "label": "/v1/fine-tunes",
+      "state": "retired",
+      "announced": "2023-08-22",
+      "shutdown": "2024-01-04",
+      "precision": "exact",
+      "replacement": [],
+      "replacement_text": "/v1/fine_tuning/jobs",
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "text-ada-001",
+      "kind": "model",
+      "models": [
+        "text-ada-001"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2023-07-06",
+      "shutdown": "2024-01-04",
+      "precision": "exact",
+      "replacement": [
+        "gpt-3.5-turbo-instruct"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "text-babbage-001",
+      "kind": "model",
+      "models": [
+        "text-babbage-001"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2023-07-06",
+      "shutdown": "2024-01-04",
+      "precision": "exact",
+      "replacement": [
+        "gpt-3.5-turbo-instruct"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "text-curie-001",
+      "kind": "model",
+      "models": [
+        "text-curie-001"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2023-07-06",
+      "shutdown": "2024-01-04",
+      "precision": "exact",
+      "replacement": [
+        "gpt-3.5-turbo-instruct"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "text-davinci-001",
+      "kind": "model",
+      "models": [
+        "text-davinci-001"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2023-07-06",
+      "shutdown": "2024-01-04",
+      "precision": "exact",
+      "replacement": [
+        "gpt-3.5-turbo-instruct"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "text-davinci-002",
+      "kind": "model",
+      "models": [
+        "text-davinci-002"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2023-07-06",
+      "shutdown": "2024-01-04",
+      "precision": "exact",
+      "replacement": [
+        "gpt-3.5-turbo-instruct"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "text-davinci-003",
+      "kind": "model",
+      "models": [
+        "text-davinci-003"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2023-07-06",
+      "shutdown": "2024-01-04",
+      "precision": "exact",
+      "replacement": [
+        "gpt-3.5-turbo-instruct"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "ada",
+      "kind": "model",
+      "models": [
+        "ada"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2023-07-06",
+      "shutdown": "2024-01-04",
+      "precision": "exact",
+      "replacement": [
+        "babbage-002"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "babbage",
+      "kind": "model",
+      "models": [
+        "babbage"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2023-07-06",
+      "shutdown": "2024-01-04",
+      "precision": "exact",
+      "replacement": [
+        "babbage-002"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "curie",
+      "kind": "model",
+      "models": [
+        "curie"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2023-07-06",
+      "shutdown": "2024-01-04",
+      "precision": "exact",
+      "replacement": [
+        "davinci-002"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "davinci",
+      "kind": "model",
+      "models": [
+        "davinci"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2023-07-06",
+      "shutdown": "2024-01-04",
+      "precision": "exact",
+      "replacement": [
+        "davinci-002"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "code-davinci-002",
+      "kind": "model",
+      "models": [
+        "code-davinci-002"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2023-07-06",
+      "shutdown": "2024-01-04",
+      "precision": "exact",
+      "replacement": [
+        "gpt-3.5-turbo-instruct"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "text-davinci-edit-001",
+      "kind": "model",
+      "models": [
+        "text-davinci-edit-001"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2023-07-06",
+      "shutdown": "2024-01-04",
+      "precision": "exact",
+      "replacement": [
+        "gpt-4o"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "code-davinci-edit-001",
+      "kind": "model",
+      "models": [
+        "code-davinci-edit-001"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2023-07-06",
+      "shutdown": "2024-01-04",
+      "precision": "exact",
+      "replacement": [
+        "gpt-4o"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "v1-edits",
+      "kind": "feature",
+      "models": [],
+      "label": "/v1/edits",
+      "state": "retired",
+      "announced": "2023-07-06",
+      "shutdown": "2024-01-04",
+      "precision": "exact",
+      "replacement": [],
+      "replacement_text": "/v1/chat/completions",
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "fine-tuning-on-ada",
+      "kind": "feature",
+      "models": [],
+      "label": "Fine-tuning on ada",
+      "state": "retired",
+      "announced": "2023-07-06",
+      "shutdown": "2024-01-04",
+      "precision": "exact",
+      "replacement": [
+        "babbage-002"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "fine-tuning-on-babbage",
+      "kind": "feature",
+      "models": [],
+      "label": "Fine-tuning on babbage",
+      "state": "retired",
+      "announced": "2023-07-06",
+      "shutdown": "2024-01-04",
+      "precision": "exact",
+      "replacement": [
+        "babbage-002"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "fine-tuning-on-curie",
+      "kind": "feature",
+      "models": [],
+      "label": "Fine-tuning on curie",
+      "state": "retired",
+      "announced": "2023-07-06",
+      "shutdown": "2024-01-04",
+      "precision": "exact",
+      "replacement": [
+        "davinci-002"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "fine-tuning-on-davinci",
+      "kind": "feature",
+      "models": [],
+      "label": "Fine-tuning on davinci",
+      "state": "retired",
+      "announced": "2023-07-06",
+      "shutdown": "2024-01-04",
+      "precision": "exact",
+      "replacement": [
+        "davinci-002",
+        "gpt-3.5-turbo",
+        "gpt-4o"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "text-similarity-ada-001",
+      "kind": "model",
+      "models": [
+        "text-similarity-ada-001"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2023-07-06",
+      "shutdown": "2024-01-04",
+      "precision": "exact",
+      "replacement": [
+        "text-embedding-3-small"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "text-search-ada-doc-001",
+      "kind": "model",
+      "models": [
+        "text-search-ada-doc-001"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2023-07-06",
+      "shutdown": "2024-01-04",
+      "precision": "exact",
+      "replacement": [
+        "text-embedding-3-small"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "text-search-ada-query-001",
+      "kind": "model",
+      "models": [
+        "text-search-ada-query-001"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2023-07-06",
+      "shutdown": "2024-01-04",
+      "precision": "exact",
+      "replacement": [
+        "text-embedding-3-small"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "code-search-ada-code-001",
+      "kind": "model",
+      "models": [
+        "code-search-ada-code-001"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2023-07-06",
+      "shutdown": "2024-01-04",
+      "precision": "exact",
+      "replacement": [
+        "text-embedding-3-small"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "code-search-ada-text-001",
+      "kind": "model",
+      "models": [
+        "code-search-ada-text-001"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2023-07-06",
+      "shutdown": "2024-01-04",
+      "precision": "exact",
+      "replacement": [
+        "text-embedding-3-small"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "text-similarity-babbage-001",
+      "kind": "model",
+      "models": [
+        "text-similarity-babbage-001"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2023-07-06",
+      "shutdown": "2024-01-04",
+      "precision": "exact",
+      "replacement": [
+        "text-embedding-3-small"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "text-search-babbage-doc-001",
+      "kind": "model",
+      "models": [
+        "text-search-babbage-doc-001"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2023-07-06",
+      "shutdown": "2024-01-04",
+      "precision": "exact",
+      "replacement": [
+        "text-embedding-3-small"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "text-search-babbage-query-001",
+      "kind": "model",
+      "models": [
+        "text-search-babbage-query-001"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2023-07-06",
+      "shutdown": "2024-01-04",
+      "precision": "exact",
+      "replacement": [
+        "text-embedding-3-small"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "code-search-babbage-code-001",
+      "kind": "model",
+      "models": [
+        "code-search-babbage-code-001"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2023-07-06",
+      "shutdown": "2024-01-04",
+      "precision": "exact",
+      "replacement": [
+        "text-embedding-3-small"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "code-search-babbage-text-001",
+      "kind": "model",
+      "models": [
+        "code-search-babbage-text-001"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2023-07-06",
+      "shutdown": "2024-01-04",
+      "precision": "exact",
+      "replacement": [
+        "text-embedding-3-small"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "text-similarity-curie-001",
+      "kind": "model",
+      "models": [
+        "text-similarity-curie-001"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2023-07-06",
+      "shutdown": "2024-01-04",
+      "precision": "exact",
+      "replacement": [
+        "text-embedding-3-small"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "text-search-curie-doc-001",
+      "kind": "model",
+      "models": [
+        "text-search-curie-doc-001"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2023-07-06",
+      "shutdown": "2024-01-04",
+      "precision": "exact",
+      "replacement": [
+        "text-embedding-3-small"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "text-search-curie-query-001",
+      "kind": "model",
+      "models": [
+        "text-search-curie-query-001"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2023-07-06",
+      "shutdown": "2024-01-04",
+      "precision": "exact",
+      "replacement": [
+        "text-embedding-3-small"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "text-similarity-davinci-001",
+      "kind": "model",
+      "models": [
+        "text-similarity-davinci-001"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2023-07-06",
+      "shutdown": "2024-01-04",
+      "precision": "exact",
+      "replacement": [
+        "text-embedding-3-small"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "text-search-davinci-doc-001",
+      "kind": "model",
+      "models": [
+        "text-search-davinci-doc-001"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2023-07-06",
+      "shutdown": "2024-01-04",
+      "precision": "exact",
+      "replacement": [
+        "text-embedding-3-small"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "text-search-davinci-query-001",
+      "kind": "model",
+      "models": [
+        "text-search-davinci-query-001"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2023-07-06",
+      "shutdown": "2024-01-04",
+      "precision": "exact",
+      "replacement": [
+        "text-embedding-3-small"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "code-davinci-002@2023-03-23",
+      "kind": "model",
+      "models": [
+        "code-davinci-002"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2023-03-20",
+      "shutdown": "2023-03-23",
+      "precision": "exact",
+      "replacement": [
+        "gpt-4o"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "code-davinci-001",
+      "kind": "model",
+      "models": [
+        "code-davinci-001"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2023-03-20",
+      "shutdown": "2023-03-23",
+      "precision": "exact",
+      "replacement": [
+        "gpt-4o"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "code-cushman-002",
+      "kind": "model",
+      "models": [
+        "code-cushman-002"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2023-03-20",
+      "shutdown": "2023-03-23",
+      "precision": "exact",
+      "replacement": [
+        "gpt-4o"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "code-cushman-001",
+      "kind": "model",
+      "models": [
+        "code-cushman-001"
+      ],
+      "label": null,
+      "state": "retired",
+      "announced": "2023-03-20",
+      "shutdown": "2023-03-23",
+      "precision": "exact",
+      "replacement": [
+        "gpt-4o"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "v1-engines",
+      "kind": "feature",
+      "models": [],
+      "label": "/v1/engines",
+      "state": "retired",
+      "announced": "2022-06-03",
+      "shutdown": "2022-12-03",
+      "precision": "exact",
+      "replacement": [],
+      "replacement_text": "/v1/models",
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "v1-search",
+      "kind": "feature",
+      "models": [],
+      "label": "/v1/search",
+      "state": "retired",
+      "announced": "2022-06-03",
+      "shutdown": "2022-12-03",
+      "precision": "exact",
+      "replacement": [],
+      "replacement_text": "View transition guide",
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "v1-classifications",
+      "kind": "feature",
+      "models": [],
+      "label": "/v1/classifications",
+      "state": "retired",
+      "announced": "2022-06-03",
+      "shutdown": "2022-12-03",
+      "precision": "exact",
+      "replacement": [],
+      "replacement_text": "View transition guide",
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "v1-answers",
+      "kind": "feature",
+      "models": [],
+      "label": "/v1/answers",
+      "state": "retired",
+      "announced": "2022-06-03",
+      "shutdown": "2022-12-03",
+      "precision": "exact",
+      "replacement": [],
+      "replacement_text": "View transition guide",
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    }
+  ]
+}

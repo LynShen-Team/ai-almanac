@@ -1,0 +1,8 @@
+vendor: moonshot
+records:
+  - models: [kimi-k2.7-code, kimi-k2.7-code-highspeed, kimi-k2.6]
+    shutdown: null
+    precision: tba
+    note: 已停止向新注册用户提供；官方写预计 2026 年 12 月底全面下线，没有给具体日期
+    source: https://platform.kimi.com/docs/models
+    checked_at: 2026-12-02

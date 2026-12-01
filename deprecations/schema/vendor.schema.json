@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://loop.firmiana.si/deprecations/v1/vendor.schema.json",
+  "title": "Deprecation records of one vendor, read from its official page (data/vendors/<vendor>.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["vendor", "source", "http", "checked_at", "records"],
+  "properties": {
+    "vendor": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["adapter", "url", "page"],
+      "properties": {
+        "adapter": { "enum": ["openai", "anthropic", "google"] },
+        "url": { "type": "string", "format": "uri", "description": "What is fetched (often the page's Markdown version)" },
+        "page": { "type": "string", "format": "uri", "description": "The page people read" }
+      }
+    },
+    "http": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["etag", "last_modified"],
+      "description": "Validators for the next conditional request",
+      "properties": { "etag": { "type": ["string", "null"] }, "last_modified": { "type": ["string", "null"] } }
+    },
+    "checked_at": { "type": "string", "format": "date", "description": "Last day the page was read successfully" },
+    "records": { "type": "array", "items": { "$ref": "#/$defs/record" } }
+  },
+  "$defs": {
+    "date": { "type": ["string", "null"], "format": "date" },
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "kind", "models", "label", "state", "announced", "shutdown", "precision", "replacement", "replacement_text", "note", "source", "first_seen"],
+      "properties": {
+        "key": { "type": "string", "minLength": 1, "description": "Unique within the vendor: the first model id, or a slug of the label" },
+        "kind": { "enum": ["model", "feature"], "description": "feature = an endpoint, API feature or managed agent" },
+        "models": { "type": "array", "items": { "type": "string", "minLength": 1 }, "description": "Model ids as written by the vendor" },
+        "label": { "type": ["string", "null"], "description": "Display name or, for a feature, what is being shut down" },
+        "state": { "enum": ["deprecated", "restricted", "retired"], "description": "The vendor's own state" },
+        "announced": { "$ref": "#/$defs/date" },
+        "shutdown": { "$ref": "#/$defs/date" },
+        "precision": { "enum": ["exact", "earliest", "tba"], "description": "earliest = the vendor gives a not-before date; tba = no date yet" },
+        "replacement": { "type": "array", "items": { "type": "string" }, "description": "Recommended replacement model ids" },
+        "replacement_text": { "type": ["string", "null"], "description": "The vendor's replacement advice when it is more than a list of ids" },
+        "note": { "type": ["string", "null"] },
+        "source": { "type": "string", "format": "uri" },
+        "first_seen": { "type": "string", "format": "date", "description": "Day this record first appeared in the data" }
+      }
+    }
+  }
+}
