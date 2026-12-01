@@ -39,4 +39,4 @@ reference rate of the date in `meta.fx` and are for comparison only.
 
 Raw files: `ai-almanac-data/data/models.json`, `…/plans.json`, `…/meta.json`.
 
-Code MIT, data CC BY 4.0. Please credit "AI Almanac" with a link when you publish numbers from it.
+Code MIT, data CC BY 4.0. Please credit "Loop" with a link when you publish numbers from it.

@@ -37,5 +37,5 @@ aa.plans(product="chatgpt")
 Prices are stored in the currency each provider publishes (Chinese providers in CNY). Converted amounts use the ECB
 reference rate of the date in `meta["fx"]` and are for comparison only.
 
-Python 3.9+. No dependencies. Code MIT, data CC BY 4.0. Please credit "AI Almanac" with a link when you publish
+Python 3.9+. No dependencies. Code MIT, data CC BY 4.0. Please credit "Loop" with a link when you publish
 numbers from it.
