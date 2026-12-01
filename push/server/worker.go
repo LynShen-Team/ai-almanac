@@ -90,10 +90,10 @@ func (w *Worker) readFeed(ctx context.Context) (f *Feed, commit func(), err erro
 			return nil, nil, err
 		}
 		req.Header.Set("User-Agent", "AI-Almanac-Push/1.0 (+https://loop.firmiana.si/push/)")
-		if v, _ := w.Store.Meta("feed_etag"); v != "" {
+		if v, _ := w.Store.Meta("feed_etag:"+w.Cfg.Feed); v != "" {
 			req.Header.Set("If-None-Match", v)
 		}
-		if v, _ := w.Store.Meta("feed_modified"); v != "" {
+		if v, _ := w.Store.Meta("feed_modified:"+w.Cfg.Feed); v != "" {
 			req.Header.Set("If-Modified-Since", v)
 		}
 		resp, err := w.FeedClient.Do(req)
@@ -113,8 +113,8 @@ func (w *Worker) readFeed(ctx context.Context) (f *Feed, commit func(), err erro
 		}
 		etag, mod := resp.Header.Get("ETag"), resp.Header.Get("Last-Modified")
 		commit = func() {
-			_ = w.Store.SetMeta("feed_etag", etag)
-			_ = w.Store.SetMeta("feed_modified", mod)
+			_ = w.Store.SetMeta("feed_etag:"+w.Cfg.Feed, etag)
+			_ = w.Store.SetMeta("feed_modified:"+w.Cfg.Feed, mod)
 		}
 	} else {
 		st, err := os.Stat(src)
@@ -122,27 +122,25 @@ func (w *Worker) readFeed(ctx context.Context) (f *Feed, commit func(), err erro
 			return nil, nil, err
 		}
 		stamp := st.ModTime().UTC().Format(time.RFC3339Nano) + fmt.Sprintf("/%d", st.Size())
-		if v, _ := w.Store.Meta("feed_modified"); v == stamp {
+		if v, _ := w.Store.Meta("feed_modified:"+w.Cfg.Feed); v == stamp {
 			return nil, commit, nil
 		}
 		raw, err = os.ReadFile(src)
 		if err != nil {
 			return nil, nil, err
 		}
-		commit = func() { _ = w.Store.SetMeta("feed_modified", stamp) }
+		commit = func() { _ = w.Store.SetMeta("feed_modified:"+w.Cfg.Feed, stamp) }
 	}
-	f = &Feed{}
-	if err := json.Unmarshal(raw, f); err != nil {
-		return nil, nil, fmt.Errorf("feed: %w", err)
-	}
-	if f.Version != 1 {
-		return nil, nil, fmt.Errorf("feed: unsupported version %d", f.Version)
+	f, err = parseFeed(raw)
+	if err != nil {
+		return nil, nil, err
 	}
 	return f, commit, nil
 }
 
-// PollOnce reads the feed and queues messages for events not seen before. The first run only
-// remembers what is in the feed, so a new install does not send the whole history.
+// PollOnce reads the feed and queues messages for events not seen before. The first read of a feed
+// (a new install, or PUSH_FEED pointed somewhere else) only remembers what is in it, so the history
+// is not sent.
 func (w *Worker) PollOnce(ctx context.Context) error {
 	f, commit, err := w.readFeed(ctx)
 	w.feedMu.Lock()
@@ -180,9 +178,9 @@ func (w *Worker) handleFeed(f *Feed) error {
 	if err != nil {
 		return err
 	}
-	if boot, _ := w.Store.Meta("bootstrapped"); boot == "" {
+	if boot, _ := w.Store.Meta("bootstrapped:"+w.Cfg.Feed); boot == "" {
 		log.Printf("feed: first run, %d events remembered, none sent", len(ids))
-		return w.Store.SetMeta("bootstrapped", now.UTC().Format(time.RFC3339))
+		return w.Store.SetMeta("bootstrapped:"+w.Cfg.Feed, now.UTC().Format(time.RFC3339))
 	}
 	var events []Event
 	for id := range fresh {
