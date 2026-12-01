@@ -141,11 +141,11 @@ function dayLevel(d) {
 
 const CSS = `
 :root{--bg:#fafaf8;--panel:#fff;--ink:#141414;--ink2:#4b4d50;--ink3:#74767a;--rule:#e6e5e0;--rule2:#d3d2cc;--hover:#f3f3ef;
---ok:#cfd3cd;--s1:#e0b04a;--s2:#d9772b;--s3:#c4382d;--sx:#ecebe6;--link:#0f5257;
+--ok:#5aa469;--s1:#e0b04a;--s2:#d9772b;--s3:#c4382d;--sx:#ecebe6;--link:#0f5257;
 --font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",Roboto,sans-serif;
 --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--bg:#121212;--panel:#181818;--ink:#f0f0ee;--ink2:#b6b6b2;--ink3:#8c8c88;--rule:#262626;--rule2:#383838;--hover:#1d1d1d;
---ok:#3a3d3a;--s1:#c99a3a;--s2:#d0702c;--s3:#d0473b;--sx:#1f1f1f;--link:#7cc4ba;color-scheme:dark}}
+--ok:#3f8a55;--s1:#c99a3a;--s2:#d0702c;--s3:#d0473b;--sx:#1f1f1f;--link:#7cc4ba;color-scheme:dark}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--font)}
 a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
