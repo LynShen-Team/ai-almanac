@@ -62,6 +62,10 @@ jobs:
           else
             echo "publish=true" >> "$GITHUB_OUTPUT"
           fi
+          # PyPI separately: publish when today's npm version exists there but not on PyPI (e.g. a hand-made npm release).
+          if npm view "loop-ai-data@$VERSION" version >/dev/null 2>&1 && ! curl -sf -o /dev/null "https://pypi.org/pypi/loop-ai-data/$VERSION/json"; then
+            echo "pypi_catchup=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Dry run (publishing not switched on)
         if: steps.check.outputs.publish == 'true' && vars.PUBLISH_PACKAGES != 'true'
         working-directory: packages/npm
@@ -73,7 +77,7 @@ jobs:
           npm install -g npm@11
           npm publish --provenance --access public
       - name: Publish to PyPI (trusted publishing)
-        if: steps.check.outputs.publish == 'true' && vars.PUBLISH_PACKAGES == 'true'
+        if: (steps.check.outputs.publish == 'true' || steps.check.outputs.pypi_catchup == 'true') && vars.PUBLISH_PACKAGES == 'true'
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
           packages-dir: packages/python/dist
