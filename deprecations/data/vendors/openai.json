@@ -6,8 +6,8 @@
     "page": "https://developers.openai.com/api/docs/deprecations"
   },
   "http": {
-    "etag": "W/\"5d8cc49585e27bb2ba575a7d96d3852c\"",
-    "last_modified": "Tue, 01 Dec 2026 18:58:46 GMT"
+    "etag": "W/\"c032c2950c62d349bf35766a8f875391\"",
+    "last_modified": "Tue, 01 Dec 2026 23:29:59 GMT"
   },
   "checked_at": "2026-12-01",
   "records": [
@@ -614,6 +614,44 @@
       "precision": "exact",
       "replacement": [
         "gpt-6.2-sol"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-realtime-2",
+      "kind": "model",
+      "models": [
+        "gpt-realtime-2"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": "2026-12-01",
+      "shutdown": "2027-06-01",
+      "precision": "exact",
+      "replacement": [
+        "gpt-realtime-2.1"
+      ],
+      "replacement_text": null,
+      "note": null,
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "gpt-live-1",
+      "kind": "model",
+      "models": [
+        "gpt-live-1"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": "2026-12-01",
+      "shutdown": "2027-06-01",
+      "precision": "exact",
+      "replacement": [
+        "gpt-live-1.1"
       ],
       "replacement_text": null,
       "note": null,
