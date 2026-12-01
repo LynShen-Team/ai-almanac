@@ -29,6 +29,7 @@ export const SECTIONS = [
   },
   {
     id: 'papers',
+    more: true,
     liveFx: false,
     en: { name: 'Papers', line: 'Top papers of the day on Hugging Face, and new arXiv papers in AI.' },
     zh: { name: '论文', line: 'Hugging Face 每日热门论文，和 arXiv 上 AI 方向的新论文。' },
@@ -36,6 +37,7 @@ export const SECTIONS = [
   },
   {
     id: 'deprecations',
+    more: true,
     liveFx: false,
     en: { name: 'Deprecations', line: 'When each LLM API model shuts down and what to move to, from official deprecation pages.' },
     zh: { name: '停用日历', line: '各家大模型 API 的下线日期和替代模型，只取官方停用公告。' },
@@ -51,6 +53,7 @@ export const SECTIONS = [
   {
     // Keep after the sections it reads (prices, plans, status, deprecations): it builds its feed from their output.
     id: 'push',
+    more: true,
     liveFx: false,
     en: { name: 'Push', line: 'New models, price changes, retirements and major outages, sent to your group or channel.' },
     zh: { name: '订阅推送', line: '上新、调价、下架和重大故障，推到你的群和频道。' },
@@ -216,7 +219,7 @@ export const THEME_CSS = (root) => `@font-face{font-family:"Source Serif 4";src:
 html{background:var(--aa-bg)}
 body{background:transparent!important}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:${GRAIN};opacity:var(--aa-grain-o)}
-.aa-mist{position:fixed;z-index:-2;inset:-20vh -20vw auto;height:90vh;pointer-events:none;background:radial-gradient(40% 45% at 22% 40%,var(--aa-mist),transparent 70%),radial-gradient(35% 40% at 78% 30%,var(--aa-mist-2),transparent 70%),radial-gradient(30% 35% at 55% 70%,var(--aa-mist),transparent 70%);animation:aa-drift 38s var(--aa-ease-io) infinite alternate;will-change:transform}
+.aa-mist{position:fixed;z-index:-2;inset:-20vh 0 auto;height:90vh;pointer-events:none;background:radial-gradient(40% 45% at 22% 40%,var(--aa-mist),transparent 70%),radial-gradient(35% 40% at 78% 30%,var(--aa-mist-2),transparent 70%),radial-gradient(30% 35% at 55% 70%,var(--aa-mist),transparent 70%);animation:aa-drift 38s var(--aa-ease-io) infinite alternate;will-change:transform}
 @keyframes aa-drift{from{transform:translate3d(-4vw,0,0) scale(1)}to{transform:translate3d(5vw,3vh,0) scale(1.08)}}
 ::selection{background:color-mix(in srgb,var(--aa-s-a) 22%,transparent);color:var(--aa-ink)}
 html{scrollbar-color:var(--aa-rule-2) transparent;accent-color:var(--aa-ink);caret-color:var(--aa-ink)}
@@ -229,7 +232,7 @@ html{scrollbar-color:var(--aa-rule-2) transparent;accent-color:var(--aa-ink);car
 .aa-brand svg{flex:none}
 .aa-nav{position:relative;display:flex;align-items:center;height:100%}
 .aa-nav a{height:100%;border-radius:0;padding:0 12px}
-.aa-nav a[aria-current]{color:var(--aa-ink);font-weight:600}
+.aa-nav a[aria-current]{color:var(--aa-ink);font-weight:600}.aa-more{position:relative;height:100%;display:flex;align-items:center}.aa-more>summary{list-style:none;cursor:pointer;color:var(--aa-ink-2);padding:0 12px;height:100%;display:flex;align-items:center;gap:4px;white-space:nowrap}.aa-more>summary::-webkit-details-marker{display:none}.aa-more>summary::after{content:'';width:5px;height:5px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s var(--aa-ease)}.aa-more[open]>summary::after{transform:translateY(1px) rotate(225deg)}.aa-more>summary:hover,.aa-more>summary[aria-current]{color:var(--aa-ink)}.aa-more>summary[aria-current]{font-weight:600}.aa-more__menu{position:absolute;top:calc(100% - 6px);left:0;min-width:180px;display:grid;padding:6px;background:var(--aa-card);border:1px solid var(--aa-rule);border-radius:12px;box-shadow:var(--aa-shadow);z-index:70}.aa-more__menu a{height:38px!important;padding:0 12px!important;border-radius:8px!important;justify-content:flex-start}.aa-more__menu a:hover{background:var(--aa-hover)}.aa-more__menu a[aria-current]{color:var(--aa-ink);font-weight:600}@media (prefers-reduced-motion:reduce){.aa-more>summary::after{transition:none}}
 .aa-ind{position:absolute;left:0;bottom:10px;height:2px;width:0;border-radius:2px;background:var(--aa-ink);view-transition-name:aa-ind;pointer-events:none;transition:transform .45s var(--aa-ease),width .45s var(--aa-ease),opacity .2s}
 .aa-sp{flex:1}
 .aa-side{display:flex;align-items:center;gap:2px}
@@ -239,14 +242,14 @@ html{scrollbar-color:var(--aa-rule-2) transparent;accent-color:var(--aa-ink);car
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .aa-theme .aa-sun{display:block}:root:not([data-theme=light]) .aa-theme .aa-moon{display:none}}
 :root[data-theme=dark] .aa-theme .aa-sun{display:block}:root[data-theme=dark] .aa-theme .aa-moon{display:none}
 .aa-short{display:none}
-@media (max-width:720px){.aa-bar a.aa-brand{margin-right:2px}.aa-brand span,.aa-gh span,.aa-long{display:none}.aa-short{display:inline}.aa-nav a{padding:0 8px;font-size:13.5px}.aa-bar a,.aa-bar button{padding:0 7px}.aa-bar__in{gap:2px}.aa-nav{flex:1 1 auto;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}.aa-nav::-webkit-scrollbar{display:none}.aa-sp{display:none}}
+@media (max-width:720px){.aa-bar a.aa-brand{margin-right:2px}.aa-brand span,.aa-gh span,.aa-long{display:none}.aa-short{display:inline}.aa-nav a{padding:0 8px;font-size:13.5px}.aa-bar a,.aa-bar button{padding:0 7px}.aa-bar__in{gap:2px}.aa-sp{display:none}.aa-more>summary{padding:0 8px;font-size:13.5px}.aa-more__menu{left:auto;right:-40px}}@media (max-width:430px){.aa-gh{display:none!important}.aa-nav a{padding:0 6px!important}.aa-more>summary{padding:0 6px}.aa-bar a.aa-brand{margin-right:0}}
 @view-transition{navigation:auto}
 ::view-transition-old(root){animation:aa-vt-out .22s var(--aa-ease-io) both}
 ::view-transition-new(root){animation:aa-vt-in .5s var(--aa-ease) both}
 ::view-transition-group(aa-ind){animation-duration:.5s;animation-timing-function:var(--aa-ease)}
 @keyframes aa-vt-out{to{opacity:0;transform:translateY(-6px)}}
 @keyframes aa-vt-in{from{opacity:0;transform:translateY(14px)}}
-.aa-tick{position:relative;z-index:50;padding:8px 0 0;transition:opacity .26s var(--aa-ease),transform .26s var(--aa-ease)}
+.aa-tick{position:relative;z-index:50;padding:8px 0 0;overflow:hidden;transition:opacity .26s var(--aa-ease),transform .26s var(--aa-ease)}
 .aa-tick.is-closing{opacity:0;transform:translateY(-6px)}
 .aa-tick__in{width:min(var(--aa-maxw),100% - 2 * var(--aa-gutter));margin-inline:auto;display:flex;align-items:center;gap:4px;height:36px;padding:0 4px 0 4px;border-radius:999px;border:1px solid var(--aa-rule);background:color-mix(in srgb,var(--aa-card) 72%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:13px/1 var(--aa-sans);box-shadow:0 1px 2px rgb(60 45 25 / 4%)}
 .aa-tick__lab{flex:none;height:28px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;background:var(--aa-ink);color:var(--aa-bg);font-weight:600;text-decoration:none;letter-spacing:.02em}
@@ -310,7 +313,13 @@ const THEME_ICONS = `<svg class="aa-ico aa-moon" viewBox="0 0 16 16" aria-hidden
 export function topBar(lang, current) {
   const t = T[lang];
   const other = lang === 'zh' ? 'en' : 'zh';
-  const links = SECTIONS.map((s) => `<a href="${rel(lang, current, lang, s.id)}"${s.id === current ? ' aria-current="page"' : ''}><span class="aa-long">${esc(s[lang].name)}</span><span class="aa-short">${esc(s[lang].short || s[lang].name)}</span></a>`).join('');
+  const link = (s) => `<a href="${rel(lang, current, lang, s.id)}"${s.id === current ? ' aria-current="page"' : ''}><span class="aa-long">${esc(s[lang].name)}</span><span class="aa-short">${esc(s[lang].short || s[lang].name)}</span></a>`;
+  // Main sections in the bar; the rest, plus the calculator and the embed guide, under "More".
+  const extra = [['calc', { en: 'Cost calculator', zh: '成本计算器' }], ['embed', { en: 'Badges and embeds', zh: '徽章与嵌入' }]];
+  const moreItems = SECTIONS.filter((s) => s.more).map(link).join('') + extra.map(([id, n]) => `<a href="${rel(lang, current, lang, id)}"${id === current ? ' aria-current="page"' : ''}>${esc(n[lang])}</a>`).join('');
+  const inMore = SECTIONS.some((s) => s.more && s.id === current) || extra.some(([id]) => id === current);
+  const links = SECTIONS.filter((s) => !s.more).map(link).join('') +
+    `<details class="aa-more"><summary${inMore ? ' aria-current="page"' : ''}>${lang === 'zh' ? '更多' : 'More'}</summary><div class="aa-more__menu">${moreItems}</div></details>`;
   return `<div class="aa-mist" aria-hidden="true"></div><header class="aa-bar"><div class="aa-bar__in"><a class="aa-brand" href="${rel(lang, current, lang, null)}">${MARK}<span>${esc(t.brand)}</span></a><nav class="aa-nav" aria-label="${esc(t.brand)}">${links}<span class="aa-ind" aria-hidden="true"></span></nav><span class="aa-sp"></span><div class="aa-side"><button type="button" class="aa-theme" aria-label="${esc(t.theme)}" title="${esc(t.theme)}">${THEME_ICONS}</button><a class="lang" href="${rel(lang, current, other, current)}" hreflang="${other === 'zh' ? 'zh-CN' : 'en'}" data-lang="${other}"><span class="aa-long">${t.other}</span><span class="aa-short">${t.otherShort}</span></a><a class="aa-gh" href="${REPO_URL}">${GH}<span>GitHub</span></a></div></div></header><script>${BAR_JS}</script>${tickerHtml(lang, current)}`;
 }
 
@@ -406,7 +415,7 @@ a{color:inherit}
 h1{font:600 clamp(40px,6vw,68px)/1.02 var(--aa-serif);letter-spacing:-.02em;margin:0 0 14px}
 .lede{color:var(--aa-ink-2);margin:0;max-width:34em;font-size:17px}
 .upd{color:var(--aa-ink-3);font-size:13px;margin:0;font-variant-numeric:tabular-nums;white-space:nowrap}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.sec{min-width:0}.sec li>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sec{position:relative;display:flex;flex-direction:column;gap:14px;padding:22px 22px 18px;color:var(--aa-ink);text-decoration:none;border-radius:16px;isolation:isolate}
 .sec::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--aa-card);border:1px solid var(--aa-rule);box-shadow:var(--aa-shadow);transition:transform .35s var(--aa-ease),box-shadow .35s var(--aa-ease),border-color .35s var(--aa-ease)}
 .sec:hover::before{transform:translateY(-3px);border-color:var(--aa-rule-2);box-shadow:0 2px 4px rgb(60 45 25 / 6%),0 22px 40px -22px rgb(60 45 25 / 32%)}
@@ -453,7 +462,7 @@ footer{margin-top:40px;border-top:1px solid var(--aa-rule);padding:18px 0 36px;c
 footer .wrap{display:flex;gap:6px 22px;flex-wrap:wrap}footer a{text-decoration:none}footer a:hover{color:var(--aa-ink)}
 .enter{animation:rise .7s var(--aa-ease) both;animation-delay:calc(var(--i,0) * 70ms + 60ms)}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
-@media (max-width:900px){.cards{grid-template-columns:1fr}.hero{grid-template-columns:1fr}}
+@media (max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.enter{animation:none}.sec::before,.sec h2 svg{transition:none}}`;
 
 const ARROW = `<svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
