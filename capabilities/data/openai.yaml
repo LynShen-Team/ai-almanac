@@ -1,0 +1,113 @@
+id: openai
+name: OpenAI
+checked_at: 2026-12-02
+docs: https://developers.openai.com/api/docs   # platform.openai.com/docs redirects here
+
+api:
+  openai_compatible: { v: true, src: https://developers.openai.com/api/docs/models/gpt-6.2-sol, note: "native Chat Completions and Responses endpoints" }
+  batch_api: { v: true, src: https://developers.openai.com/api/docs/guides/batch, note: "50% off, 24 h completion window" }
+  streaming: { v: true, src: https://developers.openai.com/api/docs/guides/streaming-responses, note: "server-sent events" }
+  prompt_caching: { v: both, src: https://developers.openai.com/api/docs/guides/prompt-caching, note: "on by default; explicit breakpoints available on GPT-5.6 and later" }
+  structured_output: { v: json_schema, src: https://developers.openai.com/api/docs/guides/structured-outputs, note: "JSON mode also available" }
+  unverified: [anthropic_compatible]
+
+data_policy:
+  trains_on_api_data: { v: false, src: https://developers.openai.com/api/docs/guides/your-data, note: "unless you opt in" }
+  retention_days: { v: 30, src: https://developers.openai.com/api/docs/guides/your-data, note: "abuse monitoring logs, up to 30 days by default" }
+  zdr: { v: on_request, src: https://developers.openai.com/api/docs/guides/your-data, note: "eligible customers, needs OpenAI approval" }
+  unverified: []
+
+rate_limits:
+  source: https://developers.openai.com/api/docs/guides/rate-limits
+  unit_note: "per model; numbers from each model page (Standard / default limits). Free tier not listed on these model pages."
+  tiers:
+    - tier: "Build"
+      qualification: "$5 cumulative credit purchases"
+      limits:
+        - { model: gpt-6.2-astra, rpm: 5000, tpm: 1000000 }
+        - { model: gpt-6.2-sol, rpm: 5000, tpm: 1000000 }
+        - { model: gpt-6.1-terra, rpm: 5000, tpm: 1000000, note: "batch queue limit 3,000,000 tokens" }
+        - { model: gpt-6-luna, rpm: 5000, tpm: 2000000, note: "batch queue limit 20,000,000 tokens" }
+    - tier: "Launch"
+      qualification: "$100 cumulative credit purchases"
+      limits:
+        - { model: gpt-6.2-astra, rpm: 10000, tpm: 4000000 }
+        - { model: gpt-6.2-sol, rpm: 10000, tpm: 4000000 }
+        - { model: gpt-6.1-terra, rpm: 10000, tpm: 4000000, note: "batch queue limit 200,000,000 tokens" }
+        - { model: gpt-6-luna, rpm: 10000, tpm: 10000000, note: "batch queue limit 1,000,000,000 tokens" }
+    - tier: "Grow"
+      qualification: "$500 cumulative credit purchases"
+      limits:
+        - { model: gpt-6.2-astra, rpm: 15000, tpm: 40000000 }
+        - { model: gpt-6.2-sol, rpm: 15000, tpm: 40000000 }
+        - { model: gpt-6.1-terra, rpm: 15000, tpm: 40000000, note: "batch queue limit 15,000,000,000 tokens" }
+        - { model: gpt-6-luna, rpm: 30000, tpm: 180000000, note: "batch queue limit 15,000,000,000 tokens" }
+
+models:
+  - id: gpt-6.2-astra
+    name: GPT-6.2 Astra
+    src: https://developers.openai.com/api/docs/models/gpt-6.2-astra
+    context_window: { v: 1050000, src: https://developers.openai.com/api/docs/models/gpt-6.2-astra, note: "max input 922,000" }
+    max_output_tokens: { v: 128000, src: https://developers.openai.com/api/docs/models/gpt-6.2-astra }
+    knowledge_cutoff: { v: "2026-05-18", src: https://developers.openai.com/api/docs/models/gpt-6.2-astra }
+    tools: { v: true, src: https://developers.openai.com/api/docs/models/gpt-6.2-astra }
+    structured_output: { v: json_schema, src: https://developers.openai.com/api/docs/models/gpt-6.2-astra }
+    vision: { v: true, src: https://developers.openai.com/api/docs/models/gpt-6.2-astra }
+    audio_in: { v: false, src: https://developers.openai.com/api/docs/models/gpt-6.2-astra }
+    audio_out: { v: false, src: https://developers.openai.com/api/docs/models/gpt-6.2-astra }
+    prompt_caching: { v: true, src: https://developers.openai.com/api/docs/models/gpt-6.2-astra }
+    batch: { v: true, src: https://developers.openai.com/api/docs/models/gpt-6.2-astra }
+    streaming: { v: true, src: https://developers.openai.com/api/docs/models/gpt-6.2-astra }
+    reasoning: { v: true, src: https://developers.openai.com/api/docs/models/gpt-6.2-astra, note: "reasoning effort none is rejected" }
+    unverified: []
+
+  - id: gpt-6.2-sol
+    name: GPT-6.2 Sol
+    src: https://developers.openai.com/api/docs/models/gpt-6.2-sol
+    context_window: { v: 1050000, src: https://developers.openai.com/api/docs/models/gpt-6.2-sol, note: "max input 922,000" }
+    max_output_tokens: { v: 128000, src: https://developers.openai.com/api/docs/models/gpt-6.2-sol }
+    knowledge_cutoff: { v: "2026-06-01", src: https://developers.openai.com/api/docs/models/gpt-6.2-sol }
+    tools: { v: true, src: https://developers.openai.com/api/docs/models/gpt-6.2-sol }
+    structured_output: { v: json_schema, src: https://developers.openai.com/api/docs/models/gpt-6.2-sol }
+    vision: { v: true, src: https://developers.openai.com/api/docs/models/gpt-6.2-sol }
+    audio_in: { v: false, src: https://developers.openai.com/api/docs/models/gpt-6.2-sol }
+    audio_out: { v: false, src: https://developers.openai.com/api/docs/models/gpt-6.2-sol }
+    prompt_caching: { v: true, src: https://developers.openai.com/api/docs/models/gpt-6.2-sol }
+    batch: { v: true, src: https://developers.openai.com/api/docs/models/gpt-6.2-sol }
+    streaming: { v: true, src: https://developers.openai.com/api/docs/models/gpt-6.2-sol }
+    reasoning: { v: true, src: https://developers.openai.com/api/docs/models/gpt-6.2-sol, note: "reasoning effort none is rejected" }
+    unverified: []
+
+  - id: gpt-6.1-terra
+    name: GPT-6.1 Terra
+    src: https://developers.openai.com/api/docs/models/gpt-6.1-terra
+    context_window: { v: 1050000, src: https://developers.openai.com/api/docs/models/gpt-6.1-terra, note: "max input 922,000" }
+    max_output_tokens: { v: 128000, src: https://developers.openai.com/api/docs/models/gpt-6.1-terra }
+    knowledge_cutoff: { v: "2026-06-01", src: https://developers.openai.com/api/docs/models/gpt-6.1-terra }
+    tools: { v: true, src: https://developers.openai.com/api/docs/models/gpt-6.1-terra, note: "tool calling requires the Responses API" }
+    structured_output: { v: json_schema, src: https://developers.openai.com/api/docs/models/gpt-6.1-terra }
+    vision: { v: true, src: https://developers.openai.com/api/docs/models/gpt-6.1-terra }
+    audio_in: { v: false, src: https://developers.openai.com/api/docs/models/gpt-6.1-terra }
+    audio_out: { v: false, src: https://developers.openai.com/api/docs/models/gpt-6.1-terra }
+    prompt_caching: { v: true, src: https://developers.openai.com/api/docs/models/gpt-6.1-terra }
+    batch: { v: true, src: https://developers.openai.com/api/docs/models/gpt-6.1-terra }
+    streaming: { v: true, src: https://developers.openai.com/api/docs/models/gpt-6.1-terra }
+    reasoning: { v: true, src: https://developers.openai.com/api/docs/models/gpt-6.1-terra, note: "effort none to max, default medium" }
+    unverified: []
+
+  - id: gpt-6-luna
+    name: GPT-6 Luna
+    src: https://developers.openai.com/api/docs/models/gpt-6-luna
+    context_window: { v: 1050000, src: https://developers.openai.com/api/docs/models/gpt-6-luna, note: "max input 922,000" }
+    max_output_tokens: { v: 128000, src: https://developers.openai.com/api/docs/models/gpt-6-luna }
+    knowledge_cutoff: { v: "2026-05-18", src: https://developers.openai.com/api/docs/models/gpt-6-luna }
+    tools: { v: true, src: https://developers.openai.com/api/docs/models/gpt-6-luna }
+    structured_output: { v: json_schema, src: https://developers.openai.com/api/docs/models/gpt-6-luna }
+    vision: { v: true, src: https://developers.openai.com/api/docs/models/gpt-6-luna }
+    audio_in: { v: false, src: https://developers.openai.com/api/docs/models/gpt-6-luna }
+    audio_out: { v: false, src: https://developers.openai.com/api/docs/models/gpt-6-luna }
+    prompt_caching: { v: true, src: https://developers.openai.com/api/docs/models/gpt-6-luna }
+    batch: { v: true, src: https://developers.openai.com/api/docs/models/gpt-6-luna }
+    streaming: { v: true, src: https://developers.openai.com/api/docs/models/gpt-6-luna }
+    reasoning: { v: true, src: https://developers.openai.com/api/docs/models/gpt-6-luna, note: "effort none to max, default medium" }
+    unverified: []

@@ -1,0 +1,104 @@
+id: moonshot
+name: Moonshot AI (Kimi API Platform)
+checked_at: 2026-12-02
+docs: https://platform.kimi.ai/docs/introduction   # platform.moonshot.ai/docs now 301-redirects to platform.kimi.ai
+
+api:
+  openai_compatible: { v: true, src: "https://platform.kimi.ai/docs/guide/kimi-k3-quickstart", note: "Chat Completions and Responses APIs; examples use the OpenAI SDK" }
+  anthropic_compatible: { v: true, src: "https://platform.kimi.ai/docs/introduction", note: "Messages API" }
+  batch_api: { v: true, src: "https://platform.kimi.ai/docs/pricing/batch", note: "60% of standard price; not subject to real-time concurrency limits" }
+  streaming: { v: true, src: "https://platform.kimi.ai/docs/introduction", note: "SSE" }
+  prompt_caching: { v: auto, src: "https://platform.kimi.ai/docs/pricing/chat", note: "automatic; TTL 5m (default) or 1h via prompt_cache_options" }
+  structured_output: { v: json_schema, src: "https://platform.kimi.ai/docs/guide/response_format", note: "json_schema (strict) and json_object" }
+
+data_policy:
+  trains_on_api_data: { v: true, src: "https://platform.kimi.ai/docs/agreement/modeluse", note: "ToS: content may be used to improve services unless otherwise agreed in writing; ZDR page says enterprise customer data is not used for training by default" }
+  retention_days: { v: "as long as necessary", src: "https://platform.kimi.ai/docs/agreement/userprivacy", note: "no fixed period stated" }
+  zdr: { v: on_request, src: "https://platform.kimi.ai/docs/guide/zero-data-retention", note: "enterprise customers; excludes Batch API and uploaded images/videos" }
+  unverified: []
+
+rate_limits:
+  source: https://platform.kimi.ai/docs/pricing/limits
+  unit_note: "per account (user level), shared across all models; tier by cumulative recharge (vouchers excluded); TPM counts input + max_completion_tokens"
+  tiers:
+    - tier: "Tier0"
+      qualification: "$1 cumulative recharge"
+      limits:
+        - model: "*"
+          rpm: 3
+          tpm: 500000
+          note: "concurrency 1; TPD 1,500,000; web search QPS 1"
+    - tier: "Tier1"
+      qualification: "$10 cumulative recharge"
+      limits:
+        - model: "*"
+          rpm: 100
+          tpm: 2000000
+          note: "concurrency 15; TPD unlimited; web search QPS 3"
+    - tier: "Tier2"
+      qualification: "$20 cumulative recharge"
+      limits:
+        - model: "*"
+          rpm: 100
+          tpm: 3000000
+          note: "concurrency 40; TPD unlimited; web search QPS 5"
+    - tier: "Tier3"
+      qualification: "$100 cumulative recharge"
+      limits:
+        - model: "*"
+          rpm: 200
+          tpm: 3000000
+          note: "concurrency 50; TPD unlimited; web search QPS 10"
+    - tier: "Tier4"
+      qualification: "$1,000 cumulative recharge"
+      limits:
+        - model: "*"
+          rpm: 200
+          tpm: 4000000
+          note: "concurrency 60; TPD unlimited; web search QPS 20"
+    - tier: "Tier5"
+      qualification: "$3,000 cumulative recharge"
+      limits:
+        - model: "*"
+          rpm: 300
+          tpm: 5000000
+          note: "concurrency 100; TPD unlimited; web search QPS 50"
+
+models:
+  - id: kimi-k3.1-pro
+    name: Kimi K3.1 Pro
+    src: https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart
+    context_window: { v: 1048576, src: "https://platform.kimi.ai/docs/api/models-overview", note: "stated as 1M; max_completion_tokens may be set up to 1048576" }
+    max_output_tokens: { v: 1048576, src: "https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart", note: "max_completion_tokens default 131072" }
+    tools: { v: true, src: "https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart" }
+    structured_output: { v: json_schema, src: "https://platform.kimi.ai/docs/guide/response_format" }
+    vision: { v: true, src: "https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart", note: "base64 or ms:// file id; no public image URLs" }
+    prompt_caching: { v: true, src: "https://platform.kimi.ai/docs/pricing/chat" }
+    batch: { v: true, src: "https://platform.kimi.ai/docs/pricing/batch" }
+    streaming: { v: true, src: "https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart" }
+    reasoning: { v: true, src: "https://platform.kimi.ai/docs/api/models-overview", note: "always on; reasoning_effort low/high/max (default max)" }
+    unverified: [knowledge_cutoff, audio_in, audio_out]
+  - id: kimi-k3.1-pro-highspeed
+    name: Kimi K3.1 Pro Highspeed
+    src: https://platform.kimi.ai/docs/models
+    context_window: { v: 1048576, src: "https://platform.kimi.ai/docs/api/models-overview", note: "stated as 1M; max_completion_tokens may be set up to 1048576" }
+    max_output_tokens: { v: 1048576, src: "https://platform.kimi.ai/docs/api/chat", note: "max_completion_tokens default 131072" }
+    tools: { v: true, src: "https://platform.kimi.ai/docs/api/models-overview", note: "K3 series tool_choice auto/none/required" }
+    vision: { v: true, src: "https://platform.kimi.ai/docs/models", note: "listed under multi-modal models" }
+    prompt_caching: { v: true, src: "https://platform.kimi.ai/docs/pricing/chat" }
+    batch: { v: false, src: "https://platform.kimi.ai/docs/pricing/batch", note: "not in the Batch-supported model table" }
+    reasoning: { v: true, src: "https://platform.kimi.ai/docs/api/models-overview" }
+    unverified: [knowledge_cutoff, structured_output, audio_in, audio_out, streaming]
+  - id: kimi-k3
+    name: Kimi K3
+    src: https://platform.kimi.ai/docs/guide/kimi-k3-quickstart
+    context_window: { v: 1048576, src: "https://platform.kimi.ai/docs/api/models-overview", note: "stated as 1M; max_completion_tokens may be set up to 1048576" }
+    max_output_tokens: { v: 1048576, src: "https://platform.kimi.ai/docs/api/chat", note: "max_completion_tokens default 131072" }
+    tools: { v: true, src: "https://platform.kimi.ai/docs/guide/kimi-k3-quickstart" }
+    structured_output: { v: json_schema, src: "https://platform.kimi.ai/docs/guide/kimi-k3-quickstart" }
+    vision: { v: true, src: "https://platform.kimi.ai/docs/guide/kimi-k3-quickstart", note: "images and video" }
+    prompt_caching: { v: true, src: "https://platform.kimi.ai/docs/guide/kimi-k3-quickstart" }
+    batch: { v: true, src: "https://platform.kimi.ai/docs/pricing/batch" }
+    streaming: { v: true, src: "https://platform.kimi.ai/docs/guide/kimi-k3-quickstart" }
+    reasoning: { v: true, src: "https://platform.kimi.ai/docs/api/models-overview", note: "previous-generation flagship; always thinking" }
+    unverified: [knowledge_cutoff, audio_in, audio_out]

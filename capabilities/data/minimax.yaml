@@ -1,0 +1,67 @@
+id: minimax
+name: MiniMax
+checked_at: 2026-12-02
+docs: https://platform.minimax.io/docs
+
+api:
+  openai_compatible: { v: true, src: https://platform.minimax.io/docs/guides/text-generation, note: "base URL https://api.minimax.io/v1" }
+  anthropic_compatible: { v: true, src: https://platform.minimax.io/docs/guides/text-generation, note: "https://api.minimax.io/anthropic; marked recommended" }
+  streaming: { v: true, src: https://platform.minimax.io/docs/api-reference/text-chat-openai }
+  prompt_caching: { v: auto, src: https://platform.minimax.io/docs/api-reference/text-prompt-caching, note: "automatic for calls with >=512 input tokens; separate explicit-caching guide for Anthropic API exists, but Messages API reference says cache_control not supported" }
+  unverified: [batch_api, structured_output]
+
+data_policy:
+  retention_days: { v: "as long as necessary for the collection purpose", src: https://platform.minimax.io/protocol/privacy-policy, note: "personal data only; no day count stated for API inputs/outputs" }
+  unverified: [trains_on_api_data, zdr]
+
+rate_limits:
+  source: https://platform.minimax.cn/docs/guides/rate-limits
+  unit_note: "TPM = input+output; main account and sub-accounts share the limit. English page (https://platform.minimax.io/docs/guides/rate-limits) shows only 200 RPM / 10M TPM"
+  tiers:
+    - tier: "Free"
+      limits:
+        - { model: MiniMax-M3.1-Flash, rpm: 20, tpm: 1000000 }
+        - { model: MiniMax-M3, rpm: 20, tpm: 1000000 }
+    - tier: "Paid"
+      qualification: "account with top-up balance"
+      limits:
+        - { model: MiniMax-M3.1-Flash, rpm: 200, tpm: 10000000 }
+        - { model: MiniMax-M3, rpm: 200, tpm: 10000000 }
+        - { model: speech-2.8-hd, rpm: 60, note: "T2A; source https://platform.minimax.io/docs/guides/rate-limits" }
+        - { model: speech-2.8-turbo, rpm: 60, note: "T2A; source https://platform.minimax.io/docs/guides/rate-limits" }
+
+models:
+  - id: MiniMax-M3.1-Flash
+    name: MiniMax-M3.1-Flash
+    src: https://platform.minimax.io/docs/guides/text-generation
+    context_window: { v: 1000000, src: https://platform.minimax.io/docs/guides/text-generation }
+    max_output_tokens: { v: 524288, src: https://platform.minimax.io/docs/api-reference/text-chat-openai, note: "max_completion_tokens max; 131072 recommended" }
+    tools: { v: true, src: https://platform.minimax.io/docs/api-reference/text-chat-openai }
+    structured_output: { v: none, src: https://platform.minimax.io/docs/api-reference/text-post, note: "response_format only supported by MiniMax-Text-01" }
+    vision: { v: true, src: https://platform.minimax.io/docs/api-reference/text-chat-openai, note: "image and video input" }
+    prompt_caching: { v: true, src: https://platform.minimax.io/docs/api-reference/text-prompt-caching }
+    streaming: { v: true, src: https://platform.minimax.io/docs/api-reference/text-chat-openai }
+    reasoning: { v: true, src: https://platform.minimax.io/docs/api-reference/text-chat-anthropic, note: "thinking always on; effort low..max, default max" }
+    unverified: [knowledge_cutoff, audio_in, audio_out, batch]
+  - id: MiniMax-M3
+    name: MiniMax-M3
+    src: https://platform.minimax.io/docs/guides/text-generation
+    context_window: { v: 1000000, src: https://platform.minimax.io/docs/guides/text-generation }
+    max_output_tokens: { v: 524288, src: https://platform.minimax.io/docs/api-reference/text-chat-openai, note: "max_completion_tokens max; 131072 recommended" }
+    tools: { v: true, src: https://platform.minimax.io/docs/api-reference/text-chat-openai }
+    structured_output: { v: none, src: https://platform.minimax.io/docs/api-reference/text-post, note: "response_format only supported by MiniMax-Text-01" }
+    vision: { v: true, src: https://platform.minimax.io/docs/api-reference/text-chat-openai, note: "image and video input" }
+    prompt_caching: { v: true, src: https://platform.minimax.io/docs/api-reference/text-prompt-caching }
+    streaming: { v: true, src: https://platform.minimax.io/docs/api-reference/text-chat-openai }
+    reasoning: { v: true, src: https://platform.minimax.io/docs/api-reference/text-chat-anthropic, note: "thinking off unless thinking.type=adaptive" }
+    unverified: [knowledge_cutoff, audio_in, audio_out, batch]
+  - id: speech-2.8-hd
+    name: Speech 2.8 HD
+    src: https://platform.minimax.io/docs/guides/models-intro
+    audio_out: { v: true, src: https://platform.minimax.io/docs/guides/models-intro, note: "text-to-speech model" }
+    unverified: [context_window, max_output_tokens, knowledge_cutoff, tools, structured_output, vision, audio_in, prompt_caching, batch, streaming, reasoning]
+  - id: speech-2.8-turbo
+    name: Speech 2.8 Turbo
+    src: https://platform.minimax.io/docs/guides/models-intro
+    audio_out: { v: true, src: https://platform.minimax.io/docs/guides/models-intro, note: "text-to-speech model" }
+    unverified: [context_window, max_output_tokens, knowledge_cutoff, tools, structured_output, vision, audio_in, prompt_caching, batch, streaming, reasoning]

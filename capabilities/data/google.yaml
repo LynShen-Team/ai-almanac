@@ -1,0 +1,104 @@
+id: google
+name: Google Gemini API
+checked_at: 2026-12-02
+docs: https://aistudio.google.com/docs   # ai.google.dev/gemini-api/docs redirects here
+
+api:
+  openai_compatible: { v: true, src: https://aistudio.google.com/docs/openai.md, note: "base URL generativelanguage.googleapis.com/v1beta/openai/" }
+  batch_api: { v: true, src: https://aistudio.google.com/docs/batch-api.md, note: "50% off, 24 h target turnaround" }
+  streaming: { v: true, src: https://aistudio.google.com/docs/streaming.md }
+  prompt_caching: { v: both, src: https://aistudio.google.com/docs/caching.md, note: "implicit by default; explicit only on Gemini 3 / 2.5; Gemini 4 implicit only" }
+  structured_output: { v: json_schema, src: https://aistudio.google.com/docs/structured-output.md, note: "subset of JSON Schema" }
+  unverified: [anthropic_compatible]
+
+data_policy:
+  trains_on_api_data: { v: false, src: https://aistudio.google.com/docs/terms.md, note: "Paid Services only; Unpaid (free) tier content may be used to improve products and seen by human reviewers" }
+  zdr: { v: "no", src: https://aistudio.google.com/docs/zdr, note: "not guaranteed on the Developer API; Google points to Vertex AI for guaranteed ZDR" }
+  unverified: [retention_days]   # abuse-monitoring logs kept for "a limited period", no number given (terms.md, zdr); opt-in project logs default max 55 days (logs-policy.md)
+
+rate_limits:
+  source: https://aistudio.google.com/docs/rate-limits.md
+  unit_note: "RPM/TPM/RPD for Gemini 4 are not published on the page (shown only in AI Studio); only Batch API enqueued-token limits are listed"
+  tiers:
+    - tier: "Tier 1"
+      qualification: "active billing account linked"
+      limits:
+        - { model: gemini-4-carbon, note: "batch enqueued tokens 5,000,000" }
+        - { model: gemini-4-neon, note: "batch enqueued tokens 5,000,000" }
+        - { model: gemini-4-hydrogen, note: "batch enqueued tokens 3,000,000" }
+        - { model: gemini-4-argon, note: "batch enqueued tokens 5,000,000" }
+    - tier: "Tier 2"
+      qualification: "$100 paid spend + 3 days since first payment"
+      limits:
+        - { model: gemini-4-carbon, note: "batch enqueued tokens 500,000,000" }
+        - { model: gemini-4-neon, note: "batch enqueued tokens 500,000,000" }
+        - { model: gemini-4-hydrogen, note: "batch enqueued tokens 400,000,000" }
+        - { model: gemini-4-argon, note: "batch enqueued tokens 500,000,000" }
+    - tier: "Tier 3"
+      qualification: "$1,000 paid spend + 30 days since first payment"
+      limits:
+        - { model: gemini-4-carbon, note: "batch enqueued tokens 1,000,000,000" }
+        - { model: gemini-4-neon, note: "batch enqueued tokens 1,000,000,000" }
+        - { model: gemini-4-hydrogen, note: "batch enqueued tokens 1,000,000,000" }
+        - { model: gemini-4-argon, note: "batch enqueued tokens 1,000,000,000" }
+
+models:
+  - id: gemini-4-carbon
+    name: Gemini 4 Carbon
+    src: https://aistudio.google.com/docs/models/gemini-4-carbon
+    context_window: { v: 1048576, src: https://aistudio.google.com/docs/models/gemini-4-carbon, note: "shared by input and output" }
+    max_output_tokens: { v: 65536, src: https://aistudio.google.com/docs/models/gemini-4-carbon, note: "default; up to 1,048,576 with long decode" }
+    tools: { v: true, src: https://aistudio.google.com/docs/models/gemini-4-carbon }
+    structured_output: { v: json_schema, src: https://aistudio.google.com/docs/models/gemini-4-carbon }
+    vision: { v: true, src: https://aistudio.google.com/docs/models/gemini-4-carbon, note: "also video and PDF input" }
+    audio_in: { v: true, src: https://aistudio.google.com/docs/models/gemini-4-carbon }
+    audio_out: { v: false, src: https://aistudio.google.com/docs/models/gemini-4-carbon }
+    prompt_caching: { v: true, src: https://aistudio.google.com/docs/models/gemini-4-carbon, note: "implicit only" }
+    batch: { v: true, src: https://aistudio.google.com/docs/models/gemini-4-carbon }
+    reasoning: { v: true, src: https://aistudio.google.com/docs/models/gemini-4-carbon, note: "thinking levels low/medium/high" }
+    unverified: [knowledge_cutoff, streaming]
+
+  - id: gemini-4-neon
+    name: Gemini 4 Neon
+    src: https://aistudio.google.com/docs/models/gemini-4-neon
+    context_window: { v: 1048576, src: https://aistudio.google.com/docs/models/gemini-4-neon, note: "shared by input and output" }
+    max_output_tokens: { v: 65536, src: https://aistudio.google.com/docs/models/gemini-4-neon, note: "default; up to 1,048,576 with long decode" }
+    tools: { v: true, src: https://aistudio.google.com/docs/models/gemini-4-neon }
+    structured_output: { v: json_schema, src: https://aistudio.google.com/docs/models/gemini-4-neon }
+    vision: { v: true, src: https://aistudio.google.com/docs/models/gemini-4-neon, note: "also video and PDF input" }
+    audio_in: { v: true, src: https://aistudio.google.com/docs/models/gemini-4-neon }
+    audio_out: { v: false, src: https://aistudio.google.com/docs/models/gemini-4-neon }
+    prompt_caching: { v: true, src: https://aistudio.google.com/docs/models/gemini-4-neon, note: "implicit only" }
+    batch: { v: true, src: https://aistudio.google.com/docs/models/gemini-4-neon }
+    reasoning: { v: true, src: https://aistudio.google.com/docs/models/gemini-4-neon, note: "thinking levels low/medium/high/xhigh" }
+    unverified: [knowledge_cutoff, streaming]
+
+  - id: gemini-4-hydrogen
+    name: Gemini 4 Hydrogen
+    src: https://aistudio.google.com/docs/models/gemini-4-hydrogen
+    context_window: { v: 1048576, src: https://aistudio.google.com/docs/models/gemini-4-hydrogen, note: "shared by input and output" }
+    max_output_tokens: { v: 65536, src: https://aistudio.google.com/docs/models/gemini-4-hydrogen, note: "default; up to 1,048,576 with long decode" }
+    tools: { v: true, src: https://aistudio.google.com/docs/models/gemini-4-hydrogen }
+    structured_output: { v: json_schema, src: https://aistudio.google.com/docs/models/gemini-4-hydrogen }
+    vision: { v: true, src: https://aistudio.google.com/docs/models/gemini-4-hydrogen, note: "also video and PDF input" }
+    audio_in: { v: true, src: https://aistudio.google.com/docs/models/gemini-4-hydrogen }
+    audio_out: { v: false, src: https://aistudio.google.com/docs/models/gemini-4-hydrogen }
+    prompt_caching: { v: true, src: https://aistudio.google.com/docs/models/gemini-4-hydrogen, note: "implicit only" }
+    batch: { v: true, src: https://aistudio.google.com/docs/models/gemini-4-hydrogen }
+    reasoning: { v: true, src: https://aistudio.google.com/docs/models/gemini-4-hydrogen, note: "thinking levels low/medium/high/xhigh" }
+    unverified: [knowledge_cutoff, streaming]
+
+  - id: gemini-4-argon
+    name: Gemini 4 Argon
+    src: https://aistudio.google.com/docs/models/gemini-4-argon
+    context_window: { v: 1048576, src: https://aistudio.google.com/docs/models/gemini-4-argon, note: "shared by input and output" }
+    max_output_tokens: { v: 65536, src: https://aistudio.google.com/docs/models/gemini-4-argon, note: "default; up to 1,048,576 with long decode" }
+    tools: { v: true, src: https://aistudio.google.com/docs/models/gemini-4-argon }
+    structured_output: { v: json_schema, src: https://aistudio.google.com/docs/models/gemini-4-argon }
+    vision: { v: true, src: https://aistudio.google.com/docs/models/gemini-4-argon, note: "also video and PDF input" }
+    audio_in: { v: true, src: https://aistudio.google.com/docs/models/gemini-4-argon }
+    audio_out: { v: false, src: https://aistudio.google.com/docs/models/gemini-4-argon }
+    prompt_caching: { v: true, src: https://aistudio.google.com/docs/models/gemini-4-argon, note: "implicit only" }
+    batch: { v: true, src: https://aistudio.google.com/docs/models/gemini-4-argon }
+    reasoning: { v: true, src: https://aistudio.google.com/docs/models/gemini-4-argon, note: "thinking levels low/medium/high" }
+    unverified: [knowledge_cutoff, streaming]

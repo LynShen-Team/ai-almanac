@@ -56,6 +56,13 @@ export const SECTIONS = [
     zh: { name: '开源动态', line: 'GitHub 涨星最快的 AI 仓库，Hugging Face 和 Ollama 的新模型。' },
     data: [['v1/opensource.json', 'JSON'], ['v1/github-stars.csv', 'CSV · GitHub'], ['v1/opensource.schema.json', 'Schema']],
   },
+  {
+    id: 'capabilities',
+    liveFx: false,
+    en: { name: 'Capabilities', line: 'What each LLM API supports, how it treats your data, and its rate limits. Official docs only.' },
+    zh: { name: '能力与限制', line: '各家模型和 API 支持什么、怎么对待数据、速率限制多少。只收官方文档。' },
+    data: [['v1/capabilities.json', 'JSON'], ['v1/models.csv', 'CSV · models'], ['v1/rate-limits.csv', 'CSV · rate limits'], ['v1/capabilities.schema.json', 'Schema']],
+  },
 ];
 
 const T = {
@@ -77,6 +84,9 @@ const T = {
     topPapers: (d) => `Most upvoted papers · ${d}`,
     risingToday: 'Most stars gained today',
     newRepos: 'New AI repositories this month, by stars',
+    dataPolicy: 'API data policy, from official terms',
+    zdrLabel: 'Zero data retention available',
+    trainLabel: 'Trains on API data by default',
     open: 'Open',
     stats: {
       prices: (d) => `${d.providers.length} providers · ${d.models.length} models`,
@@ -86,6 +96,7 @@ const T = {
       deprecations: (d) => `${d.records.filter((r) => r.status === 'upcoming' && r.kind === 'model').length} upcoming · ${d.vendors.length} vendors`,
       push: (d) => `${d.events.filter((e) => e.phase !== 'resolved').length} events in 30 days · Feishu, DingTalk, WeCom, Telegram, Discord, webhook`,
       opensource: (d) => `${d.github.repos.length} repositories · ${d.huggingface.new.length} new HF models`,
+      capabilities: (d) => `${d.providers.length} providers · ${d.providers.reduce((n, p) => n + p.models.length, 0)} models`,
     },
     soon: 'Next shutdowns',
     inDays: (n) => (n === 0 ? 'today' : `${n} d`),
@@ -112,6 +123,9 @@ const T = {
     topPapers: (d) => `点赞最多的论文 · ${d}`,
     risingToday: '今天涨星最多',
     newRepos: '本月新建的 AI 仓库，按星数',
+    dataPolicy: 'API 数据政策，来自官方条款',
+    zdrLabel: '提供零数据保留（ZDR）',
+    trainLabel: '默认拿 API 数据训练',
     open: '打开',
     stats: {
       prices: (d) => `${d.providers.length} 家厂商 · ${d.models.length} 个模型`,
@@ -121,6 +135,7 @@ const T = {
       deprecations: (d) => `${d.records.filter((r) => r.status === 'upcoming' && r.kind === 'model').length} 项即将停用 · ${d.vendors.length} 家厂商`,
       push: (d) => `近 30 天 ${d.events.filter((e) => e.phase !== 'resolved').length} 条 · 飞书、钉钉、企业微信、Telegram、Discord、Webhook`,
       opensource: (d) => `${d.github.repos.length} 个仓库 · ${d.huggingface.new.length} 个 HF 新模型`,
+      capabilities: (d) => `${d.providers.length} 家厂商 · ${d.providers.reduce((n, p) => n + p.models.length, 0)} 个模型`,
     },
     soon: '最近要停用的模型',
     inDays: (n) => (n === 0 ? '今天' : `${n} 天`),
@@ -377,7 +392,17 @@ export function renderHome(data, lang) {
       .join('')}</ul>`;
   }
 
-  const body = { prices, plans, status, papers, deprecations, push, opensource };
+  // Capabilities card: who offers zero data retention, and who trains on API data by default.
+  let capabilities = '';
+  if (data.capabilities) {
+    const P = data.capabilities.providers;
+    const zdr = P.filter((p) => ['yes', 'on_request'].includes(p.data_policy?.zdr?.v)).map((p) => p.name);
+    const train = P.filter((p) => p.data_policy?.trains_on_api_data?.v === true).map((p) => p.name);
+    const sep = lang === 'zh' ? '、' : ', ';
+    capabilities = `<p class="k">${t.dataPolicy}</p><ul><li><span>${t.zdrLabel}</span><b>${zdr.length}</b></li><li><span>${esc(zdr.slice(0, 4).join(sep))}</span><b></b></li><li><span>${t.trainLabel}</span><b>${train.length}</b></li><li><span>${esc(train.join(sep) || '—')}</span><b></b></li></ul>`;
+  }
+
+  const body = { prices, plans, status, papers, deprecations, push, opensource, capabilities };
   const secs = SECTIONS.map((s, i) => {
     const d = data[s.id];
     const n = d ? t.stats[s.id](d) : '';

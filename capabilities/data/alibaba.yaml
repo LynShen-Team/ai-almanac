@@ -1,0 +1,106 @@
+id: alibaba
+name: Alibaba Cloud Model Studio (Bailian)
+checked_at: 2026-12-02
+docs: https://help.aliyun.com/zh/model-studio/
+
+api:
+  openai_compatible: { v: true, src: https://help.aliyun.com/zh/model-studio/compatibility-of-openai-with-dashscope, note: "compatible-mode/v1 endpoint per region" }
+  anthropic_compatible: { v: true, src: https://help.aliyun.com/zh/model-studio/anthropic-api-messages, note: "/apps/anthropic endpoint (Beijing, Singapore, Virginia)" }
+  batch_api: { v: true, src: https://help.aliyun.com/zh/model-studio/batch-inference, note: "50% of real-time price; OpenAI-compatible; model list varies by region" }
+  streaming: { v: true, src: https://help.aliyun.com/zh/model-studio/stream, note: "SSE; some models stream-only" }
+  prompt_caching: { v: both, src: https://help.aliyun.com/zh/model-studio/context-cache, note: "implicit (auto, hits ~20% of input price) and explicit (create 125%, hit 10%)" }
+  structured_output: { v: json_schema, src: https://help.aliyun.com/zh/model-studio/json-mode, note: "json_object and json_schema (strict) on listed models" }
+  unverified: []
+
+data_policy:
+  trains_on_api_data: { v: false, src: https://help.aliyun.com/zh/model-studio/privacy-notice, note: "states customer data is never used for model training" }
+  retention_days: { v: "stored per legal requirements; no period stated", src: https://help.aliyun.com/zh/model-studio/privacy-notice, note: "model/app invocation data is stored; terms in Bailian service agreement" }
+  unverified: [zdr]
+
+rate_limits:
+  source: https://help.aliyun.com/zh/model-studio/rate-limit
+  unit_note: "per Alibaba Cloud main account, per model (RAM sub-accounts, workspaces, keys pooled); TPM = input+output. Dynamic (soft) TPM tiers set by previous month's Bailian spend; values vary by region"
+  tiers:
+    - tier: "Beijing dynamic, Level 1"
+      qualification: "monthly spend <= CNY 100k"
+      limits:
+        - { model: qwen4-max, tpm: 5000000 }
+        - { model: qwen3.8-flash, tpm: 5000000 }
+        - { model: qwen3.8-omni-flash, rpm: 30000, tpm: 2000000 }
+    - tier: "Beijing dynamic, Level 2"
+      qualification: "monthly spend CNY 100k-1M"
+      limits:
+        - { model: qwen4-max, tpm: 10000000 }
+        - { model: qwen3.8-flash, tpm: 10000000 }
+        - { model: qwen3.8-omni-flash, rpm: 30000, tpm: 5000000 }
+    - tier: "Beijing dynamic, Level 3"
+      qualification: "monthly spend > CNY 1M"
+      limits:
+        - { model: qwen4-max, tpm: 20000000 }
+        - { model: qwen3.8-flash, tpm: 20000000 }
+        - { model: qwen3.8-omni-flash, rpm: 30000, tpm: 10000000 }
+    - tier: "Beijing static"
+      limits:
+        - { model: qwen3.7-plus, rpm: 30000, tpm: 5000000 }
+    - tier: "US (Virginia), global deployment, static"
+      limits:
+        - { model: qwen4-max, rpm: 30000, tpm: 5000000 }
+        - { model: qwen3.7-plus, rpm: 30000, tpm: 5000000 }
+        - { model: qwen3.8-flash, rpm: 15000, tpm: 2500000 }
+
+models:
+  - id: qwen4-max
+    name: Qwen4-Max
+    src: https://help.aliyun.com/zh/model-studio/qwen4-max
+    context_window: { v: 1000000, src: https://help.aliyun.com/zh/model-studio/qwen4-max }
+    max_output_tokens: { v: 262144, src: https://help.aliyun.com/zh/model-studio/qwen4-max, note: "thinking mode (CoT+answer); 131072 non-thinking" }
+    tools: { v: true, src: https://help.aliyun.com/zh/model-studio/qwen4-max }
+    structured_output: { v: json_schema, src: https://help.aliyun.com/zh/model-studio/json-mode }
+    vision: { v: true, src: https://help.aliyun.com/zh/model-studio/qwen4-max, note: "image and video input" }
+    audio_in: { v: false, src: https://help.aliyun.com/zh/model-studio/qwen4-max, note: "input modalities: text, image, video" }
+    audio_out: { v: false, src: https://help.aliyun.com/zh/model-studio/qwen4-max, note: "output modality: text" }
+    prompt_caching: { v: true, src: https://help.aliyun.com/zh/model-studio/qwen4-max, note: "explicit and implicit" }
+    batch: { v: true, src: https://help.aliyun.com/zh/model-studio/qwen4-max, note: "Beijing region only" }
+    streaming: { v: true, src: https://help.aliyun.com/zh/model-studio/qwen4-max }
+    reasoning: { v: true, src: https://help.aliyun.com/zh/model-studio/qwen4-max, note: "thinking on by default" }
+    unverified: [knowledge_cutoff]
+  - id: qwen3.7-plus
+    name: Qwen3.7-Plus
+    src: https://help.aliyun.com/zh/model-studio/qwen3-7-plus
+    context_window: { v: 1000000, src: https://help.aliyun.com/zh/model-studio/qwen3-7-plus }
+    max_output_tokens: { v: 131072, src: https://help.aliyun.com/zh/model-studio/qwen3-7-plus }
+    tools: { v: true, src: https://help.aliyun.com/zh/model-studio/qwen3-7-plus }
+    structured_output: { v: json_schema, src: https://help.aliyun.com/zh/model-studio/json-mode }
+    vision: { v: true, src: https://help.aliyun.com/zh/model-studio/qwen3-7-plus, note: "image and video input" }
+    audio_in: { v: false, src: https://help.aliyun.com/zh/model-studio/qwen3-7-plus, note: "input modalities: image, text, video" }
+    audio_out: { v: false, src: https://help.aliyun.com/zh/model-studio/qwen3-7-plus, note: "output modality: text" }
+    prompt_caching: { v: true, src: https://help.aliyun.com/zh/model-studio/qwen3-7-plus }
+    batch: { v: true, src: https://help.aliyun.com/zh/model-studio/qwen3-7-plus, note: "Beijing and Singapore" }
+    reasoning: { v: true, src: https://help.aliyun.com/zh/model-studio/text-generation-model }
+    unverified: [knowledge_cutoff, streaming]
+  - id: qwen3.8-flash
+    name: Qwen3.8-Flash
+    src: https://help.aliyun.com/zh/model-studio/qwen3-8-flash
+    context_window: { v: 1000000, src: https://help.aliyun.com/zh/model-studio/qwen3-8-flash }
+    max_output_tokens: { v: 131072, src: https://help.aliyun.com/zh/model-studio/qwen3-8-flash }
+    tools: { v: true, src: https://help.aliyun.com/zh/model-studio/qwen3-8-flash }
+    structured_output: { v: json_schema, src: https://help.aliyun.com/zh/model-studio/json-mode }
+    vision: { v: true, src: https://help.aliyun.com/zh/model-studio/qwen3-8-flash, note: "image and video input" }
+    audio_in: { v: false, src: https://help.aliyun.com/zh/model-studio/qwen3-8-flash, note: "input modalities: image, text, video" }
+    audio_out: { v: false, src: https://help.aliyun.com/zh/model-studio/qwen3-8-flash, note: "output modality: text" }
+    prompt_caching: { v: true, src: https://help.aliyun.com/zh/model-studio/qwen3-8-flash }
+    batch: { v: true, src: https://help.aliyun.com/zh/model-studio/qwen3-8-flash, note: "Beijing region only" }
+    reasoning: { v: true, src: https://help.aliyun.com/zh/model-studio/text-generation-model }
+    unverified: [knowledge_cutoff, streaming]
+  - id: qwen3.8-omni-flash
+    name: Qwen3.8-Omni-Flash
+    src: https://help.aliyun.com/zh/model-studio/qwen3-8-omni-flash
+    context_window: { v: 1000000, src: https://help.aliyun.com/zh/model-studio/qwen3-8-omni-flash }
+    max_output_tokens: { v: 131072, src: https://help.aliyun.com/zh/model-studio/qwen3-8-omni-flash }
+    tools: { v: true, src: https://help.aliyun.com/zh/model-studio/qwen3-8-omni-flash }
+    vision: { v: true, src: https://help.aliyun.com/zh/model-studio/qwen3-8-omni-flash, note: "image and video input" }
+    audio_in: { v: true, src: https://help.aliyun.com/zh/model-studio/qwen3-8-omni-flash, note: "113 languages/dialects" }
+    audio_out: { v: false, src: https://help.aliyun.com/zh/model-studio/qwen3-8-omni-flash, note: "text output only; realtime variant is separate" }
+    prompt_caching: { v: true, src: https://help.aliyun.com/zh/model-studio/qwen3-8-omni-flash, note: "implicit cache only" }
+    reasoning: { v: true, src: https://help.aliyun.com/zh/model-studio/qwen3-8-omni-flash, note: "thinking on by default, adjustable" }
+    unverified: [knowledge_cutoff, structured_output, batch, streaming]

@@ -1,0 +1,72 @@
+id: mistral
+name: Mistral AI
+checked_at: 2026-12-02
+docs: https://docs.mistral.ai/
+
+api:
+  openai_compatible: { v: true, src: "https://docs.mistral.ai/inference/conversations/chat-completion", note: "separate endpoint https://api.mistral.ai/openai/v1, public preview; native /v1 uses Mistral format" }
+  batch_api: { v: true, src: "https://docs.mistral.ai/inference/batch-processing", note: "50% off; results downloadable 24 h after completion" }
+  streaming: { v: true, src: "https://docs.mistral.ai/resources/known-limitations", note: "10 min inactivity timeout" }
+  prompt_caching: { v: explicit, src: "https://docs.mistral.ai/inference/conversations/advanced/prompt-caching", note: "prompt_cache_key; cached tokens billed at 10% of input by default; 64-token blocks" }
+  structured_output: { v: json_schema, src: "https://docs.mistral.ai/inference/conversations/structured-output", note: "custom schema outputs plus json_object mode" }
+  unverified: [anthropic_compatible]
+
+data_policy:
+  retention_days: { v: 30, src: "https://legal.mistral.ai/terms/privacy-policy", note: "API input/output kept 30 rolling days for abuse monitoring unless ZDR; Agents API kept until account termination" }
+  zdr: { v: on_request, src: "https://docs.mistral.ai/admin/monitor-comply/zero-data-retention", note: "pay-as-you-go, stateless endpoints only; reviewed per request; excludes Labs/Preview models, batch files, agents" }
+  unverified: [trains_on_api_data]
+  # Commercial ToS s.4.2 (legal.mistral.ai/terms/commercial-terms-of-service) says no training except per-product
+  # opt-in/opt-out defaults, feedback, order form, or Labs/Preview models; the API product default is not stated
+  # on the pages read (help.mistral.ai describes an API opt-out toggle in Admin > Privacy).
+
+# rate_limits omitted: per-model RPS/TPM are shown only in the logged-in Admin Panel
+# (https://admin.mistral.ai/plateforme/limits); docs say limits vary by plan and model, per organization.
+
+models:
+  - id: mistral-large-4-0
+    name: Mistral Large 4
+    src: https://docs.mistral.ai/models/mistral-large-4-0
+    context_window: { v: 1000000, src: "https://docs.mistral.ai/models/mistral-large-4-0", note: "stated as 1M; GA, v26.10; alias mistral-large" }
+    tools: { v: true, src: "https://docs.mistral.ai/models/mistral-large-4-0" }
+    structured_output: { v: json_schema, src: "https://docs.mistral.ai/models/mistral-large-4-0" }
+    vision: { v: true, src: "https://docs.mistral.ai/inference/conversations/vision" }
+    prompt_caching: { v: true, src: "https://docs.mistral.ai/models/mistral-large-4-0", note: "cached input price listed" }
+    batch: { v: true, src: "https://docs.mistral.ai/models/mistral-large-4-0" }
+    reasoning: { v: true, src: "https://docs.mistral.ai/inference/conversations/reasoning", note: "reasoning_effort low/medium/high (default high)" }
+    unverified: [max_output_tokens, knowledge_cutoff, audio_in, audio_out, streaming]
+  - id: mistral-small-2603
+    name: Mistral Small 4
+    src: https://docs.mistral.ai/models/mistral-small-4-0-26-03
+    context_window: { v: 256000, src: "https://docs.mistral.ai/models/mistral-small-4-0-26-03", note: "stated as 256K; GA; alias mistral-small-latest" }
+    tools: { v: true, src: "https://docs.mistral.ai/models/mistral-small-4-0-26-03" }
+    structured_output: { v: json_schema, src: "https://docs.mistral.ai/models/mistral-small-4-0-26-03" }
+    batch: { v: true, src: "https://docs.mistral.ai/models/mistral-small-4-0-26-03" }
+    reasoning: { v: true, src: "https://docs.mistral.ai/inference/conversations/reasoning", note: "reasoning_effort high/none" }
+    unverified: [max_output_tokens, knowledge_cutoff, vision, audio_in, audio_out, prompt_caching, streaming]
+  - id: ministral-14b-2512
+    name: Ministral 3 (14B)
+    src: https://docs.mistral.ai/models/ministral-3-14b-25-12
+    context_window: { v: 256000, src: "https://docs.mistral.ai/models/ministral-3-14b-25-12", note: "stated as 256K; GA; alias ministral-14b-latest" }
+    tools: { v: true, src: "https://docs.mistral.ai/models/ministral-3-14b-25-12" }
+    structured_output: { v: json_schema, src: "https://docs.mistral.ai/models/ministral-3-14b-25-12" }
+    vision: { v: true, src: "https://docs.mistral.ai/inference/conversations/vision" }
+    batch: { v: true, src: "https://docs.mistral.ai/models/ministral-3-14b-25-12" }
+    unverified: [max_output_tokens, knowledge_cutoff, audio_in, audio_out, prompt_caching, streaming, reasoning]
+  - id: ministral-8b-2512
+    name: Ministral 3 (8B)
+    src: https://docs.mistral.ai/models/ministral-3-8b-25-12
+    context_window: { v: 256000, src: "https://docs.mistral.ai/models/ministral-3-8b-25-12", note: "stated as 256K; GA; alias ministral-8b-latest" }
+    tools: { v: true, src: "https://docs.mistral.ai/models/ministral-3-8b-25-12" }
+    structured_output: { v: json_schema, src: "https://docs.mistral.ai/models/ministral-3-8b-25-12" }
+    vision: { v: true, src: "https://docs.mistral.ai/inference/conversations/vision" }
+    batch: { v: true, src: "https://docs.mistral.ai/models/ministral-3-8b-25-12" }
+    unverified: [max_output_tokens, knowledge_cutoff, audio_in, audio_out, prompt_caching, streaming, reasoning]
+  - id: ministral-3b-2512
+    name: Ministral 3 (3B)
+    src: https://docs.mistral.ai/models/ministral-3-3b-25-12
+    context_window: { v: 256000, src: "https://docs.mistral.ai/models/ministral-3-3b-25-12", note: "stated as 256K; GA; alias ministral-3b-latest" }
+    tools: { v: true, src: "https://docs.mistral.ai/models/ministral-3-3b-25-12" }
+    structured_output: { v: json_schema, src: "https://docs.mistral.ai/models/ministral-3-3b-25-12" }
+    vision: { v: true, src: "https://docs.mistral.ai/inference/conversations/vision" }
+    batch: { v: true, src: "https://docs.mistral.ai/models/ministral-3-3b-25-12" }
+    unverified: [max_output_tokens, knowledge_cutoff, audio_in, audio_out, prompt_caching, streaming, reasoning]
