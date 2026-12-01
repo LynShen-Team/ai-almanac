@@ -3,8 +3,7 @@ import { prepare } from './lib/format.js';
 import { STR } from './lib/strings.js';
 import Hero from './components/Hero.jsx';
 import PriceTable from './components/PriceTable.jsx';
-import Scatter from './components/Scatter.jsx';
-import Boards from './components/Boards.jsx';
+import Compare from './components/Compare.jsx';
 import DataSection from './components/DataSection.jsx';
 import Footer from './components/Footer.jsx';
 
@@ -84,32 +83,18 @@ export default function App({ lang, dataset, base, siteUrl, repoUrl, platform = 
   const reveal = (model) => {
     setFilters((f) => ({ ...f, q: model.id, provider: '', region: '', caps: [], legacy: model.status === 'legacy' || model.status === 'deprecated' || f.legacy }));
     setOpen(new Set([model.key]));
-    requestAnimationFrame(() => document.getElementById('prices')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    requestAnimationFrame(() => {
+      document.querySelector('#prices .scroller')?.scrollTo({ top: 0 });
+      document.getElementById('prices')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
   };
 
   return (
     <>
       <a className="skip" href="#prices">{S.pricesH2}</a>
-      <header className="top">
-        <div className="wrap top__row">
-          <a className="mark" href="./" aria-label={S.title}>
-            <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" rx="4" fill="currentColor" /><path d="M5 13.5h10M5 10h10M5 6.5h6" stroke="var(--bg)" strokeWidth="1.6" strokeLinecap="round" /></svg>
-            <span>{S.title}</span>
-          </a>
-          <nav className="top__nav" aria-label={S.navData}>
-            <a href="#compare">{S.navCompare}</a>
-            <a href="#leaders">{S.navLeaders}</a>
-            <a href="#prices">{S.navPrices}</a>
-            <a href="#data">{S.navData}</a>
-            <a href={repoUrl}>GitHub</a>
-            <a className="lang" href={S.otherHref} hrefLang={lang === 'en' ? 'zh-CN' : 'en'} data-lang={lang === 'en' ? 'zh' : 'en'}>{S.other}</a>
-          </nav>
-        </div>
-      </header>
       <main>
         <Hero lang={lang} data={data} base={base} enter={enter} onFind={update} onReveal={reveal} />
-        <Scatter lang={lang} data={data} base={base} onReveal={reveal} />
-        <Boards lang={lang} data={data} base={base} platform={platform} onReveal={reveal} />
+        <Compare lang={lang} data={data} base={base} platform={platform} onReveal={reveal} />
         <PriceTable lang={lang} data={data} base={base} filters={filters} update={update} open={open} setOpen={setOpen} />
         <DataSection lang={lang} data={data} siteUrl={siteUrl} repoUrl={repoUrl} base={base} />
       </main>

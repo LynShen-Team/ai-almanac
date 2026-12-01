@@ -7,7 +7,7 @@ import { execFileSync } from 'node:child_process';
 import { cpSync, rmSync, mkdirSync, readdirSync, readFileSync, writeFileSync, statSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SECTIONS, BASE_URL, renderHome, renderLlmsTxt, topBar, TOPBAR_CSS } from './home.mjs';
+import { SECTIONS, BASE_URL, renderHome, renderLlmsTxt, topBar, THEME_CSS, THEME_HEAD_JS, DETAILS_JS, rootOf } from './home.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -35,7 +35,12 @@ for (const s of SECTIONS) {
   rmSync(out, { recursive: true, force: true });
 }
 
-// Same top bar on every section page, placed outside each app's own root so hydration is untouched.
+// Shared assets (the display serif) at the site root.
+mkdirSync(join(DIST, '_shared'), { recursive: true });
+cpSync(join(ROOT, 'scripts', 'assets', 'source-serif-4.woff2'), join(DIST, '_shared', 'source-serif-4.woff2'));
+cpSync(join(ROOT, 'scripts', 'assets', 'OFL-SourceSerif4.txt'), join(DIST, '_shared', 'OFL-SourceSerif4.txt'));
+
+// Same theme and the same bar on every section page, placed outside each app's own root so hydration is untouched.
 function walk(dir) {
   return readdirSync(dir).flatMap((n) => {
     const p = join(dir, n);
@@ -47,8 +52,14 @@ for (const s of SECTIONS) {
   for (const file of walk(join(DIST, s.id)).filter((f) => f.endsWith('.html'))) {
     let html = readFileSync(file, 'utf8');
     const zh = /<html[^>]*lang="zh/i.test(html);
-    html = html.replace('</head>', `<style>${TOPBAR_CSS}</style>\n</head>`);
-    html = html.replace(/<body([^>]*)>/i, (m) => `${m}\n${topBar(zh ? 'zh' : 'en', s.id)}`);
+    const lang = zh ? 'zh' : 'en';
+    const root = rootOf(lang, s.id);
+    html = html.replace(
+      '<head>',
+      `<head>\n<script>${THEME_HEAD_JS}</script>\n<link rel="preload" href="${root}_shared/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>\n<style>${THEME_CSS(root)}</style>`,
+    );
+    html = html.replace(/<body([^>]*)>/i, (m) => `${m}\n${topBar(lang, s.id)}`);
+    html = html.replace('</body>', `<script>${DETAILS_JS}</script>\n</body>`);
     writeFileSync(file, html);
     pages++;
   }
@@ -74,6 +85,6 @@ writeFileSync(
 );
 writeFileSync(
   join(DIST, '404.html'),
-  `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Not found</title><meta name="color-scheme" content="light dark"><style>${TOPBAR_CSS}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}main{padding:64px 24px;text-align:center}@media (prefers-color-scheme:dark){body{background:#121212;color:#eee}}</style></head><body>${topBar('en', null)}<main><p>Page not found.</p></main></body></html>`,
+  `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Not found</title><meta name="color-scheme" content="light dark"><script>${THEME_HEAD_JS}</script><style>${THEME_CSS(BASE_URL)}body{margin:0;color:var(--aa-ink);font:16px/1.6 var(--aa-sans)}main{padding:64px 24px;text-align:center}main a{color:inherit}</style></head><body><main><p>Page not found. <a href="${BASE_URL}">AI Almanac</a> · <a href="${BASE_URL}zh/">AI 年鉴</a></p></main></body></html>`,
 );
 console.log(`\nsite: ${pages} section pages + home → dist/`);

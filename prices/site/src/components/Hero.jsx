@@ -40,6 +40,11 @@ export default function Hero({ lang, data, base, enter, onFind, onReveal }) {
               <span>{data.providers.length} {S.factMakers}</span>
               <span>{t(lang, 'updated', { d: data.generatedAt.slice(0, 10) })}</span>
             </p>
+            <nav className="subnav" aria-label={S.title} data-enter-item>
+              <a href="#compare">{S.navCompare}</a>
+              <a href="#prices">{S.navAll}</a>
+              <a href="#data">{S.navData}</a>
+            </nav>
           </div>
           <div className="hero__find" data-enter-item>
             <HeroSearch lang={lang} data={data} base={base} onFind={onFind} onReveal={onReveal} />

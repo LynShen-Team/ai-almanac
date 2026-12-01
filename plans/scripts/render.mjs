@@ -70,6 +70,14 @@ const STR = {
     nameRegion: { global: 'List price', US: 'United States', CN: 'China', IN: 'India', EU: 'EU', GB: 'UK', JP: 'Japan', BR: 'Brazil', ID: 'Indonesia', TR: 'Turkey', MX: 'Mexico' },
     noteTag: 'Note',
     includes: (n) => `Includes ${n}:`,
+    showAll: (n) => `Show all ${n}`,
+    showLess: 'Show fewer',
+    more: (n) => `+${n} more`,
+    less: 'Fewer',
+    loadMore: 'Show more plans',
+    navTier: 'Around $20',
+    navAll: 'All plans',
+    navData: 'Data',
   },
   zh: {
     title: 'AI 会员价格对比：ChatGPT、Claude、Gemini、Cursor、Copilot、Kimi 等订阅的价格和额度',
@@ -131,6 +139,14 @@ const STR = {
     nameRegion: { global: '标价', US: '美国', CN: '中国', IN: '印度', EU: '欧盟', GB: '英国', JP: '日本', BR: '巴西', ID: '印尼', TR: '土耳其', MX: '墨西哥' },
     noteTag: '说明',
     includes: (n) => `含 ${n}：`,
+    showAll: (n) => `展开全部 ${n} 个`,
+    showLess: '收起',
+    more: (n) => `还有 ${n} 项`,
+    less: '收起',
+    loadMore: '显示更多套餐',
+    navTier: '20 美元档',
+    navAll: '全部套餐',
+    navData: '数据',
   },
 };
 
@@ -242,12 +258,12 @@ function row(plan, i, lang, S, fxDate) {
 </tr>`;
 }
 
-function card(plan, lang, S, fxDate, also) {
+function card(plan, lang, S, fxDate, also, i = 0) {
   const r = plan.prices[0];
   const inc = also
     ? `<p class="also">${esc(S.includes(productName(also, lang)))}${also.limits[0] ? ` ${esc(also.limits[0][lang])}${also.limits[0].unverified ? ` <span class="tag tag-unv">${S.unverified}</span>` : ''}` : ''}</p>`
     : '';
-  return `<article class="card">
+  return `<article class="card" style="--i:${i}">
 <header><span class="vname">${esc(vendorName(plan, lang))}</span><h3>${esc(productName(plan, lang))} <span>${esc(planName(plan, lang))}</span></h3></header>
 <div class="cprice">${priceCell(plan, 'monthly', lang, S, fxDate)}<span class="unit">${S.perMonth}</span></div>
 ${itemList(plan.models, lang, S, 2)}
@@ -260,12 +276,12 @@ ${inc}
 function controls(vendors, lang, S) {
   const vopts = vendors.map((v) => `<option value="${v.id}">${esc(lang === 'zh' ? v.name_zh : v.name)}</option>`).join('');
   const seg = (name, opts) =>
-    `<div class="seg" role="radiogroup" data-name="${name}">${opts
+    `<div class="seg" role="radiogroup" data-name="${name}"><span class="seg__ind" aria-hidden="true"></span>${opts
       .map(([v, l], i) => `<button type="button" role="radio" aria-checked="${i === 0}" data-v="${v}">${l}</button>`)
       .join('')}</div>`;
   return `<form class="controls" id="controls" onsubmit="return false">
-<label class="ctl"><span>${S.category}</span>${seg('cat', [['all', S.all], ['chat', S.chat], ['coding', S.coding]])}</label>
-<label class="ctl"><span>${S.region}</span>${seg('region', [['all', S.all], ['intl', S.intl], ['cn', S.cn]])}</label>
+<div class="ctl"><span>${S.category}</span>${seg('cat', [['all', S.all], ['chat', S.chat], ['coding', S.coding]])}</div>
+<div class="ctl"><span>${S.region}</span>${seg('region', [['all', S.all], ['intl', S.intl], ['cn', S.cn]])}</div>
 <label class="ctl"><span>${S.vendor}</span><select name="vendor"><option value="all">${S.allVendors}</option>${vopts}</select></label>
 <label class="ctl"><span>${S.price}</span><select name="price">
 <option value="all">${S.priceAny}</option><option value="free">${S.priceFree}</option><option value="0-10">${S.priceLt10}</option>
@@ -327,37 +343,38 @@ function page({ lang, dataset, siteUrl, repoUrl, css, js }) {
 <meta property="og:type" content="website">
 <meta property="og:url" content="${esc(url)}">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#151514" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#211f1c" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231b1b19'/%3E%3Cpath d='M4 4.5h8M4 8h8M4 11.5h5' stroke='%23f6f5f1' stroke-width='1.5'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
 <style>${css}</style>
 <script type="application/ld+json">${ld}</script>
 </head>
 <body>
-<header class="top">
-  <div class="wrap top-in">
-    <a class="brand" href="./">${S.brand}</a>
-    <nav><a href="${base}v1/plans.json">JSON</a><a href="${base}v1/plans.csv">CSV</a><a href="${esc(repoUrl)}">GitHub</a><a class="lang" href="${S.otherHref}" hreflang="${lang === 'en' ? 'zh-CN' : 'en'}">${S.other}</a></nav>
-  </div>
-</header>
 <main class="wrap">
-  <section class="hero">
-    <p class="tagline">${esc(S.tagline)}</p>
-    <h1>${esc(S.heroTitle)}</h1>
-    <p class="sub">${esc(S.heroSub(tier.length, TIER_LOW, TIER_HIGH))}</p>
-    <div class="cards">${tier.map((p) => card(p, lang, S, fxDate, twin(p))).join('\n')}</div>
+  <section class="hero" id="tier">
+    <div class="phead">
+      <div class="rise"><h1>${esc(S.heroTitle)}</h1><p class="sub">${esc(S.heroSub(tier.length, TIER_LOW, TIER_HIGH))}</p></div>
+      <nav class="subnav rise" style="--i:1" aria-label="${esc(S.brand)}"><a href="#tier">${esc(S.navTier)}</a><a href="#all">${esc(S.navAll)}</a><a href="#data">${esc(S.navData)}</a></nav>
+    </div>
+    <div class="fold" id="fold"><div class="cards">${tier.map((p, i) => card(p, lang, S, fxDate, twin(p), i)).join('\n')}</div></div>
+    <button type="button" class="more-btn" id="foldBtn" hidden data-more="${esc(S.showAll(tier.length))}" data-less="${esc(S.showLess)}"><span>${esc(S.showAll(tier.length))}</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </section>
   <section class="all" id="all">
     <div class="all-head"><h2>${esc(S.tableTitle)}</h2><span class="count" id="count">${esc(S.shown(individual, plans.length))}</span></div>
     ${controls(dataset.vendors, lang, S)}
     <p class="fxnote" id="fxnote" hidden>${esc(S.converted(fxDate))}</p>
-    <div class="tbl-wrap">
+    <div class="tbl-wrap" id="tblWrap">
     <table id="plans">
       <thead><tr><th>${S.colProduct}</th><th>${S.colPlan}</th><th>${S.colMonthly}</th><th>${S.colAnnual}</th><th>${S.colModels}</th><th>${S.colLimits}</th><th>${S.colFeatures}</th></tr></thead>
       <tbody>${plans.map((p, i) => row(p, i, lang, S, fxDate)).join('\n')}</tbody>
     </table>
     </div>
     <p class="none" id="none" hidden>${esc(S.none)}</p>
+    <button type="button" class="more-btn" id="pageBtn" hidden>${esc(S.loadMore)}</button>
+  </section>
+  <section class="dataline" id="data">
+    <span>${esc(S.data)}</span><a href="${base}v1/plans.json"><code>v1/plans.json</code></a><a href="${base}v1/plans.csv"><code>v1/plans.csv</code></a><a href="${base}v1/plans.schema.json"><code>v1/plans.schema.json</code></a>
   </section>
 </main>
 <footer class="foot wrap">
@@ -365,7 +382,7 @@ function page({ lang, dataset, siteUrl, repoUrl, css, js }) {
   <p>${esc(S.footLicense)} · <a href="${esc(repoUrl)}">${esc(repoUrl.replace('https://', ''))}</a> · ${dataset.generated_at.slice(0, 10)}</p>
   <p class="made">${S.made}</p>
 </footer>
-<script>window.__S=${JSON.stringify({ shown: S.shown(1, 1).replace('1', '{n}').replace('1', '{t}') })};</script>
+<script>window.__S=${JSON.stringify({ shown: S.shown(1, 1).replace('1', '{n}').replace('1', '{t}'), more: S.more(9).replace('9', '{n}'), less: S.less })};</script>
 <script>${js}</script>
 </body>
 </html>

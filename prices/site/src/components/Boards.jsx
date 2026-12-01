@@ -1,6 +1,6 @@
-import { useEffect, useId, useMemo, useRef } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { gsap } from 'gsap';
-import { onFirstView } from '../lib/motion.js';
+import { onFirstView, reduced } from '../lib/motion.js';
 import { STR } from '../lib/strings.js';
 import { providerName, fmtTokens } from '../lib/format.js';
 import { boards, priceOf, money } from '../lib/metrics.js';
@@ -37,9 +37,8 @@ function Item({ i, m, base, name, w, value, onReveal }) {
 
 // Four small ranked lists: cheapest reasoning model, cheapest vision model, longest context, and the models
 // whose lowest platform reference price is furthest below the official price.
-export default function Boards({ lang, data, base, platform = [], onReveal }) {
+export default function Boards({ lang, data, base, platform = [], onReveal, active = true }) {
   const S = STR[lang];
-  const id = useId();
   const cur = lang === 'zh' ? 'CNY' : 'USD';
   const rate = data.fx.per_usd.CNY;
   const byKey = useMemo(() => new Map(data.models.map((m) => [m.key, m])), [data]);
@@ -57,6 +56,14 @@ export default function Boards({ lang, data, base, platform = [], onReveal }) {
       { threshold: 0.2 },
     );
   }, []);
+  // Shown again by its tab: the bars grow again.
+  const wasActive = useRef(active);
+  useLayoutEffect(() => {
+    if (active && !wasActive.current && !reduced()) {
+      gsap.fromTo(grid.current.querySelectorAll('.board__bar span'), { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, duration: 0.8, ease: 'expo.out', stagger: 0.03, delay: 0.15, clearProps: 'transform' });
+    }
+    wasActive.current = active;
+  }, [active]);
 
   const priced = (keys) => {
     const list = keys.map((k) => byKey.get(k)).filter(Boolean).map((m) => ({ m, p: priceOf(m, 'blended', cur) }));
@@ -70,14 +77,7 @@ export default function Boards({ lang, data, base, platform = [], onReveal }) {
   const conv = (usd) => (cur === 'USD' ? money(usd, 'USD') : money(usd * rate, 'CNY', true));
 
   return (
-    <section className="sect" id="leaders" aria-labelledby={`${id}-h`}>
-      <div className="wrap">
-        <div className="sect__head">
-          <div>
-            <h2 id={`${id}-h`}>{S.bdTitle}</h2>
-            <p className="sect__sub">{S.bdSub}</p>
-          </div>
-        </div>
+    <>
         <div className="boards" ref={grid}>
           <Board title={S.bdReasoning} sub={S.bdPriceSub}>{priced(b.reasoning)}</Board>
           <Board title={S.bdVision} sub={S.bdPriceSub}>{priced(b.vision)}</Board>
@@ -122,7 +122,6 @@ export default function Boards({ lang, data, base, platform = [], onReveal }) {
             </ol>
           </article>
         </div>
-      </div>
-    </section>
+    </>
   );
 }

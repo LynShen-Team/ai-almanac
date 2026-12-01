@@ -174,17 +174,24 @@ export default function PriceTable({ lang, data, base, filters, update, open, se
   // away (a snapshot of them, laid over the table), rows that arrive rise in. Only rows on screen move; all DOM reads
   // happen in one batch before and one batch after the change.
   const sheet = useRef(null);
+  const scroller = useRef(null);
   const ghosts = useRef(null);
   const count = useRef(null);
   const rowsOf = () => [...body.current.querySelectorAll('tr.m, tr.d:not([hidden])')];
+  // Rows count as on screen only inside the table's own scroll area (below its pinned header) and the window.
+  const view = () => {
+    const sc = scroller.current.getBoundingClientRect();
+    const head = scroller.current.querySelector('thead')?.offsetHeight || 0;
+    return { lo: Math.max(sc.top + head, 0), hi: Math.min(sc.bottom, window.innerHeight) };
+  };
   const snap = () => {
     if (!body.current || reduced()) return;
-    const vh = window.innerHeight;
+    const { lo, hi } = view();
     const sTop = sheet.current.getBoundingClientRect().top;
     const width = body.current.parentElement.offsetWidth;
     const rows = rowsOf().map((el) => {
       const r = el.getBoundingClientRect();
-      const vis = r.bottom > -40 && r.top < vh + 40;
+      const vis = r.bottom > lo && r.top < hi;
       return { el, id: el.dataset.flipId, top: r.top - sTop, h: r.height, vis, cells: vis ? [...el.children].map((c) => c.offsetWidth) : null };
     });
     flip.current = { rows: new Map(rows.map((r) => [r.id, r])), width, n: numberOf(count.current?.textContent) };
@@ -202,11 +209,12 @@ export default function PriceTable({ lang, data, base, filters, update, open, se
     const prev = flip.current;
     if (!prev) return;
     flip.current = null;
-    const vh = window.innerHeight;
+    const { lo, hi } = view();
+    const vh = hi - lo;
     const sTop = sheet.current.getBoundingClientRect().top;
     const now = rowsOf().map((el) => {
       const r = el.getBoundingClientRect();
-      return { el, id: el.dataset.flipId, top: r.top - sTop, vis: r.bottom > -40 && r.top < vh + 40 };
+      return { el, id: el.dataset.flipId, top: r.top - sTop, vis: r.bottom > lo && r.top < hi };
     });
     const here = new Set(now.map((r) => r.id));
     let k = 0;
@@ -247,11 +255,11 @@ export default function PriceTable({ lang, data, base, filters, update, open, se
   const setCur = (v) => {
     if (v === filters.cur) return;
     if (!reduced() && body.current) {
-      const vh = window.innerHeight;
+      const { lo, hi } = view();
       const m = new Map();
       body.current.querySelectorAll('[data-c]').forEach((el) => {
         const r = el.getBoundingClientRect();
-        if (r.bottom > 0 && r.top < vh) m.set(el.dataset.c, numberOf(el.textContent));
+        if (r.bottom > lo && r.top < hi) m.set(el.dataset.c, numberOf(el.textContent));
       });
       curFrom.current = m;
     }
@@ -340,7 +348,7 @@ export default function PriceTable({ lang, data, base, filters, update, open, se
         </div>
         <div className="sheet card" data-ui ref={sheet}>
           <div className="ghosts" ref={ghosts} aria-hidden="true" />
-          <div className="scroller">
+          <div className="scroller" ref={scroller}>
             <table>
               <caption className="sr">{`${S.pricesH2}, ${S.perM}`}</caption>
               <thead>
