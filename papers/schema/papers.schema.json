@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://loop.firmiana.si/papers/v1/papers.schema.json",
-  "title": "AI Almanac papers: Hugging Face Daily Papers (last 30 days) and the latest new arXiv papers in cs.AI, cs.CL, cs.LG",
+  "title": "Loop papers: Hugging Face Daily Papers (last 30 days) and the latest new arXiv papers in cs.AI, cs.CL, cs.LG",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema", "version", "generated_at", "license", "sources", "hf_daily", "arxiv"],

@@ -2,8 +2,8 @@ name: Papers fetch
 
 on:
   schedule:
-    # Every 3 hours. Hugging Face Daily Papers fills up through the day; arXiv announces once a day (Sun-Thu 20:00 ET).
-    - cron: "23 */3 * * *"
+    # Every 6 hours. Hugging Face Daily Papers fills up through the day; arXiv announces once a day (Sun-Thu 20:00 ET).
+    - cron: "23 */6 * * *"
   workflow_dispatch:
 
 permissions:

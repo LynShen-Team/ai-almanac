@@ -1,0 +1,76 @@
+# What the open-source readers look at. Edit by pull request.
+
+github:
+  # Repositories are found with the GitHub search API (no trending page is read). Every query runs with
+  # "pushed:>(7 days ago)" added, sorted by stars, up to `pages` pages of 100. The union is the tracked set; its star
+  # counts are stored once a day and growth is the difference between two days.
+  min_stars: 300
+  pages: 3
+  queries:
+    - topic:llm
+    - topic:large-language-models
+    - topic:ai-agents
+    - topic:ai-agent
+    - topic:agents topic:llm
+    - topic:rag
+    - topic:mcp
+    - topic:mcp-server
+    - topic:generative-ai
+    - topic:llm-inference
+    - topic:diffusion-models
+    - topic:text-to-image
+    - topic:text-to-video
+    - topic:speech-recognition topic:deep-learning
+    - topic:text-to-speech
+    - topic:computer-vision topic:deep-learning
+    - topic:machine-learning topic:pytorch
+    - topic:claude-code
+    - topic:vibe-coding
+  # New repositories rising fast: created in the last 30 days.
+  new_queries:
+    - created:>{30d} stars:>200 topic:llm
+    - created:>{30d} stars:>200 topic:ai
+    - created:>{30d} stars:>200 topic:agent
+    - created:>{30d} stars:>200 topic:ai-agents
+    - created:>{30d} stars:>200 topic:mcp
+    - created:>{30d} stars:>200 llm in:name,description
+    - created:>{30d} stars:>200 agent in:name,description
+
+huggingface:
+  trending_limit: 50
+  # Official organisations whose new models are listed (created in the last 60 days).
+  orgs:
+    - deepseek-ai
+    - Qwen
+    - meta-llama
+    - mistralai
+    - google
+    - openai
+    - moonshotai
+    - zai-org
+    - MiniMaxAI
+    - nvidia
+    - microsoft
+    - ibm-granite
+    - tencent
+    - baidu
+    - XiaomiMiMo
+    - stepfun-ai
+    - allenai
+    - thinkingmachines
+    - ByteDance-Seed
+    - inclusionAI
+    - meituan-longcat
+    - black-forest-labs
+    - stabilityai
+    - apple
+    - HuggingFaceTB
+    - LiquidAI
+    - CohereLabs
+    - ai21labs
+    - internlm
+    - openbmb
+
+ollama:
+  # The public library listing, newest first (robots.txt allows /library; /api is disallowed and not used).
+  url: https://ollama.com/library?sort=newest

@@ -5,7 +5,7 @@ import { SITE_URL, REPO_URL } from './lib.mjs';
 const S = {
   en: {
     lang: 'en',
-    title: 'Daily AI papers · AI Almanac',
+    title: 'Daily AI papers · Loop',
     h1: 'Papers',
     lede: 'The most upvoted papers on Hugging Face Daily Papers, and every new arXiv paper in AI, NLP and machine learning.',
     updated: 'Updated',
@@ -31,8 +31,8 @@ const S = {
       ['JSON Schema', 'v1/papers.schema.json'],
     ],
     method: [
-      'Hugging Face Daily Papers through its public API, checked every 3 hours.',
-      'arXiv through its official RSS listing of new announcements, checked every 3 hours.',
+      'Hugging Face Daily Papers through its public API, checked every 6 hours.',
+      'arXiv through its official RSS listing of new announcements, checked every 6 hours.',
       'Titles, author names, upvotes and the opening of each abstract only; read the paper at its source.',
     ],
     license: 'Code MIT · Data CC BY 4.0',
@@ -43,7 +43,7 @@ const S = {
   },
   zh: {
     lang: 'zh-CN',
-    title: '每日论文 · AI 年鉴',
+    title: '每日论文 · Loop',
     h1: '论文',
     lede: 'Hugging Face 每日论文里点赞最多的，和 arXiv 上人工智能、自然语言、机器学习三类的全部新论文。',
     updated: '更新于',
@@ -69,8 +69,8 @@ const S = {
       ['JSON Schema', 'v1/papers.schema.json'],
     ],
     method: [
-      'Hugging Face 每日论文走公开 API，每 3 小时检查一次。',
-      'arXiv 走官方 RSS 新论文列表，每 3 小时检查一次。',
+      'Hugging Face 每日论文走公开 API，每 6 小时检查一次。',
+      'arXiv 走官方 RSS 新论文列表，每 6 小时检查一次。',
       '只收标题、作者、点赞数和摘要开头，全文请到原站看。',
     ],
     license: '代码 MIT · 数据 CC BY 4.0',

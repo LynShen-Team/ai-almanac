@@ -29,9 +29,10 @@ jobs:
                    prices/index.html prices/zh/index.html prices/v1/models.json prices/v1/models.csv prices/v1/media.json prices/media.html prices/zh/media.html prices/hosting.html prices/free.html prices/v1/free.json \
                    plans/index.html plans/zh/index.html plans/v1/plans.json plans/v1/plans.csv \
                    status/index.html status/zh/index.html status/v1/incidents.json status/v1/incidents.csv status/v1/daily.csv \
-                   papers/index.html papers/zh/index.html papers/v1/papers.json papers/v1/hf-daily.csv papers/v1/arxiv.csv \
+                   papers/index.html papers/zh/index.html papers/v1/papers.json papers/v1/hf-daily.csv papers/v1/arxiv.csv papers/v1/news-items.json \
                    deprecations/index.html deprecations/zh/index.html deprecations/v1/deprecations.json deprecations/v1/deprecations.ics deprecations/v1/feed.xml \
-                   push/index.html push/zh/index.html push/v1/events.json push/v1/events.xml; do
+                   push/index.html push/zh/index.html push/v1/events.json push/v1/events.xml \
+                   opensource/index.html opensource/zh/index.html opensource/v1/opensource.json opensource/v1/github-stars.csv opensource/v1/news-items.json; do
             test -s "dist/$f" || { echo "missing dist/$f"; exit 1; }
           done
           node -e "

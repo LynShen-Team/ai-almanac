@@ -3,6 +3,7 @@ import { mkdirSync, writeFileSync, copyFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, SITE_URL, SOURCES, loadHf, loadArxiv, check } from './lib.mjs';
 import { renderPage } from './site.mjs';
+import { writeNewsItems } from '../../scripts/lib/news-items.mjs';
 
 const hf = loadHf();
 const ax = loadArxiv();
@@ -43,6 +44,22 @@ writeFileSync(
 writeFileSync(join(DIST, 'v1', 'arxiv.csv'), csv(['id', 'title', 'authors', 'authors_total', 'categories', 'url'], dataset.arxiv.papers));
 for (const f of ['papers.schema.json', 'hf-day.schema.json', 'arxiv-day.schema.json']) copyFileSync(join(ROOT, 'schema', f), join(DIST, 'v1', f));
 
+// Items for the site-wide latest page: the top 5 of each Daily Papers day.
+const items = dataset.hf_daily.flatMap((d) =>
+  d.papers.slice(0, 5).map((p, i) => ({
+    id: `papers:hf:${p.id}`,
+    type: 'paper',
+    title: p.title,
+    summary: (p.summary.match(/[^.!?]+[.!?]+(\s|$)/g) || [p.summary]).slice(0, 2).join('').trim() || null,
+    provider: p.org,
+    published_at: `${d.date}T00:00:00Z`,
+    source_url: p.url,
+    links: [{ label: 'Hugging Face', url: p.url }, ...(p.arxiv ? [{ label: 'arXiv', url: p.arxiv }] : []), ...(p.github ? [{ label: 'GitHub', url: p.github }] : [])],
+    status: 'confirmed',
+    metrics: { upvotes: p.upvotes, rank: i + 1 },
+  })),
+);
+const nItems = writeNewsItems(join(DIST, 'v1'), 'papers', items, generated);
 writeFileSync(join(DIST, 'index.html'), renderPage(dataset, 'en'));
 writeFileSync(join(DIST, 'zh', 'index.html'), renderPage(dataset, 'zh'));
-console.log(`built: ${hf.length} Daily Papers days, ${dataset.arxiv.papers.length} arXiv papers → ${SITE_URL}`);
+console.log(`built: ${hf.length} Daily Papers days, ${dataset.arxiv.papers.length} arXiv papers, ${nItems} news items → ${SITE_URL}`);

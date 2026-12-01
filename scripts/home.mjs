@@ -49,6 +49,13 @@ export const SECTIONS = [
     zh: { name: '订阅推送', line: '上新、调价、下架和重大故障，推到你的群和频道。' },
     data: [['v1/events.json', 'JSON · changes'], ['v1/events.xml', 'Atom'], ['v1/events.schema.json', 'Schema']],
   },
+  {
+    id: 'opensource',
+    liveFx: false,
+    en: { name: 'Open source', line: 'AI repositories gaining the most GitHub stars, and new models on Hugging Face and Ollama.' },
+    zh: { name: '开源动态', line: 'GitHub 涨星最快的 AI 仓库，Hugging Face 和 Ollama 的新模型。' },
+    data: [['v1/opensource.json', 'JSON'], ['v1/github-stars.csv', 'CSV · GitHub'], ['v1/opensource.schema.json', 'Schema']],
+  },
 ];
 
 const T = {
@@ -68,6 +75,8 @@ const T = {
     cheapest: 'Cheapest flagships, blended per 1M tokens',
     tier: (n) => `${n} plans around $20 a month`,
     topPapers: (d) => `Most upvoted papers · ${d}`,
+    risingToday: 'Most stars gained today',
+    newRepos: 'New AI repositories this month, by stars',
     open: 'Open',
     stats: {
       prices: (d) => `${d.providers.length} providers · ${d.models.length} models`,
@@ -76,6 +85,7 @@ const T = {
       papers: (d) => `${d.hf_daily[0]?.papers.length ?? 0} on Daily Papers · ${d.arxiv.papers.length} new on arXiv`,
       deprecations: (d) => `${d.records.filter((r) => r.status === 'upcoming' && r.kind === 'model').length} upcoming · ${d.vendors.length} vendors`,
       push: (d) => `${d.events.filter((e) => e.phase !== 'resolved').length} events in 30 days · Feishu, DingTalk, WeCom, Telegram, Discord, webhook`,
+      opensource: (d) => `${d.github.repos.length} repositories · ${d.huggingface.new.length} new HF models`,
     },
     soon: 'Next shutdowns',
     inDays: (n) => (n === 0 ? 'today' : `${n} d`),
@@ -100,6 +110,8 @@ const T = {
     cheapest: '最便宜的旗舰模型，每百万 token 综合价',
     tier: (n) => `月付 20 美元左右的套餐 ${n} 个`,
     topPapers: (d) => `点赞最多的论文 · ${d}`,
+    risingToday: '今天涨星最多',
+    newRepos: '本月新建的 AI 仓库，按星数',
     open: '打开',
     stats: {
       prices: (d) => `${d.providers.length} 家厂商 · ${d.models.length} 个模型`,
@@ -108,6 +120,7 @@ const T = {
       papers: (d) => `每日论文 ${d.hf_daily[0]?.papers.length ?? 0} 篇 · arXiv 新论文 ${d.arxiv.papers.length} 篇`,
       deprecations: (d) => `${d.records.filter((r) => r.status === 'upcoming' && r.kind === 'model').length} 项即将停用 · ${d.vendors.length} 家厂商`,
       push: (d) => `近 30 天 ${d.events.filter((e) => e.phase !== 'resolved').length} 条 · 飞书、钉钉、企业微信、Telegram、Discord、Webhook`,
+      opensource: (d) => `${d.github.repos.length} 个仓库 · ${d.huggingface.new.length} 个 HF 新模型`,
     },
     soon: '最近要停用的模型',
     inDays: (n) => (n === 0 ? '今天' : `${n} 天`),
@@ -351,7 +364,20 @@ export function renderHome(data, lang) {
       .join('')}</ul>`;
   }
 
-  const body = { prices, plans, status, papers, deprecations, push };
+  // Open-source card: the biggest star gains (or the newest big repositories until two snapshots exist).
+  let opensource = '';
+  const gh = data.opensource?.github;
+  if (gh) {
+    const key = gh.compared_with.d1 ? 'gain_1d' : null;
+    const rows = key
+      ? gh.repos.filter((r) => r[key] > 0).sort((a, b) => b[key] - a[key]).slice(0, 4)
+      : gh.repos.filter((r) => r.created_at && Date.parse(r.created_at) > Date.parse(gh.latest) - 30 * 86400000).sort((a, b) => b.stars - a.stars).slice(0, 4);
+    opensource = `<p class="k">${key ? t.risingToday : t.newRepos}</p><ul>${rows
+      .map((r) => `<li><span>${esc(r.repo)}</span><b>${key ? '+' : ''}${(key ? r[key] : r.stars).toLocaleString('en-US')}</b></li>`)
+      .join('')}</ul>`;
+  }
+
+  const body = { prices, plans, status, papers, deprecations, push, opensource };
   const secs = SECTIONS.map((s, i) => {
     const d = data[s.id];
     const n = d ? t.stats[s.id](d) : '';

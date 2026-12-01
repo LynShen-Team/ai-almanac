@@ -80,6 +80,6 @@ export function shortAbstract(text, max = 280) {
 // JSON with one record per line: small files and readable diffs for lists that a job rewrites often.
 export function linesJSON(doc, listKey) {
   const { [listKey]: list, ...head } = doc;
-  const h = JSON.stringify(head, null, 1).replace(/\n}$/, '');
-  return `${h}${Object.keys(head).length ? ',' : ''}\n "${listKey}": [\n${list.map((x) => '  ' + JSON.stringify(x)).join(',\n')}\n ]\n}\n`;
+  const h = Object.entries(head).map(([k, v]) => ` ${JSON.stringify(k)}: ${JSON.stringify(v, null, 1).replace(/\n/g, '\n ')},\n`).join('');
+  return `{\n${h} "${listKey}": [\n${list.map((x) => '  ' + JSON.stringify(x)).join(',\n')}\n ]\n}\n`;
 }
