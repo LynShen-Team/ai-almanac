@@ -118,6 +118,35 @@ for (const lang of ['en', 'zh']) {
   writeFileSync(join(DIST, 'v1', `deprecations${sfx}.ics`), renderIcs(dataset, lang));
   writeFileSync(join(DIST, 'v1', `feed${sfx}.xml`), renderAtom(dataset, lang));
 }
+// Items for the Latest page: notices dated (or first seen) in the last 120 days.
+const vn = new Map(vendors.map((v) => [v.id, v]));
+// Records without a notice date count from the day they first appeared, except those from a vendor's first import.
+const firstImport = new Map();
+for (const r of records) if (r.first_seen && (!firstImport.has(r.vendor) || r.first_seen < firstImport.get(r.vendor))) firstImport.set(r.vendor, r.first_seen);
+const when = (r) => r.announced || (r.first_seen && r.first_seen > firstImport.get(r.vendor) ? r.first_seen : null);
+const newsItems = records
+  .filter((r) => r.kind === 'model' && when(r) && Date.parse(when(r) + 'T00:00:00Z') > now - 120 * DAY && Date.parse(when(r) + 'T00:00:00Z') <= now)
+  .map((r) => {
+    const what = r.models.join(', ');
+    const date = r.shutdown ? (r.precision === 'earliest' ? `not before ${r.shutdown}` : r.shutdown) : 'date to be announced';
+    const dateZh = r.shutdown ? (r.precision === 'earliest' ? `最早 ${r.shutdown}` : r.shutdown) : '日期待定';
+    const rep = r.replacement.length ? r.replacement.join(', ') : null;
+    return {
+      id: `deprecation:${r.id}`,
+      type: 'deprecation',
+      title: `${vn.get(r.vendor).name} retires ${what}: ${date}`,
+      title_zh: `${vn.get(r.vendor).name_zh} 停用 ${what}：${dateZh}`,
+      summary: rep ? `Recommended replacement: ${rep}.` : null,
+      summary_zh: rep ? `建议改用 ${rep}。` : null,
+      provider: r.vendor,
+      published_at: `${when(r)}T00:00:00Z`,
+      source_url: r.source,
+      links: [{ label: 'Loop', url: SITE_URL }],
+      status: 'confirmed',
+      metrics: { shutdown: r.shutdown, precision: r.precision, models: r.models },
+    };
+  });
+writeFileSync(join(DIST, 'v1', 'news-items.json'), JSON.stringify({ schema: 'https://loop.firmiana.si/news/v1/news.schema.json', version: 1, generated_at: dataset.generated_at, license: 'CC-BY-4.0', items: newsItems }));
 writeFileSync(join(DIST, 'index.html'), renderPage(dataset, 'en'));
 writeFileSync(join(DIST, 'zh', 'index.html'), renderPage(dataset, 'zh'));
 

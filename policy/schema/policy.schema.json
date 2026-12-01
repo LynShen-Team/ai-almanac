@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://loop.firmiana.si/policy/v1/policy.schema.json",
+  "title": "Loop: AI laws, regulations and regulatory actions in China, the EU and the US, from official sources",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "version", "generated_at", "license", "items"],
+  "properties": {
+    "schema": { "const": "https://loop.firmiana.si/policy/v1/policy.schema.json" },
+    "version": { "const": 1 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "license": { "const": "CC-BY-4.0" },
+    "items": { "$ref": "https://loop.firmiana.si/policy/v1/items.schema.json" }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://loop.firmiana.si/policy/v1/items.schema.json",
+  "title": "AI laws, regulations and regulatory actions, entered by hand from official sources (data/items.yaml)",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["id", "jurisdiction", "date", "date_kind", "kind", "issuer", "title_original", "title_en", "title_zh", "summary_en", "summary_zh", "url", "checked_at"],
+    "properties": {
+      "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$", "description": "Stable id" },
+      "jurisdiction": { "enum": ["cn", "eu", "us"] },
+      "date": { "type": "string", "format": "date", "description": "The official date of the action (see date_kind)" },
+      "date_kind": { "enum": ["published", "adopted", "signed", "effective", "applies"] },
+      "effective": { "type": ["string", "null"], "format": "date", "description": "When it takes effect or applies, if stated" },
+      "kind": { "enum": ["law", "regulation", "executive-order", "guidance", "standard", "consultation", "export-control", "milestone"] },
+      "issuer": { "type": "string", "minLength": 1 },
+      "title_original": { "type": "string", "minLength": 1, "description": "Official title in the original language" },
+      "title_en": { "type": "string", "minLength": 1 },
+      "title_zh": { "type": "string", "minLength": 1 },
+      "summary_en": { "type": "string", "minLength": 1, "maxLength": 400, "description": "One or two sentences in our own words" },
+      "summary_zh": { "type": "string", "minLength": 1, "maxLength": 200 },
+      "url": { "type": "string", "format": "uri", "description": "Official page (government site or official journal)" },
+      "checked_at": { "type": "string", "format": "date" }
+    }
+  }
+}

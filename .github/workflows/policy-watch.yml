@@ -1,0 +1,44 @@
+name: Policy watch
+
+# Weekly (Monday 03:10 UTC): new AI-related documents in the US Federal Register that are not in the policy list,
+# posted to one issue for a person to review. Nothing is added to the data automatically.
+on:
+  schedule:
+    - cron: "10 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: policy-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - id: watch
+        run: node policy/scripts/watch.mjs --days 8 --summary "$RUNNER_TEMP/candidates.md"
+      - name: Post candidates to the review issue
+        if: steps.watch.outputs.count != '0'
+        uses: actions/github-script@v9
+        env:
+          BODY: ${{ runner.temp }}/candidates.md
+        with:
+          script: |
+            const fs = require('fs');
+            const { owner, repo } = context.repo;
+            const body = fs.readFileSync(process.env.BODY, 'utf8').slice(0, 65000);
+            const label = 'policy-candidates';
+            const { data: open } = await github.rest.issues.listForRepo({ owner, repo, state: 'open', labels: label, per_page: 5 });
+            if (open.length) await github.rest.issues.createComment({ owner, repo, issue_number: open[0].number, body });
+            else await github.rest.issues.create({ owner, repo, title: 'Policy: new official documents to review', body, labels: [label] });
