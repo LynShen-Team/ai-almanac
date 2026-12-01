@@ -17,14 +17,17 @@ function CopyButton({ text, lang }) {
       /* clipboard refused: the text stays selectable */
     }
   };
+  // Markup of the site's copy button (scripts/ui/kit.css): the clipboard turns into a tick and the label rolls up.
   return (
-    <button type="button" className="copy" onClick={copy} aria-label={`${done ? S.copied : S.copy}: ${text.split('\n')[0]}`}>
-      {done ? (
-        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-      ) : (
-        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.4" /><path d="M10.5 3.2V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v6.5a1 1 0 0 0 1 1h.2" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg>
-      )}
-      <span>{done ? S.copied : S.copy}</span>
+    <button type="button" className="copy k-copy" onClick={copy} data-done={done ? '' : undefined} aria-label={`${done ? S.copied : S.copy}: ${text.split('\n')[0]}`}>
+      <span className="k-copy__ico" aria-hidden="true">
+        <svg className="k-clip" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="2" /><path d="M10.5 5.5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5" /></svg>
+        <svg className="k-check" viewBox="0 0 16 16"><path d="M3.5 8.5 6.5 11.5 12.5 5" /></svg>
+      </span>
+      <span className="k-swap">
+        <span>{S.copy}</span>
+        <span aria-hidden="true">{S.copied}</span>
+      </span>
     </button>
   );
 }

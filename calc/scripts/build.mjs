@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { COPY_ICON } from '../../scripts/ui.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const REPO = join(ROOT, '..');
@@ -124,7 +125,7 @@ ${field('f-r', t.req, 1000)}
 ${field('f-i', t.inp, 2000)}
 ${field('f-c', t.cache, 0)}
 ${field('f-o', t.out, 500)}
-<button type="button" class="calc__share" id="share"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6.5 9.5 9.5 6.5M7 4.5l1.2-1.2a2.6 2.6 0 0 1 3.7 3.7L10.7 8.2M9 11.5l-1.2 1.2a2.6 2.6 0 0 1-3.7-3.7L5.3 7.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span aria-live="polite">${esc(t.share)}</span></button>
+<button type="button" class="calc__share k-copy" id="share">${COPY_ICON}<span class="k-swap"><span>${esc(t.share)}</span><span aria-hidden="true">${esc(t.copied)}</span></span></button>
 </div>
 <div class="calc__out">
 <ol class="calc__list" id="list" style="height:${core.defaults(lang, data).models.length * core.ROW_H}px">${core.listHtml(core.defaults(lang, data), data, t, lang, zh ? '../../' : '../')}</ol>

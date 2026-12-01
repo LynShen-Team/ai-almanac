@@ -1,5 +1,6 @@
 // API documentation pages: /api/ (English) and /api/zh/ (Chinese). Pre-rendered; the build adds the bar and theme.
 import { GROUPS } from './endpoints.mjs';
+import { copyButtonHtml } from '../../scripts/ui.mjs';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -100,7 +101,7 @@ export function renderDocs({ endpoints, feeds, providers, sources, site, ranking
     curl('api/v1/status/live.json', '.providers[] | select(.state != "ok") | {id, state, incidents}'),
     curl('api/v1/changes.json', `.items[] | select(.published_at > "${new Date(Date.now() - 864e5).toISOString().slice(0, 19)}Z") | [.published_at, .type, .title] | @tsv`),
   ];
-  const code = (c) => `<div class="code"><pre><code>${esc(c)}</code></pre><button type="button" class="cp" data-l="${esc(L.copy)}" data-ok="${esc(L.copied)}">${L.copy}</button></div>`;
+  const code = (c) => `<div class="code"><pre><code>${esc(c)}</code></pre>${copyButtonHtml(L.copy, L.copied, 'data-k-copy-from="code"', 'cp k-copy')}</div>`;
 
   const groups = GROUPS.map(([gid, en, zh]) => {
     const eps = endpoints.filter((e) => e.group === gid);
@@ -214,7 +215,7 @@ h2{font:600 24px/1.2 var(--aa-serif);margin:8px 0 14px}
 .fl b{font-weight:600;color:var(--aa-ink-3);margin-right:4px}.fl code{padding:1px 6px;border-radius:5px;background:var(--aa-bg-2);font-size:12px}
 .code{position:relative;margin:0 0 8px}
 .code pre{margin:0;padding:11px 74px 11px 14px;border-radius:10px;background:var(--aa-card);border:1px solid var(--aa-rule);overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
-.cp{position:absolute;top:6px;right:6px;height:28px;padding:0 10px;border-radius:7px;border:1px solid var(--aa-rule);background:var(--aa-bg);color:var(--aa-ink-2);font:12px var(--aa-sans);cursor:pointer}.cp:hover{color:var(--aa-ink)}
+.cp{position:absolute;top:6px;right:6px;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:7px;border:1px solid var(--aa-rule);background:var(--aa-bg);color:var(--aa-ink-2);font:12px var(--aa-sans);cursor:pointer}.cp:hover{color:var(--aa-ink)}
 .tg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;font-size:12px;color:var(--aa-ink-3)}.tg a{text-decoration:none}.tg a:hover{color:var(--aa-ink)}
 .lv{color:var(--aa-warn-ink);background:var(--aa-warn-bg);padding:0 6px;border-radius:5px}
 .tw{overflow-x:auto;border:1px solid var(--aa-rule);border-radius:12px;background:var(--aa-card);margin:0 0 12px}
@@ -232,6 +233,5 @@ footer{margin-top:40px;border-top:1px solid var(--aa-rule);padding:18px 0 36px;c
 @media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr);gap:0}.toc{display:none}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.rise{animation:none}}`;
 
-const JS = `(function(){document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentElement.querySelector('code').textContent;
-var done=function(){b.textContent=b.dataset.ok;setTimeout(function(){b.textContent=b.dataset.l},1400)};
-if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){});})})();`;
+// Copying is the control kit's (data-k-copy-from on the button, scripts/ui/kit.js).
+const JS = '';

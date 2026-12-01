@@ -1,0 +1,295 @@
+/* Loop control kit: one look and one motion for every control on every page (docs/DESIGN.md).
+ *
+ * Sources. The copy morph, the ink switch, the rolling digits and the check pop are adapted from UI Moments originals
+ * (https://github.com/guanmo-ai/ui-moments, gallery/originals, commit a82d469), Copyright (c) 2026 guanmo-ai,
+ * MIT licence: see scripts/ui/LICENSE-ui-moments.txt. The two-edge "rubber" thumb and the gliding menu highlight follow
+ * the behaviour of React Bits RubberSegment and GlideSelect (https://github.com/DavidHDev/react-bits); no React Bits
+ * code is copied here, so this file is under the repository's MIT licence.
+ *
+ * Tokens (--k-*) come from scripts/ui/tokens.json; colours are the site palette (--aa-*). */
+
+/* ---------- press: every button sinks a little and springs back (kit.js, WAAPI on `scale`) ---------- */
+:is(.btn, .more-btn, .k-copy, .k-sel__btn, .chip, .seg button, .chips button, .tabs button):focus-visible,
+.k-menu [role='option']:focus-visible {
+  outline: var(--k-focus-w) solid var(--aa-ink);
+  outline-offset: var(--k-focus-o);
+}
+
+/* ---------- thumb: one sliding piece for every single-choice row (segmented, tabs, filter rows) ----------
+ * The leading edge moves first, the trailing edge follows a beat later and settles: the piece stretches across the
+ * gap and lands. kit.js sets --k-l / --k-rr (left / right insets), --k-t / --k-h and data-k-dir. */
+[data-kt] { position: relative; isolation: isolate; }
+[data-kt] > * { position: relative; z-index: 1; }
+[data-kt]::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  left: var(--k-l, 0);
+  right: var(--k-rr, 100%);
+  top: var(--k-t, 3px);
+  height: var(--k-h, 0);
+  border-radius: var(--k-r-pill);
+  background: var(--k-thumb);
+  box-shadow: 0 1px 2px rgb(var(--aa-ink-rgb) / 10%), 0 0 0 1px var(--aa-rule);
+  opacity: var(--k-o, 0);
+  pointer-events: none;
+}
+[data-kt][data-k-live][data-k-dir='r']::before {
+  transition: right var(--k-d-base) var(--k-e-out), left var(--k-d-slow) var(--k-e-settle) var(--k-handoff), opacity var(--k-d-fast);
+}
+[data-kt][data-k-live][data-k-dir='l']::before {
+  transition: left var(--k-d-base) var(--k-e-out), right var(--k-d-slow) var(--k-e-settle) var(--k-handoff), opacity var(--k-d-fast);
+}
+[data-kt] > :is([aria-pressed='true'], [aria-checked='true'], [aria-selected='true']) {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+[data-kt] > .seg__ind, [data-kt] > .tabs__ind { display: none !important; }
+/* underline variant: serif section tabs */
+[data-kt=line]::before { top: calc(var(--k-t, 0) + var(--k-h, 0) - 2px); height: 2px; border-radius: 2px; background: var(--aa-ink); box-shadow: none; }
+/* ink variant: rows of filter chips; the chosen label turns paper as the ink arrives */
+[data-kt=ink]::before { background: var(--aa-ink); box-shadow: none; }
+[data-kt=ink] > button { background: transparent !important; transition: color var(--k-d-base) var(--k-e-out) var(--k-handoff), border-color var(--k-d-fast); }
+[data-kt=ink] > [aria-selected='true'], [data-kt=ink] > [aria-pressed='true'] { color: var(--aa-bg) !important; }
+[data-kt=ink] > [aria-selected='true'] span, [data-kt=ink] > [aria-pressed='true'] span { color: inherit !important; opacity: .7; }
+
+/* ---------- ink toggle: a chip that turns on fills with ink from where it was pressed (after UI Moments Ink Switch) ---------- */
+.chip[aria-pressed], [data-k-ink] { position: relative; isolation: isolate; overflow: hidden; }
+.chip[aria-pressed]::after, [data-k-ink]::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background: var(--aa-ink);
+  clip-path: circle(0 at var(--k-x, 50%) var(--k-y, 50%));
+  transition: clip-path var(--k-d-ink) var(--k-e-ink);
+}
+.chip[aria-pressed='true']::after, [data-k-ink][aria-pressed='true']::after { clip-path: circle(150% at var(--k-x, 50%) var(--k-y, 50%)); }
+.chip[aria-pressed='true'], [data-k-ink][aria-pressed='true'] {
+  background: var(--aa-card) !important;
+  border-color: var(--aa-ink) !important;
+  color: var(--aa-bg) !important;
+  transition: color var(--k-d-fast) var(--k-e-out) 60ms, border-color var(--k-d-fast);
+}
+
+/* ---------- switch (after UI Moments Ink Switch): ink spreads from the knob across the track ---------- */
+.k-sw-in { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.k-sw {
+  --k-cx: calc(var(--k-sw-w) - var(--k-sw-h) / 2);
+  --k-ink: 0px;
+  position: relative;
+  flex: none;
+  display: inline-block;
+  width: var(--k-sw-w);
+  height: var(--k-sw-h);
+  border-radius: var(--k-r-pill);
+  vertical-align: middle;
+  background: radial-gradient(circle at var(--k-cx) 50%, var(--aa-ink) var(--k-ink), var(--aa-track) calc(var(--k-ink) + .5px));
+  box-shadow: inset 0 0 0 1px var(--aa-rule-2);
+  transition: --k-ink var(--k-d-ink) var(--k-e-ink);
+}
+.k-sw-in:checked + .k-sw { --k-cx: calc(var(--k-sw-h) / 2); --k-ink: calc(var(--k-sw-w) * 1.3); box-shadow: inset 0 0 0 1px var(--aa-ink); }
+.k-sw i {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: calc(var(--k-sw-h) - 4px);
+  height: calc(var(--k-sw-h) - 4px);
+  border-radius: 50%;
+  background: var(--aa-card);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 22%);
+  transition: translate var(--k-d-slow) var(--k-e-spring);
+}
+.k-sw-in:checked + .k-sw i { translate: calc(var(--k-sw-w) - var(--k-sw-h)) 0; }
+.k-sw-in:focus-visible + .k-sw { outline: var(--k-focus-w) solid var(--aa-ink); outline-offset: var(--k-focus-o); }
+label:hover > .k-sw i { box-shadow: 0 1px 2px rgb(0 0 0 / 22%), 0 0 0 4px rgb(var(--aa-ink-rgb) / 7%); }
+
+/* ---------- checkbox and radio: the box fills with ink, the tick is drawn left to right, the dot grows ---------- */
+input[type='checkbox']:not(.k-sw-in), input[type='radio'] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: var(--k-check);
+  height: var(--k-check);
+  margin: 0;
+  border: 1.5px solid var(--aa-rule-2);
+  background: var(--aa-card) no-repeat left center / 0 100%;
+  vertical-align: -3px;
+  cursor: pointer;
+  transition: background-color var(--k-d-fast) var(--k-e-out), border-color var(--k-d-fast) var(--k-e-out), background-size var(--k-d-base) var(--k-e-out) 40ms, box-shadow var(--k-d-base) var(--k-e-spring);
+}
+input[type='checkbox']:not(.k-sw-in) { border-radius: 5px; }
+input[type='checkbox']:not(.k-sw-in):checked {
+  border-color: var(--aa-ink);
+  background-color: var(--aa-ink);
+  background-size: 100% 100%;
+  background-image: var(--k-tick);
+}
+input[type='radio'] { border-radius: 50%; box-shadow: inset 0 0 0 8px var(--aa-card); }
+input[type='radio']:checked { border-color: var(--aa-ink); background-color: var(--aa-ink); box-shadow: inset 0 0 0 3.5px var(--aa-card); }
+:is(input[type='checkbox'], input[type='radio']):hover:not(:checked) { border-color: var(--aa-ink-3); }
+:is(input[type='checkbox'], input[type='radio']):focus-visible { outline: var(--k-focus-w) solid var(--aa-ink); outline-offset: var(--k-focus-o); }
+
+/* ---------- copy (UI Moments Copy Button): the icon turns into a tick, the label rolls up ---------- */
+.k-copy { position: relative; }
+.k-copy__ico { display: inline-grid; flex: none; width: 14px; height: 14px; }
+.k-copy__ico svg { grid-area: 1 / 1; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: scale var(--k-d-slow) var(--k-e-spring), opacity var(--k-d-fast); }
+.k-copy__ico .k-check { stroke-width: 1.8; stroke-dasharray: 16; stroke-dashoffset: 16; color: var(--aa-ok); transition: stroke-dashoffset var(--k-d-base) var(--k-e-out) 90ms; }
+.k-copy[data-done] .k-copy__ico .k-clip { scale: .4; opacity: 0; }
+.k-copy[data-done] .k-copy__ico .k-check { stroke-dashoffset: 0; }
+.k-swap { display: inline-grid; overflow: hidden; text-align: left; }
+.k-swap > * { grid-area: 1 / 1; transition: translate var(--k-d-slow) var(--k-e-spring), opacity var(--k-d-fast); }
+.k-swap > :last-child { translate: 0 110%; opacity: 0; }
+[data-done] .k-swap > :first-child { translate: 0 -110%; opacity: 0; }
+[data-done] .k-swap > :last-child { translate: 0 0; opacity: 1; }
+.k-copy--bare { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border: 1px solid var(--aa-rule-2); border-radius: var(--k-r-pill); background: var(--aa-card); color: var(--aa-ink-2); font: inherit; font-size: 13px; cursor: pointer; transition: color var(--k-d-fast), border-color var(--k-d-fast); }
+.k-copy--bare:hover { color: var(--aa-ink); border-color: var(--aa-ink-3); }
+
+/* ---------- rolling digits (after UI Moments Odometer Stepper / Like Burst) ---------- */
+.k-roll { display: inline; font-variant-numeric: tabular-nums; white-space: pre; }
+.k-cell { display: inline-grid; overflow: hidden; vertical-align: top; }
+.k-cell > * { grid-area: 1 / 1; }
+.k-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- select: a capsule button and a menu that opens from its corner; the highlight glides ---------- */
+[data-k-native] { position: absolute !important; opacity: 0 !important; width: 1px !important; height: 1px !important; pointer-events: none !important; }
+.k-sel__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: var(--k-h-md);
+  max-width: 100%;
+  padding: 0 12px 0 14px;
+  border: 1px solid var(--aa-rule-2);
+  border-radius: var(--k-r-pill);
+  background: var(--aa-card);
+  color: var(--aa-ink);
+  font: inherit;
+  font-size: 13.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--k-d-fast), box-shadow var(--k-d-fast);
+}
+.k-sel__btn:hover { border-color: var(--aa-ink-3); }
+.k-sel__btn[aria-expanded='true'] { border-color: var(--aa-ink-3); box-shadow: 0 0 0 var(--k-ring) rgb(var(--aa-ink-rgb) / var(--k-ring-a)); }
+.k-sel__v { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.k-sel__btn svg { flex: none; width: 12px; height: 12px; color: var(--aa-ink-3); transition: rotate var(--k-d-slow) var(--k-e-spring); }
+.k-sel__btn[aria-expanded='true'] svg { rotate: 180deg; }
+.k-menu, .aa-more__menu {
+  border: 1px solid var(--aa-rule) !important;
+  border-radius: var(--k-r-md) !important;
+  background: var(--aa-card) !important;
+  box-shadow: 0 1px 2px rgb(var(--aa-ink-rgb) / 6%), 0 18px 40px -18px rgb(var(--aa-ink-rgb) / 38%) !important;
+}
+.k-menu {
+  position: fixed;
+  z-index: 90;
+  max-height: min(340px, 60vh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  font: 13.5px/1.2 var(--aa-sans);
+  color: var(--aa-ink);
+  outline: none;
+  scrollbar-width: thin;
+}
+.k-menu::before, .aa-more__menu::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  left: 6px;
+  right: 6px;
+  top: 0;
+  height: var(--k-hh, 0);
+  translate: 0 var(--k-hy, 0);
+  border-radius: 8px;
+  background: var(--aa-hover);
+  opacity: var(--k-ho, 0);
+  pointer-events: none;
+  transition: translate var(--k-d-fast) var(--k-e-out), height var(--k-d-fast) var(--k-e-out), opacity var(--k-d-fast);
+}
+.aa-more__menu a:hover { background: none !important; }
+.aa-more__menu a { position: relative; z-index: 1; }
+.k-menu [role='option'] { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 34px; padding: 0 10px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+.k-menu [role='option'][aria-selected='true'] { font-weight: 600; }
+.k-menu [role='option'][aria-selected='true']::after { content: ''; width: 12px; height: 12px; flex: none; background: currentColor; -webkit-mask: var(--k-tick-mask) center / contain no-repeat; mask: var(--k-tick-mask) center / contain no-repeat; }
+.k-menu [aria-disabled='true'] { opacity: .45; cursor: default; }
+.k-menu__g { position: relative; z-index: 1; padding: 10px 10px 4px; color: var(--aa-ink-3); font-size: 12px; }
+/* a native select left as is (touch screens keep the system picker): same capsule */
+select:not([data-k-native]) {
+  appearance: none;
+  -webkit-appearance: none;
+  height: var(--k-h-md);
+  padding: 0 32px 0 14px !important;
+  border: 1px solid var(--aa-rule-2) !important;
+  border-radius: var(--k-r-pill) !important;
+  background: var(--aa-card) var(--k-chev) no-repeat right 12px center / 12px 12px !important;
+  color: var(--aa-ink);
+  font: inherit;
+  font-size: 13.5px;
+}
+
+/* ---------- fields: one focus treatment ---------- */
+:is(input[type='search'], input[type='text'], input[type='url'], input[type='number'], input[type='email'], textarea):focus {
+  outline: none;
+  border-color: var(--aa-ink-3) !important;
+  box-shadow: 0 0 0 var(--k-ring) rgb(var(--aa-ink-rgb) / var(--k-ring-a)) !important;
+}
+:is(input[type='search'], input[type='text'], input[type='url'], input[type='number'], input[type='email'], textarea) {
+  transition: border-color var(--k-d-fast) var(--k-e-out), box-shadow var(--k-d-base) var(--k-e-out);
+}
+/* the search field's clear button: an ink cross, not the browser's blue one */
+input[type='search']::-webkit-search-cancel-button { -webkit-appearance: none; width: 14px; height: 14px; background: var(--aa-ink-3); -webkit-mask: var(--k-x-mask) center / 10px 10px no-repeat; cursor: pointer; }
+.k-shake { animation: k-shake var(--k-d-slow) var(--k-e-out); }
+@keyframes k-shake { 20% { translate: -5px 0; } 45% { translate: 4px 0; } 70% { translate: -2px 0; } }
+
+/* ---------- busy: a run button turns its triangle into a turning arc ---------- */
+.copy.run { position: relative; }
+.copy.run[disabled] svg { opacity: 0; }
+.copy.run[disabled]::before { content: ''; position: absolute; left: 12px; top: 50%; width: 11px; height: 11px; margin-top: -5.5px; border-radius: 50%; border: 1.5px solid currentColor; border-right-color: transparent; animation: k-spin .7s linear infinite; }
+@keyframes k-spin { to { rotate: 1turn; } }
+
+/* ---------- live marks breathe (UI Moments Breath Orb rhythm: four seconds in, four out) ---------- */
+.aa-tick__it.is-live b::before, .aa-live-dot.out, .dot.critical, .live::before { animation: k-breathe 4s ease-in-out infinite !important; }
+@keyframes k-breathe { 50% { opacity: .35; scale: .8; } }
+
+/* ---------- theme button: sun and moon trade places ---------- */
+.aa-theme { position: relative; }
+.aa-theme .aa-ico { display: block !important; transition: rotate var(--k-d-slow) var(--k-e-spring), scale var(--k-d-slow) var(--k-e-spring), opacity var(--k-d-fast); }
+.aa-theme .aa-sun { position: absolute; left: 50%; top: 50%; margin: -8px 0 0 -8px; opacity: 0; scale: .5; rotate: -90deg; }
+:root[data-theme='dark'] .aa-theme .aa-sun { opacity: 1; scale: 1; rotate: 0deg; }
+:root[data-theme='dark'] .aa-theme .aa-moon { opacity: 0; scale: .5; rotate: 90deg; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .aa-theme .aa-sun { opacity: 1; scale: 1; rotate: 0deg; }
+  :root:not([data-theme='light']) .aa-theme .aa-moon { opacity: 0; scale: .5; rotate: 90deg; }
+}
+
+/* ---------- small screens ---------- */
+@media (pointer: coarse) {
+  .seg button, .chips button { min-height: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aa-tick__it.is-live b::before, .aa-live-dot.out, .dot.critical, .live::before, .copy.run[disabled]::before { animation: none !important; }
+}
+
+/* ---------- defaults: the shared look of each control, at zero specificity (a section's own rule still wins).
+ * New markup should use these names and no section CSS of its own. ---------- */
+:where(.seg) { display: inline-flex; padding: 3px; border-radius: var(--k-r-pill); background: var(--aa-bg-2); border: 1px solid var(--aa-rule); }
+:where(.seg) > :where(button) { height: var(--k-h-sm); padding: 0 14px; border: 0; border-radius: var(--k-r-pill); background: transparent; color: var(--aa-ink-2); font: inherit; font-size: 13.5px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: color var(--k-d-fast) var(--k-e-out); }
+:where(.seg) > :where([aria-pressed='true'], [aria-checked='true'], [aria-selected='true']) { color: var(--aa-ink); }
+:where(.chip) { display: inline-flex; align-items: center; gap: 6px; height: var(--k-h-md); padding: 0 14px; border: 1px solid var(--aa-rule-2); border-radius: var(--k-r-pill); background: var(--aa-card); color: var(--aa-ink-2); font: inherit; font-size: 13.5px; font-weight: 500; white-space: nowrap; cursor: pointer; }
+:where(.chips) { display: flex; gap: 6px; flex-wrap: wrap; }
+:where(.chips) > :where(button) { display: inline-flex; align-items: center; gap: 7px; height: var(--k-h-sm); padding: 0 12px; border-radius: var(--k-r-pill); border: 1px solid var(--aa-rule); background: var(--aa-card); color: var(--aa-ink-2); font: inherit; font-size: 13.5px; cursor: pointer; }
+:where(.chips) > :where(button) span { font-size: 12px; color: var(--aa-ink-3); font-variant-numeric: tabular-nums; }
+:where(.tabs) { display: flex; gap: 26px; }
+:where(.tabs) > :where(button) { padding: 0 0 8px; border: 0; background: none; cursor: pointer; color: var(--aa-ink-3); font: 600 clamp(22px, 2.2vw, 28px)/1.15 var(--aa-serif); letter-spacing: -.015em; transition: color var(--k-d-base) var(--k-e-out); }
+:where(.tabs) > :where([aria-selected='true'], :hover) { color: var(--aa-ink); }
+:where(.btn) { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: var(--k-h-lg); padding: 0 18px; border: 0; border-radius: var(--k-r-pill); background: var(--aa-ink); color: var(--aa-bg); font: inherit; font-weight: 500; white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--k-d-fast) var(--k-e-out); }
+:where(.btn):hover { background: color-mix(in srgb, var(--aa-ink) 86%, var(--aa-bg)); }
+:where(.btn.ghost, .btn--ghost) { background: var(--aa-card); color: var(--aa-ink); box-shadow: inset 0 0 0 1px var(--aa-rule-2); }
+:where(.btn.ghost, .btn--ghost):hover { background: var(--aa-hover); }
+:where(.k-field) { height: var(--k-h-md); padding: 0 14px; border: 1px solid var(--aa-rule-2); border-radius: var(--k-r-pill); background: var(--aa-card); color: var(--aa-ink); font: inherit; font-size: 14px; }
+:where(.k-field)::placeholder { color: var(--aa-ink-3); }

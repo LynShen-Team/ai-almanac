@@ -1,6 +1,7 @@
 // Home page, the site-wide theme and the one navigation bar shared by every page of the site.
 // Links between pages are relative, so the site works at any base path or domain.
 import { flagships, priceOf, money } from '../prices/site/src/lib/metrics.js';
+import { paletteCss } from './ui.mjs';
 
 export const BASE_URL = (process.env.BASE_URL || 'https://loop.firmiana.si/').replace(/\/?$/, '/');
 export const REPO_URL = 'https://github.com/LynShen-Team/loop';
@@ -213,16 +214,9 @@ export const rootOf = (lang, section) => '../'.repeat((section ? 1 : 0) + (lang 
 // ---------------------------------------------------------------- theme
 // One palette for the whole site: warm paper and ink, after the owner's own site; a soft charcoal night theme.
 // Light is the default; the reader's system setting is followed and can be overridden by the switch in the bar.
-const LIGHT = `--aa-bg:#f4f1ea;--aa-bg-2:#ebe6db;--aa-card:#fbf9f4;--aa-ink:#24201b;--aa-ink-2:#565048;--aa-ink-3:#736b61;--aa-rule:#e3ddd1;--aa-rule-2:#cfc6b6;--aa-hover:#f0ebe1;--aa-track:#e9e3d7;
---aa-s-a:#008a9e;--aa-s-b:#c9702a;--aa-s-off:#cfc6b6;--aa-value:rgb(0 138 158 / 7%);
---aa-ok:#3d9a5b;--aa-st1:#e2bd4f;--aa-st2:#d4622a;--aa-st3:#9a2a2c;--aa-nodata:#e3ddd1;
---aa-warn-ink:#8a5208;--aa-warn-bg:#f6ead2;--aa-shadow:0 1px 2px rgb(60 45 25 / 5%),0 12px 32px -18px rgb(60 45 25 / 22%);
---aa-grain-o:.55;--aa-mist:rgb(255 255 255 / 70%);--aa-mist-2:rgb(222 214 198 / 55%);--aa-ink-rgb:36 32 27;--aa-acc:#b2702c;--aa-acc-rgb:178 112 44;color-scheme:light`;
-const DARK = `--aa-bg:#211f1c;--aa-bg-2:#2f2b27;--aa-card:#2a2724;--aa-ink:#ede6da;--aa-ink-2:#c4bcae;--aa-ink-3:#9d9486;--aa-rule:#3a3631;--aa-rule-2:#4b463f;--aa-hover:#322e2a;--aa-track:#3a3631;
---aa-s-a:#239aa8;--aa-s-b:#d07a35;--aa-s-off:#4b463f;--aa-value:rgb(35 154 168 / 9%);
---aa-ok:#43a063;--aa-st1:#e6c86a;--aa-st2:#e0823e;--aa-st3:#b3302c;--aa-nodata:#3a3631;
---aa-warn-ink:#e7b565;--aa-warn-bg:#3a2f1f;--aa-shadow:0 1px 2px rgb(0 0 0 / 25%),0 14px 34px -18px rgb(0 0 0 / 45%);
---aa-grain-o:.35;--aa-mist:rgb(255 248 235 / 5%);--aa-mist-2:rgb(255 240 215 / 4%);--aa-ink-rgb:237 230 218;--aa-acc:#d49a5a;--aa-acc-rgb:212 154 90;color-scheme:dark`;
+// The palette lives in scripts/ui/tokens.json (color.light / color.dark), shared with the control kit (scripts/ui.mjs).
+const LIGHT = paletteCss('light');
+const DARK = paletteCss('dark');
 
 const GRAIN = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
 
