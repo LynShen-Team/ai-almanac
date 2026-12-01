@@ -1,0 +1,36 @@
+name: Push service
+
+on:
+  pull_request:
+    paths: ["push/server/**", ".github/workflows/push-server.yml"]
+  push:
+    branches: [main]
+    paths: ["push/server/**", ".github/workflows/push-server.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: push/server
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: push/server/go.mod
+          cache-dependency-path: push/server/go.sum
+      - run: test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
+      - run: go vet ./...
+      - run: go test -race -count=1 -v ./...
+      - name: Build the Linux binary
+        run: CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o almanac-push-linux-amd64 .
+      - uses: actions/upload-artifact@v7
+        with:
+          name: almanac-push-linux-amd64
+          path: push/server/almanac-push-linux-amd64
+          retention-days: 30

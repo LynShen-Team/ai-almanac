@@ -16,6 +16,7 @@ Everything is static JSON. No key, no rate limit beyond your HTTP client.
 | Cloud and router reference prices | https://loop.firmiana.si/prices/v1/offers.json | `prices/v1/offers.csv` |
 | Subscription plans | https://loop.firmiana.si/plans/v1/plans.json | `plans/v1/plans.csv` |
 | Incidents | https://loop.firmiana.si/status/v1/incidents.json | `status/v1/incidents.csv`, `daily.csv`, `monthly.csv` |
+| Changes (new, price, retired, major outage) | https://loop.firmiana.si/push/v1/events.json | Atom: `push/v1/events.xml` |
 
 Price of one model:
 
@@ -45,6 +46,11 @@ already read that.
 - Incidents: the provider's official status page. Providers without one are marked as such.
 
 A value we couldn't find on an official page is left empty and listed in `unverified`.
+
+## Push to your group
+
+https://loop.firmiana.si/push/ sends each change to a Feishu, DingTalk, WeCom, Telegram or Discord group bot, or to
+any webhook (JSON, HMAC-signed). The service is in [`push/server`](push/server); run your own if you prefer.
 
 ## How often it updates
 
