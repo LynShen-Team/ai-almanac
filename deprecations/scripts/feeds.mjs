@@ -46,10 +46,10 @@ export function renderIcs(data, lang) {
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//AI Almanac//Model deprecations//EN',
+    'PRODID:-//Loop//Model deprecations//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
-    `X-WR-CALNAME:${icsText(zh ? '模型停用日历 · AI 年鉴' : 'Model deprecations · AI Almanac')}`,
+    `X-WR-CALNAME:${icsText(zh ? '模型停用日历 · Loop' : 'Model deprecations · Loop')}`,
     'X-WR-TIMEZONE:UTC',
     'REFRESH-INTERVAL;VALUE=DURATION:PT12H',
     'X-PUBLISHED-TTL:PT12H',
@@ -109,12 +109,12 @@ export function renderAtom(data, lang) {
   return `<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="${zh ? 'zh-CN' : 'en'}">
 <id>${xml(self)}</id>
-<title>${xml(zh ? '模型停用日历 · AI 年鉴' : 'Model deprecations · AI Almanac')}</title>
+<title>${xml(zh ? '模型停用日历 · Loop' : 'Model deprecations · Loop')}</title>
 <subtitle>${xml(zh ? '各家官方公布的大模型停用和下线时间' : 'LLM model shutdown dates from official vendor pages')}</subtitle>
 <link rel="self" href="${xml(self)}"/>
 <link rel="alternate" href="${xml(page)}"/>
 <updated>${updated}</updated>
-<author><name>AI Almanac</name></author>
+<author><name>Loop</name></author>
 <rights>CC BY 4.0</rights>
 ${items.join('\n')}
 </feed>

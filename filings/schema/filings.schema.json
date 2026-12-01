@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://loop.firmiana.si/filings/v1/filings.schema.json",
-  "title": "AI Almanac: China generative-AI service filings and registrations, from the Cyberspace Administration of China's published lists",
+  "title": "Loop: China generative-AI service filings and registrations, from the Cyberspace Administration of China's published lists",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema", "version", "generated_at", "license", "source", "totals", "batches", "records", "changes"],

@@ -4,7 +4,7 @@ import { SITE_URL, REPO_URL, NOTICE_URL } from './lib.mjs';
 const S = {
   en: {
     lang: 'en',
-    title: 'China generative AI filings · AI Almanac',
+    title: 'China generative AI filings · Loop',
     h1: 'China generative AI filings',
     lede: 'Every generative AI service filed (备案) or registered (登记) with the Cyberspace Administration of China, from its published lists. Each entry links to the official file.',
     updated: 'Updated',
@@ -51,7 +51,7 @@ const S = {
   },
   zh: {
     lang: 'zh-CN',
-    title: '生成式 AI 备案清单 · AI 年鉴',
+    title: '生成式 AI 备案清单 · Loop',
     h1: '生成式 AI 备案清单',
     lede: '国家网信办公布的生成式人工智能服务备案和登记信息，可搜索。每条都附官方附件。',
     updated: '更新于',
