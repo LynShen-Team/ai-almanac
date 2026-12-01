@@ -1,0 +1,420 @@
+# ByteDance / Volcengine non-text model prices, CNY. Sources: Ark model pricing (https://www.volcengine.com/docs/82379/1544106), Doubao Voice billing (https://www.volcengine.com/docs/6561/1359370).
+provider:
+  id: bytedance
+  name: Volcengine
+  name_zh: 火山引擎
+  region: cn
+  website: https://www.volcengine.com
+  domains: [volcengine.com]
+  pricing_pages:
+    - url: https://www.volcengine.com/docs/82379/1544106
+    - url: https://www.volcengine.com/docs/6561/1359370
+models:
+  - id: doubao-seedream-5-5
+    name: "Seedream 5.5"
+    modality: image
+    status: active
+    prices:
+      - currency: CNY
+        unit: image
+        price: 0.13
+        resolution: "≤2.61MP"
+      - currency: CNY
+        unit: image
+        price: 0.23
+        resolution: "2.61–4.63MP"
+      - currency: CNY
+        unit: image
+        price: 0.52
+        resolution: "4.63–8.30MP"
+      - currency: CNY
+        unit: image
+        price: 0.05
+        mode: input-image
+        note: "per input image"
+    sources:
+      pricing: https://www.volcengine.com/docs/82379/1544106
+    verified: 2026-12-02
+    notes: null
+  - id: doubao-seedream-5-0-pro
+    name: "Seedream 5.0 Pro"
+    modality: image
+    status: active
+    prices:
+      - currency: CNY
+        unit: image
+        price: 0.3
+        resolution: "≤2.61MP"
+        mode: single-image
+      - currency: CNY
+        unit: image
+        price: 0.6
+        resolution: ">2.61MP"
+        mode: single-image
+      - currency: CNY
+        unit: image
+        price: 0.15
+        mode: layer-split
+        resolution: "≤2.61MP"
+      - currency: CNY
+        unit: image
+        price: 0.3
+        mode: layer-split
+        resolution: ">2.61MP"
+      - currency: CNY
+        unit: image
+        price: 0.02
+        mode: input-image
+        note: "first input image free, 0.02 from the 2nd"
+    sources:
+      pricing: https://www.volcengine.com/docs/82379/1544106
+    verified: 2026-12-02
+    notes: null
+  - id: doubao-seedream-5-0-flash
+    name: "Seedream 5.0 Flash"
+    modality: image
+    status: active
+    prices:
+      - currency: CNY
+        unit: image
+        price: 0.12
+        note: "input images free"
+    sources:
+      pricing: https://www.volcengine.com/docs/82379/1544106
+    verified: 2026-12-02
+    notes: null
+  - id: doubao-seedream-4-0
+    name: "Seedream 4.0"
+    modality: image
+    status: active
+    prices:
+      - currency: CNY
+        unit: image
+        price: 0.2
+        note: "input images free"
+    sources:
+      pricing: https://www.volcengine.com/docs/82379/1544106
+    verified: 2026-12-02
+    notes: null
+  - id: doubao-seedance-2-5
+    name: "Seedance 2.5"
+    modality: video
+    status: active
+    prices:
+      - currency: CNY
+        unit: "1m_tokens"
+        price: 70.0
+        resolution: "480p/720p"
+        meter: output_video
+        mode: no-input-video
+      - currency: CNY
+        unit: "1m_tokens"
+        price: 42.0
+        resolution: "480p/720p"
+        meter: output_video
+        mode: with-input-video
+      - currency: CNY
+        unit: "1m_tokens"
+        price: 77.0
+        resolution: "1080p"
+        meter: output_video
+        mode: no-input-video
+      - currency: CNY
+        unit: "1m_tokens"
+        price: 46.0
+        resolution: "1080p"
+        meter: output_video
+        mode: with-input-video
+      - currency: CNY
+        unit: "1m_tokens"
+        price: 31.0
+        resolution: "4K"
+        meter: output_video
+        mode: no-input-video
+      - currency: CNY
+        unit: "1m_tokens"
+        price: 19.0
+        resolution: "4K"
+        meter: output_video
+        mode: with-input-video
+      - currency: CNY
+        unit: video
+        price: 3.36
+        resolution: "480p"
+        duration: 5
+        note: "official estimate: 16:9, no input video"
+      - currency: CNY
+        unit: video
+        price: 7.56
+        resolution: "720p"
+        duration: 5
+        note: "official estimate: 16:9, no input video"
+      - currency: CNY
+        unit: video
+        price: 18.71
+        resolution: "1080p"
+        duration: 5
+        note: "official estimate: 16:9, no input video"
+      - currency: CNY
+        unit: video
+        price: 30.13
+        resolution: "4K"
+        duration: 5
+        note: "official estimate: 16:9, no input video"
+    sources:
+      pricing: https://www.volcengine.com/docs/82379/1544106
+    verified: 2026-12-02
+    notes: "Token-metered: tokens ≈ (input video s + output s) × width × height × fps / 1024. Page names the model by display name; id here is the family slug."
+  - id: doubao-seedance-2-5-flash
+    name: "Seedance 2.5 Flash"
+    modality: video
+    status: active
+    prices:
+      - currency: CNY
+        unit: "1m_tokens"
+        price: 46.0
+        resolution: "480p/720p"
+        meter: output_video
+        mode: no-input-video
+      - currency: CNY
+        unit: "1m_tokens"
+        price: 28.0
+        resolution: "480p/720p"
+        meter: output_video
+        mode: with-input-video
+      - currency: CNY
+        unit: video
+        price: 2.21
+        resolution: "480p"
+        duration: 5
+        note: "official estimate: 16:9, no input video"
+      - currency: CNY
+        unit: video
+        price: 4.97
+        resolution: "720p"
+        duration: 5
+        note: "official estimate: 16:9, no input video"
+    sources:
+      pricing: https://www.volcengine.com/docs/82379/1544106
+    verified: 2026-12-02
+    notes: "Token-metered: tokens ≈ (input video s + output s) × width × height × fps / 1024. Page names the model by display name; id here is the family slug."
+  - id: doubao-seedance-2-0
+    name: "Seedance 2.0"
+    modality: video
+    status: active
+    prices:
+      - currency: CNY
+        unit: "1m_tokens"
+        price: 46.0
+        resolution: "480p/720p"
+        meter: output_video
+        mode: no-input-video
+      - currency: CNY
+        unit: "1m_tokens"
+        price: 28.0
+        resolution: "480p/720p"
+        meter: output_video
+        mode: with-input-video
+      - currency: CNY
+        unit: "1m_tokens"
+        price: 51.0
+        resolution: "1080p"
+        meter: output_video
+        mode: no-input-video
+      - currency: CNY
+        unit: "1m_tokens"
+        price: 31.0
+        resolution: "1080p"
+        meter: output_video
+        mode: with-input-video
+      - currency: CNY
+        unit: "1m_tokens"
+        price: 26.0
+        resolution: "4K"
+        meter: output_video
+        mode: no-input-video
+      - currency: CNY
+        unit: "1m_tokens"
+        price: 16.0
+        resolution: "4K"
+        meter: output_video
+        mode: with-input-video
+      - currency: CNY
+        unit: video
+        price: 2.31
+        resolution: "480p"
+        duration: 5
+        note: "official estimate: 16:9, no input video"
+      - currency: CNY
+        unit: video
+        price: 4.97
+        resolution: "720p"
+        duration: 5
+        note: "official estimate: 16:9, no input video"
+      - currency: CNY
+        unit: video
+        price: 12.39
+        resolution: "1080p"
+        duration: 5
+        note: "official estimate: 16:9, no input video"
+      - currency: CNY
+        unit: video
+        price: 25.27
+        resolution: "4K"
+        duration: 5
+        note: "official estimate: 16:9, no input video"
+    sources:
+      pricing: https://www.volcengine.com/docs/82379/1544106
+    verified: 2026-12-02
+    notes: "Token-metered: tokens ≈ (input video s + output s) × width × height × fps / 1024. Page names the model by display name; id here is the family slug."
+  - id: doubao-seedance-2-0-fast
+    name: "Seedance 2.0 Fast"
+    modality: video
+    status: active
+    prices:
+      - currency: CNY
+        unit: "1m_tokens"
+        price: 37.0
+        resolution: "480p/720p"
+        meter: output_video
+        mode: no-input-video
+      - currency: CNY
+        unit: "1m_tokens"
+        price: 22.0
+        resolution: "480p/720p"
+        meter: output_video
+        mode: with-input-video
+      - currency: CNY
+        unit: video
+        price: 1.86
+        resolution: "480p"
+        duration: 5
+        note: "official estimate: 16:9, no input video"
+      - currency: CNY
+        unit: video
+        price: 4.0
+        resolution: "720p"
+        duration: 5
+        note: "official estimate: 16:9, no input video"
+    sources:
+      pricing: https://www.volcengine.com/docs/82379/1544106
+    verified: 2026-12-02
+    notes: "Token-metered: tokens ≈ (input video s + output s) × width × height × fps / 1024. Page names the model by display name; id here is the family slug."
+  - id: doubao-seedance-2-0-mini
+    name: "Seedance 2.0 Mini"
+    modality: video
+    status: active
+    prices:
+      - currency: CNY
+        unit: "1m_tokens"
+        price: 23.0
+        resolution: "480p/720p"
+        meter: output_video
+        mode: no-input-video
+      - currency: CNY
+        unit: "1m_tokens"
+        price: 14.0
+        resolution: "480p/720p"
+        meter: output_video
+        mode: with-input-video
+      - currency: CNY
+        unit: video
+        price: 1.16
+        resolution: "480p"
+        duration: 5
+        note: "official estimate: 16:9, no input video"
+      - currency: CNY
+        unit: video
+        price: 2.48
+        resolution: "720p"
+        duration: 5
+        note: "official estimate: 16:9, no input video"
+    sources:
+      pricing: https://www.volcengine.com/docs/82379/1544106
+    verified: 2026-12-02
+    notes: "Token-metered: tokens ≈ (input video s + output s) × width × height × fps / 1024. Page names the model by display name; id here is the family slug."
+  - id: doubao-embedding-vision
+    name: "Doubao Embedding Vision"
+    modality: embedding
+    status: active
+    prices:
+      - currency: CNY
+        unit: "1m_tokens"
+        price: 0.7
+        meter: input_text
+      - currency: CNY
+        unit: "1m_tokens"
+        price: 1.8
+        meter: input_image
+    sources:
+      pricing: https://www.volcengine.com/docs/82379/1544106
+    verified: 2026-12-02
+    notes: null
+  - id: doubao-seed-tts-3.0
+    name: "Doubao Seed TTS 3.0 (豆包语音合成模型3.0)"
+    modality: tts
+    status: active
+    prices:
+      - currency: CNY
+        unit: "1m_chars"
+        price: 150.0
+        note: "官方 1.5 元/万字符 (pay-as-you-go); 1 Chinese character counts as 2 chars"
+    sources:
+      pricing: https://www.volcengine.com/docs/6561/1359370
+    verified: 2026-12-02
+    notes: null
+  - id: doubao-tts-2.0
+    name: "豆包语音合成模型2.0"
+    modality: tts
+    status: active
+    prices:
+      - currency: CNY
+        unit: "1m_chars"
+        price: 300.0
+        note: "官方 3 元/万字符 (pay-as-you-go); 1 Chinese character counts as 1 char"
+    sources:
+      pricing: https://www.volcengine.com/docs/6561/1359370
+    verified: 2026-12-02
+    notes: "Page gives a product name, not an API model id; id is a slug."
+  - id: doubao-voice-clone-2.0
+    name: "豆包声音复刻模型2.0"
+    modality: tts
+    status: active
+    prices:
+      - currency: CNY
+        unit: "1m_chars"
+        price: 300.0
+        mode: voice-clone
+        note: "官方 3 元/万字符 (pay-as-you-go)"
+    sources:
+      pricing: https://www.volcengine.com/docs/6561/1359370
+    verified: 2026-12-02
+    notes: "Page gives a product name, not an API model id; id is a slug."
+  - id: doubao-asr-streaming-2.0
+    name: "豆包流式语音识别模型2.0"
+    modality: asr
+    status: active
+    prices:
+      - currency: CNY
+        unit: hour
+        price: 1.0
+        mode: streaming
+        note: "官方 1 元/小时 (pay-as-you-go)"
+    sources:
+      pricing: https://www.volcengine.com/docs/6561/1359370
+    verified: 2026-12-02
+    notes: "Page gives a product name, not an API model id; id is a slug."
+  - id: doubao-asr-file-2.0
+    name: "豆包录音文件识别模型2.0"
+    modality: asr
+    status: active
+    prices:
+      - currency: CNY
+        unit: hour
+        price: 0.8
+        mode: batch
+        note: "官方 0.8 元/小时 (pay-as-you-go), recorded-file recognition"
+    sources:
+      pricing: https://www.volcengine.com/docs/6561/1359370
+    verified: 2026-12-02
+    notes: "Page gives a product name, not an API model id; id is a slug."

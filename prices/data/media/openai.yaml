@@ -1,0 +1,224 @@
+# OpenAI non-text model prices. Source: developers.openai.com/api/docs/pricing (official) and the image generation guide.
+provider:
+  id: openai
+  name: OpenAI
+  name_zh: OpenAI
+  region: intl
+  website: https://openai.com
+  domains: [openai.com]
+  pricing_pages:
+    - url: https://developers.openai.com/api/docs/pricing.md
+    - url: https://developers.openai.com/api/docs/guides/image-generation.md
+      note: "Per-image output cost table for gpt-image-2 (three sizes x three qualities)."
+models:
+  - id: gpt-image-2.6-sunburst
+    name: GPT Image 2.6 Sunburst
+    modality: image
+    status: active
+    prices:
+      - { currency: USD, unit: 1m_tokens, price: 5, meter: input_text, tier: standard }
+      - { currency: USD, unit: 1m_tokens, price: 8, meter: input_image, tier: standard }
+      - { currency: USD, unit: 1m_tokens, price: 30, meter: output_image, tier: standard }
+      - { currency: USD, unit: 1m_tokens, price: 2.5, meter: input_text, tier: batch }
+      - { currency: USD, unit: 1m_tokens, price: 4, meter: input_image, tier: batch }
+      - { currency: USD, unit: 1m_tokens, price: 15, meter: output_image, tier: batch }
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+      specs: https://developers.openai.com/api/docs/guides/image-generation
+    verified: 2026-12-02
+    notes: "Cached input: $1.25 text / $2 image per 1M tokens. Quality low|medium|high|xhigh|max; no official per-image table (calculator only)."
+  - id: gpt-image-2.6-flare
+    name: GPT Image 2.6 Flare
+    modality: image
+    status: active
+    prices:
+      - { currency: USD, unit: 1m_tokens, price: 5, meter: input_text, tier: standard }
+      - { currency: USD, unit: 1m_tokens, price: 8, meter: input_image, tier: standard }
+      - { currency: USD, unit: 1m_tokens, price: 30, meter: output_image, tier: standard }
+      - { currency: USD, unit: 1m_tokens, price: 2.5, meter: input_text, tier: batch }
+      - { currency: USD, unit: 1m_tokens, price: 4, meter: input_image, tier: batch }
+      - { currency: USD, unit: 1m_tokens, price: 15, meter: output_image, tier: batch }
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+      specs: https://developers.openai.com/api/docs/guides/image-generation
+    verified: 2026-12-02
+    notes: "Cached input: $1.25 text / $2 image per 1M tokens. No official per-image table (calculator only)."
+  - id: gpt-image-2.5-sunburst
+    name: GPT Image 2.5 Sunburst
+    modality: image
+    status: active
+    prices:
+      - { currency: USD, unit: 1m_tokens, price: 5, meter: input_text, tier: standard }
+      - { currency: USD, unit: 1m_tokens, price: 8, meter: input_image, tier: standard }
+      - { currency: USD, unit: 1m_tokens, price: 30, meter: output_image, tier: standard }
+      - { currency: USD, unit: 1m_tokens, price: 2.5, meter: input_text, tier: batch }
+      - { currency: USD, unit: 1m_tokens, price: 4, meter: input_image, tier: batch }
+      - { currency: USD, unit: 1m_tokens, price: 15, meter: output_image, tier: batch }
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+    verified: 2026-12-02
+    notes: "Cached input: $1.25 text / $2 image per 1M tokens (Responses API image tool only)."
+  - id: gpt-image-2.5-flare
+    name: GPT Image 2.5 Flare
+    modality: image
+    status: active
+    prices:
+      - { currency: USD, unit: 1m_tokens, price: 5, meter: input_text, tier: standard }
+      - { currency: USD, unit: 1m_tokens, price: 8, meter: input_image, tier: standard }
+      - { currency: USD, unit: 1m_tokens, price: 30, meter: output_image, tier: standard }
+      - { currency: USD, unit: 1m_tokens, price: 2.5, meter: input_text, tier: batch }
+      - { currency: USD, unit: 1m_tokens, price: 4, meter: input_image, tier: batch }
+      - { currency: USD, unit: 1m_tokens, price: 15, meter: output_image, tier: batch }
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+    verified: 2026-12-02
+    notes: "Cached input: $1.25 text / $2 image per 1M tokens (Responses API image tool only)."
+  - id: gpt-image-2
+    name: GPT Image 2
+    modality: image
+    status: active
+    prices:
+      - { currency: USD, unit: 1m_tokens, price: 5, meter: input_text, tier: standard }
+      - { currency: USD, unit: 1m_tokens, price: 8, meter: input_image, tier: standard }
+      - { currency: USD, unit: 1m_tokens, price: 30, meter: output_image, tier: standard }
+      - { currency: USD, unit: 1m_tokens, price: 2.5, meter: input_text, tier: batch }
+      - { currency: USD, unit: 1m_tokens, price: 4, meter: input_image, tier: batch }
+      - { currency: USD, unit: 1m_tokens, price: 15, meter: output_image, tier: batch }
+      - { currency: USD, unit: image, price: 0.006, size: 1024x1024, quality: low, note: "output cost only", source: "https://developers.openai.com/api/docs/guides/image-generation" }
+      - { currency: USD, unit: image, price: 0.005, size: 1024x1536, quality: low, note: "output cost only", source: "https://developers.openai.com/api/docs/guides/image-generation" }
+      - { currency: USD, unit: image, price: 0.005, size: 1536x1024, quality: low, note: "output cost only", source: "https://developers.openai.com/api/docs/guides/image-generation" }
+      - { currency: USD, unit: image, price: 0.053, size: 1024x1024, quality: medium, note: "output cost only", source: "https://developers.openai.com/api/docs/guides/image-generation" }
+      - { currency: USD, unit: image, price: 0.041, size: 1024x1536, quality: medium, note: "output cost only", source: "https://developers.openai.com/api/docs/guides/image-generation" }
+      - { currency: USD, unit: image, price: 0.041, size: 1536x1024, quality: medium, note: "output cost only", source: "https://developers.openai.com/api/docs/guides/image-generation" }
+      - { currency: USD, unit: image, price: 0.211, size: 1024x1024, quality: high, note: "output cost only", source: "https://developers.openai.com/api/docs/guides/image-generation" }
+      - { currency: USD, unit: image, price: 0.165, size: 1024x1536, quality: high, note: "output cost only", source: "https://developers.openai.com/api/docs/guides/image-generation" }
+      - { currency: USD, unit: image, price: 0.165, size: 1536x1024, quality: high, note: "output cost only", source: "https://developers.openai.com/api/docs/guides/image-generation" }
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+      specs: https://developers.openai.com/api/docs/guides/image-generation
+    verified: 2026-12-02
+    notes: "Cached input: $1.25 text / $2 image per 1M tokens. Per-image rows exclude input tokens."
+  - id: gpt-4o-mini-tts
+    name: GPT-4o mini TTS
+    modality: tts
+    status: active
+    prices:
+      - { currency: USD, unit: 1m_tokens, price: 0.6, meter: input_text }
+      - { currency: USD, unit: 1m_tokens, price: 12, meter: output_audio }
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+    verified: 2026-12-02
+  - id: tts-1
+    name: TTS-1
+    modality: tts
+    status: active
+    prices:
+      - { currency: USD, unit: 1m_chars, price: 15 }
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+    verified: 2026-12-02
+  - id: tts-1-hd
+    name: TTS-1 HD
+    modality: tts
+    status: active
+    prices:
+      - { currency: USD, unit: 1m_chars, price: 30 }
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+    verified: 2026-12-02
+  - id: gpt-transcribe
+    name: GPT Transcribe
+    modality: asr
+    status: active
+    prices:
+      - { currency: USD, unit: minute, price: 0.0045 }
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+    verified: 2026-12-02
+  - id: gpt-4o-transcribe
+    name: GPT-4o Transcribe
+    modality: asr
+    status: active
+    prices:
+      - { currency: USD, unit: minute, price: 0.006, note: "estimated cost as published" }
+      - { currency: USD, unit: 1m_tokens, price: 2.5, meter: input_audio, note: "token rate column 'Input'" }
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+    verified: 2026-12-02
+    notes: "Output tokens $10 per 1M."
+  - id: gpt-4o-mini-transcribe
+    name: GPT-4o mini Transcribe
+    modality: asr
+    status: active
+    prices:
+      - { currency: USD, unit: minute, price: 0.003, note: "estimated cost as published" }
+      - { currency: USD, unit: 1m_tokens, price: 1.25, meter: input_audio, note: "token rate column 'Input'" }
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+    verified: 2026-12-02
+    notes: "Output tokens $5 per 1M."
+  - id: gpt-4o-transcribe-diarize
+    name: GPT-4o Transcribe Diarize
+    modality: asr
+    status: active
+    prices:
+      - { currency: USD, unit: minute, price: 0.006, mode: diarization, note: "estimated cost as published" }
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+    verified: 2026-12-02
+    notes: "Token rates: $2.50 input / $10 output per 1M."
+  - id: gpt-live-transcribe
+    name: GPT Live Transcribe
+    modality: asr
+    status: active
+    prices:
+      - { currency: USD, unit: minute, price: 0.017, mode: realtime }
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+    verified: 2026-12-02
+  - id: gpt-realtime-whisper
+    name: GPT Realtime Whisper
+    modality: asr
+    status: active
+    prices:
+      - { currency: USD, unit: minute, price: 0.017, mode: realtime }
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+    verified: 2026-12-02
+  - id: whisper-1
+    name: Whisper
+    modality: asr
+    status: active
+    prices:
+      - { currency: USD, unit: minute, price: 0.006 }
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+    verified: 2026-12-02
+    notes: "Pricing page lists it as 'Whisper'; API id whisper-1."
+  - id: text-embedding-3-small
+    name: text-embedding-3-small
+    modality: embedding
+    status: active
+    prices:
+      - { currency: USD, unit: 1m_tokens, price: 0.02 }
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+    verified: 2026-12-02
+  - id: text-embedding-3-large
+    name: text-embedding-3-large
+    modality: embedding
+    status: active
+    prices:
+      - { currency: USD, unit: 1m_tokens, price: 0.13 }
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+    verified: 2026-12-02
+  - id: text-embedding-ada-002
+    name: text-embedding-ada-002
+    modality: embedding
+    status: legacy
+    prices:
+      - { currency: USD, unit: 1m_tokens, price: 0.10 }
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+    verified: 2026-12-02

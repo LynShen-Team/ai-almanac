@@ -1,6 +1,7 @@
 // Validate provider files. Usage: node scripts/validate.mjs [file ...]  (no args = all files)
 import { resolve } from 'node:path';
 import { loadAll, loadFile, checkProvider } from './lib.mjs';
+import { validateExtras } from './extra/index.mjs';
 
 const files = process.argv.slice(2);
 let errors = [];
@@ -20,6 +21,9 @@ if (files.length) {
   errors = r.errors;
   for (const w of r.warnings) console.warn('! ' + w);
   models = [...r.providers, ...r.platforms].reduce((n, p) => n + p.models.length, 0);
+  const extra = validateExtras();
+  errors.push(...extra.errors);
+  models += extra.count;
 }
 if (errors.length) {
   for (const e of errors) console.error('✗ ' + e);

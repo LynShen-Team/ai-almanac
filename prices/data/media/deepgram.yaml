@@ -1,0 +1,73 @@
+# Deepgram speech prices. Source: deepgram.com/pricing (official; pay-as-you-go column, schema.org offer data in the page).
+# Growth plan (prepaid $4,000+/year) rates are lower and not listed here.
+provider:
+  id: deepgram
+  name: Deepgram
+  region: intl
+  website: https://deepgram.com
+  domains: [deepgram.com]
+  pricing_pages:
+    - url: https://deepgram.com/pricing
+models:
+  - id: flux
+    name: Flux STT
+    modality: asr
+    status: active
+    prices:
+      - { currency: USD, unit: minute, price: 0.0065, mode: streaming, note: "English; promo price valid until 2027-02-13 (was $0.0077)" }
+      - { currency: USD, unit: minute, price: 0.0078, mode: streaming-multilingual, note: "Flux STT Multilingual" }
+    sources:
+      pricing: https://deepgram.com/pricing
+    verified: 2026-12-02
+    notes: "Streaming only. Billed per second."
+  - id: nova-3
+    name: Nova-3
+    modality: asr
+    status: active
+    prices:
+      - { currency: USD, unit: minute, price: 0.0048, mode: streaming, note: "monolingual; promo price valid until 2027-02-13 (was $0.0077)" }
+      - { currency: USD, unit: minute, price: 0.0058, mode: streaming-multilingual, note: "promo price valid until 2027-02-13 (was $0.0092)" }
+      - { currency: USD, unit: minute, price: 0.0043, mode: batch, note: "pre-recorded, monolingual" }
+      - { currency: USD, unit: minute, price: 0.0052, mode: batch-multilingual, note: "pre-recorded, multilingual" }
+    sources:
+      pricing: https://deepgram.com/pricing
+    verified: 2026-12-02
+    notes: "Add-ons per minute: redaction $0.002, keyterm prompting $0.0013, entity detection $0.0017, diarization $0.002 (streaming)."
+  - id: whisper-large
+    name: Whisper Large (hosted)
+    modality: asr
+    status: active
+    open_weights: true
+    prices:
+      - { currency: USD, unit: minute, price: 0.0048, mode: batch, note: "pre-recorded" }
+    sources:
+      pricing: https://deepgram.com/pricing
+    verified: 2026-12-02
+  - id: flux-tts
+    name: Flux TTS
+    modality: tts
+    status: active
+    prices:
+      - { currency: USD, unit: 1m_chars, price: 45, note: "published $0.045 per 1K characters (x1000)" }
+    sources:
+      pricing: https://deepgram.com/pricing
+    verified: 2026-12-02
+    notes: "Promo: $1 in credits per $1 spent, up to $500, through 2026-12-31."
+  - id: aura-2
+    name: Aura-2
+    modality: tts
+    status: active
+    prices:
+      - { currency: USD, unit: 1m_chars, price: 30, note: "published $0.030 per 1K characters (x1000)" }
+    sources:
+      pricing: https://deepgram.com/pricing
+    verified: 2026-12-02
+  - id: aura-1
+    name: Aura-1
+    modality: tts
+    status: legacy
+    prices:
+      - { currency: USD, unit: 1m_chars, price: 15, note: "published $0.015 per 1K characters (x1000)" }
+    sources:
+      pricing: https://deepgram.com/pricing
+    verified: 2026-12-02

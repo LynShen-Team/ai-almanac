@@ -1,0 +1,120 @@
+# Voyage AI embedding and rerank prices. Source: docs.voyageai.com/docs/pricing (official).
+provider:
+  id: voyage
+  name: Voyage AI
+  region: intl
+  website: https://www.voyageai.com
+  domains: [voyageai.com]
+  pricing_pages:
+    - url: https://docs.voyageai.com/docs/pricing
+models:
+  - id: voyage-4-large
+    name: voyage-4-large
+    modality: embedding
+    status: active
+    prices:
+      - { currency: USD, unit: 1m_tokens, price: 0.12 }
+    sources:
+      pricing: https://docs.voyageai.com/docs/pricing
+    verified: 2026-12-02
+    notes: "200M free tokens"
+  - id: voyage-4
+    name: voyage-4
+    modality: embedding
+    status: active
+    prices:
+      - { currency: USD, unit: 1m_tokens, price: 0.06 }
+    sources:
+      pricing: https://docs.voyageai.com/docs/pricing
+    verified: 2026-12-02
+    notes: "200M free tokens"
+  - id: voyage-4-lite
+    name: voyage-4-lite
+    modality: embedding
+    status: active
+    prices:
+      - { currency: USD, unit: 1m_tokens, price: 0.02 }
+    sources:
+      pricing: https://docs.voyageai.com/docs/pricing
+    verified: 2026-12-02
+    notes: "200M free tokens"
+  - id: voyage-context-4
+    name: voyage-context-4
+    modality: embedding
+    status: active
+    prices:
+      - { currency: USD, unit: 1m_tokens, price: 0.12 }
+    sources:
+      pricing: https://docs.voyageai.com/docs/pricing
+    verified: 2026-12-02
+    notes: "Contextualized chunk embeddings; 200M free tokens"
+  - id: voyage-code-4
+    name: voyage-code-4
+    modality: embedding
+    status: active
+    prices:
+      - { currency: USD, unit: 1m_tokens, price: 0.12 }
+    sources:
+      pricing: https://docs.voyageai.com/docs/pricing
+    verified: 2026-12-02
+    notes: "200M free tokens"
+  - id: voyage-finance-2
+    name: voyage-finance-2
+    modality: embedding
+    status: active
+    prices:
+      - { currency: USD, unit: 1m_tokens, price: 0.12 }
+    sources:
+      pricing: https://docs.voyageai.com/docs/pricing
+    verified: 2026-12-02
+    notes: "50M free tokens"
+  - id: voyage-law-2
+    name: voyage-law-2
+    modality: embedding
+    status: active
+    prices:
+      - { currency: USD, unit: 1m_tokens, price: 0.12 }
+    sources:
+      pricing: https://docs.voyageai.com/docs/pricing
+    verified: 2026-12-02
+    notes: "50M free tokens"
+  - id: voyage-multimodal-3.5
+    name: voyage-multimodal-3.5
+    modality: embedding
+    status: active
+    prices:
+      - { currency: USD, unit: 1m_tokens, price: 0.12, meter: input_text }
+    sources:
+      pricing: https://docs.voyageai.com/docs/pricing
+    verified: 2026-12-02
+    notes: "Images/video frames $0.60 per billion pixels (min 50K, max 2M pixels per image); 200M tokens + 150B pixels free"
+  - id: voyage-multimodal-3
+    name: voyage-multimodal-3
+    modality: embedding
+    status: active
+    prices:
+      - { currency: USD, unit: 1m_tokens, price: 0.12, meter: input_text }
+    sources:
+      pricing: https://docs.voyageai.com/docs/pricing
+    verified: 2026-12-02
+    notes: "Images/video frames $0.60 per billion pixels; 200M tokens + 150B pixels free"
+  - id: rerank-3
+    name: rerank-3
+    modality: rerank
+    status: active
+    prices:
+      - { currency: USD, unit: 1m_tokens, price: 0.05 }
+    sources:
+      pricing: https://docs.voyageai.com/docs/pricing
+    verified: 2026-12-02
+    notes: "Tokens = query tokens x documents + document tokens; about $0.0025 per 100-document request; 200M free tokens"
+  - id: rerank-3-lite
+    name: rerank-3-lite
+    modality: rerank
+    status: active
+    prices:
+      - { currency: USD, unit: 1m_tokens, price: 0.02 }
+    sources:
+      pricing: https://docs.voyageai.com/docs/pricing
+    verified: 2026-12-02
+    notes: "About $0.001 per 100-document request; 200M free tokens"

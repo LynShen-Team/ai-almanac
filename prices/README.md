@@ -29,6 +29,9 @@ source link for every price.
 | Price history and changes (JSON) | `https://loop.firmiana.si/prices/v1/history.json` |
 | Price changes (CSV, one row per field) | `https://loop.firmiana.si/prices/v1/history.csv` |
 | JSON Schema for `history.json` | `https://loop.firmiana.si/prices/v1/history.schema.json` |
+| Image, video, speech, embedding, rerank prices (JSON) | `https://loop.firmiana.si/prices/v1/media.json` |
+| The same, CSV | `https://loop.firmiana.si/prices/v1/media.csv` |
+| JSON Schema for `media.json` | `https://loop.firmiana.si/prices/v1/media.schema.json` |
 
 - `models.json` holds only the makers' own official prices.
 - `offers.json` holds prices that cloud platforms and API routers publish for other companies' models. Each offer
@@ -40,6 +43,10 @@ source link for every price.
   is filled in. A `recorded` date is when the change reached this dataset, which can be later than the vendor's own
   date. Dates after today are announced changes. Commits that only fixed a data error are listed in
   `data/history-ignore.yaml` and skipped.
+- `media.json` holds non-text models. Each price row has its own `unit` (`image`, `second`, `video`, `minute`,
+  `hour`, `1m_chars`, `1m_tokens`, `1k_requests`) and the option it applies to (`resolution`, `quality`, `duration`,
+  `audio`, `mode`, `meter`). Units are normalised: a price per 10K characters is stored per 1M, with the original in
+  `note`. Source files are in `data/media/`. Page: `/prices/media.html` (Chinese `/prices/zh/media.html`).
 - `models-dev.json` has the same shape as `https://models.dev/api.json` (costs in USD; non-USD prices converted at
   the `fx` rate), so tools built on that format can read this dataset.
 
@@ -112,8 +119,9 @@ Rules that help when computing cost:
 ## What the data covers
 
 - **Models:** text-generation models that a provider sells through its own API, including reasoning, coding and
-  image-input models. Not included for now: embeddings, rerankers, image or video generation, speech, realtime audio,
-  fine-tuning and hosting fees, built-in tool fees, and third-party models a provider resells.
+  image-input models. Image and video generation, speech (TTS and ASR), embeddings and rerankers are in
+  `media.json`. Not included for now: realtime audio, fine-tuning and hosting fees, built-in tool fees, and third-party
+  models a provider resells.
 - **Prices:** list prices for pay-as-you-go API use. Input, output, cache write (default TTL and 1 hour), cache read,
   long-context bands, batch and other service tiers, regional prices, thinking and non-thinking modes, off-peak prices.
   Not included: negotiated or volume discounts, free tiers, coupons, taxes.
@@ -145,6 +153,12 @@ keeps the lines that contain numbers, and compares them with the snapshot in [`w
   moved, and merges it through a pull request.
 - A page could not be read (blocked, moved, empty): an issue labelled `fetch-failure` lists it. The issue closes
   itself once every page is read again.
+
+| Data | How it is updated | How often |
+|---|---|---|
+| `data/providers/`, hand-kept `data/platforms/` | daily page check above, then a reviewed edit | daily |
+| OpenRouter, DeepInfra | official price APIs, `prices-sync.yml` | every 6 hours |
+| `data/media/` | re-checked by hand against each vendor's pricing page; not in the daily check yet | on change |
 
 ## FAQ
 

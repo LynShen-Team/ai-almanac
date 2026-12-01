@@ -1,0 +1,158 @@
+# Zhipu AI non-text model prices, CNY. Source: https://docs.bigmodel.cn/cn/guide/start/pricing. Third-party Vidu models resold on the page are left out.
+provider:
+  id: zhipu
+  name: Zhipu AI
+  name_zh: 智谱
+  region: cn
+  website: https://www.zhipuai.cn
+  domains: [bigmodel.cn, z.ai, zhipuai.cn]
+  pricing_pages:
+    - url: https://docs.bigmodel.cn/cn/guide/start/pricing
+models:
+  - id: glm-image
+    name: GLM-Image
+    modality: image
+    status: active
+    prices:
+      - currency: CNY
+        unit: image
+        price: 0.1
+        note: "官方 0.1 元/次, multiple resolutions"
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+    verified: 2026-12-02
+    notes: null
+  - id: cogview-4
+    name: CogView-4
+    modality: image
+    status: active
+    prices:
+      - currency: CNY
+        unit: image
+        price: 0.06
+        note: "官方 0.06 元/次"
+      - currency: CNY
+        unit: image
+        price: 0.03
+        tier: batch
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+    verified: 2026-12-02
+    notes: null
+  - id: cogview-3-flash
+    name: CogView-3-Flash
+    modality: image
+    status: active
+    prices:
+      - currency: CNY
+        unit: image
+        price: 0.0
+        note: "免费"
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+    verified: 2026-12-02
+    notes: null
+  - id: cogvideox-3
+    name: CogVideoX-3
+    modality: video
+    status: active
+    prices:
+      - currency: CNY
+        unit: video
+        price: 1.0
+        duration: 5
+        note: "官方 1 元/次; 5 s and 10 s clips cost the same, up to 4K"
+      - currency: CNY
+        unit: video
+        price: 1.0
+        duration: 10
+        note: "官方 1 元/次; 5 s and 10 s clips cost the same, up to 4K"
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+    verified: 2026-12-02
+    notes: null
+  - id: glm-tts
+    name: GLM-TTS
+    modality: tts
+    status: active
+    prices:
+      - currency: CNY
+        unit: "1m_chars"
+        price: 200.0
+        note: "官方 2 元/万字符"
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+    verified: 2026-12-02
+    notes: null
+  - id: glm-tts-clone
+    name: GLM-TTS-Clone
+    modality: tts
+    status: active
+    prices:
+      - currency: CNY
+        unit: "1k_requests"
+        price: 6000.0
+        mode: voice-clone
+        note: "官方 6 元/次 per cloned voice"
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+    verified: 2026-12-02
+    notes: null
+  - id: glm-asr-2512
+    name: GLM-ASR-2512
+    modality: asr
+    status: active
+    prices:
+      - currency: CNY
+        unit: "1m_tokens"
+        price: 16.0
+        meter: input_audio
+        note: "官方 16 元/百万 Tokens (约 0.0002 元/秒); output free"
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+    verified: 2026-12-02
+    notes: null
+  - id: embedding-3
+    name: Embedding-3
+    modality: embedding
+    status: active
+    prices:
+      - currency: CNY
+        unit: "1m_tokens"
+        price: 0.5
+      - currency: CNY
+        unit: "1m_tokens"
+        price: 0.25
+        tier: batch
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+    verified: 2026-12-02
+    notes: null
+  - id: embedding-2
+    name: Embedding-2
+    modality: embedding
+    status: legacy
+    prices:
+      - currency: CNY
+        unit: "1m_tokens"
+        price: 0.5
+      - currency: CNY
+        unit: "1m_tokens"
+        price: 0.25
+        tier: batch
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+    verified: 2026-12-02
+    notes: null
+  - id: rerank
+    name: Rerank
+    modality: rerank
+    status: active
+    prices:
+      - currency: CNY
+        unit: "1m_tokens"
+        price: 0.8
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+    verified: 2026-12-02
+    notes: null

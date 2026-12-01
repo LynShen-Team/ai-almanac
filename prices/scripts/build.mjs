@@ -8,6 +8,7 @@ import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import { ROOT, loadAll, PRICE_FIELDS, effectiveRows, utcToday } from './lib.mjs';
 import { renderSite, providerRank } from './render.mjs';
+import { validateExtras, buildExtras } from './extra/index.mjs';
 
 export const SITE_URL = (process.env.SITE_URL || 'https://loop.firmiana.si/prices/').replace(/\/?$/, '/');
 export const REPO_URL = 'https://github.com/LynShen-Team/ai-almanac';
@@ -225,7 +226,8 @@ function toModelsDev(entries, providerList, makerIndex) {
 
 async function main() {
   const live = process.argv.includes('--live-fx');
-  const { providers, platforms, errors } = loadAll();
+  const { providers, platforms, errors: dataErrors } = loadAll();
+  const errors = [...dataErrors, ...validateExtras().errors];
   if (errors.length) {
     for (const e of errors) console.error('✗ ' + e);
     console.error(`\n${errors.length} problem(s); nothing built.`);
@@ -310,9 +312,10 @@ async function main() {
     recent = recentChanges(history, models);
   }
   await renderSite({ dataset, offers: offersSet, dist: DIST, siteUrl: SITE_URL, repoUrl: REPO_URL, recent });
+  const extras = buildExtras({ ajv, fx, dist: DIST, siteUrl: SITE_URL, repoUrl: REPO_URL, generatedAt: dataset.generated_at, rank: providerRank });
 
   const rows = models.reduce((n, m) => n + m.prices.length, 0);
-  console.log(`built: ${providerList.length} makers, ${models.length} models, ${rows} price rows; ${platformList.length} platforms, ${offers.length} offers → dist/`);
+  console.log(`built: ${providerList.length} makers, ${models.length} models, ${rows} price rows; ${platformList.length} platforms, ${offers.length} offers; ${extras} → dist/`);
 }
 
 // The latest price changes of current models, one entry per model and day, for the "recent changes" list.

@@ -1,0 +1,71 @@
+# Mistral AI non-text model prices. Source: per-model pages on docs.mistral.ai/models (official; the "price" box, USD).
+# OCR models skipped by scope. Clipstral (mistral-multimodal-embed) shows no price.
+provider:
+  id: mistral
+  name: "Mistral AI"
+  name_zh: "Mistral AI"
+  region: intl
+  website: https://mistral.ai
+  domains: [mistral.ai]
+  pricing_pages:
+    - url: https://docs.mistral.ai/models
+      note: "Each model page has a server-rendered price box; mistral.ai/pricing and docs.mistral.ai/inference/pricing render prices client-side only."
+models:
+  - id: voxtral-mini-transcribe-3-0
+    name: Voxtral Mini Transcribe 3
+    modality: asr
+    status: active
+    prices:
+      - { currency: USD, unit: minute, price: 0.0035 }
+    sources:
+      pricing: https://docs.mistral.ai/models/voxtral-mini-transcribe-3-0
+    verified: 2026-12-02
+    notes: "Alias voxtral-mini-transcribe-latest."
+  - id: voxtral-small-transcribe-3-0
+    name: Voxtral Small Transcribe 3
+    modality: asr
+    status: active
+    prices:
+      - { currency: USD, unit: minute, price: 0.004 }
+    sources:
+      pricing: https://docs.mistral.ai/models/voxtral-small-transcribe-3-0
+    verified: 2026-12-02
+    notes: "Alias voxtral-small-transcribe-latest."
+  - id: voxtral-mini-transcribe-realtime-3-0
+    name: Voxtral Mini Transcribe Realtime 3
+    modality: asr
+    status: active
+    prices:
+      - { currency: USD, unit: minute, price: 0.008, mode: realtime }
+    sources:
+      pricing: https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-0
+    verified: 2026-12-02
+    notes: "Alias voxtral-mini-transcribe-realtime-latest."
+  - id: voxtral-mini-tts-3-0
+    name: Voxtral Mini TTS 3
+    modality: tts
+    status: active
+    prices:
+      - { currency: USD, unit: 1m_chars, price: 13 }
+    sources:
+      pricing: https://docs.mistral.ai/models/voxtral-mini-tts-3-0
+    verified: 2026-12-02
+    notes: "Alias voxtral-mini-tts-latest."
+  - id: codestral-embed-2505
+    name: Codestral Embed
+    modality: embedding
+    status: active
+    prices:
+      - { currency: USD, unit: 1m_tokens, price: 0.15 }
+    sources:
+      pricing: https://docs.mistral.ai/models/codestral-embed-25-05
+    verified: 2026-12-02
+  - id: mistral-embed-2312
+    name: Mistral Embed
+    modality: embedding
+    status: active
+    prices:
+      - { currency: USD, unit: 1m_tokens, price: 0.1 }
+    sources:
+      pricing: https://docs.mistral.ai/models/mistral-embed-23-12
+    verified: 2026-12-02

@@ -1,0 +1,238 @@
+# Kuaishou Kling API prices, CNY list prices. Source: https://klingai.com/dev/pricing
+provider:
+  id: kuaishou
+  name: Kuaishou Kling
+  name_zh: 快手可灵
+  region: cn
+  website: https://klingai.com
+  domains: [klingai.com, kling.ai]
+  pricing_pages:
+    - url: https://klingai.com/dev/pricing
+      note: Chinese tab of the dev pricing page (CNY list prices embedded in server HTML).
+models:
+  - id: kling-v3-turbo
+    name: "Kling 3.0 Turbo"
+    modality: video
+    status: active
+    prices:
+      - currency: CNY
+        unit: second
+        price: 0.8
+        resolution: "720p"
+        audio: true
+      - currency: CNY
+        unit: second
+        price: 1.0
+        resolution: "1080p"
+        audio: true
+    sources:
+      pricing: https://klingai.com/dev/pricing
+    verified: 2026-12-02
+    notes: "Video API: 1 积分 = 1 元 (list price, 原价); resource packs are discounted. Page names models by display name; id is a slug."
+  - id: kling-v3
+    name: "Kling 3.0"
+    modality: video
+    status: active
+    prices:
+      - currency: CNY
+        unit: second
+        price: 0.6
+        resolution: "720p"
+        audio: false
+      - currency: CNY
+        unit: second
+        price: 0.8
+        resolution: "1080p"
+        audio: false
+      - currency: CNY
+        unit: second
+        price: 3.0
+        resolution: "4K-video"
+        audio: false
+      - currency: CNY
+        unit: second
+        price: 0.9
+        resolution: "720p"
+        audio: true
+        note: "有声, no voice specified"
+      - currency: CNY
+        unit: second
+        price: 1.2
+        resolution: "1080p"
+        audio: true
+        note: "有声, no voice specified"
+      - currency: CNY
+        unit: second
+        price: 3.0
+        resolution: "4K-video"
+        audio: true
+        note: "有声, no voice specified"
+    sources:
+      pricing: https://klingai.com/dev/pricing
+    verified: 2026-12-02
+    notes: "Video API: 1 积分 = 1 元 (list price, 原价); resource packs are discounted. Page names models by display name; id is a slug."
+  - id: kling-v3-omni
+    name: "Kling 3.0 Omni"
+    modality: video
+    status: active
+    prices:
+      - currency: CNY
+        unit: second
+        price: 0.6
+        resolution: "720p"
+        audio: false
+        mode: no-reference-video
+      - currency: CNY
+        unit: second
+        price: 0.8
+        resolution: "1080p"
+        audio: false
+        mode: no-reference-video
+      - currency: CNY
+        unit: second
+        price: 3.0
+        resolution: "4K-video"
+        audio: false
+        mode: no-reference-video
+      - currency: CNY
+        unit: second
+        price: 0.8
+        resolution: "720p"
+        audio: true
+        mode: no-reference-video
+      - currency: CNY
+        unit: second
+        price: 1.0
+        resolution: "1080p"
+        audio: true
+        mode: no-reference-video
+      - currency: CNY
+        unit: second
+        price: 3.0
+        resolution: "4K-video"
+        audio: true
+        mode: no-reference-video
+      - currency: CNY
+        unit: second
+        price: 0.9
+        resolution: "720p"
+        audio: false
+        mode: with-reference-video
+      - currency: CNY
+        unit: second
+        price: 1.2
+        resolution: "1080p"
+        audio: false
+        mode: with-reference-video
+      - currency: CNY
+        unit: second
+        price: 3.0
+        resolution: "4K-video"
+        audio: false
+        mode: with-reference-video
+    sources:
+      pricing: https://klingai.com/dev/pricing
+    verified: 2026-12-02
+    notes: "Video API: 1 积分 = 1 元 (list price, 原价); resource packs are discounted. Page names models by display name; id is a slug."
+  - id: kling-motion-control
+    name: "Kling Motion Control"
+    modality: video
+    status: active
+    prices:
+      - currency: CNY
+        unit: second
+        price: 0.9
+        resolution: "720p"
+      - currency: CNY
+        unit: second
+        price: 1.2
+        resolution: "1080p"
+    sources:
+      pricing: https://klingai.com/dev/pricing
+    verified: 2026-12-02
+    notes: "Video API: 1 积分 = 1 元 (list price, 原价); resource packs are discounted. Page names models by display name; id is a slug."
+  - id: kling-avatar
+    name: "Kling Avatar (数字人)"
+    modality: video
+    status: active
+    prices:
+      - currency: CNY
+        unit: second
+        price: 0.4
+        resolution: "720p"
+      - currency: CNY
+        unit: second
+        price: 0.8
+        resolution: "1080p"
+    sources:
+      pricing: https://klingai.com/dev/pricing
+    verified: 2026-12-02
+    notes: "Video API: 1 积分 = 1 元 (list price, 原价); resource packs are discounted. Page names models by display name; id is a slug."
+  - id: kling-image-v3
+    name: "Kling Image 3.0"
+    modality: image
+    status: active
+    prices:
+      - currency: CNY
+        unit: image
+        price: 0.2
+        resolution: "1K/2K"
+        note: "8 积分"
+    sources:
+      pricing: https://klingai.com/dev/pricing
+    verified: 2026-12-02
+    notes: "Image API: 1 积分 = 0.025 元 (list price, 原价). Page names models by display name; id is a slug."
+  - id: kling-image-v3-omni
+    name: "Kling Image 3.0 Omni"
+    modality: image
+    status: active
+    prices:
+      - currency: CNY
+        unit: image
+        price: 0.2
+        resolution: "1K/2K"
+        note: "8 积分"
+      - currency: CNY
+        unit: image
+        price: 0.4
+        resolution: "4K"
+        note: "16 积分"
+    sources:
+      pricing: https://klingai.com/dev/pricing
+    verified: 2026-12-02
+    notes: "Image API: 1 积分 = 0.025 元 (list price, 原价). Page names models by display name; id is a slug."
+  - id: kling-image-o1
+    name: "Kling Image O1"
+    modality: image
+    status: active
+    prices:
+      - currency: CNY
+        unit: image
+        price: 0.2
+        resolution: "1K/2K"
+        note: "8 积分"
+    sources:
+      pricing: https://klingai.com/dev/pricing
+    verified: 2026-12-02
+    notes: "Image API: 1 积分 = 0.025 元 (list price, 原价). Page names models by display name; id is a slug."
+  - id: kling-image-v2-1
+    name: "Kling Image 2.1"
+    modality: image
+    status: legacy
+    prices:
+      - currency: CNY
+        unit: image
+        price: 0.1
+        resolution: "1K/2K"
+        mode: text-to-image
+        note: "4 积分"
+      - currency: CNY
+        unit: image
+        price: 0.2
+        resolution: "1K/2K"
+        mode: image-to-image
+        note: "8 积分"
+    sources:
+      pricing: https://klingai.com/dev/pricing
+    verified: 2026-12-02
+    notes: "Image API: 1 积分 = 0.025 元 (list price, 原价). Page names models by display name; id is a slug."

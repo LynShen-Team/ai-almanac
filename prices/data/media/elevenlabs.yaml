@@ -1,0 +1,138 @@
+# ElevenLabs non-text model prices. Source: elevenlabs.io/pricing/api (official, pay-as-you-go API rates; same per-unit rate on every plan).
+provider:
+  id: elevenlabs
+  name: ElevenLabs
+  region: intl
+  website: https://elevenlabs.io
+  domains: [elevenlabs.io]
+  pricing_pages:
+    - url: https://elevenlabs.io/pricing/api
+    - url: https://elevenlabs.io/docs/overview/models.md
+      expect_prices: false
+      note: "Model ids and deprecations."
+models:
+  - id: eleven_v4
+    name: Eleven v4
+    modality: tts
+    status: active
+    prices:
+      - { currency: USD, unit: 1m_chars, price: 80, note: "published $0.08 per 1K characters (x1000)" }
+    sources:
+      pricing: https://elevenlabs.io/pricing/api
+    verified: 2026-12-02
+  - id: eleven_v4_turbo
+    name: Eleven v4 Turbo
+    modality: tts
+    status: active
+    prices:
+      - { currency: USD, unit: 1m_chars, price: 40, note: "published $0.04 per 1K characters (x1000)" }
+    sources:
+      pricing: https://elevenlabs.io/pricing/api
+    verified: 2026-12-02
+  - id: eleven_v3
+    name: Eleven v3
+    modality: tts
+    status: active
+    prices:
+      - { currency: USD, unit: 1m_chars, price: 80, note: "published $0.08 per 1K characters (x1000)" }
+    sources:
+      pricing: https://elevenlabs.io/pricing/api
+    verified: 2026-12-02
+  - id: eleven_v3_conversational
+    name: Eleven v3 Conversational
+    modality: tts
+    status: active
+    prices:
+      - { currency: USD, unit: 1m_chars, price: 40, note: "published $0.04 per 1K characters (x1000)" }
+    sources:
+      pricing: https://elevenlabs.io/pricing/api
+    verified: 2026-12-02
+  - id: eleven_multilingual_v2
+    name: Eleven Multilingual v2
+    modality: tts
+    status: active
+    prices:
+      - { currency: USD, unit: 1m_chars, price: 80, note: "published $0.08 per 1K characters (x1000)" }
+    sources:
+      pricing: https://elevenlabs.io/pricing/api
+    verified: 2026-12-02
+  - id: eleven_flash_v2_5
+    name: Eleven Flash v2.5
+    modality: tts
+    status: active
+    prices:
+      - { currency: USD, unit: 1m_chars, price: 40, note: "published $0.04 per 1K characters (x1000)" }
+    sources:
+      pricing: https://elevenlabs.io/pricing/api
+    verified: 2026-12-02
+    notes: "Pricing page groups Flash / Turbo at one rate."
+  - id: eleven_turbo_v2_5
+    name: Eleven Turbo v2.5
+    modality: tts
+    status: active
+    prices:
+      - { currency: USD, unit: 1m_chars, price: 40, note: "published $0.04 per 1K characters (x1000)" }
+    sources:
+      pricing: https://elevenlabs.io/pricing/api
+    verified: 2026-12-02
+    notes: "Pricing page groups Flash / Turbo at one rate."
+  - id: scribe_v3
+    name: Scribe v3
+    modality: asr
+    status: active
+    prices:
+      - { currency: USD, unit: hour, price: 0.20 }
+    sources:
+      pricing: https://elevenlabs.io/pricing/api
+    verified: 2026-12-02
+    notes: "Add-ons per hour: keyterm prompting $0.05, transcript editing $0.066."
+  - id: scribe_v3_live
+    name: Scribe v3 Live
+    modality: asr
+    status: active
+    prices:
+      - { currency: USD, unit: hour, price: 0.22, mode: realtime }
+    sources:
+      pricing: https://elevenlabs.io/pricing/api
+    verified: 2026-12-02
+    notes: "Add-ons per hour: keyterm prompting $0.05, transcript editing $0.066."
+  - id: scribe_v2
+    name: Scribe v2
+    modality: asr
+    status: active
+    prices:
+      - { currency: USD, unit: hour, price: 0.20 }
+    sources:
+      pricing: https://elevenlabs.io/pricing/api
+    verified: 2026-12-02
+    notes: "Add-ons per hour: keyterm prompting $0.05, transcript editing $0.066."
+  - id: scribe_v2_medical
+    name: Scribe v2 Medical
+    modality: asr
+    status: active
+    prices:
+      - { currency: USD, unit: hour, price: 0.20 }
+    sources:
+      pricing: https://elevenlabs.io/pricing/api
+    verified: 2026-12-02
+    notes: "Add-ons per hour: keyterm prompting $0.05, transcript editing $0.066."
+  - id: scribe_v2_realtime
+    name: Scribe v2 Realtime
+    modality: asr
+    status: active
+    prices:
+      - { currency: USD, unit: hour, price: 0.22, mode: realtime }
+    sources:
+      pricing: https://elevenlabs.io/pricing/api
+    verified: 2026-12-02
+    notes: "Add-ons per hour: keyterm prompting $0.05, transcript editing $0.066."
+  - id: music_v2_5
+    name: Eleven Music v2.5
+    modality: music
+    status: active
+    prices:
+      - { currency: USD, unit: second, price: 0.0025, note: "published $0.15 per minute of generated music (/60)" }
+    sources:
+      pricing: https://elevenlabs.io/pricing/api
+    verified: 2026-12-02
+    notes: "Pricing page lists one 'Music' rate; model id is the current music model from the models doc."

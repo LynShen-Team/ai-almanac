@@ -1,0 +1,306 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://loop.firmiana.si/prices/v1/media-source.schema.json",
+  "title": "Non-text model prices of one vendor (source file data/media/<id>.yaml)",
+  "description": "Image, video, speech, embedding and rerank prices, in the currency and unit the vendor publishes (units normalised to the list in $defs.unit).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "provider",
+    "models"
+  ],
+  "properties": {
+    "provider": {
+      "$ref": "#/$defs/provider"
+    },
+    "models": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/model"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "modelId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@-]*$"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "provider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "region",
+        "website",
+        "domains",
+        "pricing_pages"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name_zh": {
+          "type": "string",
+          "minLength": 1
+        },
+        "region": {
+          "enum": [
+            "intl",
+            "cn"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "maker",
+            "cloud",
+            "router"
+          ],
+          "description": "maker = builds the models it sells (default); cloud = cloud platform reselling models; router = API aggregator/router. Prices from cloud and router files are reference prices published by that platform."
+        },
+        "website": {
+          "$ref": "#/$defs/url"
+        },
+        "domains": {
+          "description": "Official domains. Every source URL must be on one of these domains or a subdomain.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9.-]+\\.[a-z]{2,}$"
+          }
+        },
+        "pricing_pages": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "url"
+            ],
+            "properties": {
+              "url": {
+                "$ref": "#/$defs/url"
+              },
+              "ignore": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "note": {
+                "type": "string"
+              },
+              "expect_prices": {
+                "type": "boolean",
+                "description": "Set false for model-list pages that carry no prices; the daily check then only requires readable text."
+              }
+            }
+          }
+        }
+      }
+    },
+    "modality": {
+      "enum": [
+        "image",
+        "video",
+        "tts",
+        "asr",
+        "embedding",
+        "rerank",
+        "music"
+      ]
+    },
+    "unit": {
+      "enum": [
+        "image",
+        "second",
+        "video",
+        "minute",
+        "hour",
+        "1m_chars",
+        "1m_tokens",
+        "1k_requests"
+      ],
+      "description": "image = per generated image; second = per second of output video/audio; video = per clip (see duration); minute/hour = per minute/hour of input audio; 1m_chars = per 1M characters; 1m_tokens = per 1M tokens; 1k_requests = per 1,000 requests."
+    },
+    "price": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "currency",
+        "unit",
+        "price"
+      ],
+      "properties": {
+        "tier": {
+          "enum": [
+            "standard",
+            "batch",
+            "flex",
+            "priority"
+          ]
+        },
+        "currency": {
+          "enum": [
+            "USD",
+            "CNY",
+            "EUR"
+          ]
+        },
+        "unit": {
+          "$ref": "#/$defs/unit"
+        },
+        "price": {
+          "type": "number",
+          "minimum": 0
+        },
+        "resolution": {
+          "type": "string",
+          "minLength": 1
+        },
+        "size": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quality": {
+          "type": "string",
+          "minLength": 1
+        },
+        "duration": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "audio": {
+          "type": "boolean"
+        },
+        "mode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "meter": {
+          "enum": [
+            "input_text",
+            "input_image",
+            "input_audio",
+            "input_video",
+            "output_image",
+            "output_audio",
+            "output_video"
+          ]
+        },
+        "note": {
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/url"
+        },
+        "from": {
+          "$ref": "#/$defs/date"
+        },
+        "until": {
+          "$ref": "#/$defs/date"
+        }
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "modality",
+        "status",
+        "prices",
+        "sources",
+        "verified"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/modelId"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "modality": {
+          "$ref": "#/$defs/modality"
+        },
+        "status": {
+          "enum": [
+            "active",
+            "preview",
+            "legacy",
+            "deprecated"
+          ]
+        },
+        "family": {
+          "type": "string"
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/modelId"
+          }
+        },
+        "release_date": {
+          "$ref": "#/$defs/date"
+        },
+        "open_weights": {
+          "type": "boolean"
+        },
+        "prices": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/price"
+          }
+        },
+        "sources": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "pricing"
+          ],
+          "properties": {
+            "pricing": {
+              "$ref": "#/$defs/url"
+            },
+            "specs": {
+              "$ref": "#/$defs/url"
+            }
+          }
+        },
+        "verified": {
+          "$ref": "#/$defs/date"
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}
