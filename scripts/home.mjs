@@ -175,7 +175,7 @@ html{scrollbar-color:var(--aa-rule-2) transparent;accent-color:var(--aa-ink);car
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .aa-theme .aa-sun{display:block}:root:not([data-theme=light]) .aa-theme .aa-moon{display:none}}
 :root[data-theme=dark] .aa-theme .aa-sun{display:block}:root[data-theme=dark] .aa-theme .aa-moon{display:none}
 .aa-short{display:none}
-@media (max-width:720px){.aa-bar a.aa-brand{margin-right:2px}.aa-brand span,.aa-gh span,.aa-long{display:none}.aa-short{display:inline}.aa-nav a{padding:0 8px;font-size:13.5px}.aa-bar a,.aa-bar button{padding:0 7px}.aa-bar__in{gap:2px}}
+@media (max-width:720px){.aa-bar a.aa-brand{margin-right:2px}.aa-brand span,.aa-gh span,.aa-long{display:none}.aa-short{display:inline}.aa-nav a{padding:0 8px;font-size:13.5px}.aa-bar a,.aa-bar button{padding:0 7px}.aa-bar__in{gap:2px}.aa-nav{flex:1 1 auto;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}.aa-nav::-webkit-scrollbar{display:none}.aa-sp{display:none}}
 @view-transition{navigation:auto}
 ::view-transition-old(root){animation:aa-vt-out .22s var(--aa-ease-io) both}
 ::view-transition-new(root){animation:aa-vt-in .5s var(--aa-ease) both}
