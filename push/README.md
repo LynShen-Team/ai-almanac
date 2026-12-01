@@ -29,8 +29,8 @@ Last 30 days, newest first.
 |---|---|
 | `new` | a model shows up in the price data (released in the last 30 days), or a plan from a vendor already covered |
 | `price` | the main price of a model or plan changes, or a future price is announced |
-| `retire` | a new official deprecation notice (from the deprecations section), or a model marked deprecated |
-| `outage` | the provider's status page marks an incident critical, or major and touching the API |
+| `retire` | a new official deprecation notice (from the deprecations section; a source's first read is history, not news), or a model marked deprecated |
+| `outage` | the provider's status page marks an incident critical, or major and touching the API; its end is a second event with `phase: "resolved"` |
 | `live` | a vendor's official livestream starts (written by other sections, see below) |
 
 Prices and plans are compared with the copy that is live on the site, every time the site builds. Outages and
@@ -44,7 +44,7 @@ same fields. It is read when this section builds, so `push` stays after the othe
 The page sends a test message first and stores the subscription only if it arrives. Supported:
 
 - Feishu / Lark custom bot, with or without signature check
-- DingTalk custom bot, with "additional signature" or a keyword (`年鉴` or `Almanac` is in every message)
+- DingTalk custom bot, with "additional signature" or the keyword `Loop` (it is in every message)
 - WeCom group bot
 - Telegram: your bot token and a chat ID (`@channel` or `-100…`)
 - Discord webhook
@@ -63,7 +63,20 @@ X-Almanac-Timestamp: 1764633600
 X-Almanac-Signature: sha256=<hex of HMAC-SHA256(secret, timestamp + "." + raw body)>
 ```
 
-More than three events at once come as one digest message. Every message has an unsubscribe link.
+When messages go out:
+
+- New models, new plans, price changes and retirements are merged: one message 5 minutes after the last change,
+  and never more than 30 minutes after the first. One line per change, new models first, then new items, price
+  cuts, price rises, other price changes, retirements: `降价｜DeepSeek · DeepSeek V4.1 Flash　输入 ¥2 → ¥1（每百万 tokens）`.
+  At most 20 lines; the rest are counted with a link.
+- A major outage goes out at once, but at most once per vendor in 30 minutes. Its recovery goes only to groups
+  that got the outage message, with how long it lasted. An outage that is already over when first seen is one
+  message that says so.
+- Livestreams go out at once.
+- More than 10 outages or livestreams in one read: the first 10 one by one, the rest as one summary.
+
+Messages are plain text with a title line such as `【Loop 故障】`, Beijing time for Chinese subscribers and UTC
+for English ones, and an unsubscribe link at the end.
 
 ## Service
 

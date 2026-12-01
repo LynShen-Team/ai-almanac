@@ -32,7 +32,7 @@ func TestParseAPIChanges(t *testing.T) {
 	for _, e := range f.Events {
 		got[e.ID] = e
 	}
-	if len(got) != 3 || got["c1"].Type != TypePrice || got["c2"].Type != TypeOutage || got["c6"].Type != TypeRetire {
+	if len(got) != 4 || !got["c3"].resolved() || got["c3"].alertKey() != got["c2"].alertKey() || got["c1"].Type != TypePrice || got["c2"].Type != TypeOutage || got["c6"].Type != TypeRetire {
 		t.Fatalf("events: %+v", f.Events)
 	}
 	if got["c1"].Title.Zh != "GPT-6 price cut" || got["c1"].Summary.Zh != "输入 $5 → $4" || got["c1"].Page != "https://loop.firmiana.si/prices/" {

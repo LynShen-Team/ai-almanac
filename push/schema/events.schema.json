@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://loop.firmiana.si/push/v1/events.schema.json",
-  "title": "AI Almanac change feed: new models and plans, price changes, retirements, major outages and livestreams",
+  "title": "Loop change feed: new models and plans, price changes, retirements, major outages and livestreams",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema", "version", "generated_at", "license", "types", "vendors", "events"],
@@ -43,7 +43,7 @@
     "event": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "type", "time", "vendor", "vendor_name", "title", "summary", "url", "page"],
+      "required": ["id", "type", "time", "vendor", "vendor_name", "title", "summary", "url", "page", "change", "subject", "phase", "ref"],
       "properties": {
         "id": { "type": "string", "minLength": 3, "maxLength": 200, "description": "Stable; the same change always has the same id" },
         "type": { "$ref": "#/$defs/type" },
@@ -53,7 +53,11 @@
         "title": { "$ref": "#/$defs/text" },
         "summary": { "oneOf": [{ "$ref": "#/$defs/text" }, { "type": "null" }] },
         "url": { "type": "string", "format": "uri", "pattern": "^https://", "description": "Official source" },
-        "page": { "type": ["string", "null"], "format": "uri", "description": "The AI Almanac page about it" }
+        "page": { "type": ["string", "null"], "format": "uri", "description": "The Loop page about it" },
+        "change": { "enum": ["new-model", "new", "cut", "increase", "change", "removed", null], "description": "Catalog events: what kind of change, for one-line layouts" },
+        "subject": { "oneOf": [{ "$ref": "#/$defs/text" }, { "type": "null" }], "description": "Catalog events: the model or plan name" },
+        "phase": { "enum": ["opened", "resolved", null], "description": "Outages: the incident began (or was first seen) or ended" },
+        "ref": { "type": ["string", "null"], "description": "Resolved outages: the id of the opened event" }
       }
     }
   }

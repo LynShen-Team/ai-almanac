@@ -258,7 +258,7 @@ func (a *API) subscribe(w http.ResponseWriter, r *http.Request) {
 		unsub += "&l=zh"
 	}
 	ctx, cancel := context.WithTimeout(r.Context(), 20*time.Second)
-	res := a.Sender.Send(ctx, t, testMessage(lang, unsub, types, vendors))
+	res := a.Sender.Send(ctx, t, testMessage(lang, unsub, types, vendors, now))
 	cancel()
 	if !res.OK {
 		code := "test_failed"
@@ -349,9 +349,9 @@ type pageData struct {
 func (a *API) page(w http.ResponseWriter, status int, lang string, d pageData) {
 	d.Lang = lang
 	if lang == "zh" {
-		d.HTMLLang, d.Brand, d.Home = "zh-CN", "AI 年鉴", a.Cfg.BaseURL+"/zh/"
+		d.HTMLLang, d.Brand, d.Home = "zh-CN", "Loop", a.Cfg.BaseURL+"/zh/"
 	} else {
-		d.HTMLLang, d.Brand, d.Home = "en", "AI Almanac", a.Cfg.BaseURL+"/"
+		d.HTMLLang, d.Brand, d.Home = "en", "Loop", a.Cfg.BaseURL+"/"
 	}
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	w.Header().Set("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'")
@@ -374,9 +374,9 @@ func (a *API) unsubscribePage(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if lang == "zh" {
-		a.page(w, 200, lang, pageData{Title: "退订推送", Body: "这个群或频道将不再收到 AI 年鉴的推送。", Button: "确认退订", Token: tok})
+		a.page(w, 200, lang, pageData{Title: "退订推送", Body: "这个群或频道将不再收到 Loop 的推送。", Button: "确认退订", Token: tok})
 	} else {
-		a.page(w, 200, lang, pageData{Title: "Unsubscribe", Body: "This group or channel will stop receiving AI Almanac messages.", Button: "Unsubscribe", Token: tok})
+		a.page(w, 200, lang, pageData{Title: "Unsubscribe", Body: "This group or channel will stop receiving Loop messages.", Button: "Unsubscribe", Token: tok})
 	}
 }
 
