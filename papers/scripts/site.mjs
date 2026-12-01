@@ -5,7 +5,7 @@ import { SITE_URL, REPO_URL } from './lib.mjs';
 const S = {
   en: {
     lang: 'en',
-    title: 'Daily AI papers · AI Almanac',
+    title: 'Daily AI papers · Loop',
     h1: 'Papers',
     lede: 'The most upvoted papers on Hugging Face Daily Papers, and every new arXiv paper in AI, NLP and machine learning.',
     updated: 'Updated',
@@ -43,7 +43,7 @@ const S = {
   },
   zh: {
     lang: 'zh-CN',
-    title: '每日论文 · AI 年鉴',
+    title: '每日论文 · Loop',
     h1: '论文',
     lede: 'Hugging Face 每日论文里点赞最多的，和 arXiv 上人工智能、自然语言、机器学习三类的全部新论文。',
     updated: '更新于',

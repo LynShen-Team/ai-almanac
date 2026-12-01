@@ -4,7 +4,7 @@ import { SITE_URL, REPO_URL } from './lib.mjs';
 const S = {
   en: {
     lang: 'en',
-    title: 'Open-source AI · AI Almanac',
+    title: 'Open-source AI · Loop',
     h1: 'Open source',
     lede: 'AI repositories gaining the most GitHub stars, trending and new models on Hugging Face, and what just landed in the Ollama library.',
     updated: 'Updated',
@@ -44,7 +44,7 @@ const S = {
   },
   zh: {
     lang: 'zh-CN',
-    title: '开源动态 · AI 年鉴',
+    title: '开源动态 · Loop',
     h1: '开源动态',
     lede: 'GitHub 上涨星最快的 AI 仓库，Hugging Face 热门和新发布的模型，Ollama 新上架的模型。',
     updated: '更新于',

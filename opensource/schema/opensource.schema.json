@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://loop.firmiana.si/opensource/v1/opensource.schema.json",
-  "title": "AI Almanac open source: fastest-growing AI repositories on GitHub, trending and new models on Hugging Face, new models in the Ollama library",
+  "title": "Loop open source: fastest-growing AI repositories on GitHub, trending and new models on Hugging Face, new models in the Ollama library",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema", "version", "generated_at", "license", "sources", "github", "huggingface", "ollama"],
