@@ -27,9 +27,9 @@
       "severity": "critical",
       "severity_raw": "outage",
       "components": [
-        "Grok Build and Cursor: Automations",
-        "Grok Build and Cursor: Cloud Agents",
-        "Grok Build and Cursor: Desktop"
+        "Grok Build: Automations",
+        "Grok Build: Cloud Agents",
+        "Grok Build: Desktop"
       ],
       "updated_at": null
     },
@@ -81,7 +81,7 @@
       "severity": "major",
       "severity_raw": "disruption",
       "components": [
-        "Grok Build and Cursor: Desktop"
+        "Grok Build: Desktop"
       ],
       "updated_at": null
     },
@@ -94,7 +94,7 @@
       "severity": "major",
       "severity_raw": "disruption",
       "components": [
-        "Grok Build and Cursor: Agent SDK"
+        "Grok Build: Agent SDK"
       ],
       "updated_at": null
     },
@@ -120,7 +120,7 @@
       "severity": "major",
       "severity_raw": "disruption",
       "components": [
-        "Grok Build and Cursor: cursor.com",
+        "Grok Build: cursor.com",
         "Grok Bot"
       ],
       "updated_at": null
@@ -147,10 +147,10 @@
       "severity": "major",
       "severity_raw": "disruption",
       "components": [
-        "Grok Build and Cursor: Automations",
-        "Grok Build and Cursor: Cloud Agents",
-        "Grok Build and Cursor: CLI",
-        "Grok Build and Cursor: Desktop",
+        "Grok Build: Automations",
+        "Grok Build: Cloud Agents",
+        "Grok Build: Terminal UI",
+        "Grok Build: Desktop",
         "Third-party Model Providers"
       ],
       "updated_at": null
@@ -190,12 +190,12 @@
       "severity": "major",
       "severity_raw": "disruption",
       "components": [
-        "Grok Build and Cursor: Automations",
-        "Grok Build and Cursor: Cloud Agents",
-        "Grok Build and Cursor: CLI",
-        "Grok Build and Cursor: Desktop",
-        "Grok Build and Cursor: iOS",
-        "Grok Build and Cursor: Review Agents (Bugbot)"
+        "Grok Build: Automations",
+        "Grok Build: Cloud Agents",
+        "Grok Build: Terminal UI",
+        "Grok Build: Desktop",
+        "Grok Build: iOS",
+        "Grok Build: Review Agents (Bugbot)"
       ],
       "updated_at": null
     },
@@ -221,8 +221,8 @@
       "severity": "none",
       "severity_raw": "info",
       "components": [
-        "Grok Build and Cursor: Cloud Agents",
-        "Grok Build and Cursor: Review Agents (Bugbot)"
+        "Grok Build: Cloud Agents",
+        "Grok Build: Review Agents (Bugbot)"
       ],
       "updated_at": null
     },
@@ -235,7 +235,7 @@
       "severity": "major",
       "severity_raw": "disruption",
       "components": [
-        "Grok Build and Cursor: Desktop",
+        "Grok Build: Desktop",
         "Grok Bot"
       ],
       "updated_at": null
@@ -249,8 +249,8 @@
       "severity": "major",
       "severity_raw": "disruption",
       "components": [
-        "Grok Build and Cursor: cursor.com",
-        "Grok Build and Cursor: Dashboard"
+        "Grok Build: cursor.com",
+        "Grok Build: Dashboard"
       ],
       "updated_at": null
     },
@@ -263,9 +263,9 @@
       "severity": "major",
       "severity_raw": "disruption",
       "components": [
-        "Grok Build and Cursor: Automations",
-        "Grok Build and Cursor: Cloud Agents",
-        "Grok Build and Cursor: cursor.com",
+        "Grok Build: Automations",
+        "Grok Build: Cloud Agents",
+        "Grok Build: cursor.com",
         "Grok Bot"
       ],
       "updated_at": null
@@ -309,9 +309,9 @@
       "severity": "major",
       "severity_raw": "disruption",
       "components": [
-        "Grok Build and Cursor: Automations",
-        "Grok Build and Cursor: Cloud Agents",
-        "Grok Build and Cursor: Desktop"
+        "Grok Build: Automations",
+        "Grok Build: Cloud Agents",
+        "Grok Build: Desktop"
       ],
       "updated_at": null
     },
@@ -324,7 +324,7 @@
       "severity": "major",
       "severity_raw": "disruption",
       "components": [
-        "Grok Build and Cursor: Desktop"
+        "Grok Build: Desktop"
       ],
       "updated_at": null
     },
@@ -337,12 +337,12 @@
       "severity": "major",
       "severity_raw": "disruption",
       "components": [
-        "Grok Build and Cursor: Automations",
-        "Grok Build and Cursor: Cloud Agents",
+        "Grok Build: Automations",
+        "Grok Build: Cloud Agents",
         "Grok Bot",
         "Origin",
-        "Grok Build and Cursor: Review Agents",
-        "Grok Build and Cursor: Review Agents (Bugbot)"
+        "Grok Build: Review Agents",
+        "Grok Build: Review Agents (Bugbot)"
       ],
       "updated_at": null
     },
@@ -355,11 +355,11 @@
       "severity": "major",
       "severity_raw": "disruption",
       "components": [
-        "Grok Build and Cursor: Automations",
-        "Grok Build and Cursor: Cloud Agents",
+        "Grok Build: Automations",
+        "Grok Build: Cloud Agents",
         "Grok Bot",
         "Origin",
-        "Grok Build and Cursor: Review Agents (Bugbot)"
+        "Grok Build: Review Agents (Bugbot)"
       ],
       "updated_at": null
     },
@@ -385,11 +385,11 @@
       "severity": "none",
       "severity_raw": "info",
       "components": [
-        "Grok Build and Cursor: Automations",
-        "Grok Build and Cursor: Cloud Agents",
+        "Grok Build: Automations",
+        "Grok Build: Cloud Agents",
         "Origin",
-        "Grok Build and Cursor: Review Agents",
-        "Grok Build and Cursor: Review Agents (Bugbot)"
+        "Grok Build: Review Agents",
+        "Grok Build: Review Agents (Bugbot)"
       ],
       "updated_at": null
     },
@@ -402,7 +402,7 @@
       "severity": "major",
       "severity_raw": "disruption",
       "components": [
-        "Grok Build and Cursor: cursor.com"
+        "Grok Build: cursor.com"
       ],
       "updated_at": null
     },
@@ -415,10 +415,10 @@
       "severity": "major",
       "severity_raw": "disruption",
       "components": [
-        "Grok Build and Cursor: Automations",
-        "Grok Build and Cursor: Cloud Agents",
-        "Grok Build and Cursor: CLI",
-        "Grok Build and Cursor: Desktop"
+        "Grok Build: Automations",
+        "Grok Build: Cloud Agents",
+        "Grok Build: Terminal UI",
+        "Grok Build: Desktop"
       ],
       "updated_at": null
     },
@@ -445,7 +445,7 @@
       "severity_raw": "disruption",
       "components": [
         "Grok API: Chat (Global, api.x.ai)",
-        "Grok Build and Cursor: CLI"
+        "Grok Build: Terminal UI"
       ],
       "updated_at": null
     },
@@ -458,12 +458,12 @@
       "severity": "major",
       "severity_raw": "disruption",
       "components": [
-        "Grok Build and Cursor: Automations",
-        "Grok Build and Cursor: Cloud Agents",
-        "Grok Build and Cursor: CLI",
-        "Grok Build and Cursor: cursor.com",
-        "Grok Build and Cursor: Desktop",
-        "Grok Build and Cursor: iOS",
+        "Grok Build: Automations",
+        "Grok Build: Cloud Agents",
+        "Grok Build: Terminal UI",
+        "Grok Build: cursor.com",
+        "Grok Build: Desktop",
+        "Grok Build: iOS",
         "Grok Bot"
       ],
       "updated_at": null
@@ -477,8 +477,8 @@
       "severity": "major",
       "severity_raw": "disruption",
       "components": [
-        "Grok Build and Cursor: Cloud Agents",
-        "Grok Build and Cursor: Review Agents"
+        "Grok Build: Cloud Agents",
+        "Grok Build: Review Agents"
       ],
       "updated_at": null
     },
@@ -491,7 +491,7 @@
       "severity": "major",
       "severity_raw": "disruption",
       "components": [
-        "Grok Build and Cursor: cursor.com",
+        "Grok Build: cursor.com",
         "Grok Bot"
       ],
       "updated_at": null
@@ -557,10 +557,10 @@
       "severity": "major",
       "severity_raw": "disruption",
       "components": [
-        "Grok Build and Cursor: Cloud Agents",
-        "Grok Build and Cursor: CLI",
-        "Grok Build and Cursor: Desktop",
-        "Grok Build and Cursor: iOS"
+        "Grok Build: Cloud Agents",
+        "Grok Build: Terminal UI",
+        "Grok Build: Desktop",
+        "Grok Build: iOS"
       ],
       "updated_at": null
     },
@@ -599,15 +599,15 @@
       "severity": "major",
       "severity_raw": "disruption",
       "components": [
-        "Grok Build and Cursor: Automations",
-        "Grok Build and Cursor: Cloud Agents",
-        "Grok Build and Cursor: CLI",
-        "Grok Build and Cursor: cursor.com",
-        "Grok Build and Cursor: Desktop",
-        "Grok Build and Cursor: iOS",
+        "Grok Build: Automations",
+        "Grok Build: Cloud Agents",
+        "Grok Build: Terminal UI",
+        "Grok Build: cursor.com",
+        "Grok Build: Desktop",
+        "Grok Build: iOS",
         "Grok Bot",
         "Origin",
-        "Grok Build and Cursor: Review Agents"
+        "Grok Build: Review Agents"
       ],
       "updated_at": null
     },
@@ -620,7 +620,7 @@
       "severity": "major",
       "severity_raw": "disruption",
       "components": [
-        "Grok Build and Cursor: Cloud Agents",
+        "Grok Build: Cloud Agents",
         "Grok Bot"
       ],
       "updated_at": null
@@ -634,7 +634,7 @@
       "severity": "major",
       "severity_raw": "disruption",
       "components": [
-        "Grok Build and Cursor: Cloud Agents"
+        "Grok Build: Cloud Agents"
       ],
       "updated_at": null
     },
@@ -699,7 +699,7 @@
       "severity": "major",
       "severity_raw": "disruption",
       "components": [
-        "Grok Build and Cursor: Cloud Agents",
+        "Grok Build: Cloud Agents",
         "Grok Bot"
       ],
       "updated_at": null
@@ -713,7 +713,7 @@
       "severity": "major",
       "severity_raw": "disruption",
       "components": [
-        "Grok Build and Cursor: Cloud Agents",
+        "Grok Build: Cloud Agents",
         "Grok Bot"
       ],
       "updated_at": null
@@ -740,7 +740,7 @@
       "severity": "major",
       "severity_raw": "disruption",
       "components": [
-        "Grok Build and Cursor: Review Agents"
+        "Grok Build: Review Agents"
       ],
       "updated_at": null
     },
@@ -767,7 +767,7 @@
       "severity_raw": "disruption",
       "components": [
         "Grok Bot",
-        "Grok Build and Cursor: Review Agents"
+        "Grok Build: Review Agents"
       ],
       "updated_at": null
     },
@@ -780,10 +780,10 @@
       "severity": "major",
       "severity_raw": "disruption",
       "components": [
-        "Grok Build and Cursor: Cloud Agents",
-        "Grok Build and Cursor: CLI",
-        "Grok Build and Cursor: Desktop",
-        "Grok Build and Cursor: iOS",
+        "Grok Build: Cloud Agents",
+        "Grok Build: Terminal UI",
+        "Grok Build: Desktop",
+        "Grok Build: iOS",
         "Grok Bot"
       ],
       "updated_at": null
@@ -797,7 +797,7 @@
       "severity": "major",
       "severity_raw": "disruption",
       "components": [
-        "Grok Build and Cursor: Cloud Agents",
+        "Grok Build: Cloud Agents",
         "Grok Bot"
       ],
       "updated_at": null
@@ -850,11 +850,11 @@
       "severity": "major",
       "severity_raw": "disruption",
       "components": [
-        "Grok Build and Cursor: Automations",
-        "Grok Build and Cursor: Cloud Agents",
-        "Grok Build and Cursor: CLI",
-        "Grok Build and Cursor: Desktop",
-        "Grok Build and Cursor: iOS"
+        "Grok Build: Automations",
+        "Grok Build: Cloud Agents",
+        "Grok Build: Terminal UI",
+        "Grok Build: Desktop",
+        "Grok Build: iOS"
       ],
       "updated_at": null
     },
@@ -867,7 +867,7 @@
       "severity": "major",
       "severity_raw": "disruption",
       "components": [
-        "Grok Build and Cursor: Cloud Agents"
+        "Grok Build: Cloud Agents"
       ],
       "updated_at": null
     },
@@ -880,8 +880,8 @@
       "severity": "major",
       "severity_raw": "disruption",
       "components": [
-        "Grok Build and Cursor: Automations",
-        "Grok Build and Cursor: Cloud Agents"
+        "Grok Build: Automations",
+        "Grok Build: Cloud Agents"
       ],
       "updated_at": null
     },
@@ -894,11 +894,11 @@
       "severity": "major",
       "severity_raw": "disruption",
       "components": [
-        "Grok Build and Cursor: Automations",
-        "Grok Build and Cursor: Cloud Agents",
-        "Grok Build and Cursor: CLI",
-        "Grok Build and Cursor: Desktop",
-        "Grok Build and Cursor: iOS"
+        "Grok Build: Automations",
+        "Grok Build: Cloud Agents",
+        "Grok Build: Terminal UI",
+        "Grok Build: Desktop",
+        "Grok Build: iOS"
       ],
       "updated_at": null
     },
@@ -927,11 +927,11 @@
       "severity": "major",
       "severity_raw": "disruption",
       "components": [
-        "Grok Build and Cursor: Automations",
-        "Grok Build and Cursor: Cloud Agents",
-        "Grok Build and Cursor: CLI",
-        "Grok Build and Cursor: Desktop",
-        "Grok Build and Cursor: iOS"
+        "Grok Build: Automations",
+        "Grok Build: Cloud Agents",
+        "Grok Build: Terminal UI",
+        "Grok Build: Desktop",
+        "Grok Build: iOS"
       ],
       "updated_at": null
     },
@@ -944,7 +944,7 @@
       "severity": "major",
       "severity_raw": "disruption",
       "components": [
-        "Grok Build and Cursor: cursor.com"
+        "Grok Build: cursor.com"
       ],
       "updated_at": null
     },
@@ -983,10 +983,10 @@
       "severity": "major",
       "severity_raw": "disruption",
       "components": [
-        "Grok Build and Cursor: Automations",
-        "Grok Build and Cursor: Cloud Agents",
+        "Grok Build: Automations",
+        "Grok Build: Cloud Agents",
         "Grok Bot",
-        "Grok Build and Cursor: Review Agents"
+        "Grok Build: Review Agents"
       ],
       "updated_at": null
     },
@@ -1025,9 +1025,9 @@
       "severity": "major",
       "severity_raw": "disruption",
       "components": [
-        "Grok Build and Cursor: CLI",
-        "Grok Build and Cursor: Desktop",
-        "Grok Build and Cursor: iOS"
+        "Grok Build: Terminal UI",
+        "Grok Build: Desktop",
+        "Grok Build: iOS"
       ],
       "updated_at": null
     },
@@ -1040,14 +1040,14 @@
       "severity": "major",
       "severity_raw": "disruption",
       "components": [
-        "Grok Build and Cursor: Automations",
-        "Grok Build and Cursor: Cloud Agents",
-        "Grok Build and Cursor: CLI",
-        "Grok Build and Cursor: Desktop",
-        "Grok Build and Cursor: iOS",
+        "Grok Build: Automations",
+        "Grok Build: Cloud Agents",
+        "Grok Build: Terminal UI",
+        "Grok Build: Desktop",
+        "Grok Build: iOS",
         "Grok Bot",
         "Origin",
-        "Grok Build and Cursor: Review Agents"
+        "Grok Build: Review Agents"
       ],
       "updated_at": null
     },
@@ -1060,11 +1060,11 @@
       "severity": "major",
       "severity_raw": "disruption",
       "components": [
-        "Grok Build and Cursor: Automations",
-        "Grok Build and Cursor: Cloud Agents",
-        "Grok Build and Cursor: CLI",
-        "Grok Build and Cursor: Desktop",
-        "Grok Build and Cursor: iOS"
+        "Grok Build: Automations",
+        "Grok Build: Cloud Agents",
+        "Grok Build: Terminal UI",
+        "Grok Build: Desktop",
+        "Grok Build: iOS"
       ],
       "updated_at": null
     },
@@ -1090,8 +1090,8 @@
       "severity": "major",
       "severity_raw": "disruption",
       "components": [
-        "Grok Build and Cursor: Cloud Agents",
-        "Grok Build and Cursor: Review Agents"
+        "Grok Build: Cloud Agents",
+        "Grok Build: Review Agents"
       ],
       "updated_at": null
     },
@@ -1131,10 +1131,10 @@
       "severity": "major",
       "severity_raw": "disruption",
       "components": [
-        "Grok Build and Cursor: Cloud Agents",
-        "Grok Build and Cursor: CLI",
-        "Grok Build and Cursor: Desktop",
-        "Grok Build and Cursor: iOS"
+        "Grok Build: Cloud Agents",
+        "Grok Build: Terminal UI",
+        "Grok Build: Desktop",
+        "Grok Build: iOS"
       ],
       "updated_at": null
     },
@@ -1160,10 +1160,10 @@
       "severity": "major",
       "severity_raw": "disruption",
       "components": [
-        "Grok Build and Cursor: Cloud Agents",
-        "Grok Build and Cursor: CLI",
-        "Grok Build and Cursor: Desktop",
-        "Grok Build and Cursor: iOS",
+        "Grok Build: Cloud Agents",
+        "Grok Build: Terminal UI",
+        "Grok Build: Desktop",
+        "Grok Build: iOS",
         "Grok Bot"
       ],
       "updated_at": null
@@ -1203,12 +1203,12 @@
       "severity": "critical",
       "severity_raw": "outage",
       "components": [
-        "Grok Build and Cursor: Automations",
-        "Grok Build and Cursor: Cloud Agents",
-        "Grok Build and Cursor: Desktop",
-        "Grok Build and Cursor: iOS",
+        "Grok Build: Automations",
+        "Grok Build: Cloud Agents",
+        "Grok Build: Desktop",
+        "Grok Build: iOS",
         "Grok Bot",
-        "Grok Build and Cursor: Review Agents"
+        "Grok Build: Review Agents"
       ],
       "updated_at": null
     },
