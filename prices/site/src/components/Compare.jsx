@@ -6,14 +6,17 @@ import { Seg } from './PriceChart.jsx';
 import Scatter from './Scatter.jsx';
 import Boards from './Boards.jsx';
 import Recent from './Recent.jsx';
+import CapScatter from './CapScatter.jsx';
 
-// Two views in one place: price against context (scatter) and the leaderboards. Both are in the static HTML;
+// Three views in one place: price against context (scatter), capability against price (with its best-value line)
+// and the leaderboards. Both are in the static HTML;
 // the tab only decides which one shows. Switching: the old view lifts away, the frame eases to the new height,
 // the new view rises in and replays its own entrance. The underline under the tab titles slides between them.
-export default function Compare({ lang, data, base, platform, recent = [], onReveal }) {
+export default function Compare({ lang, data, base, platform, recent = [], capability = null, onReveal }) {
   const S = STR[lang];
   const [tab, setTab] = useState('scatter');
   const [region, setRegion] = useState('');
+  const [metric, setMetric] = useState('overall');
   const frame = useRef(null);
   const tabs = useRef(null);
   const ind = useRef(null);
@@ -73,6 +76,7 @@ export default function Compare({ lang, data, base, platform, recent = [], onRev
 
   const list = [
     ['scatter', S.tabScatter, S.scSub],
+    ...(capability ? [['capability', S.tabCapability, S.cpSub]] : []),
     ['boards', S.tabBoards, S.bdSub],
     ['recent', S.tabRecent, S.rcSub],
   ];
@@ -92,16 +96,28 @@ export default function Compare({ lang, data, base, platform, recent = [], onRev
             </div>
             <p className="sect__sub">{list.find((x) => x[0] === tab)[2]}</p>
           </div>
-          <div className={`cmp__ctl${tab === 'scatter' ? '' : ' is-off'}`} aria-hidden={tab !== 'scatter'}>
-            <Seg label={S.region} value={region} onChange={setRegion} options={[['', S.regionAll], ['intl', S.regionIntl], ['cn', S.regionCn]]} />
+          <div className="cmp__ctls">
+            <div className={`cmp__ctl${tab === 'scatter' ? '' : ' is-off'}`} aria-hidden={tab !== 'scatter'} inert={tab !== 'scatter' ? true : undefined}>
+              <Seg label={S.region} value={region} onChange={setRegion} options={[['', S.regionAll], ['intl', S.regionIntl], ['cn', S.regionCn]]} />
+            </div>
+            {capability ? (
+              <div className={`cmp__ctl${tab === 'capability' ? '' : ' is-off'}`} aria-hidden={tab !== 'capability'} inert={tab !== 'capability' ? true : undefined}>
+                <Seg label={S.cpMetric} value={metric} onChange={setMetric} options={[['overall', S.cpOverall], ['coding', S.cpCoding], ['reasoning', S.cpReasoning]]} />
+              </div>
+            ) : null}
           </div>
         </div>
         <div className="cmp__frame card" ref={frame}>
           <div className="cmp__panel" id="panel-scatter" role="tabpanel" aria-labelledby="tab-scatter" hidden={tab !== 'scatter'}>
             <Scatter lang={lang} data={data} base={base} onReveal={onReveal} region={region} active={tab === 'scatter'} />
           </div>
+          {capability ? (
+            <div className="cmp__panel" id="panel-capability" role="tabpanel" aria-labelledby="tab-capability" hidden={tab !== 'capability'}>
+              <CapScatter lang={lang} data={data} base={base} capability={capability} metric={metric} onReveal={onReveal} active={tab === 'capability'} />
+            </div>
+          ) : null}
           <div className="cmp__panel" id="panel-boards" role="tabpanel" aria-labelledby="tab-boards" hidden={tab !== 'boards'}>
-            <Boards lang={lang} data={data} base={base} platform={platform} onReveal={onReveal} active={tab === 'boards'} />
+            <Boards lang={lang} data={data} base={base} platform={platform} capability={capability} onReveal={onReveal} active={tab === 'boards'} />
           </div>
           <div className="cmp__panel" id="panel-recent" role="tabpanel" aria-labelledby="tab-recent" hidden={tab !== 'recent'}>
             <Recent lang={lang} data={data} base={base} recent={recent} onReveal={onReveal} active={tab === 'recent'} />

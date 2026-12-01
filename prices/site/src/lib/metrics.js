@@ -126,3 +126,52 @@ export function logScale(lo, hi, a, b) {
   const l1 = Math.log10(hi);
   return (v) => a + ((Math.log10(v) - l0) / (l1 - l0)) * (b - a);
 }
+
+// The part of rankings.json the page needs (composites, with each input board's own score and rank), computed at
+// build time and handed to the browser in the page itself.
+export function capabilityView(rankings) {
+  if (!rankings) return null;
+  const boards = Object.fromEntries(
+    rankings.boards.map((b) => [b.id, { source: b.source, title: b.title, url: b.url, published: b.published, rank: Object.fromEntries(b.entries.map((e) => [e.key, e.source_rank])) }]),
+  );
+  return {
+    sources: rankings.sources.map((s) => ({
+      id: s.id,
+      name: s.name,
+      name_zh: s.name_zh,
+      url: s.url,
+      license: s.license,
+      published: rankings.boards.filter((b) => b.source === s.id).map((b) => b.published).sort().pop(),
+    })),
+    boards: Object.fromEntries(Object.entries(boards).map(([id, b]) => [id, { source: b.source, title: b.title, url: b.url, published: b.published }])),
+    composites: Object.fromEntries(
+      rankings.composites.map((c) => [
+        c.id,
+        {
+          title: c.title,
+          inputs: c.inputs,
+          count: c.model_count,
+          entries: c.entries.map((e) => ({
+            key: e.key,
+            score: e.score,
+            parts: Object.fromEntries(c.inputs.map((i) => [i, { score: e.parts[i].score, rank: boards[i].rank[e.key] }])),
+          })),
+        },
+      ]),
+    ),
+  };
+}
+
+// Pareto frontier: points no other point beats on both price (lower) and score (higher). Sorted cheapest first.
+export function frontier(points) {
+  const sorted = [...points].sort((a, b) => a.price - b.price || b.score - a.score);
+  const out = [];
+  let best = -Infinity;
+  for (const p of sorted) {
+    if (p.score > best) {
+      out.push(p);
+      best = p.score;
+    }
+  }
+  return out;
+}

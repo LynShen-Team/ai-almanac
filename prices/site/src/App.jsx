@@ -59,7 +59,7 @@ function toUrl(f) {
   history.replaceState(null, '', (qs ? '?' + qs : location.pathname) + location.hash);
 }
 
-export default function App({ lang, dataset, base, siteUrl, repoUrl, platform = [], recent = [], enter = false }) {
+export default function App({ lang, dataset, base, siteUrl, repoUrl, platform = [], recent = [], capability = null, enter = false }) {
   const data = useMemo(() => prepare(dataset), [dataset]);
   const [filters, setFilters] = useState(DEFAULT_FILTERS);
   const [open, setOpen] = useState(() => new Set());
@@ -94,7 +94,7 @@ export default function App({ lang, dataset, base, siteUrl, repoUrl, platform = 
       <a className="skip" href="#prices">{S.pricesH2}</a>
       <main>
         <Hero lang={lang} data={data} base={base} enter={enter} onFind={update} onReveal={reveal} />
-        <Compare lang={lang} data={data} base={base} platform={platform} recent={recent} onReveal={reveal} />
+        <Compare lang={lang} data={data} base={base} platform={platform} recent={recent} capability={capability} onReveal={reveal} />
         <PriceTable lang={lang} data={data} base={base} filters={filters} update={update} open={open} setOpen={setOpen} />
         <DataSection lang={lang} data={data} siteUrl={siteUrl} repoUrl={repoUrl} base={base} />
       </main>

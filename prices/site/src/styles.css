@@ -1523,15 +1523,115 @@ tr.empty td {
   color: var(--ink-3);
 }
 
+/* ---------- capability vs price ---------- */
+.cmp__ctls {
+  display: grid;
+  justify-items: end;
+}
+.cmp__ctls > .cmp__ctl {
+  grid-area: 1 / 1;
+}
+.cp__front {
+  fill: none;
+  stroke: var(--s-a);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.cp .sc__pt.is-front .sc__in {
+  border-color: var(--s-a);
+  box-shadow: 0 0 0 2px var(--card), 0 0 0 3px color-mix(in srgb, var(--s-a) 35%, transparent);
+}
+.cp .sc__pt.is-off {
+  opacity: 0;
+}
+.cp__name {
+  position: absolute;
+  z-index: 2;
+  height: 18px;
+  line-height: 18px;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  white-space: nowrap;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+  pointer-events: none;
+  transition: opacity 220ms var(--ease);
+}
+.sc__plot.is-hover .cp__name:not(.is-on) {
+  opacity: 0.25;
+}
+.cp .sc__pt.is-front {
+  z-index: 2;
+}
+.cp__better {
+  z-index: 2;
+  left: 10px;
+  top: 10px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--card);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--s-a) 70%, var(--ink));
+}
+.cp__key {
+  z-index: 2;
+  right: 10px;
+  bottom: 10px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--card);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cp__key i {
+  display: inline-block;
+  width: 16px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--s-a);
+}
+.tip__row--sub {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.tip__row--sub b {
+  font-weight: 500;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.boards--cap {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.boards__cap {
+  border-bottom: 1px solid var(--rule);
+}
+.boards__note {
+  margin: 0;
+  padding: 0 20px 14px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.boards__note a {
+  color: var(--ink-2);
+  text-underline-offset: 2px;
+}
+
 /* ---------- narrower screens ---------- */
 @media (max-width: 1100px) {
   .boards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .board:nth-child(3) {
+  .boards:not(.boards--cap) .board:nth-child(3) {
     border-left: 0;
   }
-  .board:nth-child(n + 3) {
+  .boards:not(.boards--cap) .board:nth-child(n + 3) {
     border-top: 1px solid var(--rule);
   }
 }
@@ -1629,6 +1729,12 @@ tr.empty td {
   .sc__plot {
     height: 360px;
     margin: 8px 8px 34px 48px;
+  }
+  .cp__name {
+    font-size: 11px;
+  }
+  .cmp__ctls {
+    justify-items: start;
   }
   .sc__lab--trend {
     font-size: 11px;

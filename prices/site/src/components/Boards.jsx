@@ -35,9 +35,29 @@ function Item({ i, m, base, name, w, value, onReveal }) {
   );
 }
 
-// Four small ranked lists: cheapest reasoning model, cheapest vision model, longest context, and the models
-// whose lowest platform reference price is furthest below the official price.
-export default function Boards({ lang, data, base, platform = [], onReveal, active = true }) {
+// The sources line under the capability boards: each board's name links to the board, with its date.
+export function CapSources({ lang, capability }) {
+  const S = STR[lang];
+  const [pre, post] = S.capNote.split('{s}');
+  return (
+    <p className="boards__note">
+      {pre}
+      {capability.sources.map((s, i) => (
+        <span key={s.id}>
+          {i ? (lang === 'zh' ? '、' : ', ') : ''}
+          <a href={s.url}>{lang === 'zh' ? s.name_zh : s.name}</a>
+          {lang === 'zh' ? `（${s.published}）` : ` (${s.published})`}
+        </span>
+      ))}
+      {post}
+    </p>
+  );
+}
+
+// Three capability boards from rankings.json (overall, coding, math and reasoning), then four small ranked lists:
+// cheapest reasoning model, cheapest vision model, longest context, and the models whose lowest platform reference
+// price is furthest below the official price.
+export default function Boards({ lang, data, base, platform = [], capability = null, onReveal, active = true }) {
   const S = STR[lang];
   const cur = lang === 'zh' ? 'CNY' : 'USD';
   const rate = data.fx.per_usd.CNY;
@@ -76,9 +96,34 @@ export default function Boards({ lang, data, base, platform = [], onReveal, acti
   const ctxMax = Math.max(...ctx.map((m) => m.context_window));
   const conv = (usd) => (cur === 'USD' ? money(usd, 'USD') : money(usd * rate, 'CNY', true));
 
+  const capBoard = (id, title) => {
+    const c = capability?.composites?.[id];
+    if (!c) return null;
+    const [a, b] = c.inputs.map((i) => capability.boards[i].title[lang]);
+    const rows = c.entries.filter((e) => byKey.has(e.key)).slice(0, 5);
+    return (
+      <Board title={title} sub={S.bdCapSub.replace('{a}', a).replace('{b}', b)}>
+        {rows.map((e, i) => {
+          const m = byKey.get(e.key);
+          return <Item key={e.key} i={i} m={m} base={base} name={names[m.provider]} w={e.score / 100} value={e.score.toFixed(1)} onReveal={onReveal} />;
+        })}
+      </Board>
+    );
+  };
+
   return (
-    <>
-        <div className="boards" ref={grid}>
+    <div ref={grid}>
+        {capability ? (
+          <div className="boards__cap">
+            <div className="boards boards--cap">
+              {capBoard('overall', S.bdOverall)}
+              {capBoard('coding', S.bdCoding)}
+              {capBoard('reasoning', S.bdReasoningTop)}
+            </div>
+            <CapSources lang={lang} capability={capability} />
+          </div>
+        ) : null}
+        <div className="boards">
           <Board title={S.bdReasoning} sub={S.bdPriceSub}>{priced(b.reasoning)}</Board>
           <Board title={S.bdVision} sub={S.bdPriceSub}>{priced(b.vision)}</Board>
           <Board title={S.bdContext} sub={S.bdContextSub}>
@@ -122,6 +167,6 @@ export default function Boards({ lang, data, base, platform = [], onReveal, acti
             </ol>
           </article>
         </div>
-    </>
+    </div>
   );
 }

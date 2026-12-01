@@ -1,0 +1,47 @@
+# How leaderboard entries are matched to the model keys of prices/v1/models.json (provider/id).
+#
+# Automatic rule (scripts/build.mjs): the board's name, with any trailing "(…)" setting such as "(High)", "(Max)",
+# "(xHigh, Codex Harness)" or a date removed, is compared with each model's id, name and aliases after lower-casing
+# and turning spaces, dots and underscores into "-". On LMArena the board's organization must also be the model's
+# maker (orgs below). A name that would match two models is left unmatched.
+# When several entries of one board reach the same model (reasoning-effort settings, dated snapshots of the same
+# API model), the model's best entry on that board counts; the entry's own name is kept in rankings.json.
+#
+# Entries the rule cannot match go in `map`; entries it would match wrongly go in `ignore`.
+# Keys are "<source>:<entry name exactly as on the board>".
+
+orgs:
+  # LMArena organization → provider id in prices/data/providers
+  google: google
+  anthropic: anthropic
+  openai: openai
+  meta: meta
+  moonshot: moonshot
+  alibaba: alibaba
+  xiaomi: xiaomi
+  zai: zhipu
+  zhipu: zhipu
+  deepseek: deepseek
+  xai: xai
+  tencent: tencent
+  stepfun: stepfun
+  bytedance: bytedance
+  minimax: minimax
+  mistral: mistral
+  baidu: baidu
+  amazon: amazon
+  cohere: cohere
+  ai21: ai21
+  meituan: meituan
+
+map:
+  # DeepSeek's API name deepseek-flash serves V4.1 Flash; the boards list its dated snapshots.
+  "lmarena:DeepSeek-V4.1-Flash-20260910 (Max)": deepseek/deepseek-flash
+  "lmarena:DeepSeek-V4.1-Flash-20261017 (Max)": deepseek/deepseek-flash
+  "livebench:deepseek-v4.1-flash-1017": deepseek/deepseek-flash
+
+ignore:
+  # Muse Wonder Full is a separate, subscription-only configuration (see prices/data/providers/meta.yaml notes).
+  - "lmarena:Muse Wonder Full (Max)"
+  # LiveBench lists mistral-large-4 separately from mistral-large-4-0; only the latter is the priced API model.
+  - "livebench:mistral-large-4"

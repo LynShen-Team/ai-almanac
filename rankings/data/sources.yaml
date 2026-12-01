@@ -1,0 +1,90 @@
+# Leaderboards the rankings are read from. Every score in rankings.json links back to the board it came from.
+# Only public boards whose own terms allow republishing the numbers are used; each terms check is recorded below.
+# fetch: how scripts/fetch.mjs reads the board (never the board's web page when the publisher offers a data file).
+# frequency: how often the publisher updates it, and how often we read it.
+
+sources:
+  - id: lmarena
+    name: LMArena (Arena)
+    name_zh: LMArena 竞技场
+    url: https://arena.ai/leaderboard
+    data_url: https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset
+    publisher: LMArena (lmarena-ai)
+    method: >-
+      Crowd-sourced blind pairwise votes, rated with a Bradley-Terry model ("Arena Score"). The text board uses the
+      style-controlled ratings, which the site shows by default since 2025-05-16.
+    license: CC-BY-4.0
+    terms: >-
+      Read from the lmarena-ai/leaderboard-dataset on Hugging Face, which LMArena publishes under CC BY 4.0
+      (credit LMArena, link the board). The arena.ai website itself forbids scraping and automated queries in its
+      terms of use (and its robots.txt disallows /api/), so the site is never read; only the published dataset is.
+      Checked 2026-12-02.
+    attribution: Leaderboard data © LMArena, CC BY 4.0, https://arena.ai/leaderboard
+    fetch: >-
+      Hugging Face datasets-server JSON (/filter on split "latest"), 100 rows a request. The dataset's commit sha is
+      checked first (If-None-Match); nothing else is requested when it has not changed.
+    frequency: LMArena publishes about weekly; read daily.
+    boards:
+      - id: text
+        config: text_style_control
+        category: overall
+        page: https://arena.ai/leaderboard/text
+      - id: text-math
+        config: text_style_control
+        category: math
+        page: https://arena.ai/leaderboard/text/math
+      - id: webdev
+        config: webdev
+        category: overall
+        page: https://arena.ai/leaderboard/webdev
+
+  - id: livebench
+    name: LiveBench
+    name_zh: LiveBench
+    url: https://livebench.ai/
+    data_url: https://livebench.ai/
+    publisher: LiveBench (Abacus.AI and academic collaborators)
+    method: >-
+      Private, regularly refreshed task suites scored automatically against ground truth (no LLM judge). The global
+      average is the weighted mean of the suite scores with the weights the release itself sets
+      (categories.json "_overall_weights"; a suite without a weight counts once), as on livebench.ai.
+    license: CC-BY-4.0
+    terms: >-
+      The LiveBench repository README and the footer of livebench.ai say the published leaderboard results and the
+      release files behind them are licensed CC BY 4.0, including for derived indexes and APIs, with credit to
+      LiveBench and a link to livebench.ai. robots.txt allows everything. Checked 2026-12-02.
+    attribution: LiveBench results, CC BY 4.0, https://livebench.ai/
+    fetch: >-
+      The release list in the site's own script bundle, then the newest release's table.csv and categories.json
+      (the files the site loads). Conditional requests (If-None-Match / If-Modified-Since); a release already stored
+      is not read again.
+    frequency: A new release every few weeks; read daily.
+    boards:
+      - id: global
+        page: https://livebench.ai/
+      - id: coding
+        suites: [coding]
+        page: https://livebench.ai/
+      - id: reasoning
+        suites: [reasoning]
+        page: https://livebench.ai/
+
+# Looked at and not used (2026-12-02):
+excluded:
+  - id: artificial-analysis
+    name: Artificial Analysis Intelligence Index
+    url: https://artificialanalysis.ai/
+    reason: >-
+      The data is only available through its API, which needs an account and an API key (free tier), with
+      attribution required and use subject to its Data Platform Terms. Not used until the owner decides to create a key.
+  - id: swe-bench
+    name: SWE-bench Verified
+    url: https://www.swebench.com/
+    reason: >-
+      The site data (github.com/SWE-bench/swe-bench.github.io, data/leaderboards.json) is CC BY-NC 4.0, which does not
+      fit this CC BY 4.0 dataset, and the board was last updated 2026-09-01 with no current-generation models on it.
+  - id: aider-polyglot
+    name: Aider Polyglot
+    url: https://aider.chat/docs/leaderboards/
+    reason: >-
+      Apache-2.0 data on GitHub, but last updated 2025-10-03: none of today's models are on it.

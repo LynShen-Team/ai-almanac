@@ -9,6 +9,7 @@ import addFormats from 'ajv-formats';
 import { ROOT, loadAll, PRICE_FIELDS, effectiveRows, utcToday } from './lib.mjs';
 import { renderSite, providerRank } from './render.mjs';
 import { validateExtras, buildExtras } from './extra/index.mjs';
+import { buildRankings, validateRankings, SCHEMA_PATH as RANKINGS_SCHEMA, RANKINGS_ROOT } from '../../rankings/scripts/build.mjs';
 
 export const SITE_URL = (process.env.SITE_URL || 'https://loop.firmiana.si/prices/').replace(/\/?$/, '/');
 export const REPO_URL = 'https://github.com/LynShen-Team/ai-almanac';
@@ -291,8 +292,22 @@ async function main() {
     for (const a of m.aliases) makerIndex.set(`${m.provider}/${a}`, m);
   }
 
+  // Capability rankings (../rankings): leaderboard snapshots matched to these model keys, published next to
+  // models.json as v1/rankings.json and validated against its schema.
+  const { doc: rankings } = buildRankings(models, { generatedAt: dataset.generated_at });
+  const rankErrors = validateRankings(rankings);
+  if (rankErrors.length) {
+    for (const e of rankErrors.slice(0, 50)) console.error(`✗ ${e}`);
+    process.exit(1);
+  }
+
   rmSync(DIST, { recursive: true, force: true });
   mkdirSync(join(DIST, 'v1'), { recursive: true });
+  const rankingsJson = JSON.stringify(rankings, null, 1) + '\n';
+  writeFileSync(join(DIST, 'v1', 'rankings.json'), rankingsJson);
+  cpSync(RANKINGS_SCHEMA, join(DIST, 'v1', 'rankings.schema.json'));
+  mkdirSync(join(RANKINGS_ROOT, 'v1'), { recursive: true });
+  writeFileSync(join(RANKINGS_ROOT, 'v1', 'rankings.json'), rankingsJson);
   writeFileSync(join(DIST, 'v1', 'models.json'), JSON.stringify(dataset, null, 1) + '\n');
   writeFileSync(join(DIST, 'v1', 'models.csv'), toCsv(models));
   cpSync(join(ROOT, 'schema', 'models.schema.json'), join(DIST, 'v1', 'models.schema.json'));
@@ -321,10 +336,11 @@ async function main() {
     writeFileSync(join(DIST, 'v1', 'history.csv'), [hcols.join(','), ...history.changes.map((c) => hcols.map((k) => cell(c[k])).join(','))].join('\n') + '\n');
     recent = recentChanges(history, models);
   }
-  await renderSite({ dataset, offers: offersSet, dist: DIST, siteUrl: SITE_URL, repoUrl: REPO_URL, recent });
+  await renderSite({ dataset, offers: offersSet, rankings, dist: DIST, siteUrl: SITE_URL, repoUrl: REPO_URL, recent });
   const extras = buildExtras({ ajv, fx, models, offersSet, openWeights, dist: DIST, siteUrl: SITE_URL, repoUrl: REPO_URL, generatedAt: dataset.generated_at, rank: providerRank });
 
   const rows = models.reduce((n, m) => n + m.prices.length, 0);
+  console.log(`rankings: ${rankings.boards.map((b) => `${b.id} ${b.entries.length}`).join(', ')}; composites ${rankings.composites.map((c) => `${c.id} ${c.model_count}`).join(', ')}`);
   console.log(`built: ${providerList.length} makers, ${models.length} models, ${rows} price rows; ${platformList.length} platforms, ${offers.length} offers; ${extras} → dist/`);
 }
 
