@@ -5,7 +5,7 @@ import { SITE_URL, REPO_URL, MODEL_FIELDS } from './lib.mjs';
 const S = {
   en: {
     lang: 'en',
-    title: 'Model capabilities and rate limits · AI Almanac',
+    title: 'Model capabilities and rate limits · Loop',
     h1: 'Capabilities',
     lede: 'What each model and API supports, how providers treat your data, and published rate limits. Official documentation only; every value links to its source.',
     updated: 'Checked',
@@ -50,7 +50,7 @@ const S = {
   },
   zh: {
     lang: 'zh-CN',
-    title: '模型能力与速率限制 · AI 年鉴',
+    title: '模型能力与速率限制 · Loop',
     h1: '能力与限制',
     lede: '各家模型和 API 支持什么、怎么对待你的数据、速率限制是多少。只收官方文档，每格都链到出处。',
     updated: '核对于',

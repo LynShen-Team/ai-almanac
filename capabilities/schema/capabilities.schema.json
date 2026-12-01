@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://loop.firmiana.si/capabilities/v1/capabilities.schema.json",
-  "title": "AI Almanac capabilities: API compatibility, features, data policy and rate limits of LLM providers, from official documentation only, with a source URL on every value",
+  "title": "Loop capabilities: API compatibility, features, data policy and rate limits of LLM providers, from official documentation only, with a source URL on every value",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema", "version", "generated_at", "license", "providers"],
