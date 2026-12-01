@@ -6,6 +6,7 @@ import (
 	"crypto/sha256"
 	"encoding/base64"
 	"encoding/json"
+	"fmt"
 	"io"
 	"net/http"
 	"net/netip"
@@ -68,9 +69,10 @@ func readBody(t *testing.T, r *http.Request) map[string]any {
 var testNow = time.Unix(1764633600, 0)
 
 func sampleMessage() Message {
-	return eventMessage(Event{ID: "e1", Type: TypePrice, Time: testNow, Vendor: "deepseek",
-		VendorName: Text{En: "DeepSeek", Zh: "深度求索"}, Title: Text{En: "V4 Flash input price halved", Zh: "V4 Flash 输入降价一半"},
-		URL: "https://loop.firmiana.si/prices/"}, "zh", "https://loop.firmiana.si/push/api/unsubscribe?t=x&l=zh")
+	return changesMessage([]Event{{ID: "e1", Type: TypePrice, Change: "cut", Subject: Text{En: "V4 Flash"}, Time: testNow, Vendor: "deepseek",
+		VendorName: Text{En: "DeepSeek", Zh: "深度求索"}, Title: Text{En: "V4 Flash price cut", Zh: "V4 Flash 降价"},
+		Summary: Text{En: "input $0.3 → $0.15 per 1M tokens", Zh: "输入 $0.3 → $0.15 / 百万 token"},
+		URL:     "https://api-docs.deepseek.com/quick_start/pricing"}}, "zh", "https://loop.firmiana.si/push/api/unsubscribe?t=x&l=zh", "https://loop.firmiana.si/push/zh/#recent", testNow)
 }
 
 func TestFeishuSign(t *testing.T) {
@@ -85,11 +87,9 @@ func TestFeishuSign(t *testing.T) {
 	if m["timestamp"] != ts || m["sign"] != base64.StdEncoding.EncodeToString(mac.Sum(nil)) {
 		t.Fatalf("feishu sign: %v %v", m["timestamp"], m["sign"])
 	}
-	if m["msg_type"] != "post" {
-		t.Fatal("feishu: not a post message")
-	}
-	if !strings.Contains(mustJSON(m), "退订") {
-		t.Fatal("feishu: no unsubscribe link")
+	text := m["content"].(map[string]any)["text"].(string)
+	if m["msg_type"] != "text" || !strings.HasPrefix(text, "【Loop 动态】12月2日 08:00\n降价｜深度求索 · V4 Flash　输入 $0.3 → $0.15 / 百万 token\n") || !strings.HasSuffix(text, "\n\n退订：https://loop.firmiana.si/push/api/unsubscribe?t=x&l=zh") {
+		t.Fatalf("feishu text: %q", text)
 	}
 }
 
@@ -107,9 +107,9 @@ func TestDingTalkSign(t *testing.T) {
 		t.Fatalf("dingtalk sign: %v", q)
 	}
 	m := readBody(t, req)
-	md := m["markdown"].(map[string]any)["text"].(string)
-	if !strings.Contains(md, "[退订](https://loop.firmiana.si/push/api/unsubscribe?t=x&l=zh)") || !strings.Contains(md, "调价") {
-		t.Fatalf("dingtalk text: %s", md)
+	text := m["text"].(map[string]any)["content"].(string)
+	if m["msgtype"] != "text" || !strings.Contains(text, "退订：https://loop.firmiana.si/push/api/unsubscribe?t=x&l=zh") || !strings.Contains(text, "降价｜") || !strings.Contains(text, "Loop") {
+		t.Fatalf("dingtalk text: %s", text)
 	}
 }
 
@@ -137,9 +137,8 @@ func TestWebhookSignature(t *testing.T) {
 	}
 }
 
-func TestTelegramEscapes(t *testing.T) {
+func TestTelegramPlainText(t *testing.T) {
 	m := sampleMessage()
-	m.Title = "<b>x</b> & y"
 	req, err := buildRequest(context.Background(), Target{Kind: KindTelegram, ChatID: "-1001"}, m, testNow, "1:tok")
 	if err != nil {
 		t.Fatal(err)
@@ -148,11 +147,53 @@ func TestTelegramEscapes(t *testing.T) {
 		t.Fatalf("path %s", req.URL.Path)
 	}
 	body := readBody(t, req)
-	if !strings.HasPrefix(body["text"].(string), "<b>&lt;b&gt;x&lt;/b&gt; &amp; y</b>") {
-		t.Fatalf("text %q", body["text"])
+	if body["text"] != m.Text() || body["parse_mode"] != nil {
+		t.Fatalf("telegram body %v", body)
 	}
 	if _, err := buildRequest(context.Background(), Target{Kind: KindTelegram, ChatID: "-1001"}, m, testNow, ""); err == nil {
 		t.Fatal("telegram without any token should fail")
+	}
+}
+
+func TestDiscordEscapesButKeepsLinks(t *testing.T) {
+	m := outageMessage(Event{ID: "o", Type: TypeOutage, Time: testNow, Vendor: "x", VendorName: Text{En: "x_AI"}, Title: Text{En: "*Elevated* errors @everyone"},
+		URL: "https://status.example.com/incidents/a_b*c"}, "en", "")
+	req, err := buildRequest(context.Background(), Target{Kind: KindDiscord, URL: "https://discord.com/api/webhooks/1/x"}, m, testNow, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	c := readBody(t, req)["content"].(string)
+	if !strings.Contains(c, `x\_AI: \*Elevated\* errors @everyone`) || !strings.Contains(c, "https://status.example.com/incidents/a_b*c") {
+		t.Fatalf("discord content %q", c)
+	}
+}
+
+func TestChangesMessageOrderAndCap(t *testing.T) {
+	var evs []Event
+	for i := 0; i < 25; i++ {
+		evs = append(evs, Event{ID: fmt.Sprintf("n%02d", i), Type: TypeNew, Change: "new", Subject: Text{En: fmt.Sprintf("m%02d", i)}, Vendor: "b", VendorName: Text{En: "B", Zh: "B"}, Time: testNow})
+	}
+	evs = append(evs,
+		Event{ID: "r", Type: TypeRetire, Change: "removed", Subject: Text{En: "old"}, Vendor: "a", VendorName: Text{En: "A", Zh: "A"}, Time: testNow},
+		Event{ID: "nm", Type: TypeNew, Change: "new-model", Subject: Text{En: "fresh"}, Vendor: "z", VendorName: Text{En: "Z", Zh: "Z"}, Time: testNow},
+	)
+	m := changesMessage(evs, "zh", "", "https://loop.example/push/zh/#recent", testNow)
+	if len(m.Lines) != maxChangeLines+1 || m.Lines[0] != "新模型｜Z · fresh" || m.Lines[1] != "上新｜B · m00" {
+		t.Fatalf("lines: %q", m.Lines)
+	}
+	if m.Lines[maxChangeLines] != "另有 7 项变化，见 https://loop.example/push/zh/#recent" {
+		t.Fatalf("last line: %q", m.Lines[maxChangeLines])
+	}
+	if len(m.Text()) > maxTextBytes+200 {
+		t.Fatalf("text too long: %d", len(m.Text()))
+	}
+}
+
+func TestDuration(t *testing.T) {
+	for d, want := range map[time.Duration]string{30 * time.Second: "不到 1 分钟", 25 * time.Minute: "25 分钟", 65 * time.Minute: "1 小时 5 分钟", 2 * time.Hour: "2 小时"} {
+		if got := duration(d, "zh"); got != want {
+			t.Errorf("%s: %q", d, got)
+		}
 	}
 }
 

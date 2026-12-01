@@ -61,8 +61,29 @@ type Event struct {
 	Title      Text      `json:"title"`
 	Summary    Text      `json:"summary,omitempty"`
 	URL        string    `json:"url,omitempty"`  // official source
-	Page       string    `json:"page,omitempty"` // the AI Almanac page about it
+	Page       string    `json:"page,omitempty"` // the Loop page about it
+
+	// Optional detail, used to lay out messages.
+	Change  string `json:"change,omitempty"` // catalog: new-model, new, cut, increase, change, removed
+	Subject Text   `json:"subject"`          // catalog: the model or plan name
+	Phase   string `json:"phase,omitempty"`  // outage: opened or resolved
+	Ref     string `json:"ref,omitempty"`    // outage resolved: the key of its opened event
 }
+
+// catalog events are merged into one message per subscriber; the others go out at once.
+func (e Event) catalog() bool {
+	return e.Type == TypeNew || e.Type == TypePrice || e.Type == TypeRetire
+}
+
+// alertKey ties an outage's resolved event to its opened one.
+func (e Event) alertKey() string {
+	if e.Ref != "" {
+		return e.Ref
+	}
+	return e.ID
+}
+
+func (e Event) resolved() bool { return e.Type == TypeOutage && e.Phase == "resolved" }
 
 // Feed is the change feed document.
 type Feed struct {

@@ -7,10 +7,10 @@ const KINDS = ['feishu', 'dingtalk', 'wecom', 'telegram', 'discord', 'webhook'];
 const S = {
   en: {
     lang: 'en',
-    title: 'Push · AI Almanac',
+    title: 'Push · Loop',
     h1: 'Push',
     lede: 'New models, price changes, retirements, major outages and livestreams, posted to your own group or channel.',
-    desc: 'Get AI Almanac changes in Feishu, DingTalk, WeCom, Telegram, Discord or any webhook: new models, price changes, retirements and major outages.',
+    desc: 'Get Loop changes in Feishu, DingTalk, WeCom, Telegram, Discord or any webhook: new models, price changes, retirements and major outages.',
     updated: 'Updated',
     navSub: 'Subscribe',
     navRecent: 'Recent',
@@ -39,6 +39,7 @@ const S = {
     pick: 'Choose',
     picked: (n) => (n ? `${n} chosen` : 'none chosen'),
     submit: 'Send a test and subscribe',
+    soon: 'Opening soon.',
     sending: 'Sending a test message…',
     privacy: 'Only the address and your choices are kept, encrypted. Every message carries an unsubscribe link.',
     ok: 'Subscribed. A test message was just posted there.',
@@ -63,15 +64,15 @@ const S = {
       network: 'The service is not available right now.',
     },
     hints: {
-      dingtalk_310000: 'DingTalk: the keyword or signature does not match. Add the keyword “Almanac”, or fill in the right secret.',
+      dingtalk_310000: 'DingTalk: the keyword or signature does not match. Add the keyword “Loop”, or fill in the right secret.',
       feishu_19021: 'Feishu: the signature check failed. Check the secret.',
-      feishu_19024: 'Feishu: the keyword does not match. Add the keyword “Almanac”.',
+      feishu_19024: 'Feishu: the keyword does not match. Add the keyword “Loop”.',
       wecom_93000: 'WeCom: this webhook does not exist.',
     },
     howH: 'Getting the address',
     how: {
       feishu: ['In the group, open Settings › Group bots › Add bot › Custom bot.', 'Copy the webhook URL. If you turn on signature check, copy the secret too.'],
-      dingtalk: ['In the group, open Settings › Bots › Add bot › Custom.', 'Under security choose “Additional signature” and copy the secret, or set the keyword “Almanac”.', 'Copy the webhook URL.'],
+      dingtalk: ['In the group, open Settings › Bots › Add bot › Custom.', 'Under security choose “Additional signature” and copy the secret, or set the keyword “Loop”.', 'Copy the webhook URL.'],
       wecom: ['In the group chat, open the menu › Add group bot › New.', 'Copy the webhook URL.'],
       telegram: ['Make a bot with @BotFather and copy its token.', 'Add the bot to your group, or make it an admin of your channel.', 'Chat ID: @channelname, or the group’s number (starts with -100).'],
       discord: ['Channel settings › Integrations › Webhooks › New webhook.', 'Copy the webhook URL.'],
@@ -98,10 +99,10 @@ const S = {
   },
   zh: {
     lang: 'zh-CN',
-    title: '订阅推送 · AI 年鉴',
+    title: '订阅推送 · Loop',
     h1: '订阅推送',
     lede: '上新、调价、下架、重大故障和直播开播，发到你自己的群和频道。',
-    desc: '把 AI 年鉴的变化推到飞书、钉钉、企业微信、Telegram、Discord 或任意 Webhook：上新、调价、下架、重大故障。',
+    desc: '把 Loop 的变化推到飞书、钉钉、企业微信、Telegram、Discord 或任意 Webhook：上新、调价、下架、重大故障。',
     updated: '更新于',
     navSub: '订阅',
     navRecent: '最近事件',
@@ -130,6 +131,7 @@ const S = {
     pick: '自选',
     picked: (n) => (n ? `已选 ${n} 家` : '还没选'),
     submit: '发测试消息并订阅',
+    soon: '即将开放。',
     sending: '正在发测试消息…',
     privacy: '只保存地址和你的选择，地址加密存放。每条推送都带退订链接。',
     ok: '订阅好了，群里应该已经收到一条测试消息。',
@@ -154,15 +156,15 @@ const S = {
       network: '服务暂时不可用。',
     },
     hints: {
-      dingtalk_310000: '钉钉：关键词或加签不对。安全设置加关键词「年鉴」，或填对加签密钥。',
+      dingtalk_310000: '钉钉：关键词或加签不对。安全设置加关键词「Loop」，或填对加签密钥。',
       feishu_19021: '飞书：签名校验没通过，检查加签密钥。',
-      feishu_19024: '飞书：关键词不符，安全设置加关键词「年鉴」。',
+      feishu_19024: '飞书：关键词不符，安全设置加关键词「Loop」。',
       wecom_93000: '企业微信：这个 Webhook 地址不存在。',
     },
     howH: '地址从哪里拿',
     how: {
       feishu: ['群设置 › 群机器人 › 添加机器人 › 自定义机器人。', '复制 Webhook 地址。开了「签名校验」的话，把密钥也复制下来。'],
-      dingtalk: ['群设置 › 机器人 › 添加机器人 › 自定义。', '安全设置选「加签」并复制密钥，或者加关键词「年鉴」。', '复制 Webhook 地址。'],
+      dingtalk: ['群设置 › 机器人 › 添加机器人 › 自定义。', '安全设置选「加签」并复制密钥，或者加关键词「Loop」。', '复制 Webhook 地址。'],
       wecom: ['群聊右上角 › 添加群机器人 › 新创建一个机器人。', '复制 Webhook 地址。'],
       telegram: ['找 @BotFather 建一个 bot，复制它的 Token。', '把 bot 拉进群，或设为频道管理员。', 'Chat ID 填 @频道名，或群的数字 ID（-100 开头）。'],
       discord: ['频道设置 › 整合 › Webhook › 新 Webhook。', '复制 Webhook 网址。'],
@@ -232,7 +234,7 @@ input.t:focus{border-color:var(--aa-ink-3)}
 .go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-top:4px;border-top:1px solid var(--aa-rule);padding-top:16px}
 button.b{font:600 14px var(--aa-sans);color:var(--aa-bg);background:var(--aa-ink);border:0;border-radius:999px;padding:10px 22px;cursor:pointer;transition:transform .25s var(--aa-ease),opacity .2s}
 button.b:hover{transform:translateY(-1px)}
-button.b:disabled{opacity:.55;cursor:progress;transform:none}
+button.b:disabled{opacity:.45;cursor:not-allowed;transform:none}
 .go .hint{flex:1;min-width:200px}
 .out{font-size:13.5px;margin:0;padding:12px 14px;border-radius:10px;border:1px solid var(--aa-rule);animation:rise .45s var(--aa-ease) both}
 .out[hidden]{display:none}
@@ -285,6 +287,7 @@ document.querySelectorAll('.how ol').forEach(o=>{const on=o.dataset.for===k;if(o
 f.addEventListener('change',e=>{if(e.target.name==='kind')show();if(e.target.name==='vall'){$('.vbox').hidden=f.vall.value==='all';cnt()}if(e.target.name==='vendor')cnt()});
 const cnt=()=>{const n=f.querySelectorAll('input[name=vendor]:checked').length;$('.vn').textContent=f.vall.value==='all'?'':n?M.picked.replace('{n}',n):M.pickedNone};
 show();cnt();
+fetch(f.action.replace(/subscribe$/,'options'),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.kinds){$('button.b').disabled=false;document.getElementById('psoon').hidden=true;document.getElementById('ppriv').hidden=false}}).catch(()=>{});
 f.addEventListener('submit',async e=>{e.preventDefault();const k=kind(),b=$('button.b');
 const body={kind:k,types:[...f.querySelectorAll('input[name=type]:checked')].map(i=>i.value),vendors:f.vall.value==='all'?[]:[...f.querySelectorAll('input[name=vendor]:checked')].map(i=>i.value),lang:document.documentElement.lang.startsWith('zh')?'zh':'en',website:f.website.value};
 if(f.vall.value!=='all'&&!body.vendors.length)return say('bad',M.err.bad_vendors);
@@ -308,12 +311,12 @@ export function renderPage(feed, lang) {
   const types = feed.types.map((t) => `<label><input type="checkbox" name="type" value="${t.id}" checked><span>${esc(L.types[t.id])}</span></label>`).join('');
   const vendors = feed.vendors.map((v) => `<label><input type="checkbox" name="vendor" value="${esc(v.id)}"><span>${esc(vname(v))}</span></label>`).join('');
   const how = KINDS.map((k, i) => `<ol data-for="${k}"${i ? ' hidden' : ''}>${L.how[k].map((s) => `<li>${esc(s)}</li>`).join('')}</ol>`).join('');
-  const recent = feed.events.slice(0, 40).map((e) => `<li><time datetime="${e.time}" data-l>${e.time.slice(5, 16).replace('T', ' ')}</time><span class="tag ${e.type}">${esc(L.types[e.type])}</span><span class="x"><span class="v">${esc(e.vendor_name[lang])}</span><a class="tt" href="${esc(e.url)}" rel="noopener">${esc(e.title[lang])}</a>${e.summary ? `<span class="s">${esc(e.summary[lang])}</span>` : ''}</span></li>`).join('');
+  const recent = feed.events.filter((e) => e.phase !== 'resolved').slice(0, 40).map((e) => `<li><time datetime="${e.time}" data-l>${e.time.slice(5, 16).replace('T', ' ')}</time><span class="tag ${e.type}">${esc(L.types[e.type])}</span><span class="x"><span class="v">${esc(e.vendor_name[lang])}</span><a class="tt" href="${esc(e.url)}" rel="noopener">${esc(e.title[lang])}</a>${e.summary ? `<span class="s">${esc(e.summary[lang])}</span>` : ''}</span></li>`).join('');
   const dataRows = L.dataRows.map(([label, path]) => `<tr><td>${label}</td><td><a href="${base}${path}"><code>${SITE_URL}${path}</code></a></td></tr>`).join('');
   const ld = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'Dataset',
-    name: lang === 'en' ? 'AI Almanac change feed' : 'AI 年鉴变更 Feed',
+    name: lang === 'en' ? 'Loop change feed' : 'Loop 变更 Feed',
     description: L.desc,
     url,
     license: 'https://creativecommons.org/licenses/by/4.0/',
@@ -354,7 +357,7 @@ export function renderPage(feed, lang) {
 <div class="f"><span class="lab">${L.events}</span><div class="chips">${types}</div></div>
 <div class="f"><span class="lab">${L.vendors}<small class="vn"></small></span><div class="seg"><label><input type="radio" name="vall" value="all" checked><span>${L.allVendors}</span></label><label><input type="radio" name="vall" value="pick"><span>${L.pick}</span></label></div><div class="vbox" hidden><div class="chips">${vendors}</div></div></div>
 <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
-<div class="go"><button class="b" type="submit">${L.submit}</button><p class="hint">${L.privacy}</p></div>
+<div class="go"><button class="b" type="submit" disabled>${L.submit}</button><p class="hint" id="psoon">${L.soon}</p><p class="hint" id="ppriv" hidden>${L.privacy}</p></div>
 <p id="pout" class="out" role="status" aria-live="polite" hidden></p>
 </form>
 <aside class="how card"><h3>${L.howH}</h3>${how}${PUBLIC_CHANNEL ? `<p class="pub">${L.publicCh} <a href="${esc(PUBLIC_CHANNEL)}" rel="noopener">${esc(PUBLIC_CHANNEL.replace(/^https:\/\//, ''))}</a></p>` : ''}</aside>

@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"crypto/tls"
+	"database/sql"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -104,20 +105,34 @@ func (e *tenv) subscribe(body map[string]any) (int, map[string]any) {
 	return resp.StatusCode, out
 }
 
-// drain runs the dispatcher until nothing is due, moving the clock past any waits.
+// drain runs the dispatcher until nothing is queued or waiting to be merged, moving the clock on.
 func (e *tenv) drain() {
-	for i := 0; i < 50; i++ {
+	for i := 0; i < 100; i++ {
 		e.w.DispatchOnce(context.Background())
 		e.w.waitIdle()
-		jobs, _ := e.store.DueJobs(e.now.Add(3*time.Hour), 10)
-		if len(jobs) == 0 {
+		q, _ := e.store.QueueLen()
+		p, _ := e.store.PendingLen()
+		if q == 0 && p == 0 {
 			return
 		}
-		e.now = e.now.Add(5 * time.Second)
-		if due, _ := e.store.DueJobs(e.now, 1); len(due) == 0 {
-			e.now = e.now.Add(3 * time.Hour)
+		if due, _ := e.store.DueJobs(e.now.Add(5*time.Second), 1); len(due) > 0 {
+			e.now = e.now.Add(5 * time.Second)
+		} else {
+			e.now = e.now.Add(10 * time.Minute)
 		}
 	}
+	e.t.Fatal("drain did not finish")
+}
+
+func (h *hook) kinds() []string {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	var out []string
+	for _, b := range h.bodies {
+		k, _ := b["kind"].(string)
+		out = append(out, k)
+	}
+	return out
 }
 
 func ev(id, typ, vendor string, at time.Time) Event {
@@ -408,5 +423,159 @@ func TestPublicChannel(t *testing.T) {
 	sub, _ := e.store.GetSub(id1)
 	if e.w.unsubURL(sub) != "" {
 		t.Fatal("public channel messages must not carry an unsubscribe link")
+	}
+}
+
+func outage(id, vendor, phase, ref string, at time.Time) Event {
+	e := ev(id, TypeOutage, vendor, at)
+	e.Phase, e.Ref = phase, ref
+	return e
+}
+
+func TestOutageQuietWindowAndRecovery(t *testing.T) {
+	e := newEnv(t)
+	h := newHook(t)
+	if st, out := e.subscribe(map[string]any{"kind": "webhook", "url": h.srv.URL, "types": AllTypes, "lang": "zh"}); st != 200 {
+		t.Fatal(out)
+	}
+	ctx := context.Background()
+	e.writeFeed()
+	_ = e.w.PollOnce(ctx)
+	start := e.now
+	feed := []Event{outage("o1", "acme", "opened", "", start)}
+	e.writeFeed(feed...)
+	_ = e.w.PollOnce(ctx)
+	e.drain()
+	// A second outage of the same vendor within 30 minutes is not sent, and neither is its recovery.
+	feed = append(feed, outage("o2", "acme", "opened", "", e.now))
+	e.writeFeed(feed...)
+	_ = e.w.PollOnce(ctx)
+	e.drain()
+	feed = append(feed, outage("o2-ok", "acme", "resolved", "o2", e.now), outage("o1-ok", "acme", "resolved", "o1", start.Add(65*time.Minute)))
+	e.writeFeed(feed...)
+	_ = e.w.PollOnce(ctx)
+	e.drain()
+	if got := h.kinds(); len(got) != 3 || got[1] != MsgOutage || got[2] != MsgResolved {
+		t.Fatalf("messages: %v", got)
+	}
+	text := h.last()["text"].(string)
+	if !strings.HasPrefix(text, "【Loop 恢复】ACME：标题 o1-ok\n持续：1 小时 5 分钟") {
+		t.Fatalf("resolved text: %q", text)
+	}
+	// After the quiet window the vendor can alert again.
+	e.now = e.now.Add(31 * time.Minute)
+	feed = append(feed, outage("o3", "acme", "opened", "", e.now))
+	e.writeFeed(feed...)
+	_ = e.w.PollOnce(ctx)
+	e.drain()
+	if got := h.kinds(); len(got) != 4 || got[3] != MsgOutage {
+		t.Fatalf("after quiet window: %v", got)
+	}
+}
+
+func TestOpenedAndResolvedInOneRead(t *testing.T) {
+	e := newEnv(t)
+	h := newHook(t)
+	if st, out := e.subscribe(map[string]any{"kind": "webhook", "url": h.srv.URL, "types": AllTypes}); st != 200 {
+		t.Fatal(out)
+	}
+	ctx := context.Background()
+	e.writeFeed()
+	_ = e.w.PollOnce(ctx)
+	e.writeFeed(outage("o1", "acme", "opened", "", e.now), outage("o1-ok", "acme", "resolved", "o1", e.now.Add(time.Minute)))
+	_ = e.w.PollOnce(ctx)
+	e.drain()
+	if got := h.kinds(); len(got) != 2 || got[1] != MsgOutage {
+		t.Fatalf("messages: %v", got)
+	}
+}
+
+func TestChangesAreMerged(t *testing.T) {
+	e := newEnv(t)
+	h := newHook(t)
+	if st, out := e.subscribe(map[string]any{"kind": "webhook", "url": h.srv.URL, "types": AllTypes}); st != 200 {
+		t.Fatal(out)
+	}
+	ctx := context.Background()
+	e.writeFeed()
+	_ = e.w.PollOnce(ctx)
+	dispatch := func() { e.w.DispatchOnce(ctx); e.w.waitIdle() }
+	t0 := e.now
+	a := ev("a", TypePrice, "acme", t0)
+	e.writeFeed(a)
+	_ = e.w.PollOnce(ctx)
+	e.now = t0.Add(2 * time.Minute)
+	dispatch()
+	b := ev("b", TypeNew, "acme", e.now)
+	e.writeFeed(a, b)
+	_ = e.w.PollOnce(ctx)
+	e.now = t0.Add(6 * time.Minute) // 4 minutes after the last change: still waiting
+	dispatch()
+	if h.count() != 1 {
+		t.Fatalf("sent too early: %v", h.kinds())
+	}
+	e.now = t0.Add(7*time.Minute + time.Second)
+	dispatch()
+	if got := h.kinds(); len(got) != 2 || got[1] != MsgChanges || len(h.last()["events"].([]any)) != 2 {
+		t.Fatalf("merged message: %v", got)
+	}
+	// Changes that keep coming still go out 30 minutes after the first.
+	t1 := e.now
+	var feed []Event
+	for i := 0; i < 9; i++ {
+		feed = append(feed, ev(fmt.Sprintf("c%d", i), TypePrice, "acme", e.now))
+		e.writeFeed(append([]Event{a, b}, feed...)...)
+		_ = e.w.PollOnce(ctx)
+		e.now = e.now.Add(4 * time.Minute)
+		dispatch()
+	}
+	if got := h.kinds(); len(got) != 3 || e.now.Sub(t1) < 30*time.Minute {
+		t.Fatalf("max wait: %v after %s", got, e.now.Sub(t1))
+	}
+}
+
+func TestAlertFlood(t *testing.T) {
+	e := newEnv(t)
+	h := newHook(t)
+	if st, out := e.subscribe(map[string]any{"kind": "webhook", "url": h.srv.URL, "types": AllTypes}); st != 200 {
+		t.Fatal(out)
+	}
+	ctx := context.Background()
+	e.writeFeed()
+	_ = e.w.PollOnce(ctx)
+	var feed []Event
+	for i := 0; i < 13; i++ {
+		feed = append(feed, outage(fmt.Sprintf("o%d", i), fmt.Sprintf("v%d", i), "opened", "", e.now))
+	}
+	e.writeFeed(feed...)
+	_ = e.w.PollOnce(ctx)
+	e.drain()
+	got := h.kinds()
+	if len(got) != 1+maxAlertsBatch+1 || got[len(got)-1] != MsgSummary || len(h.last()["events"].([]any)) != 3 {
+		t.Fatalf("flood: %v", got)
+	}
+}
+
+func TestMigrateOldQueue(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "old.db")
+	db, err := sql.Open("sqlite", "file:"+path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// The queue table as the first release made it.
+	if _, err := db.Exec(`CREATE TABLE queue (id INTEGER PRIMARY KEY, sub_id INTEGER NOT NULL, events TEXT NOT NULL,
+		attempts INTEGER NOT NULL DEFAULT 0, limited INTEGER NOT NULL DEFAULT 0, next_at INTEGER NOT NULL, created_at INTEGER NOT NULL);
+		INSERT INTO queue (sub_id, events, next_at, created_at) VALUES (1, '[]', 0, 0);`); err != nil {
+		t.Fatal(err)
+	}
+	db.Close()
+	st, err := OpenStore(path, bytes.Repeat([]byte{7}, 32))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+	jobs, err := st.DueJobs(time.Now(), 10)
+	if err != nil || len(jobs) != 1 || jobs[0].Kind != MsgChanges {
+		t.Fatalf("old job: %+v %v", jobs, err)
 	}
 }

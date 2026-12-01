@@ -75,7 +75,7 @@ const T = {
       status: (d) => `${d.providers.filter((p) => p.status_page).length} status pages · every 30 min`,
       papers: (d) => `${d.hf_daily[0]?.papers.length ?? 0} on Daily Papers · ${d.arxiv.papers.length} new on arXiv`,
       deprecations: (d) => `${d.records.filter((r) => r.status === 'upcoming' && r.kind === 'model').length} upcoming · ${d.vendors.length} vendors`,
-      push: (d) => `${d.events.length} events in 30 days · Feishu, DingTalk, WeCom, Telegram, Discord, webhook`,
+      push: (d) => `${d.events.filter((e) => e.phase !== 'resolved').length} events in 30 days · Feishu, DingTalk, WeCom, Telegram, Discord, webhook`,
     },
     soon: 'Next shutdowns',
     inDays: (n) => (n === 0 ? 'today' : `${n} d`),
@@ -107,7 +107,7 @@ const T = {
       status: (d) => `${d.providers.filter((p) => p.status_page).length} 个官方状态页 · 每 30 分钟更新`,
       papers: (d) => `每日论文 ${d.hf_daily[0]?.papers.length ?? 0} 篇 · arXiv 新论文 ${d.arxiv.papers.length} 篇`,
       deprecations: (d) => `${d.records.filter((r) => r.status === 'upcoming' && r.kind === 'model').length} 项即将停用 · ${d.vendors.length} 家厂商`,
-      push: (d) => `近 30 天 ${d.events.length} 条 · 飞书、钉钉、企业微信、Telegram、Discord、Webhook`,
+      push: (d) => `近 30 天 ${d.events.filter((e) => e.phase !== 'resolved').length} 条 · 飞书、钉钉、企业微信、Telegram、Discord、Webhook`,
     },
     soon: '最近要停用的模型',
     inDays: (n) => (n === 0 ? '今天' : `${n} 天`),
@@ -345,6 +345,7 @@ export function renderHome(data, lang) {
   if (data.push?.events.length) {
     const ty = Object.fromEntries(data.push.types.map((x) => [x.id, x[lang]]));
     push = `<ul>${data.push.events
+      .filter((e) => e.phase !== 'resolved')
       .slice(0, 4)
       .map((e) => `<li><span>${esc(ty[e.type])} · ${esc(e.title[lang])}</span><b>${esc(e.time.slice(5, 10))}</b></li>`)
       .join('')}</ul>`;
