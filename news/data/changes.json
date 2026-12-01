@@ -1,10 +1,570 @@
 {
  "schema": "https://loop.firmiana.si/news/v1/news.schema.json",
  "version": 1,
- "generated_at": "2026-12-01T19:36:12Z",
+ "generated_at": "2026-12-01T20:14:22Z",
  "license": "CC-BY-4.0",
  "description": "Recorded change log (prices and plans), newest first. Seeded from git history after cc6bbb4.",
  "items": [
+  {
+   "id": "plans:plan-change:alibaba/qoder/free:added",
+   "type": "plan-change",
+   "title": "Qoder (International) Free added",
+   "title_zh": "新增套餐 Qoder（国际版） Free",
+   "summary": "Now tracked; $0 a month.",
+   "summary_zh": "已收录，每月 $0。",
+   "provider": "alibaba",
+   "published_at": "2026-12-01T20:14:22Z",
+   "source_url": "https://qoder.com/pricing",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "change": "added",
+    "plan": "alibaba/qoder/free",
+    "new": {
+     "region": "global",
+     "currency": "USD",
+     "monthly": 0,
+     "annual": null
+    }
+   }
+  },
+  {
+   "id": "plans:plan-change:alibaba/qoder/lite:added",
+   "type": "plan-change",
+   "title": "Qoder (International) Lite added",
+   "title_zh": "新增套餐 Qoder（国际版） Lite",
+   "summary": "Now tracked; $10 a month.",
+   "summary_zh": "已收录，每月 $10。",
+   "provider": "alibaba",
+   "published_at": "2026-12-01T20:14:22Z",
+   "source_url": "https://qoder.com/pricing",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "change": "added",
+    "plan": "alibaba/qoder/lite",
+    "new": {
+     "region": "global",
+     "currency": "USD",
+     "monthly": 10,
+     "annual": "unverified"
+    }
+   }
+  },
+  {
+   "id": "plans:plan-change:alibaba/qoder/pro-plus:added",
+   "type": "plan-change",
+   "title": "Qoder (International) Pro+ added",
+   "title_zh": "新增套餐 Qoder（国际版） Pro+",
+   "summary": "Now tracked; $60 a month.",
+   "summary_zh": "已收录，每月 $60。",
+   "provider": "alibaba",
+   "published_at": "2026-12-01T20:14:22Z",
+   "source_url": "https://qoder.com/pricing",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "change": "added",
+    "plan": "alibaba/qoder/pro-plus",
+    "new": {
+     "region": "global",
+     "currency": "USD",
+     "monthly": 60,
+     "annual": "unverified"
+    }
+   }
+  },
+  {
+   "id": "plans:plan-change:alibaba/qoder/pro:added",
+   "type": "plan-change",
+   "title": "Qoder (International) Pro added",
+   "title_zh": "新增套餐 Qoder（国际版） Pro",
+   "summary": "Now tracked; $20 a month.",
+   "summary_zh": "已收录，每月 $20。",
+   "provider": "alibaba",
+   "published_at": "2026-12-01T20:14:22Z",
+   "source_url": "https://qoder.com/pricing",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "change": "added",
+    "plan": "alibaba/qoder/pro",
+    "new": {
+     "region": "global",
+     "currency": "USD",
+     "monthly": 20,
+     "annual": "unverified"
+    }
+   }
+  },
+  {
+   "id": "plans:plan-change:alibaba/qoder/ultra:added",
+   "type": "plan-change",
+   "title": "Qoder (International) Ultra added",
+   "title_zh": "新增套餐 Qoder（国际版） Ultra",
+   "summary": "Now tracked; $200 a month.",
+   "summary_zh": "已收录，每月 $200。",
+   "provider": "alibaba",
+   "published_at": "2026-12-01T20:14:22Z",
+   "source_url": "https://qoder.com/pricing",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "change": "added",
+    "plan": "alibaba/qoder/ultra",
+    "new": {
+     "region": "global",
+     "currency": "USD",
+     "monthly": 200,
+     "annual": "unverified"
+    }
+   }
+  },
+  {
+   "id": "plans:plan-change:amazon/kiro/free:added",
+   "type": "plan-change",
+   "title": "Kiro Kiro Free added",
+   "title_zh": "新增套餐 Kiro 免费版",
+   "summary": "Now tracked; $0 a month.",
+   "summary_zh": "已收录，每月 $0。",
+   "provider": "amazon",
+   "published_at": "2026-12-01T20:14:22Z",
+   "source_url": "https://kiro.dev/pricing/",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "change": "added",
+    "plan": "amazon/kiro/free",
+    "new": {
+     "region": "global",
+     "currency": "USD",
+     "monthly": 0,
+     "annual": null
+    }
+   }
+  },
+  {
+   "id": "plans:plan-change:amazon/kiro/power:added",
+   "type": "plan-change",
+   "title": "Kiro Kiro Power added",
+   "title_zh": "新增套餐 Kiro Kiro Power",
+   "summary": "Now tracked; $200 a month.",
+   "summary_zh": "已收录，每月 $200。",
+   "provider": "amazon",
+   "published_at": "2026-12-01T20:14:22Z",
+   "source_url": "https://kiro.dev/pricing/",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "change": "added",
+    "plan": "amazon/kiro/power",
+    "new": {
+     "region": "global",
+     "currency": "USD",
+     "monthly": 200,
+     "annual": null
+    }
+   }
+  },
+  {
+   "id": "plans:plan-change:amazon/kiro/pro-max:added",
+   "type": "plan-change",
+   "title": "Kiro Kiro Pro Max added",
+   "title_zh": "新增套餐 Kiro Kiro Pro Max",
+   "summary": "Now tracked; $100 a month.",
+   "summary_zh": "已收录，每月 $100。",
+   "provider": "amazon",
+   "published_at": "2026-12-01T20:14:22Z",
+   "source_url": "https://kiro.dev/pricing/",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "change": "added",
+    "plan": "amazon/kiro/pro-max",
+    "new": {
+     "region": "global",
+     "currency": "USD",
+     "monthly": 100,
+     "annual": null
+    }
+   }
+  },
+  {
+   "id": "plans:plan-change:amazon/kiro/pro-plus:added",
+   "type": "plan-change",
+   "title": "Kiro Kiro Pro+ added",
+   "title_zh": "新增套餐 Kiro Kiro Pro+",
+   "summary": "Now tracked; $40 a month.",
+   "summary_zh": "已收录，每月 $40。",
+   "provider": "amazon",
+   "published_at": "2026-12-01T20:14:22Z",
+   "source_url": "https://kiro.dev/pricing/",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "change": "added",
+    "plan": "amazon/kiro/pro-plus",
+    "new": {
+     "region": "global",
+     "currency": "USD",
+     "monthly": 40,
+     "annual": null
+    }
+   }
+  },
+  {
+   "id": "plans:plan-change:amazon/kiro/pro:added",
+   "type": "plan-change",
+   "title": "Kiro Kiro Pro added",
+   "title_zh": "新增套餐 Kiro Kiro Pro",
+   "summary": "Now tracked; $20 a month.",
+   "summary_zh": "已收录，每月 $20。",
+   "provider": "amazon",
+   "published_at": "2026-12-01T20:14:22Z",
+   "source_url": "https://kiro.dev/pricing/",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "change": "added",
+    "plan": "amazon/kiro/pro",
+    "new": {
+     "region": "global",
+     "currency": "USD",
+     "monthly": 20,
+     "annual": null
+    }
+   }
+  },
+  {
+   "id": "plans:plan-change:amazon/kiro/teams:added",
+   "type": "plan-change",
+   "title": "Kiro Teams (credit pooling) added",
+   "title_zh": "新增套餐 Kiro Teams (credit pooling)",
+   "summary": "Now tracked; $20 a month.",
+   "summary_zh": "已收录，每月 $20。",
+   "provider": "amazon",
+   "published_at": "2026-12-01T20:14:22Z",
+   "source_url": "https://kiro.dev/pricing/",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "change": "added",
+    "plan": "amazon/kiro/teams",
+    "new": {
+     "region": "global",
+     "currency": "USD",
+     "monthly": 20,
+     "annual": null
+    }
+   }
+  },
+  {
+   "id": "plans:plan-change:amazon/q-developer/free:added",
+   "type": "plan-change",
+   "title": "Amazon Q Developer Free added",
+   "title_zh": "新增套餐 Amazon Q Developer 免费版",
+   "summary": "Now tracked; $0 a month.",
+   "summary_zh": "已收录，每月 $0。",
+   "provider": "amazon",
+   "published_at": "2026-12-01T20:14:22Z",
+   "source_url": "https://aws.amazon.com/q/developer/pricing/",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "change": "added",
+    "plan": "amazon/q-developer/free",
+    "new": {
+     "region": "global",
+     "currency": "USD",
+     "monthly": 0,
+     "annual": null
+    }
+   }
+  },
+  {
+   "id": "plans:plan-change:amazon/q-developer/pro:added",
+   "type": "plan-change",
+   "title": "Amazon Q Developer Pro added",
+   "title_zh": "新增套餐 Amazon Q Developer Pro",
+   "summary": "Now tracked; $19 a month.",
+   "summary_zh": "已收录，每月 $19。",
+   "provider": "amazon",
+   "published_at": "2026-12-01T20:14:22Z",
+   "source_url": "https://aws.amazon.com/q/developer/pricing/",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "change": "added",
+    "plan": "amazon/q-developer/pro",
+    "new": {
+     "region": "global",
+     "currency": "USD",
+     "monthly": 19,
+     "annual": null
+    }
+   }
+  },
+  {
+   "id": "plans:plan-change:augment/augment/business:added",
+   "type": "plan-change",
+   "title": "Augment Code Business added",
+   "title_zh": "新增套餐 Augment Code Business",
+   "summary": "Now tracked; $100 a month.",
+   "summary_zh": "已收录，每月 $100。",
+   "provider": "augment",
+   "published_at": "2026-12-01T20:14:22Z",
+   "source_url": "https://www.augmentcode.com/pricing",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "change": "added",
+    "plan": "augment/augment/business",
+    "new": {
+     "region": "global",
+     "currency": "USD",
+     "monthly": 100,
+     "annual": null
+    }
+   }
+  },
+  {
+   "id": "plans:plan-change:augment/augment/standard:added",
+   "type": "plan-change",
+   "title": "Augment Code Standard added",
+   "title_zh": "新增套餐 Augment Code Standard",
+   "summary": "Now tracked; $20 a month.",
+   "summary_zh": "已收录，每月 $20。",
+   "provider": "augment",
+   "published_at": "2026-12-01T20:14:22Z",
+   "source_url": "https://www.augmentcode.com/pricing",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "change": "added",
+    "plan": "augment/augment/standard",
+    "new": {
+     "region": "global",
+     "currency": "USD",
+     "monthly": 20,
+     "annual": null
+    }
+   }
+  },
+  {
+   "id": "plans:plan-change:google/antigravity/ai-pro:added",
+   "type": "plan-change",
+   "title": "Google Antigravity Google AI Pro added",
+   "title_zh": "新增套餐 Google Antigravity Google AI Pro",
+   "summary": "Now tracked; $19.99 a month.",
+   "summary_zh": "已收录，每月 $19.99。",
+   "provider": "google",
+   "published_at": "2026-12-01T20:14:22Z",
+   "source_url": "https://one.google.com/about/google-ai-plans/",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "change": "added",
+    "plan": "google/antigravity/ai-pro",
+    "new": {
+     "region": "US",
+     "currency": "USD",
+     "monthly": 19.99,
+     "annual": 199.99
+    }
+   }
+  },
+  {
+   "id": "plans:plan-change:google/antigravity/ai-ultra:added",
+   "type": "plan-change",
+   "title": "Google Antigravity Google AI Ultra added",
+   "title_zh": "新增套餐 Google Antigravity Google AI Ultra",
+   "summary": "Now tracked; $99.99 a month.",
+   "summary_zh": "已收录，每月 $99.99。",
+   "provider": "google",
+   "published_at": "2026-12-01T20:14:22Z",
+   "source_url": "https://one.google.com/about/google-ai-plans/",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "change": "added",
+    "plan": "google/antigravity/ai-ultra",
+    "new": {
+     "region": "US",
+     "currency": "USD",
+     "monthly": 99.99,
+     "annual": null
+    }
+   }
+  },
+  {
+   "id": "plans:plan-change:google/antigravity/business:added",
+   "type": "plan-change",
+   "title": "Google Antigravity Business (Google Cloud) added",
+   "title_zh": "新增套餐 Google Antigravity Business (Google Cloud)",
+   "summary": "Now tracked; $30 a month.",
+   "summary_zh": "已收录，每月 $30。",
+   "provider": "google",
+   "published_at": "2026-12-01T20:14:22Z",
+   "source_url": "https://antigravity.google/pricing",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "change": "added",
+    "plan": "google/antigravity/business",
+    "new": {
+     "region": "global",
+     "currency": "USD",
+     "monthly": 30,
+     "annual": "unverified"
+    }
+   }
+  },
+  {
+   "id": "plans:plan-change:google/antigravity/free:added",
+   "type": "plan-change",
+   "title": "Google Antigravity Individual added",
+   "title_zh": "新增套餐 Google Antigravity 个人版",
+   "summary": "Now tracked; $0 a month.",
+   "summary_zh": "已收录，每月 $0。",
+   "provider": "google",
+   "published_at": "2026-12-01T20:14:22Z",
+   "source_url": "https://antigravity.google/pricing",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "change": "added",
+    "plan": "google/antigravity/free",
+    "new": {
+     "region": "global",
+     "currency": "USD",
+     "monthly": 0,
+     "annual": null
+    }
+   }
+  },
+  {
+   "id": "plans:plan-change:zed/zed/business:added",
+   "type": "plan-change",
+   "title": "Zed Business added",
+   "title_zh": "新增套餐 Zed Business",
+   "summary": "Now tracked; $30 a month.",
+   "summary_zh": "已收录，每月 $30。",
+   "provider": "zed",
+   "published_at": "2026-12-01T20:14:22Z",
+   "source_url": "https://zed.dev/pricing",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "change": "added",
+    "plan": "zed/zed/business",
+    "new": {
+     "region": "global",
+     "currency": "USD",
+     "monthly": 30,
+     "annual": null
+    }
+   }
+  },
+  {
+   "id": "plans:plan-change:zed/zed/personal:added",
+   "type": "plan-change",
+   "title": "Zed Personal added",
+   "title_zh": "新增套餐 Zed 个人免费版",
+   "summary": "Now tracked; $0 a month.",
+   "summary_zh": "已收录，每月 $0。",
+   "provider": "zed",
+   "published_at": "2026-12-01T20:14:22Z",
+   "source_url": "https://zed.dev/pricing",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "change": "added",
+    "plan": "zed/zed/personal",
+    "new": {
+     "region": "global",
+     "currency": "USD",
+     "monthly": 0,
+     "annual": null
+    }
+   }
+  },
+  {
+   "id": "plans:plan-change:zed/zed/pro:added",
+   "type": "plan-change",
+   "title": "Zed Pro added",
+   "title_zh": "新增套餐 Zed Pro",
+   "summary": "Now tracked; $10 a month.",
+   "summary_zh": "已收录，每月 $10。",
+   "provider": "zed",
+   "published_at": "2026-12-01T20:14:22Z",
+   "source_url": "https://zed.dev/pricing",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "change": "added",
+    "plan": "zed/zed/pro",
+    "new": {
+     "region": "global",
+     "currency": "USD",
+     "monthly": 10,
+     "annual": null
+    }
+   }
+  },
+  {
+   "id": "prices:platform-listing:groq/openai/gpt-oss-120b:2026-12-01",
+   "type": "platform-listing",
+   "title": "Groq lists GPT OSS 120B",
+   "title_zh": "Groq 上架 GPT OSS 120B",
+   "summary": "Reference price on Groq: $0.33 in / $0.71 out per 1M tokens.",
+   "summary_zh": "Groq 参考价：每百万 token 输入 $0.33，输出 $0.71。",
+   "provider": "groq",
+   "published_at": "2026-12-01T20:14:22Z",
+   "source_url": "https://console.groq.com/docs/models.md",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "platform",
+    "model": "groq/openai/gpt-oss-120b",
+    "canonical": "openai/gpt-oss-120b",
+    "price": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.33,
+     "output": 0.71,
+     "cache_read": null,
+     "cache_write": null
+    }
+   }
+  },
+  {
+   "id": "prices:platform-listing:groq/openai/gpt-oss-20b:2026-12-01",
+   "type": "platform-listing",
+   "title": "Groq lists GPT OSS 20B",
+   "title_zh": "Groq 上架 GPT OSS 20B",
+   "summary": "Reference price on Groq: $0.17 in / $0.36 out per 1M tokens.",
+   "summary_zh": "Groq 参考价：每百万 token 输入 $0.17，输出 $0.36。",
+   "provider": "groq",
+   "published_at": "2026-12-01T20:14:22Z",
+   "source_url": "https://console.groq.com/docs/models.md",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "platform",
+    "model": "groq/openai/gpt-oss-20b",
+    "canonical": "openai/gpt-oss-20b",
+    "price": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.17,
+     "output": 0.36,
+     "cache_read": null,
+     "cache_write": null
+    }
+   }
+  },
   {
    "id": "prices:price-change:google-vertex/gemini-4-argon:2026-12-01T08:43:07Z",
    "type": "price-change",
