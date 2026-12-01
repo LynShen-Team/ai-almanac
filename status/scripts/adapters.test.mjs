@@ -1,4 +1,4 @@
-// Run with: node --test status/scripts/   (CI runs it; adapters are tested on saved feed snippets, no network)
+// Run with: node --test status/scripts/*.test.mjs   (CI runs it; adapters are tested on saved feed snippets, no network)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { parseXai } from './adapters.mjs';
