@@ -1,4 +1,4 @@
-# Loop
+<h1><picture><source media="(prefers-color-scheme: dark)" srcset="docs/logo-night.svg"><img src="docs/logo.svg" alt="Loop" height="56"></picture></h1>
 
 大模型 API 的官方价格、AI 会员套餐的价格和额度、各家 API 的故障记录，整理成公开数据，配一个网站方便看。
 

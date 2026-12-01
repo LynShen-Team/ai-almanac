@@ -1,4 +1,4 @@
-# Loop
+<h1><picture><source media="(prefers-color-scheme: dark)" srcset="docs/logo-night.svg"><img src="docs/logo.svg" alt="Loop" height="56"></picture></h1>
 
 Official LLM API prices, consumer AI subscription plans, and LLM API incidents, as open data with a small site on top.
 

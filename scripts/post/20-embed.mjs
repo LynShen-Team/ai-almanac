@@ -10,7 +10,7 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { readJson, mainRow, money, isCurrent, esc } from './_lib.mjs';
-import { THEME_CSS, THEME_HEAD_JS, DETAILS_JS, topBar } from '../home.mjs';
+import { THEME_CSS, THEME_HEAD_JS, HEAD_ICONS, DETAILS_JS, topBar } from '../home.mjs';
 
 const COLORS = { label: '#565048', price: '#007a8c', ok: '#3d8a55', warn: '#b8641f', bad: '#9a2a2c', none: '#8a8276' };
 
@@ -306,6 +306,7 @@ function docsPage(lang, base, index) {
 <script>${THEME_HEAD_JS}</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(t.title)}</title>
+${HEAD_ICONS(root)}
 <meta name="description" content="${esc(t.lede)}">
 <link rel="canonical" href="${base}embed/${lang === 'zh' ? 'zh/' : ''}">
 <link rel="alternate" hreflang="en" href="${base}embed/"><link rel="alternate" hreflang="zh-CN" href="${base}embed/zh/">

@@ -4,7 +4,7 @@
 import { execFileSync } from 'node:child_process';
 import { cpSync, rmSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { SECTIONS, THEME_CSS, THEME_HEAD_JS, DETAILS_JS, topBar, rootOf } from '../home.mjs';
+import { SECTIONS, THEME_CSS, THEME_HEAD_JS, HEAD_ICONS, DETAILS_JS, topBar, rootOf } from '../home.mjs';
 import { walk } from './_lib.mjs';
 
 export default async function calc({ dist, baseUrl }) {
@@ -18,7 +18,7 @@ export default async function calc({ dist, baseUrl }) {
     let html = readFileSync(file, 'utf8');
     const lang = /<html[^>]*lang="zh/i.test(html) ? 'zh' : 'en';
     const r = rootOf(lang, 'calc');
-    html = html.replace('<head>', `<head>\n<script>${THEME_HEAD_JS}</script>\n<link rel="preload" href="${r}_shared/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>\n<style>${THEME_CSS(r)}</style>`);
+    html = html.replace('<head>', `<head>\n<script>${THEME_HEAD_JS}</script>\n<link rel="preload" href="${r}_shared/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>\n<style>${THEME_CSS(r)}</style>\n${HEAD_ICONS(r)}`);
     html = html.replace(/<body([^>]*)>/i, (m) => `${m}\n${topBar(lang, 'calc')}`);
     html = html.replace('</body>', `<script>${DETAILS_JS}</script>\n</body>`);
     writeFileSync(file, html);
