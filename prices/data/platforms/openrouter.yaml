@@ -650,8 +650,8 @@ models:
       output: [text]
     prices:
       - currency: USD
-        input: 0.76571
-        output: 1.5722
+        input: 0.75557
+        output: 1.5016
         cache_read: 0.21
     sources:
       pricing: https://openrouter.ai/deepseek/deepseek-v4-pro
@@ -1294,7 +1294,7 @@ models:
   - id: microsoft/phi-4
     name: Phi 4
     canonical: microsoft/phi-4
-    status: active
+    status: deprecated
     context_window: 16384
     max_output: 14745
     modalities:
@@ -1307,7 +1307,7 @@ models:
     sources:
       pricing: https://openrouter.ai/microsoft/phi-4
     verified: 2026-12-01
-    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens). OpenRouter lists expiration date 2026-12-31.
 
   - id: minimax/minimax-m3
     name: MiniMax M3

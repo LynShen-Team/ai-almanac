@@ -745,7 +745,7 @@ models:
   - id: microsoft/phi-4
     name: phi-4
     canonical: microsoft/phi-4
-    status: active
+    status: deprecated
     context_window: 16384
     prices:
       - currency: USD
@@ -759,7 +759,7 @@ models:
     sources:
       pricing: https://deepinfra.com/microsoft/phi-4
     verified: 2026-12-01
-    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: bfloat16."
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: bfloat16. DeepInfra marks it deprecated on 2026-12-31, replaced by google/gemma-4-26B-A4B-it."
 
   - id: moonshotai/Kimi-K2.6
     name: Kimi-K2.6
