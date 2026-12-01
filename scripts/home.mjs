@@ -52,6 +52,14 @@ export const SECTIONS = [
     data: [['v1/filings.json', 'JSON'], ['v1/filings.csv', 'CSV'], ['v1/filings.schema.json', 'Schema']],
   },
   {
+    id: 'policy',
+    more: true,
+    liveFx: false,
+    en: { name: 'AI policy', line: 'AI laws, rules and official actions in China, the EU and the US, from official sources.' },
+    zh: { name: '政策法规', line: '中国、欧盟、美国的人工智能法规和监管动态，只收官方来源。' },
+    data: [['v1/policy.json', 'JSON'], ['v1/policy.csv', 'CSV'], ['v1/policy.schema.json', 'Schema']],
+  },
+  {
     // Keep after the sections it reads (prices, plans, status, deprecations): it builds its feed from their output.
     id: 'push',
     more: true,
@@ -138,6 +146,7 @@ const T = {
       opensource: (d) => `${d.github.repos.length} repositories · ${d.huggingface.new.length} new HF models`,
       capabilities: (d) => `${d.providers.length} providers · ${d.providers.reduce((n, p) => n + p.models.length, 0)} models`,
       filings: (d) => `${d.totals.filing} filed · ${d.totals.registration} registered`,
+      policy: (d) => `${d.items.length} items · China, EU, US`,
     },
     soon: 'Next shutdowns',
     inDays: (n) => (n === 0 ? 'today' : `${n} d`),
@@ -178,6 +187,7 @@ const T = {
       opensource: (d) => `${d.github.repos.length} 个仓库 · ${d.huggingface.new.length} 个 HF 新模型`,
       capabilities: (d) => `${d.providers.length} 家厂商 · ${d.providers.reduce((n, p) => n + p.models.length, 0)} 个模型`,
       filings: (d) => `备案 ${d.totals.filing} 款 · 登记 ${d.totals.registration} 款`,
+      policy: (d) => `${d.items.length} 条 · 中国、欧盟、美国`,
     },
     soon: '最近要停用的模型',
     inDays: (n) => (n === 0 ? '今天' : `${n} 天`),

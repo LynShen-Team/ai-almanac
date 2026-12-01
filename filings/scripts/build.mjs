@@ -52,6 +52,26 @@ writeFileSync(join(DIST, 'v1', 'filings.json'), JSON.stringify(dataset));
 // BOM so spreadsheet programs open the Chinese text correctly.
 writeFileSync(join(DIST, 'v1', 'filings.csv'), '﻿' + [cols.join(','), ...records.map((r) => cols.map((c) => cell(r[c])).join(','))].join('\n') + '\n');
 for (const f of ['filings.schema.json', 'batch.schema.json']) copyFileSync(join(ROOT, 'schema', f), join(DIST, 'v1', f));
+// Items for the Latest page: one per batch. The CAC page does not date each attachment, so the item is dated by the
+// latest filing or registration date in the batch.
+const newsItems = dataset.batches.map((b) => {
+  const last = records.filter((r) => r.batch === b.batch).reduce((m, r) => (r.date && r.date > m ? r.date : m), '');
+  return {
+    id: `filing:cac:${b.batch}`,
+    type: 'filing',
+    title: `China CAC generative AI filings, batch ${b.batch}: ${b.filing} services filed, ${b.registration} apps registered`,
+    title_zh: `网信办生成式 AI 备案（${b.period}）：新增备案 ${b.filing} 款、登记 ${b.registration} 款`,
+    summary: null,
+    summary_zh: null,
+    provider: null,
+    published_at: `${last}T00:00:00Z`,
+    source_url: b.file,
+    links: [{ label: 'Loop', url: SITE_URL }, { label: 'cac.gov.cn', url: NOTICE_URL }],
+    status: 'confirmed',
+    metrics: { batch: b.batch, filing: b.filing, registration: b.registration, change: b.change },
+  };
+});
+writeFileSync(join(DIST, 'v1', 'news-items.json'), JSON.stringify({ schema: 'https://loop.firmiana.si/news/v1/news.schema.json', version: 1, generated_at: dataset.generated_at, license: 'CC-BY-4.0', items: newsItems }));
 writeFileSync(join(DIST, 'index.html'), renderPage(dataset, 'en'));
 writeFileSync(join(DIST, 'zh', 'index.html'), renderPage(dataset, 'zh'));
 console.log(`built: ${batches.length} batches, ${dataset.totals.filing} filings, ${dataset.totals.registration} registrations → ${SITE_URL}`);

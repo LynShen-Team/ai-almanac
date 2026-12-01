@@ -35,6 +35,7 @@ jobs:
                    opensource/index.html opensource/zh/index.html opensource/v1/opensource.json opensource/v1/github-stars.csv opensource/v1/news-items.json \
                    capabilities/index.html capabilities/zh/index.html capabilities/v1/capabilities.json capabilities/v1/models.csv capabilities/v1/rate-limits.csv \
                    filings/index.html filings/zh/index.html filings/v1/filings.json filings/v1/filings.csv \
+                   policy/index.html policy/zh/index.html policy/v1/policy.json policy/v1/news-items.json \
                    news/index.html news/zh/index.html news/v1/news.json news/v1/changes.json news/v1/events.json news/v1/events.ics \
                    api/index.html api/zh/index.html api/v1/index.json api/v1/openapi.json api/v1/models.json api/v1/providers.json \
                    api/v1/status.json api/v1/incidents/recent.json api/v1/changes.json api/v1/news.json api/v1/plans.json \

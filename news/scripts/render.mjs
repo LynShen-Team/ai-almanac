@@ -14,6 +14,7 @@ export const GROUPS = [
   ['posts', 'Official posts', '官方发布', ['release-note']],
   ['community', 'Community', '社区', ['discussion']],
   ['events', 'Livestreams & events', '直播 / 发布会', ['event']],
+  ['policy', 'Policy & filings', '政策 / 备案', ['policy', 'filing']],
 ];
 export const groupOf = (type) => GROUPS.find((g) => g[3]?.includes(type))?.[0] || 'other';
 
@@ -30,6 +31,8 @@ export const TYPE_LABEL = {
   'release-note': ['Official', '官方'],
   discussion: ['Hacker News', 'Hacker News'],
   event: ['Event', '活动'],
+  policy: ['Policy', '政策法规'],
+  filing: ['Filing', '备案'],
 };
 
 const S = {
