@@ -134,6 +134,7 @@ h2{font:600 22px/1.2 var(--aa-serif);margin:0}
 /* next three dates */
 .next{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:14px}
 .nx{padding:18px 20px 16px;display:flex;flex-direction:column;gap:12px;min-width:0;text-decoration:none;color:inherit;transition:transform .35s var(--aa-ease),border-color .35s var(--aa-ease)}
+.nx[hidden]{display:none}
 .nx:hover{transform:translateY(-3px);border-color:var(--aa-rule-2)}
 .nx .when{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .nx .big{font:600 clamp(44px,5.4vw,68px)/.9 var(--aa-serif);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--aa-ink)}
