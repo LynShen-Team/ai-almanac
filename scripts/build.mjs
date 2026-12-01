@@ -71,9 +71,6 @@ for (const s of SECTIONS) {
       '<head>',
       `<head>\n<script>${THEME_HEAD_JS}</script>\n<link rel="preload" href="${root}_shared/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="${root}_shared/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>\n<style>${THEME_CSS(root)}</style>`,
     );
-    // One favicon for the whole site (the logo slot; replaced when the logo is final).
-    html = html.replace(/<link rel="icon"[^>]*>/g, '');
-    html = html.replace('</head>', `<link rel="icon" href="${root}_shared/favicon.svg" type="image/svg+xml">\n</head>`);
     html = html.replace(/<body([^>]*)>/i, (m) => `${m}\n${topBar(lang, s.id)}`);
     html = html.replace('</body>', `<script>${DETAILS_JS}</script>\n<script>${PLAYER_JS}</script>\n${s.id === 'status' ? `<script>${LIVE_STATUS_JS(root)}</script>\n` : ''}</body>`);
     writeFileSync(file, html);

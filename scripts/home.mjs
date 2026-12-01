@@ -231,7 +231,7 @@ export const THEME_CSS = (root) => `@font-face{font-family:"Source Serif 4";src:
 @font-face{font-family:"Instrument Serif";font-style:italic;src:url("${root}_shared/instrument-serif-italic.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:"Geist";src:url("${root}_shared/geist.woff2") format("woff2-variations");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:"Geist Mono";src:url("${root}_shared/geist-mono.woff2") format("woff2-variations");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
-:root{${LIGHT};--aa-serif:"Source Serif 4","Songti SC","STSong","Noto Serif SC","Source Han Serif SC","Noto Serif CJK SC","SimSun",Georgia,serif;--aa-disp:"Instrument Serif","Songti SC","STSong","Noto Serif SC","Source Han Serif SC","Noto Serif CJK SC","SimSun",Georgia,serif;--aa-sans:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",Roboto,sans-serif;--aa-mono:"Geist Mono","DM Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--aa-ease:cubic-bezier(.22,1,.36,1);--aa-ease-io:cubic-bezier(.65,0,.35,1);--aa-maxw:1200px;--aa-gutter:clamp(16px,4vw,40px);--aa-bar-h:56px;scroll-padding-top:calc(var(--aa-bar-h) + 12px)}
+:root{${LIGHT};--aa-serif:"Source Serif 4","Songti SC","STSong","Noto Serif SC","Source Han Serif SC","Noto Serif CJK SC","SimSun",Georgia,serif;--aa-disp:"Instrument Serif","Songti SC","STSong","Noto Serif SC","Source Han Serif SC","Noto Serif CJK SC","SimSun",Georgia,serif;--aa-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",Roboto,sans-serif;--aa-mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--aa-ease:cubic-bezier(.22,1,.36,1);--aa-ease-io:cubic-bezier(.65,0,.35,1);--aa-maxw:1200px;--aa-gutter:clamp(16px,4vw,40px);--aa-bar-h:56px;scroll-padding-top:calc(var(--aa-bar-h) + 12px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){${DARK}}}
 :root[data-theme=dark]{${DARK}}
 html{background:var(--aa-bg)}
@@ -246,7 +246,7 @@ html{scrollbar-color:var(--aa-rule-2) transparent;accent-color:var(--aa-ink);car
 .aa-bar__in{width:min(var(--aa-maxw),100% - 2 * var(--aa-gutter));margin-inline:auto;height:var(--aa-bar-h);display:flex;align-items:center;gap:6px}
 .aa-bar a,.aa-bar button{color:var(--aa-ink-2);text-decoration:none;white-space:nowrap;background:none;border:0;font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 10px;border-radius:999px;transition:color .2s var(--aa-ease),background-color .2s var(--aa-ease)}
 .aa-bar a:hover,.aa-bar button:hover{color:var(--aa-ink)}
-.aa-bar a.aa-brand{color:var(--aa-ink);font:400 26px/1 var(--aa-disp);letter-spacing:-.01em;padding-left:0;margin-right:18px;gap:9px}
+.aa-bar a.aa-brand{color:var(--aa-ink);font:600 19px/1 var(--aa-serif);letter-spacing:-.01em;padding-left:0;margin-right:18px;gap:9px}
 .aa-brand svg{flex:none}
 /* logo slot: replace .aa-logo's contents when the logo is final */.aa-logo{flex:none;width:17px;height:17px;border:1.4px solid currentColor;border-radius:50%;display:inline-block}
 .aa-nav{position:relative;display:flex;align-items:center;height:100%}
@@ -324,7 +324,7 @@ var t=b.querySelector('.aa-theme');t&&t.addEventListener('click',function(){var 
 var go=function(){d.dataset.theme=nx;try{localStorage.setItem('aa-theme',nx)}catch(e){}};if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(go);else go()});
 b.querySelectorAll('a[data-lang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('lang',a.dataset.lang)}catch(e){}})})})();`;
 
-const MARK = `<span class="aa-logo" aria-hidden="true"></span>`;
+const MARK = `<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><rect x="2" y="11" width="3.2" height="7" rx="1" fill="currentColor" opacity=".45"/><rect x="8.4" y="6.5" width="3.2" height="11.5" rx="1" fill="currentColor" opacity=".7"/><rect x="14.8" y="2" width="3.2" height="16" rx="1" fill="currentColor"/></svg>`;
 const GH = `<svg class="aa-ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>`;
 const THEME_ICONS = `<svg class="aa-ico aa-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><svg class="aa-ico aa-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M3.2 12.8l1.1-1.1M11.7 4.3l1.1-1.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>`;
 
@@ -645,7 +645,7 @@ export function renderHome(data, lang) {
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#211f1c" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="${root}_shared/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='9' width='3' height='6' fill='%23a59c8c'/%3E%3Crect x='6.5' y='5' width='3' height='10' fill='%23a59c8c'/%3E%3Crect x='12' y='2' width='3' height='13' fill='%2324201b'/%3E%3C/svg%3E">
 <link rel="preload" href="${root}_shared/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <script>${THEME_HEAD_JS}</script>
 <script type="application/ld+json">${ld}</script>
