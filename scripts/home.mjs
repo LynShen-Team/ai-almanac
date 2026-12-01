@@ -27,6 +27,13 @@ export const SECTIONS = [
     zh: { name: '服务状态', line: '各家大模型 API 的事故和可用率，只取官方状态页。' },
     data: [['v1/incidents.json', 'JSON'], ['v1/incidents.csv', 'CSV'], ['v1/daily.csv', 'CSV · daily'], ['v1/incidents.schema.json', 'Schema']],
   },
+  {
+    id: 'papers',
+    liveFx: false,
+    en: { name: 'Papers', line: 'Top papers of the day on Hugging Face, and new arXiv papers in AI.' },
+    zh: { name: '论文', line: 'Hugging Face 每日热门论文，和 arXiv 上 AI 方向的新论文。' },
+    data: [['v1/papers.json', 'JSON'], ['v1/hf-daily.csv', 'CSV · Daily Papers'], ['v1/arxiv.csv', 'CSV · arXiv'], ['v1/papers.schema.json', 'Schema']],
+  },
 ];
 
 const T = {
@@ -45,11 +52,13 @@ const T = {
     ongoing: 'ongoing',
     cheapest: 'Cheapest flagships, blended per 1M tokens',
     tier: (n) => `${n} plans around $20 a month`,
+    topPapers: (d) => `Most upvoted papers · ${d}`,
     open: 'Open',
     stats: {
       prices: (d) => `${d.providers.length} providers · ${d.models.length} models`,
       plans: (d) => `${d.vendors.length} vendors · ${d.plans.length} plans`,
       status: (d) => `${d.providers.filter((p) => p.status_page).length} status pages · every 30 min`,
+      papers: (d) => `${d.hf_daily[0]?.papers.length ?? 0} on Daily Papers · ${d.arxiv.papers.length} new on arXiv`,
     },
     data: 'Data URLs: JSON and CSV',
     updated: 'Updated',
@@ -71,11 +80,13 @@ const T = {
     ongoing: '进行中',
     cheapest: '最便宜的旗舰模型，每百万 token 综合价',
     tier: (n) => `月付 20 美元左右的套餐 ${n} 个`,
+    topPapers: (d) => `点赞最多的论文 · ${d}`,
     open: '打开',
     stats: {
       prices: (d) => `${d.providers.length} 家厂商 · ${d.models.length} 个模型`,
       plans: (d) => `${d.vendors.length} 家厂商 · ${d.plans.length} 个套餐`,
       status: (d) => `${d.providers.filter((p) => p.status_page).length} 个官方状态页 · 每 30 分钟更新`,
+      papers: (d) => `每日论文 ${d.hf_daily[0]?.papers.length ?? 0} 篇 · arXiv 新论文 ${d.arxiv.papers.length} 篇`,
     },
     data: '数据地址：JSON 和 CSV',
     updated: '更新于',
@@ -286,7 +297,17 @@ export function renderHome(data, lang) {
       .join('')}</ul>`;
   }
 
-  const body = { prices, plans, status };
+  // Papers card: the most upvoted papers of the latest Daily Papers day.
+  let papers = '';
+  const day = data.papers?.hf_daily.find((d) => d.papers.length);
+  if (day) {
+    papers = `<p class="k">${t.topPapers(day.date)}</p><ul>${day.papers
+      .slice(0, 4)
+      .map((p) => `<li><span>${esc(p.title)}</span><b>${p.upvotes}</b></li>`)
+      .join('')}</ul>`;
+  }
+
+  const body = { prices, plans, status, papers };
   const secs = SECTIONS.map((s, i) => {
     const d = data[s.id];
     const n = d ? t.stats[s.id](d) : '';

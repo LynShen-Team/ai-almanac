@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://loop.firmiana.si/papers/v1/hf-day.schema.json",
+  "title": "One day of Hugging Face Daily Papers as stored in papers/data/hf/<date>.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["date", "source", "fetched_at", "papers"],
+  "properties": {
+    "date": { "type": "string", "format": "date" },
+    "source": { "type": "string", "format": "uri" },
+    "fetched_at": { "type": "string", "format": "date-time" },
+    "papers": { "type": "array", "items": { "$ref": "#/$defs/paper" } }
+  },
+  "$defs": {
+    "paper": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "authors", "authors_total", "org", "summary", "upvotes", "comments", "github", "published_at", "url", "arxiv"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "authors": { "type": "array", "items": { "type": "string" }, "maxItems": 6 },
+        "authors_total": { "type": "integer", "minimum": 0 },
+        "org": { "type": ["string", "null"] },
+        "summary": { "type": "string", "maxLength": 300 },
+        "upvotes": { "type": "integer", "minimum": 0 },
+        "comments": { "type": "integer", "minimum": 0 },
+        "github": { "type": ["string", "null"] },
+        "published_at": { "type": ["string", "null"], "format": "date-time" },
+        "url": { "type": "string", "format": "uri" },
+        "arxiv": { "type": ["string", "null"], "format": "uri" }
+      }
+    }
+  }
+}
