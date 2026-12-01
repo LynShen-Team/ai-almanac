@@ -261,18 +261,18 @@ export function renderPage(data, lang) {
   const icon = (id) => `<img class="vi" src="${icons}${id}.svg" alt="" width="16" height="16" loading="lazy" onerror="this.style.visibility='hidden'">`;
   const ids = (r, max = 99) => {
     if (!r.models.length) return `<span class="lab">${esc(r.label)}</span>`;
-    const shown = r.models.slice(0, max).map((m) => `<code>${esc(m)}</code>`).join('');
+    const shown = r.models.slice(0, max).map((m) => `<code>${esc(m)}</code>`).join(' ');
     return shown + (r.models.length > max ? `<span class="small">${L.more(r.models.length - max)}</span>` : '');
   };
   const repl = (r) =>
     r.replacement.length
-      ? `${ARROW}${r.replacement.map((m) => `<code>${esc(m)}</code>`).join(zh ? ' 或 ' : ' or ')}${r.replacement_text ? `<span class="small">${esc(r.replacement_text)}</span>` : ''}`
+      ? `${ARROW} ${r.replacement.map((m) => `<code>${esc(m)}</code>`).join(zh ? ' 或 ' : ' or ')}${r.replacement_text ? `<span class="small">${esc(r.replacement_text)}</span>` : ''}`
       : r.replacement_text
         ? `${ARROW}<span>${esc(r.replacement_text)}</span>`
         : '';
   const tags = (r) => `${r.precision === 'earliest' ? `<span class="tag e" title="${esc(L.earliestTip)}">${L.earliest}</span>` : ''}${r.kind === 'feature' ? `<span class="tag">${L.feature}</span>` : ''}`;
   const row = (r) =>
-    `<div class="row" data-v="${r.vendor}" data-k="${r.kind}"><span class="v">${icon(r.vendor)}${vn(r.vendor)}</span><span class="m">${ids(r)}${r.note ? `<span class="n" title="${esc(r.note)}">${esc(r.note)}</span>` : ''}</span><span class="r">${repl(r)}</span><span class="s">${tags(r)}<a href="${esc(r.source)}" rel="nofollow noopener">${L.source}${EXT}</a></span></div>`;
+    `<div class="row" data-v="${r.vendor}" data-k="${r.kind}"><span class="v">${icon(r.vendor)}${vn(r.vendor)}</span> <span class="m">${ids(r)}${r.note ? ` <span class="n" title="${esc(r.note)}">${esc(r.note)}</span>` : ''}</span> <span class="r">${repl(r)}</span> <span class="s">${tags(r)} <a href="${esc(r.source)}" rel="nofollow noopener">${L.source}${EXT}</a></span></div>`;
 
   const upcoming = data.records.filter((r) => r.status === 'upcoming');
   const tba = data.records.filter((r) => r.status === 'tba' && r.state !== 'retired');
@@ -295,12 +295,12 @@ export function renderPage(data, lang) {
     const items = [...byV].map(([v, list]) => {
       const all = list.flatMap((r) => r.models);
       const reps = [...new Set(list.flatMap((r) => r.replacement))];
-      const shownIds = all.slice(0, k === 0 ? 6 : 3).map((m) => `<code>${esc(m)}</code>`).join('');
-      return `<li><span class="who">${icon(v)}${vn(v)}<span class="small">${L.models(all.length)}</span></span><span class="ids">${shownIds}${all.length > (k === 0 ? 6 : 3) ? `<span class="small">${L.more(all.length - (k === 0 ? 6 : 3))}</span>` : ''}</span>${reps.length ? `<span class="to">${L.useInstead}${reps.slice(0, 3).map((m) => `<code>${esc(m)}</code>`).join('')}</span>` : ''}</li>`;
+      const shownIds = all.slice(0, k === 0 ? 6 : 3).map((m) => `<code>${esc(m)}</code>`).join(' ');
+      return `<li><span class="who">${icon(v)}${vn(v)} <span class="small">${L.models(all.length)}</span></span> <span class="ids">${shownIds}${all.length > (k === 0 ? 6 : 3) ? `<span class="small">${L.more(all.length - (k === 0 ? 6 : 3))}</span>` : ''}</span>${reps.length ? ` <span class="to">${L.useInstead} ${reps.slice(0, 3).map((m) => `<code>${esc(m)}</code>`).join(' ')}</span>` : ''}</li>`;
     });
     const n = rs[0].days_left;
     const soft = rs.every((r) => r.precision === 'earliest');
-    return `<a class="nx card rise" style="--i:${k + 1}" href="#d-${date}"><span class="when"><span class="big" data-date="${date}">${n === 0 ? L.todayBig : n}</span>${n === 0 ? '' : `<span class="unit">${L.unitBig(n)}</span>`}<span class="date">${soft ? `${L.earliest} ` : ''}${esc(L.dateFmt(date))}</span></span><ul>${items.join('')}</ul></a>`;
+    return `<a class="nx card rise" style="--i:${k + 1}" href="#d-${date}"><span class="when"><span class="big" data-date="${date}">${n === 0 ? L.todayBig : n}</span> ${n === 0 ? '' : `<span class="unit">${L.unitBig(n)}</span>`} <span class="date">${soft ? `${L.earliest} ` : ''}${esc(L.dateFmt(date))}</span></span><ul>${items.join('')}</ul></a>`;
   });
 
   // --- six month calendar
@@ -333,7 +333,7 @@ export function renderPage(data, lang) {
   const groups = [...byDate]
     .map(([date, rs]) => {
       const n = rs[0].days_left;
-      return `<div class="grp" id="d-${date}"><div class="gh"><b>${esc(L.dateFmt(date))}</b>${rs.every((r) => r.precision === 'earliest') ? `<span class="tag e" title="${esc(L.earliestTip)}">${L.earliest}</span>` : ''}<span class="cdl${n <= 30 ? ' soon' : ''}" data-date="${date}">${L.left(n)}</span></div>${rs.map(row).join('')}</div>`;
+      return `<div class="grp" id="d-${date}"><div class="gh"><b>${esc(L.dateFmt(date))}</b> ${rs.every((r) => r.precision === 'earliest') ? `<span class="tag e" title="${esc(L.earliestTip)}">${L.earliest}</span>` : ''} <span class="cdl${n <= 30 ? ' soon' : ''}" data-date="${date}">${L.left(n)}</span></div>${rs.map(row).join('')}</div>`;
     })
     .join('');
   const tbaGroup = tba.length ? `<div class="grp" id="d-tba"><div class="gh"><b>${L.tba}</b></div>${tba.map(row).join('')}</div>` : '';
