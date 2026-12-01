@@ -198,6 +198,9 @@ tr.is-open td.c-list li:nth-child(n + 4) { animation: rise 0.4s var(--ease) both
 .coding { padding-block: 26px 8px; }
 .cx-wrap { max-height: min(80vh, 860px); }
 table.cx { min-width: 960px; }
+/* On a phone the rows stack as cards (see the max-width: 760px block): the desktop minimum width would push the page
+   sideways, so it is dropped there. */
+@media (max-width: 760px) { table.cx { min-width: 0; } table.cx td, table.cx th { width: auto; } }
 .cx .c-prod { width: 160px; }
 .cx-free { width: 150px; }
 .cx-entry { width: 220px; }
