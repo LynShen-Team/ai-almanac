@@ -34,6 +34,14 @@ export const SECTIONS = [
     zh: { name: '论文', line: 'Hugging Face 每日热门论文，和 arXiv 上 AI 方向的新论文。' },
     data: [['v1/papers.json', 'JSON'], ['v1/hf-daily.csv', 'CSV · Daily Papers'], ['v1/arxiv.csv', 'CSV · arXiv'], ['v1/papers.schema.json', 'Schema']],
   },
+  {
+    // Keep after the sections it reads (prices, plans, status, deprecations): it builds its feed from their output.
+    id: 'push',
+    liveFx: false,
+    en: { name: 'Push', line: 'New models, price changes, retirements and major outages, sent to your group or channel.' },
+    zh: { name: '订阅推送', line: '上新、调价、下架和重大故障，推到你的群和频道。' },
+    data: [['v1/events.json', 'JSON · changes'], ['v1/events.xml', 'Atom'], ['v1/events.schema.json', 'Schema']],
+  },
 ];
 
 const T = {
@@ -59,6 +67,7 @@ const T = {
       plans: (d) => `${d.vendors.length} vendors · ${d.plans.length} plans`,
       status: (d) => `${d.providers.filter((p) => p.status_page).length} status pages · every 30 min`,
       papers: (d) => `${d.hf_daily[0]?.papers.length ?? 0} on Daily Papers · ${d.arxiv.papers.length} new on arXiv`,
+      push: (d) => `${d.events.length} events in 30 days · Feishu, DingTalk, WeCom, Telegram, Discord, webhook`,
     },
     data: 'Data URLs: JSON and CSV',
     updated: 'Updated',
@@ -87,6 +96,7 @@ const T = {
       plans: (d) => `${d.vendors.length} 家厂商 · ${d.plans.length} 个套餐`,
       status: (d) => `${d.providers.filter((p) => p.status_page).length} 个官方状态页 · 每 30 分钟更新`,
       papers: (d) => `每日论文 ${d.hf_daily[0]?.papers.length ?? 0} 篇 · arXiv 新论文 ${d.arxiv.papers.length} 篇`,
+      push: (d) => `近 30 天 ${d.events.length} 条 · 飞书、钉钉、企业微信、Telegram、Discord、Webhook`,
     },
     data: '数据地址：JSON 和 CSV',
     updated: '更新于',
@@ -307,11 +317,21 @@ export function renderHome(data, lang) {
       .join('')}</ul>`;
   }
 
-  const body = { prices, plans, status, papers };
+  // Push card: the latest events.
+  let push = '';
+  if (data.push?.events.length) {
+    const ty = Object.fromEntries(data.push.types.map((x) => [x.id, x[lang]]));
+    push = `<ul>${data.push.events
+      .slice(0, 4)
+      .map((e) => `<li><span>${esc(ty[e.type])} · ${esc(e.title[lang])}</span><b>${esc(e.time.slice(5, 10))}</b></li>`)
+      .join('')}</ul>`;
+  }
+
+  const body = { prices, plans, status, papers, push };
   const secs = SECTIONS.map((s, i) => {
     const d = data[s.id];
     const n = d ? t.stats[s.id](d) : '';
-    return `<a class="sec enter" style="--i:${i + 1}" href="${link(s.id)}"><h2>${esc(s[lang].name)}${ARROW}</h2><p class="l">${esc(s[lang].line)}</p>${body[s.id]}<span class="n">${esc(n)}</span></a>`;
+    return `<a class="sec enter" style="--i:${i + 1}" href="${link(s.id)}"><h2>${esc(s[lang].name)}${ARROW}</h2><p class="l">${esc(s[lang].line)}</p>${body[s.id] || ''}<span class="n">${esc(n)}</span></a>`;
   }).join('');
   const rows = SECTIONS.flatMap((s) =>
     s.data.map(([p, kind]) => `<tr><td>${esc(s[lang].name)} · ${esc(kind)}</td><td><a href="${root}${s.id}/${p}"><code>${BASE_URL}${s.id}/${p}</code></a></td></tr>`),

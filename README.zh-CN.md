@@ -16,6 +16,7 @@
 | 云平台、路由平台的参考价 | https://loop.firmiana.si/prices/v1/offers.json | `prices/v1/offers.csv` |
 | 会员套餐 | https://loop.firmiana.si/plans/v1/plans.json | `plans/v1/plans.csv` |
 | 故障记录 | https://loop.firmiana.si/status/v1/incidents.json | `status/v1/incidents.csv`、`daily.csv`、`monthly.csv` |
+| 变更（上新、调价、下架、重大故障） | https://loop.firmiana.si/push/v1/events.json | Atom：`push/v1/events.xml` |
 
 查一个模型的价格：
 
@@ -41,6 +42,11 @@ curl -s https://loop.firmiana.si/prices/v1/models.json \
 - 故障记录取各家官方状态页。没有状态页的厂商会写明，不猜。
 
 官网上找不到的值留空，并列进 `unverified`。
+
+## 推送到群里
+
+在 https://loop.firmiana.si/push/zh/ 填上群机器人的地址，每有变化就推过去。支持飞书、钉钉、企业微信、Telegram、
+Discord 和通用 Webhook（JSON，带 HMAC 签名）。推送服务在 [`push/server`](push/server)，也可以自己部署。
 
 ## 多久更新
 
