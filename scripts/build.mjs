@@ -9,7 +9,7 @@ import { execFileSync } from 'node:child_process';
 import { cpSync, rmSync, mkdirSync, readdirSync, readFileSync, writeFileSync, statSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { SECTIONS, BASE_URL, renderHome, renderLlmsTxt, topBar, setTicker, THEME_CSS, THEME_HEAD_JS, DETAILS_JS, PLAYER_JS, LIVE_STATUS_JS, rootOf } from './home.mjs';
+import { SECTIONS, BASE_URL, renderHome, renderLlmsTxt, topBar, setTicker, THEME_CSS, THEME_HEAD_JS, HEAD_ICONS, DETAILS_JS, PLAYER_JS, LIVE_STATUS_JS, rootOf } from './home.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -71,6 +71,9 @@ for (const s of SECTIONS) {
       '<head>',
       `<head>\n<script>${THEME_HEAD_JS}</script>\n<link rel="preload" href="${root}_shared/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="${root}_shared/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>\n<style>${THEME_CSS(root)}</style>`,
     );
+    // One icon set and share card for every page.
+    html = html.replace(/<link rel="icon"[^>]*>\n?/g, '').replace(/<meta name="twitter:card"[^>]*>\n?/g, '').replace(/<meta property="og:image[^>]*>\n?/g, '');
+    html = html.replace('</head>', `${HEAD_ICONS(root)}\n</head>`);
     html = html.replace(/<body([^>]*)>/i, (m) => `${m}\n${topBar(lang, s.id)}`);
     html = html.replace('</body>', `<script>${DETAILS_JS}</script>\n<script>${PLAYER_JS}</script>\n${s.id === 'status' ? `<script>${LIVE_STATUS_JS(root)}</script>\n` : ''}</body>`);
     writeFileSync(file, html);
