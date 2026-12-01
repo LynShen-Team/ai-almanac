@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://loop.firmiana.si/deprecations/v1/deprecations.schema.json",
-  "title": "AI Almanac: LLM model and API deprecations and shutdown dates, from official sources",
+  "title": "Loop: LLM model and API deprecations and shutdown dates, from official sources",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema", "version", "generated_at", "license", "today", "vendors", "records"],

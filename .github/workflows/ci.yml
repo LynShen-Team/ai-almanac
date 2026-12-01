@@ -33,7 +33,8 @@ jobs:
                    deprecations/index.html deprecations/zh/index.html deprecations/v1/deprecations.json deprecations/v1/deprecations.ics deprecations/v1/feed.xml \
                    push/index.html push/zh/index.html push/v1/events.json push/v1/events.xml \
                    opensource/index.html opensource/zh/index.html opensource/v1/opensource.json opensource/v1/github-stars.csv opensource/v1/news-items.json \
-                   capabilities/index.html capabilities/zh/index.html capabilities/v1/capabilities.json capabilities/v1/models.csv capabilities/v1/rate-limits.csv; do
+                   capabilities/index.html capabilities/zh/index.html capabilities/v1/capabilities.json capabilities/v1/models.csv capabilities/v1/rate-limits.csv \
+                   filings/index.html filings/zh/index.html filings/v1/filings.json filings/v1/filings.csv; do
             test -s "dist/$f" || { echo "missing dist/$f"; exit 1; }
           done
           node -e "

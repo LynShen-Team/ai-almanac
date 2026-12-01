@@ -6,7 +6,7 @@ import { what } from './feeds.mjs';
 const S = {
   en: {
     lang: 'en',
-    title: 'Model deprecations · AI Almanac',
+    title: 'Model deprecations · Loop',
     h1: 'Model deprecations',
     lede: 'When each LLM API model shuts down, and what to move to. From the vendors’ own deprecation pages.',
     updated: 'Updated',
@@ -55,7 +55,7 @@ const S = {
   },
   zh: {
     lang: 'zh-CN',
-    title: '模型停用日历 · AI 年鉴',
+    title: '模型停用日历 · Loop',
     h1: '模型停用日历',
     lede: '各家大模型 API 什么时候下线、该换成哪个。只取厂商官方的停用公告。',
     updated: '更新于',

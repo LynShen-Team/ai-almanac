@@ -67,7 +67,7 @@ for (const s of SECTIONS) {
 
 // Home page in both languages, from the built section data.
 const read = (p) => (existsSync(join(DIST, p)) ? JSON.parse(readFileSync(join(DIST, p), 'utf8')) : null);
-const data = { prices: read('prices/v1/models.json'), plans: read('plans/v1/plans.json'), status: read('status/v1/incidents.json'), papers: read('papers/v1/papers.json'), deprecations: read('deprecations/v1/deprecations.json'), push: read('push/v1/events.json'), opensource: read('opensource/v1/opensource.json'), capabilities: read('capabilities/v1/capabilities.json') };
+const data = { prices: read('prices/v1/models.json'), plans: read('plans/v1/plans.json'), status: read('status/v1/incidents.json'), papers: read('papers/v1/papers.json'), deprecations: read('deprecations/v1/deprecations.json'), push: read('push/v1/events.json'), opensource: read('opensource/v1/opensource.json'), capabilities: read('capabilities/v1/capabilities.json'), filings: read('filings/v1/filings.json') };
 mkdirSync(join(DIST, 'zh'), { recursive: true });
 writeFileSync(join(DIST, 'index.html'), renderHome(data, 'en'));
 writeFileSync(join(DIST, 'zh', 'index.html'), renderHome(data, 'zh'));
