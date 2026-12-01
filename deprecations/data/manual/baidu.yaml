@@ -1,0 +1,35 @@
+vendor: baidu
+# 千帆「模型版本升级及退役机制」完整退役记录表；announced = 登记日期。
+records:
+  - models: [DeepSeek-V4-Flash-0731]
+    announced: 2026-11-04
+    shutdown: 2026-12-04
+    replacement: [DeepSeek-V4.1-Flash-1017]
+    source: https://cloud.baidu.com/doc/qianfan/s/zmh4stou3
+    checked_at: 2026-12-02
+  - models: [PaddleOCR-VL, DeepSeek-OCR]
+    announced: 2026-10-22
+    shutdown: 2026-11-23
+    replacement: [Unlimited-OCR-2]
+    replacement_text: Unlimited-OCR-2；文档解析 PaddleOCR-VL
+    source: https://cloud.baidu.com/doc/qianfan/s/zmh4stou3
+    checked_at: 2026-12-02
+  - models: [InternVL3-38B]
+    announced: 2026-10-22
+    shutdown: 2026-11-23
+    replacement: [DeepSeek-V4.1-Flash-1017]
+    source: https://cloud.baidu.com/doc/qianfan/s/zmh4stou3
+    checked_at: 2026-12-02
+  - models: [Qwen-Image, Qwen-Image-Edit]
+    announced: 2026-10-22
+    shutdown: 2026-11-23
+    replacement: [MuseSteamer-Air-Image]
+    source: https://cloud.baidu.com/doc/qianfan/s/zmh4stou3
+    checked_at: 2026-12-02
+  - models: [ERNIE-5.0, ERNIE-5.0-Thinking-Latest, ERNIE-5.0-Thinking-Preview, ERNIE-4.5-Turbo-128K, ERNIE-4.5-Turbo-32K, ERNIE-4.5-Turbo-32K-Lowlatency, ERNIE-4.5-Turbo-20260402, ERNIE-4.5-Turbo-VL, ERNIE-4.5-Turbo-VL-32K, ERNIE-4.0-Turbo-8K, ERNIE-4.0-Turbo-8K-0628, ERNIE-4.0-Turbo-8K-Latest, ERNIE-4.0-Turbo-8K-Preview, ERNIE-4.0-8K-0613, ERNIE-4.0-8K-Latest, ERNIE-4.0-8K-Preview, ERNIE-3.5-128K, ERNIE-3.5-128K-Preview, ERNIE-3.5-8K, ERNIE-3.5-8K-Preview, ERNIE-Tiny-8K]
+    label: ERNIE
+    announced: 2026-09-24
+    shutdown: 2026-10-29
+    replacement: [DeepSeek-V4.1-Flash]
+    source: https://cloud.baidu.com/doc/qianfan/s/zmh4stou3
+    checked_at: 2026-12-02

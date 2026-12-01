@@ -51,6 +51,13 @@ curl -s https://loop.firmiana.si/deprecations/v1/deprecations.json \
 | OpenAI | [developers.openai.com/api/docs/deprecations](https://developers.openai.com/api/docs/deprecations) (Markdown version) | daily, 23:35 UTC |
 | Anthropic | [platform.claude.com/docs/en/about-claude/model-deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations) (Markdown version) | daily |
 | Google Gemini API | [ai.google.dev/gemini-api/docs/deprecations](https://ai.google.dev/gemini-api/docs/deprecations) (Markdown version) | daily |
+| Alibaba Cloud Model Studio | [model deprecation page](https://help.aliyun.com/zh/model-studio/model-depreciation) and the notices it links | by hand |
+| Volcengine Ark | [模型下线公告](https://www.volcengine.com/docs/82379/1350667) | by hand |
+| Baidu Qianfan | [模型版本升级及退役机制](https://cloud.baidu.com/doc/qianfan/s/zmh4stou3) | by hand |
+| Tencent TokenHub | [model list](https://cloud.tencent.com/document/product/1823/130051) and [announcements](https://cloud.tencent.com/announce/) | by hand |
+| Kimi Open Platform | [model list](https://platform.kimi.com/docs/models) | by hand |
+| MiniMax | [model list](https://platform.minimaxi.com/docs/faq/models) | by hand |
+| StepFun | [模型下线与迁移](https://platform.stepfun.com/docs/zh/guides/models/deprecations) | by hand |
 
 Each page is fetched once a day with a conditional request (`If-None-Match` / `If-Modified-Since`); robots.txt is
 checked first. A page that cannot be read or no longer parses opens an issue labelled `deprecations-fetch-failure`

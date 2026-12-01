@@ -1,0 +1,29 @@
+vendor: tencent
+records:
+  - models: [hy4-preview]
+    announced: 2026-11-05
+    shutdown: 2026-12-07
+    replacement: [hy4]
+    source: https://cloud.tencent.com/announce/detail/2559
+    checked_at: 2026-12-02
+  - models: [deepseek-v4-flash-202605, deepseek-v4-pro-202606]
+    shutdown: 2026-12-10
+    note: Token Plan 中的 DeepSeek-V4 原厂直供版本
+    source: https://cloud.tencent.com/document/product/1823/130060
+    checked_at: 2026-12-02
+  - models: [seedream-image-v5.0-lite]
+    shutdown: 2026-11-24
+    source: https://cloud.tencent.com/document/product/1823/130051
+    checked_at: 2026-12-02
+  - models: [minimax-m2.7]
+    shutdown: 2026-11-17
+    source: https://cloud.tencent.com/document/product/1823/130051
+    checked_at: 2026-12-02
+  - models: [hy-image-v3]
+    shutdown: 2026-11-12
+    source: https://cloud.tencent.com/document/product/1823/130051
+    checked_at: 2026-12-02
+  - models: [glm-5v-turbo]
+    shutdown: 2026-10-30
+    source: https://cloud.tencent.com/document/product/1823/130051
+    checked_at: 2026-12-02

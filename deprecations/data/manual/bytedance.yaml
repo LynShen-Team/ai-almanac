@@ -1,0 +1,60 @@
+vendor: bytedance
+# Volcengine Ark, batch 10 (notice 2026-09-22, models stop new purchases 2026-09-24). Times are 14:00 UTC+8.
+records:
+  - models: [doubao-seed-2-0-pro-260215]
+    announced: 2026-09-22
+    shutdown: 2027-01-22
+    replacement: [doubao-seed-2-1-lite-260915]
+    note: 到期未迁移的接入点替换为哪个模型，官方会在下线前确定
+    source: https://www.volcengine.com/docs/82379/1350667
+    checked_at: 2026-12-02
+  - models: [doubao-seedance-1-0-pro-250528, doubao-seedance-1-0-pro-fast-251015]
+    announced: 2026-09-22
+    shutdown: 2026-11-24
+    replacement: [doubao-seedance-2-0-mini-260615]
+    note: 到期未迁移的接入点直接关停
+    source: https://www.volcengine.com/docs/82379/1350667
+    checked_at: 2026-12-02
+  - models: [doubao-seed-2-0-code-preview-260215]
+    announced: 2026-09-22
+    shutdown: 2026-11-24
+    replacement: [doubao-seed-evolving]
+    source: https://www.volcengine.com/docs/82379/1350667
+    checked_at: 2026-12-02
+  - models: [doubao-seedream-4-0-250828]
+    announced: 2026-09-22
+    shutdown: 2026-11-24
+    replacement: [doubao-seedream-4-0-20260415]
+    source: https://www.volcengine.com/docs/82379/1350667
+    checked_at: 2026-12-02
+  - models: [doubao-seedream-4-5-251128, doubao-seedream-5-0-lite-260128, doubao-seedream-5-0-260128]
+    announced: 2026-09-22
+    shutdown: 2026-11-24
+    replacement: [doubao-seedream-5-0-pro-260628]
+    note: 到期未迁移的接入点直接关停
+    source: https://www.volcengine.com/docs/82379/1350667
+    checked_at: 2026-12-02
+  - models: [glm-5-1-260428]
+    announced: 2026-09-22
+    shutdown: 2026-11-24
+    replacement: [doubao-seed-evolving]
+    source: https://www.volcengine.com/docs/82379/1350667
+    checked_at: 2026-12-02
+  - models: [deepseek-v4-pro-260425]
+    announced: 2026-09-22
+    shutdown: 2026-11-24
+    replacement: [deepseek-v4-1-flash-261017]
+    source: https://www.volcengine.com/docs/82379/1350667
+    checked_at: 2026-12-02
+  - models: [doubao-seed-2-0-lite-260215]
+    announced: 2026-09-22
+    shutdown: 2026-10-22
+    replacement: [doubao-seed-2-1-lite-260915]
+    source: https://www.volcengine.com/docs/82379/1350667
+    checked_at: 2026-12-02
+  - models: [doubao-seed-2-0-mini-260215]
+    announced: 2026-09-22
+    shutdown: 2026-10-22
+    replacement: [doubao-seed-2-0-mini-260428]
+    source: https://www.volcengine.com/docs/82379/1350667
+    checked_at: 2026-12-02

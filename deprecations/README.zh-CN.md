@@ -29,6 +29,13 @@
 | OpenAI | [developers.openai.com/api/docs/deprecations](https://developers.openai.com/api/docs/deprecations)（Markdown 版） | 每天 23:35 UTC |
 | Anthropic | [platform.claude.com/docs/en/about-claude/model-deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations)（Markdown 版） | 每天 |
 | Google Gemini API | [ai.google.dev/gemini-api/docs/deprecations](https://ai.google.dev/gemini-api/docs/deprecations)（Markdown 版） | 每天 |
+| Alibaba Cloud Model Studio | [模型下线机制说明](https://help.aliyun.com/zh/model-studio/model-depreciation)及所链公告 | 手工 |
+| Volcengine Ark | [模型下线公告](https://www.volcengine.com/docs/82379/1350667) | 手工 |
+| Baidu Qianfan | [模型版本升级及退役机制](https://cloud.baidu.com/doc/qianfan/s/zmh4stou3) | 手工 |
+| Tencent TokenHub | [模型列表](https://cloud.tencent.com/document/product/1823/130051)、[公告](https://cloud.tencent.com/announce/) | 手工 |
+| Kimi Open Platform | [模型列表](https://platform.kimi.com/docs/models) | 手工 |
+| MiniMax | [模型列表](https://platform.minimaxi.com/docs/faq/models) | 手工 |
+| StepFun | [模型下线与迁移](https://platform.stepfun.com/docs/zh/guides/models/deprecations) | 手工 |
 
 每个页面每天只请求一次，带条件请求头（`If-None-Match` / `If-Modified-Since`），先看 robots.txt。读不到或格式变了，会开一个
 `deprecations-fetch-failure` 标签的 issue，已有记录保持不变。

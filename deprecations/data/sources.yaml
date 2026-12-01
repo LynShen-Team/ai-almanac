@@ -23,3 +23,46 @@
   adapter: google
   url: https://aistudio.google.com/docs/deprecations.md
   page: https://ai.google.dev/gemini-api/docs/deprecations
+
+# Entered by hand from official notices (data/manual/<id>.yaml). Re-checked when the vendor posts a new batch.
+- id: alibaba
+  name: Alibaba Cloud Model Studio
+  name_zh: 阿里云百炼
+  adapter: manual
+  page: https://help.aliyun.com/zh/model-studio/model-depreciation
+
+- id: bytedance
+  name: Volcengine Ark
+  name_zh: 火山方舟
+  adapter: manual
+  page: https://www.volcengine.com/docs/82379/1350667
+
+- id: baidu
+  name: Baidu Qianfan
+  name_zh: 百度千帆
+  adapter: manual
+  page: https://cloud.baidu.com/doc/qianfan/s/zmh4stou3
+
+- id: tencent
+  name: Tencent TokenHub
+  name_zh: 腾讯云 TokenHub
+  adapter: manual
+  page: https://cloud.tencent.com/document/product/1823/130051
+
+- id: moonshot
+  name: Kimi Open Platform
+  name_zh: Kimi 开放平台
+  adapter: manual
+  page: https://platform.kimi.com/docs/models
+
+- id: minimax
+  name: MiniMax
+  name_zh: MiniMax
+  adapter: manual
+  page: https://platform.minimaxi.com/docs/faq/models
+
+- id: stepfun
+  name: StepFun
+  name_zh: 阶跃星辰
+  adapter: manual
+  page: https://platform.stepfun.com/docs/zh/guides/models/deprecations

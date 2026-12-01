@@ -1,0 +1,8 @@
+vendor: minimax
+records:
+  - models: [MiniMax-M2.7, MiniMax-M2.7-highspeed, MiniMax-M2.5, MiniMax-M2.5-highspeed]
+    shutdown: 2026-11-18
+    replacement_text: 套餐用户的请求从 2026-10-19 起转到 M3.1 Flash；按量付费用户需自行迁移
+    note: 2026-10-19 起停止向新用户提供
+    source: https://platform.minimaxi.com/docs/faq/models
+    checked_at: 2026-12-02
