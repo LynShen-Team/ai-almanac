@@ -1,0 +1,74 @@
+# Amazon non-text model prices on Amazon Bedrock. Source: aws.amazon.com/bedrock/pricing (official), US East (N. Virginia).
+provider:
+  id: amazon
+  name: Amazon
+  region: intl
+  website: https://aws.amazon.com/nova/
+  domains: [amazon.com]
+  pricing_pages:
+    - url: https://aws.amazon.com/bedrock/pricing/
+      note: >-
+        Nova and Titan tabs. Price placeholders are filled from
+        https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/bedrock/USD/current/bedrock.json; values are US East (N. Virginia).
+    - url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.md
+      expect_prices: false
+      note: "Model cards with Bedrock model ids."
+models:
+  - id: amazon.nova-canvas-v1:0
+    name: Amazon Nova Canvas
+    modality: image
+    status: active
+    prices:
+      - { currency: USD, unit: image, price: 0.04, size: up to 1024x1024, quality: standard }
+      - { currency: USD, unit: image, price: 0.06, size: up to 1024x1024, quality: premium }
+      - { currency: USD, unit: image, price: 0.06, size: up to 2048x2048, quality: standard }
+      - { currency: USD, unit: image, price: 0.08, size: up to 2048x2048, quality: premium }
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-canvas.html
+    verified: 2026-12-02
+  - id: amazon.nova-reel-v1:0
+    name: Amazon Nova Reel
+    modality: video
+    status: active
+    prices:
+      - { currency: USD, unit: second, price: 0.08, resolution: 720p, note: "24 fps" }
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-reel.html
+    verified: 2026-12-02
+  - id: amazon.nova-2-multimodal-embeddings-v1:0
+    name: Amazon Nova Multimodal Embeddings
+    modality: embedding
+    status: active
+    prices:
+      - { currency: USD, unit: 1m_tokens, price: 0.135, meter: input_text }
+      - { currency: USD, unit: 1m_tokens, price: 0.0675, meter: input_text, tier: batch }
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html
+    verified: 2026-12-02
+    notes: "Non-text input (on-demand / batch): $0.00006 / $0.00003 per standard image, $0.0006 / $0.00048 per document image, $0.0007 / $0.00056 per second of video, $0.00014 / $0.000112 per second of audio."
+  - id: amazon.titan-embed-text-v2:0
+    name: Amazon Titan Text Embeddings V2
+    modality: embedding
+    status: active
+    prices:
+      - { currency: USD, unit: 1m_tokens, price: 0.02 }
+      - { currency: USD, unit: 1m_tokens, price: 0.01, tier: batch }
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-titan-text-embeddings-v2.html
+    verified: 2026-12-02
+  - id: amazon.titan-embed-image-v1
+    name: Amazon Titan Multimodal Embeddings G1
+    modality: embedding
+    status: legacy
+    prices:
+      - { currency: USD, unit: 1m_tokens, price: 0.8, meter: input_text, note: "published $0.0008 per 1K tokens (x1000)" }
+      - { currency: USD, unit: 1m_tokens, price: 0.4, meter: input_text, tier: batch, note: "published $0.0004 per 1K tokens (x1000)" }
+    sources:
+      pricing: https://aws.amazon.com/bedrock/pricing/
+      specs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-titan-multimodal-embeddings-g1.html
+    verified: 2026-12-02
+    notes: "Image input $0.00006 per image ($0.00003 batch)."

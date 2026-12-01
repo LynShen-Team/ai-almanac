@@ -1,0 +1,64 @@
+# Tencent Hunyuan non-text model prices on TokenHub, CNY. Source: https://cloud.tencent.com/document/product/1823/130055
+provider:
+  id: tencent
+  name: Tencent Hunyuan
+  name_zh: 腾讯混元
+  region: cn
+  website: https://hunyuan.tencent.com
+  domains: [cloud.tencent.com, tencent.com]
+  pricing_pages:
+    - url: https://cloud.tencent.com/document/product/1823/130055
+      note: TokenHub 模型价格 (CNY); only Tencent's own Hy models are listed here, resold third-party models are left out.
+models:
+  - id: Hy-Image-3.5-preview
+    name: "Hy-Image 3.5 Preview"
+    modality: image
+    status: preview
+    prices:
+      - currency: CNY
+        unit: image
+        price: 0.15
+        resolution: "1K"
+        note: "15,000 tokens/张"
+      - currency: CNY
+        unit: image
+        price: 0.15
+        resolution: "2K"
+        note: "15,000 tokens/张"
+      - currency: CNY
+        unit: image
+        price: 0.2
+        resolution: "4K"
+        note: "20,000 tokens/张"
+    sources:
+      pricing: https://cloud.tencent.com/document/product/1823/130055
+    verified: 2026-12-02
+    notes: "TokenHub bills media by tokens at 10 元/百万 tokens; per-unit prices are the page's 折合参考费用. Text-to-image, reference image, multi-turn edit."
+  - id: Hy-Video-1.5
+    name: "Hy-Video 1.5"
+    modality: video
+    status: active
+    prices:
+      - currency: CNY
+        unit: second
+        price: 0.3
+        resolution: "720p"
+        mode: "text/image-to-video"
+        note: "30,000 tokens/秒"
+    sources:
+      pricing: https://cloud.tencent.com/document/product/1823/130055
+    verified: 2026-12-02
+    notes: "TokenHub bills media by tokens at 10 元/百万 tokens; per-unit prices are the page's 折合参考费用."
+  - id: Hy-ASR-3.0-Preview
+    name: "Hy-ASR 3.0 Preview"
+    modality: asr
+    status: preview
+    prices:
+      - currency: CNY
+        unit: minute
+        price: 0.0132
+        note: "官方 0.00022 元/秒 (22 tokens/秒)"
+    sources:
+      pricing: https://cloud.tencent.com/document/product/1823/130055
+    verified: 2026-12-02
+    notes: "TokenHub bills media by tokens at 10 元/百万 tokens; per-unit prices are the page's 折合参考费用."

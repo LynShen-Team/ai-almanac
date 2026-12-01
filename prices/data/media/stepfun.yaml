@@ -1,0 +1,175 @@
+# StepFun non-text model prices, CNY. Source: https://platform.stepfun.com/docs/zh/guides/pricing/details. No image model is listed on the price page.
+provider:
+  id: stepfun
+  name: StepFun
+  name_zh: 阶跃星辰
+  region: cn
+  website: https://www.stepfun.com
+  domains: [stepfun.com, stepfun.ai]
+  pricing_pages:
+    - url: https://platform.stepfun.com/docs/zh/guides/pricing/details
+models:
+  - id: stepaudio-3-tts
+    name: "StepAudio 3 TTS"
+    modality: tts
+    status: active
+    prices:
+      - currency: CNY
+        unit: "1m_chars"
+        price: 95.0
+        note: "官方 95 元/百万计费字符; 1 汉字 = 3 chars, 1 Japanese char = 2.5"
+    sources:
+      pricing: https://platform.stepfun.com/docs/zh/guides/pricing/details
+    verified: 2026-12-02
+    notes: "Paid since 2026-11-23 12:00 (Beijing). Voice clone / design 10 元 per voice."
+  - id: stepaudio-2.5-tts
+    name: "StepAudio 2.5 TTS"
+    modality: tts
+    status: active
+    prices:
+      - currency: CNY
+        unit: "1m_chars"
+        price: 580.0
+        note: "官方 580 元/百万字符; 1 汉字 = 1 char, 2 English letters = 1 char"
+    sources:
+      pricing: https://platform.stepfun.com/docs/zh/guides/pricing/details
+    verified: 2026-12-02
+    notes: null
+  - id: step-tts-2
+    name: "Step TTS 2"
+    modality: tts
+    status: active
+    prices:
+      - currency: CNY
+        unit: "1m_chars"
+        price: 280.0
+        note: "官方 280 元/百万字符; 1 汉字 = 1 char, 2 English letters = 1 char"
+    sources:
+      pricing: https://platform.stepfun.com/docs/zh/guides/pricing/details
+    verified: 2026-12-02
+    notes: null
+  - id: step-tts-mini
+    name: "Step TTS Mini"
+    modality: tts
+    status: active
+    prices:
+      - currency: CNY
+        unit: "1m_chars"
+        price: 90.0
+        note: "官方 90 元/百万字符; 1 汉字 = 1 char, 2 English letters = 1 char"
+    sources:
+      pricing: https://platform.stepfun.com/docs/zh/guides/pricing/details
+    verified: 2026-12-02
+    notes: null
+  - id: stepaudio-3-asr-max
+    name: "StepAudio 3 ASR Max"
+    modality: asr
+    status: active
+    prices:
+      - currency: CNY
+        unit: hour
+        price: 7.5
+        note: "官方 7.50 元/音频小时"
+    sources:
+      pricing: https://platform.stepfun.com/docs/zh/guides/pricing/details
+    verified: 2026-12-02
+    notes: null
+  - id: stepaudio-2.5-asr
+    name: "StepAudio 2.5 ASR"
+    modality: asr
+    status: active
+    prices:
+      - currency: CNY
+        unit: hour
+        price: 0.45
+        note: "官方 0.45 元/小时"
+    sources:
+      pricing: https://platform.stepfun.com/docs/zh/guides/pricing/details
+    verified: 2026-12-02
+    notes: null
+  - id: stepaudio-2.5-asr-stream
+    name: "StepAudio 2.5 ASR Stream"
+    modality: asr
+    status: active
+    prices:
+      - currency: CNY
+        unit: hour
+        price: 4.2
+        mode: streaming
+        note: "官方 4.20 元/小时"
+    sources:
+      pricing: https://platform.stepfun.com/docs/zh/guides/pricing/details
+    verified: 2026-12-02
+    notes: null
+  - id: stepaudio-2-asr-pro
+    name: "StepAudio 2 ASR Pro"
+    modality: asr
+    status: active
+    prices:
+      - currency: CNY
+        unit: hour
+        price: 2.0
+        note: "官方 2.00 元/小时"
+    sources:
+      pricing: https://platform.stepfun.com/docs/zh/guides/pricing/details
+    verified: 2026-12-02
+    notes: null
+  - id: step-asr
+    name: "Step ASR"
+    modality: asr
+    status: active
+    prices:
+      - currency: CNY
+        unit: hour
+        price: 0.9
+        note: "官方 0.90 元/小时"
+    sources:
+      pricing: https://platform.stepfun.com/docs/zh/guides/pricing/details
+    verified: 2026-12-02
+    notes: null
+  - id: step-asr-1.1
+    name: "Step ASR 1.1"
+    modality: asr
+    status: active
+    prices:
+      - currency: CNY
+        unit: hour
+        price: 2.2
+        note: "官方 2.20 元/小时"
+    sources:
+      pricing: https://platform.stepfun.com/docs/zh/guides/pricing/details
+    verified: 2026-12-02
+    notes: null
+  - id: step-asr-1.1-stream
+    name: "Step ASR 1.1 Stream"
+    modality: asr
+    status: active
+    prices:
+      - currency: CNY
+        unit: hour
+        price: 5.5
+        mode: streaming
+        note: "官方 5.50 元/小时"
+    sources:
+      pricing: https://platform.stepfun.com/docs/zh/guides/pricing/details
+    verified: 2026-12-02
+    notes: null
+  - id: stepaudio-3-music
+    name: "StepAudio 3 Music"
+    modality: music
+    status: active
+    prices:
+      - currency: CNY
+        unit: second
+        price: 0.004444
+        mode: no-audio-input
+        note: "官方 16 元/输出音频小时"
+      - currency: CNY
+        unit: second
+        price: 0.008889
+        mode: with-audio-input
+        note: "官方 32 元/输出音频小时"
+    sources:
+      pricing: https://platform.stepfun.com/docs/zh/guides/pricing/details
+    verified: 2026-12-02
+    notes: null

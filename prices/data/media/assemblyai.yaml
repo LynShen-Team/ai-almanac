@@ -1,0 +1,60 @@
+# AssemblyAI speech prices. Source: assemblyai.com/pricing (official, pay-as-you-go).
+provider:
+  id: assemblyai
+  name: AssemblyAI
+  region: intl
+  website: https://www.assemblyai.com
+  domains: [assemblyai.com]
+  pricing_pages:
+    - url: https://www.assemblyai.com/pricing
+models:
+  - id: assemblyai-stt-3.7
+    name: AssemblyAI-STT-3.7
+    modality: asr
+    status: active
+    prices:
+      - { currency: USD, unit: hour, price: 0.21, mode: batch, note: "pre-recorded" }
+    sources:
+      pricing: https://www.assemblyai.com/pricing
+    verified: 2026-12-02
+    notes: "32 languages. Add-ons per hour: keyterms prompting $0.05, prompting $0.05, diarization $0.02, medical/vet mode $0.15."
+  - id: universal-2
+    name: Universal-2
+    modality: asr
+    status: active
+    prices:
+      - { currency: USD, unit: hour, price: 0.15, mode: batch, note: "pre-recorded" }
+    sources:
+      pricing: https://www.assemblyai.com/pricing
+    verified: 2026-12-02
+    notes: "99 languages. Keyterms prompting included; diarization $0.02/hr."
+  - id: assemblyai-stt-3.7-realtime
+    name: AssemblyAI-STT-3.7-Realtime
+    modality: asr
+    status: active
+    prices:
+      - { currency: USD, unit: hour, price: 0.30, mode: realtime }
+    sources:
+      pricing: https://www.assemblyai.com/pricing
+    verified: 2026-12-02
+    notes: "For notetakers. Add-ons per hour: diarization $0.12, prompting $0.05, medical/vet mode $0.15, PII redaction $0.12."
+  - id: assemblyai-stt-3.7-realtime-agent
+    name: AssemblyAI-STT-3.7-Realtime-Agent
+    modality: asr
+    status: active
+    prices:
+      - { currency: USD, unit: hour, price: 0.45, mode: realtime }
+    sources:
+      pricing: https://www.assemblyai.com/pricing
+    verified: 2026-12-02
+    notes: "For voice agents. Voice Focus add-on $0.10/hr."
+  - id: assemblyai-tts-1
+    name: AssemblyAI-TTS-1
+    modality: tts
+    status: active
+    prices:
+      - { currency: USD, unit: 1m_chars, price: 15, mode: streaming }
+    sources:
+      pricing: https://www.assemblyai.com/pricing
+    verified: 2026-12-02
+    notes: "About $0.009 per voice-agent minute (600 chars/min). Cloned voices and EU processing cost the same."

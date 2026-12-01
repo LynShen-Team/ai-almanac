@@ -1,0 +1,181 @@
+# Black Forest Labs (FLUX) API prices. Source: bfl.ai/pricing (official; per-model schema.org price data in the page).
+# 1 credit = $0.01. Image tools (erase, outpainting, deblur, VTO) and video upscale/edit are tools, not models, and are left out.
+provider:
+  id: black-forest-labs
+  name: Black Forest Labs
+  region: intl
+  website: https://bfl.ai
+  domains: [bfl.ai, bfl.ml]
+  pricing_pages:
+    - url: https://bfl.ai/pricing
+      note: "Prices are in schema.org JSON-LD offers on the page; docs.bfl.ai/quick_start/pricing fills its tables client-side."
+models:
+  - id: flux-3
+    name: "FLUX 3 Video"
+    modality: video
+    status: active
+    prices:
+      - { currency: USD, unit: second, price: 0.15, resolution: 720p, audio: true, mode: text-to-video, note: "also image-to-video; vendor class hd" }
+      - { currency: USD, unit: second, price: 0.24, resolution: 1080p, audio: true, mode: text-to-video, note: "also image-to-video; vendor class fhd" }
+      - { currency: USD, unit: second, price: 0.28, resolution: 2K-video, audio: true, mode: text-to-video, note: "also image-to-video; vendor class qhd" }
+      - { currency: USD, unit: second, price: 0.41, resolution: 4K-video, audio: true, mode: text-to-video, note: "also image-to-video; vendor class uhd" }
+      - { currency: USD, unit: second, price: 0.21, resolution: 720p, audio: true, mode: video-to-video }
+      - { currency: USD, unit: second, price: 0.27, resolution: 1080p, audio: true, mode: video-to-video }
+      - { currency: USD, unit: second, price: 0.31, resolution: 2K-video, audio: true, mode: video-to-video }
+      - { currency: USD, unit: second, price: 0.45, resolution: 4K-video, audio: true, mode: video-to-video }
+      - { currency: USD, unit: second, price: 0.06, resolution: 720p, quality: draft, audio: true, mode: text-to-video, note: "draft effort; also image-to-video" }
+    sources:
+      pricing: https://bfl.ai/pricing
+      specs: https://docs.bfl.ai/quick_start/pricing
+    verified: 2026-12-02
+    notes: "Standard effort rates; generates synchronized audio. hd/fhd/qhd/uhd mapped to 720p/1080p/2K/4K. FLUX 3 Max runs on fal and is not priced here."
+  - id: flux-3-image
+    name: "FLUX 3 Image"
+    modality: image
+    status: active
+    prices:
+      - { currency: USD, unit: image, price: 0.041, resolution: "768", size: 768x768 }
+      - { currency: USD, unit: image, price: 0.048, resolution: "1K", note: "about 1 MP" }
+      - { currency: USD, unit: image, price: 0.07, resolution: "1.5K", note: "about 2 MP" }
+      - { currency: USD, unit: image, price: 0.1, resolution: "2K", note: "about 4 MP" }
+      - { currency: USD, unit: image, price: 0.607, resolution: "4K", note: "about 16 MP" }
+    sources:
+      pricing: https://bfl.ai/pricing
+      specs: https://docs.bfl.ai/quick_start/pricing
+    verified: 2026-12-02
+  - id: flux-3-image-klein
+    name: "FLUX 3 Image Klein"
+    modality: image
+    status: active
+    prices:
+      - { currency: USD, unit: image, price: 0.008, resolution: "768", size: 768x768 }
+      - { currency: USD, unit: image, price: 0.009, resolution: "1K", note: "about 1 MP" }
+      - { currency: USD, unit: image, price: 0.011, resolution: "1.5K", note: "about 2 MP" }
+      - { currency: USD, unit: image, price: 0.014, resolution: "2K", note: "about 4 MP" }
+      - { currency: USD, unit: image, price: 0.036, resolution: "4K", note: "about 16 MP" }
+    sources:
+      pricing: https://bfl.ai/pricing
+      specs: https://docs.bfl.ai/quick_start/pricing
+    verified: 2026-12-02
+    notes: "Text-to-image and editing priced the same."
+  - id: flux-2-max
+    name: "FLUX.2 [max]"
+    modality: image
+    status: active
+    prices:
+      - { currency: USD, unit: image, price: 0.07, resolution: 1K, size: 1024x1024, note: "first megapixel; +$0.03 per additional megapixel" }
+    sources:
+      pricing: https://bfl.ai/pricing
+      specs: https://docs.bfl.ai/quick_start/pricing
+    verified: 2026-12-02
+    notes: "Megapixel-based pricing (output resolution)."
+  - id: flux-2-pro
+    name: "FLUX.2 [pro]"
+    modality: image
+    status: active
+    prices:
+      - { currency: USD, unit: image, price: 0.03, resolution: 1K, size: 1024x1024, note: "first megapixel; +$0.015 per additional megapixel" }
+    sources:
+      pricing: https://bfl.ai/pricing
+      specs: https://docs.bfl.ai/quick_start/pricing
+    verified: 2026-12-02
+    notes: "Megapixel-based pricing (output resolution)."
+  - id: flux-2-flex
+    name: "FLUX.2 [flex]"
+    modality: image
+    status: active
+    prices:
+      - { currency: USD, unit: image, price: 0.05, resolution: 1K, size: 1024x1024, note: "first megapixel; +$0.05 per additional megapixel" }
+    sources:
+      pricing: https://bfl.ai/pricing
+      specs: https://docs.bfl.ai/quick_start/pricing
+    verified: 2026-12-02
+    notes: "Megapixel-based pricing (output resolution)."
+  - id: flux-2-klein-9b
+    name: "FLUX.2 [klein] 9B"
+    modality: image
+    status: active
+    prices:
+      - { currency: USD, unit: image, price: 0.015, resolution: 1K, size: 1024x1024, note: "first megapixel; +$0.002 per additional megapixel" }
+    sources:
+      pricing: https://bfl.ai/pricing
+      specs: https://docs.bfl.ai/quick_start/pricing
+    verified: 2026-12-02
+    notes: "Megapixel-based pricing (output resolution)."
+  - id: flux-2-klein-4b
+    name: "FLUX.2 [klein] 4B"
+    modality: image
+    status: active
+    prices:
+      - { currency: USD, unit: image, price: 0.014, resolution: 1K, size: 1024x1024, note: "first megapixel; +$0.001 per additional megapixel" }
+    sources:
+      pricing: https://bfl.ai/pricing
+      specs: https://docs.bfl.ai/quick_start/pricing
+    verified: 2026-12-02
+    notes: "Megapixel-based pricing (output resolution)."
+  - id: flux-kontext-max
+    name: "FLUX.1 Kontext [max]"
+    modality: image
+    status: legacy
+    prices:
+      - { currency: USD, unit: image, price: 0.08 }
+    sources:
+      pricing: https://bfl.ai/pricing
+      specs: https://docs.bfl.ai/quick_start/pricing
+    verified: 2026-12-02
+    notes: "Listed as previous generation."
+  - id: flux-kontext-pro
+    name: "FLUX.1 Kontext [pro]"
+    modality: image
+    status: legacy
+    prices:
+      - { currency: USD, unit: image, price: 0.04 }
+    sources:
+      pricing: https://bfl.ai/pricing
+      specs: https://docs.bfl.ai/quick_start/pricing
+    verified: 2026-12-02
+    notes: "Listed as previous generation."
+  - id: flux-pro-1.1-ultra
+    name: "FLUX 1.1 [pro] Ultra"
+    modality: image
+    status: legacy
+    prices:
+      - { currency: USD, unit: image, price: 0.06 }
+    sources:
+      pricing: https://bfl.ai/pricing
+      specs: https://docs.bfl.ai/quick_start/pricing
+    verified: 2026-12-02
+    notes: "Listed as previous generation."
+  - id: flux-pro-1.1
+    name: "FLUX 1.1 [pro]"
+    modality: image
+    status: legacy
+    prices:
+      - { currency: USD, unit: image, price: 0.04 }
+    sources:
+      pricing: https://bfl.ai/pricing
+      specs: https://docs.bfl.ai/quick_start/pricing
+    verified: 2026-12-02
+    notes: "Listed as previous generation."
+  - id: flux-pro-1.0-fill
+    name: "FLUX.1 Fill [pro]"
+    modality: image
+    status: legacy
+    prices:
+      - { currency: USD, unit: image, price: 0.05 }
+    sources:
+      pricing: https://bfl.ai/pricing
+      specs: https://docs.bfl.ai/quick_start/pricing
+    verified: 2026-12-02
+    notes: "Listed as previous generation."
+  - id: flux-dev
+    name: "FLUX.1 [dev]"
+    modality: image
+    status: legacy
+    prices:
+      - { currency: USD, unit: image, price: 0.025 }
+    sources:
+      pricing: https://bfl.ai/pricing
+      specs: https://docs.bfl.ai/quick_start/pricing
+    verified: 2026-12-02
+    notes: "Listed as previous generation."

@@ -1,0 +1,86 @@
+# Baidu Qianfan non-text model prices, CNY. Source: https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya
+provider:
+  id: baidu
+  name: Baidu ERNIE
+  name_zh: 百度文心
+  region: cn
+  website: https://cloud.baidu.com/product/qianfan
+  domains: [cloud.baidu.com, baidu.com]
+  pricing_pages:
+    - url: https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya
+      note: 千帆 ModelBuilder 模型服务计费 (CNY). Third-party models hosted there (Qwen, BGE) are left out.
+models:
+  - id: musesteamer-air-image
+    name: "MuseSteamer Air Image"
+    modality: image
+    status: active
+    prices:
+      - currency: CNY
+        unit: image
+        price: 0.05
+        size: "1024x1024"
+    sources:
+      pricing: https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya
+    verified: 2026-12-02
+    notes: null
+  - id: MuseSteamer-Air-I2V
+    name: "MuseSteamer Air I2V (蒸汽机 Air)"
+    modality: video
+    status: active
+    prices:
+      - currency: CNY
+        unit: video
+        price: 1.0
+        duration: 5
+        mode: image-to-video
+        note: "1 积分 × 1 元/积分"
+    sources:
+      pricing: https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya
+    verified: 2026-12-02
+    notes: null
+  - id: ERNIE-Wizshot-ME
+    name: "ERNIE Wizshot ME"
+    modality: video
+    status: active
+    prices:
+      - currency: CNY
+        unit: second
+        price: 0.7
+        resolution: "1080p"
+    sources:
+      pricing: https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya
+    verified: 2026-12-02
+    notes: null
+  - id: ERNIE-Wizshot-R1
+    name: "ERNIE Wizshot R1"
+    modality: video
+    status: active
+    prices:
+      - currency: CNY
+        unit: second
+        price: 0.157
+        resolution: "720p"
+        mode: no-input-video
+      - currency: CNY
+        unit: second
+        price: 0.24
+        resolution: "720p"
+        mode: with-input-video
+        note: "billed on input + output seconds"
+    sources:
+      pricing: https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya
+    verified: 2026-12-02
+    notes: null
+  - id: Embedding-V1
+    name: Embedding-V1
+    modality: embedding
+    status: active
+    prices:
+      - currency: CNY
+        unit: "1m_tokens"
+        price: 0.5
+        note: "官方 0.0005 元/千tokens"
+    sources:
+      pricing: https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya
+    verified: 2026-12-02
+    notes: null

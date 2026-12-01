@@ -1,0 +1,36 @@
+// Datasets and pages beside the main price table: non-text model prices (media.json, /prices/media.html).
+import { readFileSync, writeFileSync, cpSync } from 'node:fs';
+import { join } from 'node:path';
+import { ROOT } from '../lib.mjs';
+import { loadMedia, buildMedia, mediaCsv } from './media.mjs';
+import { renderMediaPages } from './media-page.mjs';
+
+export function validateExtras() {
+  const media = loadMedia();
+  return { errors: [...media.errors], count: media.docs.reduce((n, d) => n + d.models.length, 0) };
+}
+
+function check(ajv, schemaFile, data, label) {
+  const valid = ajv.compile(JSON.parse(readFileSync(join(ROOT, 'schema', schemaFile), 'utf8')));
+  if (!valid(data)) {
+    for (const e of valid.errors.slice(0, 50)) console.error(`✗ ${label} ${e.instancePath} ${e.message}`);
+    process.exit(1);
+  }
+}
+
+// Writes the extra data files into dist/v1 and the pages into dist. Exits on a source or schema error.
+export function buildExtras({ ajv, fx, dist, siteUrl, repoUrl, generatedAt, rank }) {
+  const mediaSrc = loadMedia();
+  if (mediaSrc.errors.length) {
+    for (const e of mediaSrc.errors) console.error('✗ ' + e);
+    process.exit(1);
+  }
+  const media = buildMedia(mediaSrc.docs, fx, { homepage: siteUrl, repository: repoUrl, generatedAt, rank });
+  check(ajv, 'media.schema.json', media, 'media.json');
+  writeFileSync(join(dist, 'v1', 'media.json'), JSON.stringify(media, null, 1) + '\n');
+  writeFileSync(join(dist, 'v1', 'media.csv'), mediaCsv(media));
+  cpSync(join(ROOT, 'schema', 'media.schema.json'), join(dist, 'v1', 'media.schema.json'));
+  cpSync(join(ROOT, 'schema', 'media-source.schema.json'), join(dist, 'v1', 'media-source.schema.json'));
+  renderMediaPages({ media, dist, siteUrl });
+  return `${media.models.length} media models`;
+}

@@ -1,0 +1,66 @@
+# Runway API prices (Runway's own models only). Source: docs.dev.runwayml.com/guides/pricing (official).
+# Prices are in credits; 1 credit = $0.01 (converted below). Third-party models resold on Runway Dev (Kling, Veo, Seedance, ...) are left out.
+provider:
+  id: runway
+  name: Runway
+  region: intl
+  website: https://runwayml.com
+  domains: [runwayml.com]
+  pricing_pages:
+    - url: https://docs.dev.runwayml.com/guides/pricing/
+models:
+  - id: aleph2
+    name: Runway Aleph 2
+    modality: video
+    status: active
+    prices:
+      - { currency: USD, unit: second, price: 0.28, mode: video-to-video, note: "28 credits/s; 56-credit minimum per generation" }
+    sources:
+      pricing: https://docs.dev.runwayml.com/guides/pricing/
+    verified: 2026-12-02
+  - id: gen4.5
+    name: Runway Gen-4.5
+    modality: video
+    status: active
+    prices:
+      - { currency: USD, unit: second, price: 0.12, note: "12 credits/s" }
+    sources:
+      pricing: https://docs.dev.runwayml.com/guides/pricing/
+    verified: 2026-12-02
+  - id: gen4_turbo
+    name: Runway Gen-4 Turbo
+    modality: video
+    status: active
+    prices:
+      - { currency: USD, unit: second, price: 0.05, mode: image-to-video, note: "5 credits/s" }
+    sources:
+      pricing: https://docs.dev.runwayml.com/guides/pricing/
+    verified: 2026-12-02
+  - id: act_two
+    name: Runway Act-Two
+    modality: video
+    status: active
+    prices:
+      - { currency: USD, unit: second, price: 0.05, mode: performance-transfer, note: "5 credits/s" }
+    sources:
+      pricing: https://docs.dev.runwayml.com/guides/pricing/
+    verified: 2026-12-02
+  - id: gen4_image
+    name: Runway Gen-4 Image
+    modality: image
+    status: active
+    prices:
+      - { currency: USD, unit: image, price: 0.05, resolution: 720p, note: "5 credits" }
+      - { currency: USD, unit: image, price: 0.08, resolution: 1080p, note: "8 credits" }
+    sources:
+      pricing: https://docs.dev.runwayml.com/guides/pricing/
+    verified: 2026-12-02
+  - id: gen4_image_turbo
+    name: Runway Gen-4 Image Turbo
+    modality: image
+    status: active
+    prices:
+      - { currency: USD, unit: image, price: 0.02, note: "2 credits, any resolution" }
+    sources:
+      pricing: https://docs.dev.runwayml.com/guides/pricing/
+    verified: 2026-12-02

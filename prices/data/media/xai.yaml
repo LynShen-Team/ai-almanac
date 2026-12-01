@@ -1,0 +1,83 @@
+# xAI non-text model prices. Source: docs.x.ai/docs/models (official, "Image & Video Pricing" and "Voice Pricing").
+provider:
+  id: xai
+  name: xAI
+  name_zh: xAI
+  region: intl
+  website: https://x.ai
+  domains: [x.ai]
+  pricing_pages:
+    - url: https://docs.x.ai/docs/models.md
+      note: "Markdown export of the models page with image, video and voice price tables."
+models:
+  - id: grok-imagine-image-2.0
+    name: Grok Imagine Image 2.0
+    modality: image
+    status: active
+    prices:
+      - { currency: USD, unit: image, price: 0.04 }
+    sources:
+      pricing: https://docs.x.ai/docs/models
+      specs: https://docs.x.ai/developers/models/grok-imagine-image-2.0
+    verified: 2026-12-02
+  - id: grok-imagine-image
+    name: Grok Imagine Image
+    modality: image
+    status: active
+    prices:
+      - { currency: USD, unit: image, price: 0.02 }
+    sources:
+      pricing: https://docs.x.ai/docs/models
+    verified: 2026-12-02
+  - id: grok-imagine-video-1.5
+    name: Grok Imagine Video 1.5
+    modality: video
+    status: active
+    prices:
+      - { currency: USD, unit: second, price: 0.08 }
+    sources:
+      pricing: https://docs.x.ai/docs/models
+      specs: https://docs.x.ai/developers/models/grok-imagine-video-1.5
+    verified: 2026-12-02
+  - id: grok-imagine-video-1.5-lite
+    name: Grok Imagine Video 1.5 Lite
+    modality: video
+    status: active
+    prices:
+      - { currency: USD, unit: second, price: 0.02 }
+    sources:
+      pricing: https://docs.x.ai/docs/models
+      specs: https://docs.x.ai/developers/models/grok-imagine-video-1.5-lite
+    verified: 2026-12-02
+  - id: grok-imagine-video
+    name: Grok Imagine Video
+    modality: video
+    status: active
+    prices:
+      - { currency: USD, unit: second, price: 0.05 }
+    sources:
+      pricing: https://docs.x.ai/docs/models
+    verified: 2026-12-02
+  - id: grok-voice-transcribe-2.0
+    name: xAI Speech to Text
+    modality: asr
+    status: active
+    prices:
+      - { currency: USD, unit: hour, price: 0.10, mode: batch, note: "REST /v1/stt" }
+      - { currency: USD, unit: hour, price: 0.20, mode: streaming }
+    sources:
+      pricing: https://docs.x.ai/docs/models
+      specs: https://docs.x.ai/developers/model-capabilities/audio/voice
+    verified: 2026-12-02
+    notes: "Price table says 'Speech to Text'; model id taken from the voice guide."
+  - id: xai-tts
+    name: xAI Text to Speech
+    modality: tts
+    status: active
+    prices:
+      - { currency: USD, unit: 1m_chars, price: 15 }
+    sources:
+      pricing: https://docs.x.ai/docs/models
+      specs: https://docs.x.ai/developers/model-capabilities/audio/voice
+    verified: 2026-12-02
+    notes: "Endpoint /v1/tts; the docs give no model id, so this id is ours."

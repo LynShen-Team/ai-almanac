@@ -26,7 +26,7 @@ jobs:
       - name: Check build output
         run: |
           for f in index.html zh/index.html \
-                   prices/index.html prices/zh/index.html prices/v1/models.json prices/v1/models.csv \
+                   prices/index.html prices/zh/index.html prices/v1/models.json prices/v1/models.csv prices/v1/media.json prices/media.html prices/zh/media.html \
                    plans/index.html plans/zh/index.html plans/v1/plans.json plans/v1/plans.csv \
                    status/index.html status/zh/index.html status/v1/incidents.json status/v1/incidents.csv status/v1/daily.csv \
                    papers/index.html papers/zh/index.html papers/v1/papers.json papers/v1/hf-daily.csv papers/v1/arxiv.csv \

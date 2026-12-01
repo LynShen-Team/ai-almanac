@@ -1,0 +1,439 @@
+# MiniMax non-text model prices, CNY. Source: https://platform.minimax.cn/docs/pricing/overview. Music models are offline since 2026-08-20 and left out.
+provider:
+  id: minimax
+  name: MiniMax
+  name_zh: MiniMax
+  region: cn
+  website: https://www.minimax.cn
+  domains: [minimax.cn, minimaxi.com, minimax.io]
+  pricing_pages:
+    - url: https://platform.minimax.cn/docs/pricing/overview
+models:
+  - id: MiniMax-H3
+    name: "MiniMax H3"
+    modality: video
+    status: active
+    prices:
+      - currency: CNY
+        unit: second
+        price: 0.8
+        resolution: "2K"
+        note: "output video per second"
+      - currency: CNY
+        unit: second
+        price: 0.8
+        resolution: "2K"
+        mode: input-video
+        note: "input video per second"
+      - currency: CNY
+        unit: second
+        price: 0.5
+        resolution: "768p"
+        note: "output video per second"
+      - currency: CNY
+        unit: second
+        price: 0.5
+        resolution: "768p"
+        mode: input-video
+        note: "input video per second"
+      - currency: CNY
+        unit: image
+        price: 0.2
+        mode: input-image
+        note: "per input image beyond the free allowance"
+    sources:
+      pricing: https://platform.minimax.cn/docs/pricing/overview
+    verified: 2026-12-02
+    notes: "t2v, i2v, first-last-frame and reference share one price; first 5 input images per task free; audio input free."
+  - id: MiniMax-H3-Highspeed
+    name: "MiniMax H3 Highspeed"
+    modality: video
+    status: active
+    prices:
+      - currency: CNY
+        unit: second
+        price: 0.4
+        resolution: "768p"
+        note: "output video per second"
+      - currency: CNY
+        unit: second
+        price: 0.4
+        resolution: "768p"
+        mode: input-video
+        note: "input video per second"
+      - currency: CNY
+        unit: second
+        price: 0.26
+        resolution: "480p"
+        note: "output video per second"
+      - currency: CNY
+        unit: second
+        price: 0.26
+        resolution: "480p"
+        mode: input-video
+        note: "input video per second"
+      - currency: CNY
+        unit: image
+        price: 0.2
+        mode: input-image
+        note: "per input image beyond the free allowance"
+    sources:
+      pricing: https://platform.minimax.cn/docs/pricing/overview
+    verified: 2026-12-02
+    notes: "First 5 input images per task free."
+  - id: MiniMax-H3-Lite
+    name: "MiniMax H3 Lite"
+    modality: video
+    status: active
+    prices:
+      - currency: CNY
+        unit: second
+        price: 0.26
+        resolution: "768p"
+        note: "output video per second"
+      - currency: CNY
+        unit: second
+        price: 0.26
+        resolution: "768p"
+        mode: input-video
+        note: "input video per second"
+      - currency: CNY
+        unit: second
+        price: 0.16
+        resolution: "480p"
+        note: "output video per second"
+      - currency: CNY
+        unit: second
+        price: 0.16
+        resolution: "480p"
+        mode: input-video
+        note: "input video per second"
+      - currency: CNY
+        unit: image
+        price: 0.13
+        mode: input-image
+        note: "per input image beyond the free allowance"
+    sources:
+      pricing: https://platform.minimax.cn/docs/pricing/overview
+    verified: 2026-12-02
+    notes: "First 5 input images per task free."
+  - id: MiniMax-H3-Max
+    name: "MiniMax H3 Max"
+    modality: video
+    status: active
+    prices:
+      - currency: CNY
+        unit: second
+        price: 0.5
+        resolution: "768p"
+        note: "output video per second"
+      - currency: CNY
+        unit: second
+        price: 0.97
+        resolution: "768p"
+        mode: input-video
+        note: "input video per second"
+      - currency: CNY
+        unit: second
+        price: 0.33
+        resolution: "480p"
+        note: "output video per second"
+      - currency: CNY
+        unit: second
+        price: 0.37
+        resolution: "480p"
+        mode: input-video
+        note: "input video per second"
+      - currency: CNY
+        unit: image
+        price: 0.5
+        mode: input-image
+        note: "per input image beyond the free allowance"
+    sources:
+      pricing: https://platform.minimax.cn/docs/pricing/overview
+    verified: 2026-12-02
+    notes: "First 2 input images per task free."
+  - id: MiniMax-H3-Regeneration
+    name: "MiniMax H3 Regeneration"
+    modality: video
+    status: active
+    prices:
+      - currency: CNY
+        unit: second
+        price: 0.3
+        resolution: "2K"
+        mode: upscale
+        note: "768P → 2K, output video per second; input video also 0.30/s"
+    sources:
+      pricing: https://platform.minimax.cn/docs/pricing/overview
+    verified: 2026-12-02
+    notes: null
+  - id: MiniMax-Hailuo-2.3
+    name: "Hailuo 2.3"
+    modality: video
+    status: legacy
+    prices:
+      - currency: CNY
+        unit: video
+        price: 2.0
+        resolution: "768p"
+        duration: 6
+      - currency: CNY
+        unit: video
+        price: 4.0
+        resolution: "768p"
+        duration: 10
+      - currency: CNY
+        unit: video
+        price: 3.5
+        resolution: "1080p"
+        duration: 6
+    sources:
+      pricing: https://platform.minimax.cn/docs/pricing/overview
+    verified: 2026-12-02
+    notes: null
+  - id: MiniMax-Hailuo-2.3-Fast
+    name: "Hailuo 2.3 Fast"
+    modality: video
+    status: legacy
+    prices:
+      - currency: CNY
+        unit: video
+        price: 1.35
+        resolution: "768p"
+        duration: 6
+        mode: image-to-video
+      - currency: CNY
+        unit: video
+        price: 2.25
+        resolution: "768p"
+        duration: 10
+        mode: image-to-video
+      - currency: CNY
+        unit: video
+        price: 2.31
+        resolution: "1080p"
+        duration: 6
+        mode: image-to-video
+    sources:
+      pricing: https://platform.minimax.cn/docs/pricing/overview
+    verified: 2026-12-02
+    notes: null
+  - id: MiniMax-Hailuo-02
+    name: "Hailuo 02"
+    modality: video
+    status: legacy
+    prices:
+      - currency: CNY
+        unit: video
+        price: 2.0
+        resolution: "768p"
+        duration: 6
+      - currency: CNY
+        unit: video
+        price: 4.0
+        resolution: "768p"
+        duration: 10
+      - currency: CNY
+        unit: video
+        price: 3.5
+        resolution: "1080p"
+        duration: 6
+      - currency: CNY
+        unit: video
+        price: 0.6
+        resolution: "512p"
+        duration: 6
+        mode: image-to-video
+      - currency: CNY
+        unit: video
+        price: 1.0
+        resolution: "512p"
+        duration: 10
+        mode: image-to-video
+    sources:
+      pricing: https://platform.minimax.cn/docs/pricing/overview
+    verified: 2026-12-02
+    notes: null
+  - id: MiniMax-H3-Image
+    name: "MiniMax H3 Image"
+    modality: image
+    status: active
+    prices:
+      - currency: CNY
+        unit: "1m_tokens"
+        price: 15.0
+        meter: input_text
+      - currency: CNY
+        unit: "1m_tokens"
+        price: 10.0
+        meter: input_image
+      - currency: CNY
+        unit: "1m_tokens"
+        price: 25.0
+        meter: output_image
+      - currency: CNY
+        unit: image
+        price: 0.143
+        resolution: "1K"
+        size: "1024x1024"
+        note: "official reference cost, text-to-image"
+      - currency: CNY
+        unit: image
+        price: 0.1531
+        resolution: "2K"
+        size: "2048x2048"
+        note: "official reference cost, text-to-image"
+      - currency: CNY
+        unit: image
+        price: 0.4522
+        resolution: "4K"
+        size: "4096x4096"
+        note: "official reference cost, text-to-image; limited-time 50% off → 0.2261"
+    sources:
+      pricing: https://platform.minimax.cn/docs/pricing/overview
+    verified: 2026-12-02
+    notes: null
+  - id: MiniMax-H3-Image-Highspeed
+    name: "MiniMax H3 Image Highspeed"
+    modality: image
+    status: active
+    prices:
+      - currency: CNY
+        unit: "1m_tokens"
+        price: 15.0
+        meter: input_text
+      - currency: CNY
+        unit: "1m_tokens"
+        price: 20.0
+        meter: input_image
+      - currency: CNY
+        unit: "1m_tokens"
+        price: 50.0
+        meter: output_image
+      - currency: CNY
+        unit: image
+        price: 0.2319
+        resolution: "1K"
+        size: "1024x1024"
+        note: "official reference cost, text-to-image"
+      - currency: CNY
+        unit: image
+        price: 0.238
+        resolution: "2K"
+        size: "2048x2048"
+        note: "official reference cost, text-to-image"
+      - currency: CNY
+        unit: image
+        price: 0.855
+        resolution: "4K"
+        size: "4096x4096"
+        note: "official reference cost, text-to-image; limited-time 50% off → 0.4275"
+    sources:
+      pricing: https://platform.minimax.cn/docs/pricing/overview
+    verified: 2026-12-02
+    notes: null
+  - id: image-01
+    name: image-01
+    modality: image
+    status: legacy
+    prices:
+      - currency: CNY
+        unit: image
+        price: 0.025
+        note: "also image-01-live"
+    sources:
+      pricing: https://platform.minimax.cn/docs/pricing/overview
+    verified: 2026-12-02
+    notes: null
+  - id: speech-2.8-hd
+    name: "Speech 2.8 HD"
+    modality: tts
+    status: active
+    prices:
+      - currency: CNY
+        unit: "1m_chars"
+        price: 350.0
+        note: "官方 3.50 元/万字符; sync and async same price; 1 Chinese character counts as 2 chars"
+    sources:
+      pricing: https://platform.minimax.cn/docs/pricing/overview
+    verified: 2026-12-02
+    notes: null
+  - id: speech-2.8-turbo
+    name: "Speech 2.8 Turbo"
+    modality: tts
+    status: active
+    prices:
+      - currency: CNY
+        unit: "1m_chars"
+        price: 200.0
+        note: "官方 2.00 元/万字符; sync and async same price; 1 Chinese character counts as 2 chars"
+    sources:
+      pricing: https://platform.minimax.cn/docs/pricing/overview
+    verified: 2026-12-02
+    notes: null
+  - id: speech-2.6-hd
+    name: "Speech 2.6 HD"
+    modality: tts
+    status: legacy
+    prices:
+      - currency: CNY
+        unit: "1m_chars"
+        price: 350.0
+        note: "官方 3.50 元/万字符; sync and async same price; 1 Chinese character counts as 2 chars"
+    sources:
+      pricing: https://platform.minimax.cn/docs/pricing/overview
+    verified: 2026-12-02
+    notes: null
+  - id: speech-2.6-turbo
+    name: "Speech 2.6 Turbo"
+    modality: tts
+    status: legacy
+    prices:
+      - currency: CNY
+        unit: "1m_chars"
+        price: 200.0
+        note: "官方 2.00 元/万字符; sync and async same price; 1 Chinese character counts as 2 chars"
+    sources:
+      pricing: https://platform.minimax.cn/docs/pricing/overview
+    verified: 2026-12-02
+    notes: null
+  - id: speech-02-hd
+    name: "Speech 02 HD"
+    modality: tts
+    status: legacy
+    prices:
+      - currency: CNY
+        unit: "1m_chars"
+        price: 350.0
+        note: "官方 3.50 元/万字符; sync and async same price; 1 Chinese character counts as 2 chars"
+    sources:
+      pricing: https://platform.minimax.cn/docs/pricing/overview
+    verified: 2026-12-02
+    notes: null
+  - id: speech-02-turbo
+    name: "Speech 02 Turbo"
+    modality: tts
+    status: legacy
+    prices:
+      - currency: CNY
+        unit: "1m_chars"
+        price: 200.0
+        note: "官方 2.00 元/万字符; sync and async same price; 1 Chinese character counts as 2 chars"
+    sources:
+      pricing: https://platform.minimax.cn/docs/pricing/overview
+    verified: 2026-12-02
+    notes: null
+  - id: speech-to-text
+    name: "MiniMax Speech-to-Text"
+    modality: asr
+    status: active
+    prices:
+      - currency: CNY
+        unit: hour
+        price: 2.5
+        note: "官方 2.50 元/小时"
+    sources:
+      pricing: https://platform.minimax.cn/docs/pricing/overview
+    verified: 2026-12-02
+    notes: "Page lists the interface (Speech-to-Text), no model id."
