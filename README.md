@@ -1,82 +1,79 @@
 # AI Almanac
 
-Official LLM API prices, consumer AI subscription plans, and LLM API incidents and uptime, as open data and one site.
+Official LLM API prices, consumer AI subscription plans, and LLM API incidents, as open data with a small site on top.
 
-**Site:** https://loop.firmiana.si/ · **中文:** [README.zh-CN.md](README.zh-CN.md)
+Site: https://loop.firmiana.si/ · [中文](README.zh-CN.md)
 
-| section | what it answers | page | data |
-|---|---|---|---|
-| [API prices](prices/) | What does each model cost per token? | [/prices/](https://loop.firmiana.si/prices/) | `prices/v1/models.json`, `models.csv` |
-| [AI plans](plans/) | What do ChatGPT Plus, Claude Pro, Cursor, Kimi… give for the money? | [/plans/](https://loop.firmiana.si/plans/) | `plans/v1/plans.json`, `plans.csv` |
-| [API status](status/) | Is OpenAI (or Claude, DeepSeek…) down? Which API was most reliable? | [/status/](https://loop.firmiana.si/status/) | `status/v1/incidents.json`, `incidents.csv`, `daily.csv`, `monthly.csv` |
+![Screenshot of the site](docs/screenshot.png)
 
-Every number comes from the provider's own pricing page, plan page or status page, with a link to it. Nothing is
-measured or guessed. Data URLs live under `https://loop.firmiana.si/<section>/v1/` and will not change
-shape in a breaking way; each section's README documents its fields and JSON Schema.
+## Using the data
 
-```sh
-# Price of one model
-curl -s https://loop.firmiana.si/prices/v1/models.json | jq '.models[] | select(.id == "deepseek-flash") | .prices[0]'
+Everything is static JSON. No key, no rate limit beyond your HTTP client.
 
-# Plans around 20 USD a month
-curl -s https://loop.firmiana.si/plans/v1/plans.json | jq '.plans[] | select(.monthly_usd_equiv >= 15 and .monthly_usd_equiv <= 25) | .key'
-
-# API incidents open right now
-curl -s https://loop.firmiana.si/status/v1/incidents.json | jq '.incidents[] | select(.ongoing and .api)'
-```
-
-## How it stays current
-
-| job | when | what it does |
+| What | JSON | CSV |
 |---|---|---|
-| `status-update.yml` | every 30 min | reads official status pages, commits new incidents, rebuilds the site |
-| `prices-watch.yml` | daily | snapshots official pricing pages; a change opens an issue for a person to review |
-| `plans-watch.yml` | daily | the same for plan pages |
-| `prices-sync.yml` | every 6 h | refreshes reference prices from platforms with an official price API |
-| `pages.yml` | on push, daily | rebuilds and deploys the site |
+| API prices | https://loop.firmiana.si/prices/v1/models.json | `prices/v1/models.csv` |
+| Cloud and router reference prices | https://loop.firmiana.si/prices/v1/offers.json | `prices/v1/offers.csv` |
+| Subscription plans | https://loop.firmiana.si/plans/v1/plans.json | `plans/v1/plans.csv` |
+| Incidents | https://loop.firmiana.si/status/v1/incidents.json | `status/v1/incidents.csv`, `daily.csv`, `monthly.csv` |
 
-Prices and plans change only after a person checks the official page. A page that cannot be read opens an issue
-labelled `<section>-fetch-failure`; nothing is skipped silently.
-
-## Layout
-
-```
-prices/   API prices: data/providers/*.yaml, data/platforms/*.yaml, schema/, scripts/, site/
-plans/    AI plans:   data/vendors/*.yaml, schema/, scripts/, site/
-status/   API status: data/sources.yaml, data/incidents/*.json, schema/, scripts/
-scripts/  site-wide build: home page, top bar, validate and build all sections
-```
+Price of one model:
 
 ```sh
-npm ci
-npm run validate       # every section's data against its schema
-npm run build          # all sections + home page → dist/
-npm run fetch-status   # read the official status pages now
+curl -s https://loop.firmiana.si/prices/v1/models.json \
+  | jq '.models[] | select(.id == "deepseek-flash") | .prices[0]'
 ```
 
-This repository combines three earlier projects, with their history: `llm-pricebook`, `ai-plans` and `llm-uptime`
-(now archived).
+```json
+{ "tier": "standard", "currency": "CNY", "input": 2, "output": 8, "cache_read": 0.04, "source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing", ... }
+```
 
-## FAQ
+Prices are per 1M tokens, in the currency the provider publishes (CNY stays CNY). `prices[0]` is the model's main
+price; long-context bands, batch and regional prices follow. Each section's README and its `v1/*.schema.json`
+describe the fields.
 
-**Is OpenAI / Claude / Gemini / DeepSeek down right now?**
-The home page and the [status section](https://loop.firmiana.si/status/) show every incident providers
-posted in the last 24 hours, at most about 30 minutes behind their status pages.
+URLs and fields under `v1` won't change incompatibly. A breaking change would go to `v2`.
 
-**Which LLM API is cheapest?**
-The [prices section](https://loop.firmiana.si/prices/) sorts flagship models by price and lets you
-compare any models, in USD or CNY, with the official source for each price.
+There is also an export in the [models.dev](https://models.dev) format, `prices/v1/models-dev.json`, for tools that
+already read that.
 
-**Is ChatGPT Plus or Claude Pro better value?**
-The [plans section](https://loop.firmiana.si/plans/) puts plans of the same price side by side: models,
-usage limits and what is included, each with its official source.
+## Where the numbers come from
 
-**Can I use the data commercially?**
-Yes. Data is CC BY 4.0, code is MIT.
+- API prices: the provider's own pricing page or docs. Every price has its source URL and the date it was checked.
+  Prices that clouds and routers charge for other companies' models are kept apart in `offers.json`, as reference.
+- Plans: the vendor's pricing page and help centre.
+- Incidents: the provider's official status page. Providers without one are marked as such.
+
+A value we couldn't find on an official page is left empty and listed in `unverified`.
+
+## How often it updates
+
+- Incidents: status pages are read every 30 minutes.
+- Pricing and plan pages: fetched daily and compared with the last snapshot. A change opens an issue; a person checks
+  the page before any number in the data changes.
+- Platforms with an official price API (OpenRouter, DeepInfra): synced every 6 hours.
+- The site rebuilds daily, so announced price changes take effect on their date.
+
+## Fixing a number
+
+Open an [issue](https://github.com/LynShen-Team/ai-almanac/issues) with the entry and the official link. To fix it
+yourself, edit the YAML under `prices/data/` or `plans/data/` and run
+
+```sh
+npm ci && npm run build
+```
+
+The build validates every file against its schema. Only official sources are accepted.
+
+## Old URLs
+
+This repository merges `llm-pricebook`, `ai-plans` and `llm-uptime`, which are archived. Their
+`lynshen-team.github.io/...` pages redirect here. The old data URLs (for example
+`lynshen-team.github.io/llm-pricebook/v1/models.json`) keep working until 2027-03-31 and then go away; please switch to
+the URLs above.
 
 ## Licence
 
-- Data: [CC BY 4.0](DATA_LICENSE.md). Code: [MIT](LICENSE).
-- Provider icons in `prices/site/icons/` keep their own licence (see the file there).
+Data [CC BY 4.0](DATA_LICENSE.md), code [MIT](LICENSE). Provider icons in `prices/site/icons/` keep their own licence.
 
 Made by LynShen-Team

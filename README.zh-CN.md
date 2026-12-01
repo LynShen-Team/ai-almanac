@@ -1,49 +1,70 @@
-# AI 年鉴
+# AI Almanac
 
-大模型 API 官方价格、AI 会员套餐、各家 API 的故障与可用率，一份开放数据，一个网站。
+大模型 API 的官方价格、AI 会员套餐的价格和额度、各家 API 的故障记录，整理成公开数据，配一个网站方便看。
 
-**网站：** https://loop.firmiana.si/zh/ · **English:** [README.md](README.md)
+网站：https://loop.firmiana.si/ · [English](README.md)
 
-| 栏目 | 回答什么 | 网页 | 数据 |
-|---|---|---|---|
-| [API 价格](prices/) | 每个模型每百万 token 多少钱？ | [/prices/zh/](https://loop.firmiana.si/prices/zh/) | `prices/v1/models.json`、`models.csv` |
-| [会员套餐](plans/) | ChatGPT Plus、Claude Pro、Cursor、Kimi 会员……花同样的钱各给什么？ | [/plans/zh/](https://loop.firmiana.si/plans/zh/) | `plans/v1/plans.json`、`plans.csv` |
-| [服务状态](status/) | OpenAI（或 Claude、DeepSeek……）是不是挂了？哪家 API 最稳？ | [/status/zh/](https://loop.firmiana.si/status/zh/) | `status/v1/incidents.json`、`incidents.csv`、`daily.csv`、`monthly.csv` |
+![网站截图](docs/screenshot.png)
 
-每个数字都来自厂商自己的价格页、套餐页或状态页，并附链接；不自己测，也不猜。数据网址都在
-`https://loop.firmiana.si/<栏目>/v1/` 下，不会做不兼容的改动；字段和 JSON Schema 见各栏目的 README。
+## 用数据
 
-## 怎么保持更新
+三份数据都是静态 JSON，直接请求就行，不用 key。
 
-| 任务 | 频率 | 做什么 |
+| 内容 | JSON | CSV |
 |---|---|---|
-| `status-update.yml` | 每 30 分钟 | 读各家官方状态页，提交新事故，重建网站 |
-| `prices-watch.yml` | 每天 | 给官方价格页拍快照，有变化就开 issue，由人核对 |
-| `plans-watch.yml` | 每天 | 同上，针对会员套餐页 |
-| `prices-sync.yml` | 每 6 小时 | 从有官方价格接口的平台刷新参考价 |
-| `pages.yml` | 每次推送、每天 | 重建并发布网站 |
+| API 价格 | https://loop.firmiana.si/prices/v1/models.json | `prices/v1/models.csv` |
+| 云平台、路由平台的参考价 | https://loop.firmiana.si/prices/v1/offers.json | `prices/v1/offers.csv` |
+| 会员套餐 | https://loop.firmiana.si/plans/v1/plans.json | `plans/v1/plans.csv` |
+| 故障记录 | https://loop.firmiana.si/status/v1/incidents.json | `status/v1/incidents.csv`、`daily.csv`、`monthly.csv` |
 
-价格和套餐只在有人核对官网后才改。读不到的页面会自动开 `<栏目>-fetch-failure` 标签的 issue，不会悄悄跳过。
+查一个模型的价格：
 
-本仓库由三个旧项目合并而来，保留了各自的提交历史：`llm-pricebook`、`ai-plans`、`llm-uptime`（已归档）。
+```sh
+curl -s https://loop.firmiana.si/prices/v1/models.json \
+  | jq '.models[] | select(.id == "deepseek-flash") | .prices[0]'
+```
 
-## 常见问题
+```json
+{ "tier": "standard", "currency": "CNY", "input": 2, "output": 8, "cache_read": 0.04, "source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing", ... }
+```
 
-**OpenAI / Claude / Gemini / DeepSeek 是不是挂了？**
-首页和[服务状态](https://loop.firmiana.si/status/zh/)列出各家过去 24 小时在官方状态页发布的事故，最多晚约 30 分钟。
+价格都是每百万 token，币种按厂商官网原样写，人民币就是人民币。`prices[0]` 是这个模型的主价格；长上下文分档、批处理价、地区价在后面几行。字段说明在各目录的 README 和 `v1/*.schema.json` 里。
 
-**哪家大模型 API 最便宜？**
-[API 价格](https://loop.firmiana.si/prices/zh/)按价格排出各家旗舰模型，可以任选模型对比，美元、人民币都能看，每个价格附官方来源。
+`v1` 下的网址和字段不会做不兼容的改动，要改就另开 `v2`。
 
-**ChatGPT Plus 和 Claude Pro 哪个划算？**
-[会员套餐](https://loop.firmiana.si/plans/zh/)把同价位的套餐放在一起：能用哪些模型、用量限制、包含什么，都附官方来源。
+另外还有一份和 [models.dev](https://models.dev) 格式相同的导出：`prices/v1/models-dev.json`，用它那套格式的工具可以直接读。
 
-**能商用吗？**
-可以。数据 CC BY 4.0，代码 MIT。
+## 数据从哪来
 
-## 许可
+- API 价格只取厂商自己的价格页和文档，每条都带来源网址和核对日期。云平台和路由平台的价格单独放在 `offers.json`，只作参考。
+- 会员套餐取各家官网的定价页和帮助中心。
+- 故障记录取各家官方状态页。没有状态页的厂商会写明，不猜。
 
-- 数据：[CC BY 4.0](DATA_LICENSE.md)。代码：[MIT](LICENSE)。
-- `prices/site/icons/` 里的厂商图标沿用其原许可（见该目录下的文件）。
+官网上找不到的值留空，并列进 `unverified`。
+
+## 多久更新
+
+- 故障：每 30 分钟读一遍状态页。
+- 价格页和套餐页：每天抓一次，和上次的快照比；有变化就开 issue，人核对官网后再改数据，不会自动改价格。
+- OpenRouter、DeepInfra 这类有官方价格接口的平台：每 6 小时同步一次。
+- 网站每天重建一次，已公布的调价到日子自动生效。
+
+## 纠错
+
+在 [issues](https://github.com/LynShen-Team/ai-almanac/issues) 里贴出错的条目和官网链接就行。想直接改也可以：数据都是 YAML，改 `prices/data/`、`plans/data/` 下对应的文件，跑一遍
+
+```sh
+npm ci && npm run build
+```
+
+构建会按 schema 校验，通过了再提 PR。来源只认官方页面。
+
+## 旧网址
+
+这个仓库由 `llm-pricebook`、`ai-plans`、`llm-uptime` 三个项目合并而来，旧仓库已归档。旧的 `lynshen-team.github.io/...` 网页会跳到新网址；旧的数据网址（比如 `lynshen-team.github.io/llm-pricebook/v1/models.json`）保留到 2027-03-31，之后不再提供，请换成上面的新网址。
+
+## 许可证
+
+数据 [CC BY 4.0](DATA_LICENSE.md)，代码 [MIT](LICENSE)。`prices/site/icons/` 里的厂商图标沿用它们自己的许可证。
 
 Made by LynShen-Team
