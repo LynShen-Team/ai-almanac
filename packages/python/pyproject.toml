@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ai-almanac-data"
+version = "0.0.0"
+description = "Official LLM API prices and AI subscription plans as data, with a few lookup and cost helpers."
+readme = "README.md"
+license = "MIT AND CC-BY-4.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+keywords = ["llm", "pricing", "openai", "anthropic", "gemini", "deepseek", "tokens", "cost"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://loop.firmiana.si/"
+Source = "https://github.com/LynShen-Team/ai-almanac"
+Issues = "https://github.com/LynShen-Team/ai-almanac/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ai_almanac_data"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/ai_almanac_data", "README.md", "LICENSE", "tests"]
