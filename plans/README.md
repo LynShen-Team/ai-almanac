@@ -119,4 +119,4 @@ npm run build        # → dist/
 
 Corrections are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Please link the official page.
 
-Part of [AI Almanac](../README.md).
+Part of [Loop](../README.md).

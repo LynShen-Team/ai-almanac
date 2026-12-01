@@ -88,4 +88,4 @@ curl -s https://loop.firmiana.si/status/v1/incidents.json | jq '.incidents[] | s
 
 事故文字是各家原话，均附来源链接。厂商和产品名称归各自所有者。
 
-属于 [AI 年鉴](../README.zh-CN.md)。
+属于 [Loop](../README.zh-CN.md)。

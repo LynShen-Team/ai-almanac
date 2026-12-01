@@ -38,7 +38,7 @@ export function openapi({ endpoints, site, schemaUrl, feeds }) {
   return {
     openapi: '3.1.0',
     info: {
-      title: 'AI Almanac open data API',
+      title: 'Loop open data API',
       version: '1',
       description:
         'Official LLM API prices, subscription plans, API status, change log, news and livestreams, as static files. No key, CORS open, CC BY 4.0. Nothing under v1 changes incompatibly; a breaking change would go to v2.',

@@ -61,4 +61,4 @@ npm run build        # 输出到 dist/
 
 欢迎纠错，见 [CONTRIBUTING.md](CONTRIBUTING.md)，请附官网链接。
 
-属于 [AI 年鉴](../README.zh-CN.md)。
+属于 [Loop](../README.zh-CN.md)。

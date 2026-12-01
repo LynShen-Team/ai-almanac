@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://loop.firmiana.si/prices/v1/free.schema.json",
-  "title": "AI Almanac free.json (v1): free API quotas",
+  "title": "Loop free.json (v1): free API quotas",
   "description": "New-account credits, free tiers and free models of LLM API providers and platforms. Each offer links to the provider's own page and carries the date it was checked. Expired promotions are left out.",
   "type": "object",
   "additionalProperties": false,

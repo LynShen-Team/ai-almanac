@@ -38,7 +38,7 @@ export const TYPE_LABEL = {
 const S = {
   en: {
     lang: 'en',
-    title: 'Latest · AI Almanac',
+    title: 'Latest · Loop',
     h1: 'Latest',
     lede: 'New models, price changes, major incidents, official release notes and livestreams, newest first. Items marked unconfirmed were seen only on catalogues or forums.',
     updated: 'Updated',
@@ -67,7 +67,7 @@ const S = {
   },
   zh: {
     lang: 'zh-CN',
-    title: '最新动态 · AI 年鉴',
+    title: '最新动态 · Loop',
     h1: '最新动态',
     lede: '新模型、调价、重大故障、官方发布和直播，按时间倒序。标“待确认”的新模型只出现在聚合站或论坛，官方尚未列出。',
     updated: '更新于',
@@ -195,8 +195,8 @@ export function renderNews({ items, events, generated_at, now }, lang) {
 <link rel="canonical" href="${url}">
 <link rel="alternate" hreflang="en" href="${SITE}news/">
 <link rel="alternate" hreflang="zh-CN" href="${SITE}news/zh/">
-<link rel="alternate" type="application/atom+xml" title="AI Almanac — Latest" href="${SITE}api/v1/feeds/${lang === 'zh' ? 'zh/' : ''}all.atom">
-<link rel="alternate" type="application/feed+json" title="AI Almanac — Latest" href="${SITE}api/v1/feeds/all.json">
+<link rel="alternate" type="application/atom+xml" title="Loop — Latest" href="${SITE}api/v1/feeds/${lang === 'zh' ? 'zh/' : ''}all.atom">
+<link rel="alternate" type="application/feed+json" title="Loop — Latest" href="${SITE}api/v1/feeds/all.json">
 <meta property="og:title" content="${esc(L.title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">

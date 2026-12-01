@@ -117,9 +117,9 @@ SECTIONS[2].zh.short = '状态';
 const T = {
   en: {
     lang: 'en',
-    title: 'Home · AI Almanac',
-    brand: 'AI Almanac',
-    h1: 'AI Almanac',
+    title: 'Home · Loop',
+    brand: 'Loop',
+    h1: 'Loop',
     lede: 'Official LLM API prices, consumer AI plans, and API incidents and uptime. Official sources only, all open data.',
     other: '中文',
     otherShort: '中',
@@ -128,7 +128,7 @@ const T = {
     calm: 'No provider reported an incident.',
     hot: (n) => (n === 1 ? '1 provider reported incidents' : `${n} providers reported incidents`),
     ongoing: 'ongoing',
-    cheapest: 'Cheapest flagships, blended per 1M tokens',
+    cheapest: 'Cheapest main models, blended per 1M tokens',
     tier: (n) => `${n} plans around $20 a month`,
     topPapers: (d) => `Most upvoted papers · ${d}`,
     risingToday: 'Most stars gained today',
@@ -158,9 +158,9 @@ const T = {
   },
   zh: {
     lang: 'zh-CN',
-    title: '首页 · AI 年鉴',
-    brand: 'AI 年鉴',
-    h1: 'AI 年鉴',
+    title: '首页 · Loop',
+    brand: 'Loop',
+    h1: 'Loop',
     lede: '大模型 API 官方价格、AI 会员套餐、API 故障与可用率。只收官方来源，数据全部开放。',
     other: 'English',
     otherShort: 'EN',
@@ -169,7 +169,7 @@ const T = {
     calm: '各家官方都没有报告事故。',
     hot: (n) => `${n} 家报告了事故`,
     ongoing: '进行中',
-    cheapest: '最便宜的旗舰模型，每百万 token 综合价',
+    cheapest: '最便宜的主力模型，每百万 token 综合价',
     tier: (n) => `月付 20 美元左右的套餐 ${n} 个`,
     topPapers: (d) => `点赞最多的论文 · ${d}`,
     risingToday: '今天涨星最多',
@@ -217,17 +217,21 @@ const LIGHT = `--aa-bg:#f4f1ea;--aa-bg-2:#ebe6db;--aa-card:#fbf9f4;--aa-ink:#242
 --aa-s-a:#008a9e;--aa-s-b:#c9702a;--aa-s-off:#cfc6b6;--aa-value:rgb(0 138 158 / 7%);
 --aa-ok:#3d9a5b;--aa-st1:#e2bd4f;--aa-st2:#d4622a;--aa-st3:#9a2a2c;--aa-nodata:#e3ddd1;
 --aa-warn-ink:#8a5208;--aa-warn-bg:#f6ead2;--aa-shadow:0 1px 2px rgb(60 45 25 / 5%),0 12px 32px -18px rgb(60 45 25 / 22%);
---aa-grain-o:.55;--aa-mist:rgb(255 255 255 / 70%);--aa-mist-2:rgb(222 214 198 / 55%);color-scheme:light`;
+--aa-grain-o:.55;--aa-mist:rgb(255 255 255 / 70%);--aa-mist-2:rgb(222 214 198 / 55%);--aa-ink-rgb:36 32 27;--aa-acc:#b2702c;--aa-acc-rgb:178 112 44;color-scheme:light`;
 const DARK = `--aa-bg:#211f1c;--aa-bg-2:#2f2b27;--aa-card:#2a2724;--aa-ink:#ede6da;--aa-ink-2:#c4bcae;--aa-ink-3:#9d9486;--aa-rule:#3a3631;--aa-rule-2:#4b463f;--aa-hover:#322e2a;--aa-track:#3a3631;
 --aa-s-a:#239aa8;--aa-s-b:#d07a35;--aa-s-off:#4b463f;--aa-value:rgb(35 154 168 / 9%);
 --aa-ok:#43a063;--aa-st1:#e6c86a;--aa-st2:#e0823e;--aa-st3:#b3302c;--aa-nodata:#3a3631;
 --aa-warn-ink:#e7b565;--aa-warn-bg:#3a2f1f;--aa-shadow:0 1px 2px rgb(0 0 0 / 25%),0 14px 34px -18px rgb(0 0 0 / 45%);
---aa-grain-o:.35;--aa-mist:rgb(255 248 235 / 5%);--aa-mist-2:rgb(255 240 215 / 4%);color-scheme:dark`;
+--aa-grain-o:.35;--aa-mist:rgb(255 248 235 / 5%);--aa-mist-2:rgb(255 240 215 / 4%);--aa-ink-rgb:237 230 218;--aa-acc:#d49a5a;--aa-acc-rgb:212 154 90;color-scheme:dark`;
 
 const GRAIN = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
 
 export const THEME_CSS = (root) => `@font-face{font-family:"Source Serif 4";src:url("${root}_shared/source-serif-4.woff2") format("woff2-variations");font-weight:200 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
-:root{${LIGHT};--aa-serif:"Source Serif 4","Songti SC","STSong","Noto Serif SC","Source Han Serif SC","Noto Serif CJK SC","SimSun",Georgia,serif;--aa-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",Roboto,sans-serif;--aa-mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--aa-ease:cubic-bezier(.22,1,.36,1);--aa-ease-io:cubic-bezier(.65,0,.35,1);--aa-maxw:1200px;--aa-gutter:clamp(16px,4vw,40px);--aa-bar-h:56px;scroll-padding-top:calc(var(--aa-bar-h) + 12px)}
+@font-face{font-family:"Instrument Serif";src:url("${root}_shared/instrument-serif-regular.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Instrument Serif";font-style:italic;src:url("${root}_shared/instrument-serif-italic.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Geist";src:url("${root}_shared/geist.woff2") format("woff2-variations");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Geist Mono";src:url("${root}_shared/geist-mono.woff2") format("woff2-variations");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+:root{${LIGHT};--aa-serif:"Source Serif 4","Songti SC","STSong","Noto Serif SC","Source Han Serif SC","Noto Serif CJK SC","SimSun",Georgia,serif;--aa-disp:"Instrument Serif","Songti SC","STSong","Noto Serif SC","Source Han Serif SC","Noto Serif CJK SC","SimSun",Georgia,serif;--aa-sans:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",Roboto,sans-serif;--aa-mono:"Geist Mono","DM Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--aa-ease:cubic-bezier(.22,1,.36,1);--aa-ease-io:cubic-bezier(.65,0,.35,1);--aa-maxw:1200px;--aa-gutter:clamp(16px,4vw,40px);--aa-bar-h:56px;scroll-padding-top:calc(var(--aa-bar-h) + 12px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){${DARK}}}
 :root[data-theme=dark]{${DARK}}
 html{background:var(--aa-bg)}
@@ -242,8 +246,9 @@ html{scrollbar-color:var(--aa-rule-2) transparent;accent-color:var(--aa-ink);car
 .aa-bar__in{width:min(var(--aa-maxw),100% - 2 * var(--aa-gutter));margin-inline:auto;height:var(--aa-bar-h);display:flex;align-items:center;gap:6px}
 .aa-bar a,.aa-bar button{color:var(--aa-ink-2);text-decoration:none;white-space:nowrap;background:none;border:0;font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 10px;border-radius:999px;transition:color .2s var(--aa-ease),background-color .2s var(--aa-ease)}
 .aa-bar a:hover,.aa-bar button:hover{color:var(--aa-ink)}
-.aa-bar a.aa-brand{color:var(--aa-ink);font:600 19px/1 var(--aa-serif);letter-spacing:-.01em;padding-left:0;margin-right:18px;gap:9px}
+.aa-bar a.aa-brand{color:var(--aa-ink);font:400 26px/1 var(--aa-disp);letter-spacing:-.01em;padding-left:0;margin-right:18px;gap:9px}
 .aa-brand svg{flex:none}
+/* logo slot: replace .aa-logo's contents when the logo is final */.aa-logo{flex:none;width:17px;height:17px;border:1.4px solid currentColor;border-radius:50%;display:inline-block}
 .aa-nav{position:relative;display:flex;align-items:center;height:100%}
 .aa-nav a{height:100%;border-radius:0;padding:0 12px}
 .aa-nav a[aria-current]{color:var(--aa-ink);font-weight:600}.aa-more{position:relative;height:100%;display:flex;align-items:center}.aa-more>summary{list-style:none;cursor:pointer;color:var(--aa-ink-2);padding:0 12px;height:100%;display:flex;align-items:center;gap:4px;white-space:nowrap}.aa-more>summary::-webkit-details-marker{display:none}.aa-more>summary::after{content:'';width:5px;height:5px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s var(--aa-ease)}.aa-more[open]>summary::after{transform:translateY(1px) rotate(225deg)}.aa-more>summary:hover,.aa-more>summary[aria-current]{color:var(--aa-ink)}.aa-more>summary[aria-current]{font-weight:600}.aa-more__menu{position:absolute;top:calc(100% - 6px);left:0;min-width:180px;display:grid;padding:6px;background:var(--aa-card);border:1px solid var(--aa-rule);border-radius:12px;box-shadow:var(--aa-shadow);z-index:70}.aa-more__menu a{height:38px!important;padding:0 12px!important;border-radius:8px!important;justify-content:flex-start}.aa-more__menu a:hover{background:var(--aa-hover)}.aa-more__menu a[aria-current]{color:var(--aa-ink);font-weight:600}@media (prefers-reduced-motion:reduce){.aa-more>summary::after{transition:none}}
@@ -319,7 +324,7 @@ var t=b.querySelector('.aa-theme');t&&t.addEventListener('click',function(){var 
 var go=function(){d.dataset.theme=nx;try{localStorage.setItem('aa-theme',nx)}catch(e){}};if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(go);else go()});
 b.querySelectorAll('a[data-lang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('lang',a.dataset.lang)}catch(e){}})})})();`;
 
-const MARK = `<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><rect x="2" y="11" width="3.2" height="7" rx="1" fill="currentColor" opacity=".45"/><rect x="8.4" y="6.5" width="3.2" height="11.5" rx="1" fill="currentColor" opacity=".7"/><rect x="14.8" y="2" width="3.2" height="16" rx="1" fill="currentColor"/></svg>`;
+const MARK = `<span class="aa-logo" aria-hidden="true"></span>`;
 const GH = `<svg class="aa-ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>`;
 const THEME_ICONS = `<svg class="aa-ico aa-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><svg class="aa-ico aa-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M3.2 12.8l1.1-1.1M11.7 4.3l1.1-1.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>`;
 
@@ -513,7 +518,7 @@ export function renderHome(data, lang) {
     status += `<p class="live-st" data-live-status hidden></p>`;
   }
 
-  // Prices card: the three cheapest flagships.
+  // Prices card: the cheapest of the main models (flagship and light tiers).
   let prices = '';
   if (data.prices) {
     const cur = lang === 'zh' ? 'CNY' : 'USD';
@@ -640,7 +645,7 @@ export function renderHome(data, lang) {
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#211f1c" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='9' width='3' height='6' fill='%23a59c8c'/%3E%3Crect x='6.5' y='5' width='3' height='10' fill='%23a59c8c'/%3E%3Crect x='12' y='2' width='3' height='13' fill='%2324201b'/%3E%3C/svg%3E">
+<link rel="icon" href="${root}_shared/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${root}_shared/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <script>${THEME_HEAD_JS}</script>
 <script type="application/ld+json">${ld}</script>
@@ -701,7 +706,7 @@ else{var h1=s.offsetHeight;d.style.overflow='hidden';var a=d.animate({height:[h0
 
 // llms.txt at the site root: what is here and where the data is, for language-model readers.
 export function renderLlmsTxt() {
-  const lines = ['# AI Almanac', '', '> Official LLM API prices, consumer AI subscription plans, and LLM API incidents and uptime from official status pages. Open data (CC BY 4.0).', ''];
+  const lines = ['# Loop', '', '> Official LLM API prices, consumer AI subscription plans, and LLM API incidents and uptime from official status pages. Open data (CC BY 4.0).', ''];
   for (const s of SECTIONS) {
     lines.push(`## ${s.en.name}`, '', s.en.line, '', `- Page: ${BASE_URL}${s.id}/ (中文: ${BASE_URL}${s.id}/zh/)`);
     for (const [p, kind] of s.data) lines.push(`- ${kind}: ${BASE_URL}${s.id}/${p}`);

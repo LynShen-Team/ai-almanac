@@ -44,8 +44,7 @@ for (const s of ORDER) {
 
 // Shared assets (the display serif) at the site root.
 mkdirSync(join(DIST, '_shared'), { recursive: true });
-cpSync(join(ROOT, 'scripts', 'assets', 'source-serif-4.woff2'), join(DIST, '_shared', 'source-serif-4.woff2'));
-cpSync(join(ROOT, 'scripts', 'assets', 'OFL-SourceSerif4.txt'), join(DIST, '_shared', 'OFL-SourceSerif4.txt'));
+for (const f of readdirSync(join(ROOT, 'scripts', 'assets'))) cpSync(join(ROOT, 'scripts', 'assets', f), join(DIST, '_shared', f));
 
 // Same theme and the same bar on every section page, placed outside each app's own root so hydration is untouched.
 function walk(dir) {
@@ -65,13 +64,16 @@ for (const s of SECTIONS) {
     const zh = /<html[^>]*lang="zh/i.test(html);
     const lang = zh ? 'zh' : 'en';
     const root = rootOf(lang, s.id);
-    // One title pattern on every page: "Page · AI Almanac" / "页面名 · AI 年鉴".
-    if (!s.keepTitle) html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${s[lang].name} · ${zh ? 'AI 年鉴' : 'AI Almanac'}</title>`);
+    // One title pattern on every page: "Page · Loop" / "页面名 · Loop".
+    if (!s.keepTitle) html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${s[lang].name} · Loop</title>`);
     if (s.id === 'status') html = html.replace('<section id="now"><div class="shead"><h2>', '<section id="now"><p class="aa-live-line" data-live-status hidden></p><div class="shead"><h2>');
     html = html.replace(
       '<head>',
-      `<head>\n<script>${THEME_HEAD_JS}</script>\n<link rel="preload" href="${root}_shared/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>\n<style>${THEME_CSS(root)}</style>`,
+      `<head>\n<script>${THEME_HEAD_JS}</script>\n<link rel="preload" href="${root}_shared/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="${root}_shared/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>\n<style>${THEME_CSS(root)}</style>`,
     );
+    // One favicon for the whole site (the logo slot; replaced when the logo is final).
+    html = html.replace(/<link rel="icon"[^>]*>/g, '');
+    html = html.replace('</head>', `<link rel="icon" href="${root}_shared/favicon.svg" type="image/svg+xml">\n</head>`);
     html = html.replace(/<body([^>]*)>/i, (m) => `${m}\n${topBar(lang, s.id)}`);
     html = html.replace('</body>', `<script>${DETAILS_JS}</script>\n<script>${PLAYER_JS}</script>\n${s.id === 'status' ? `<script>${LIVE_STATUS_JS(root)}</script>\n` : ''}</body>`);
     writeFileSync(file, html);
@@ -88,7 +90,7 @@ writeFileSync(join(DIST, 'zh', 'index.html'), renderHome(data, 'zh'));
 writeFileSync(join(DIST, '.nojekyll'), '');
 writeFileSync(
   join(DIST, '404.html'),
-  `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Not found · AI Almanac</title><meta name="color-scheme" content="light dark"><script>${THEME_HEAD_JS}</script><style>${THEME_CSS(BASE_URL)}body{margin:0;color:var(--aa-ink);font:16px/1.6 var(--aa-sans)}main{padding:64px 24px;text-align:center}main a{color:inherit}</style></head><body><main><p>Page not found. <a href="${BASE_URL}">AI Almanac</a> · <a href="${BASE_URL}zh/">AI 年鉴</a></p></main></body></html>`,
+  `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Not found · Loop</title><meta name="color-scheme" content="light dark"><script>${THEME_HEAD_JS}</script><style>${THEME_CSS(BASE_URL)}body{margin:0;color:var(--aa-ink);font:16px/1.6 var(--aa-sans)}main{padding:64px 24px;text-align:center}main a{color:inherit}</style></head><body><main><p>Page not found. <a href="${BASE_URL}">Loop</a> · <a href="${BASE_URL}zh/">中文</a></p></main></body></html>`,
 );
 // Post-build steps: every scripts/post/*.mjs (not starting with _) in name order, each with a default export
 // ({ dist, baseUrl }). They add files built from the finished site: Markdown copies, llms.txt, sitemap, badges.

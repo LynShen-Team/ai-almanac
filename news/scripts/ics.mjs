@@ -16,7 +16,7 @@ function fold(line) {
 }
 
 export function toIcs(events, generatedAt) {
-  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//AI Almanac//Livestreams and events//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:AI Almanac — AI livestreams and events', 'X-PUBLISHED-TTL:PT1H'];
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Loop//Livestreams and events//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:Loop — AI livestreams and events', 'X-PUBLISHED-TTL:PT1H'];
   for (const e of events) {
     L.push('BEGIN:VEVENT', `UID:${e.id}@loop.firmiana.si`, `DTSTAMP:${stamp(generatedAt)}`);
     if (e.date_only) {
