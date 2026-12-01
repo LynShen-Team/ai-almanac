@@ -97,6 +97,9 @@ and its recovery only where the outage message went; past 10 alerts in one read,
 
 ## Tests
 
+Not yet tried against the real platforms; the tests use simulated receivers.
+
+
 ```sh
 go test ./...
 ```

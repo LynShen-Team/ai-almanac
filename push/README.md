@@ -78,6 +78,10 @@ When messages go out:
 Messages are plain text with a title line such as `【Loop 故障】`, Beijing time for Chinese subscribers and UTC
 for English ones, and an unsubscribe link at the end.
 
+**Not yet tried against the real platforms.** The formats and signatures follow each platform's published webhook
+docs and are checked against simulated receivers in tests. If a message looks wrong or is refused, open an issue or a
+pull request.
+
 ## Service
 
 [`server/`](server) is the service behind the page: a single Go binary with SQLite. Its README covers running your own.
