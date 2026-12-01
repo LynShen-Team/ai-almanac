@@ -25,7 +25,9 @@ handle /push/api/* {
 }
 ```
 
-The first read of the feed only remembers what is in it, so a new install doesn't send old events.
+The first read of a feed only remembers what is in it, so a new install, or a switch to another feed, doesn't send old events.
+
+With an API change list, only items marked `confirmed` (or with no status) are sent, and their types map onto the five push types: `new-model` → new, `price-change` / `upcoming-price` / `plan-change` → price, `removed` → retire, `incident-opened` → outage, `event` → live. Other types are skipped.
 
 ## Settings
 
@@ -36,7 +38,7 @@ All from the environment.
 | `PUSH_KEY` or `PUSH_KEY_FILE` | (required) | 32+ random bytes, hex or base64. Encrypts the stored addresses and secrets |
 | `PUSH_DB` | `push.db` | SQLite file |
 | `PUSH_LISTEN` | `127.0.0.1:8796` | |
-| `PUSH_FEED` | `https://loop.firmiana.si/push/v1/events.json` | URL or local file |
+| `PUSH_FEED` | `https://loop.firmiana.si/push/v1/events.json` | URL or local file: `push/v1/events.json`, or an API change list such as `api/v1/changes.json` |
 | `PUSH_FEED_INTERVAL` | `5m` | |
 | `PUSH_MAX_AGE` | `72h` | events older than this are not sent |
 | `PUSH_BASE_URL` | `https://loop.firmiana.si` | where the page and unsubscribe links live |

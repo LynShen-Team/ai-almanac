@@ -2,7 +2,6 @@ package main
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
@@ -90,10 +89,10 @@ func (w *Worker) readFeed(ctx context.Context) (f *Feed, commit func(), err erro
 			return nil, nil, err
 		}
 		req.Header.Set("User-Agent", "AI-Almanac-Push/1.0 (+https://loop.firmiana.si/push/)")
-		if v, _ := w.Store.Meta("feed_etag:"+w.Cfg.Feed); v != "" {
+		if v, _ := w.Store.Meta("feed_etag:" + w.Cfg.Feed); v != "" {
 			req.Header.Set("If-None-Match", v)
 		}
-		if v, _ := w.Store.Meta("feed_modified:"+w.Cfg.Feed); v != "" {
+		if v, _ := w.Store.Meta("feed_modified:" + w.Cfg.Feed); v != "" {
 			req.Header.Set("If-Modified-Since", v)
 		}
 		resp, err := w.FeedClient.Do(req)
@@ -122,7 +121,7 @@ func (w *Worker) readFeed(ctx context.Context) (f *Feed, commit func(), err erro
 			return nil, nil, err
 		}
 		stamp := st.ModTime().UTC().Format(time.RFC3339Nano) + fmt.Sprintf("/%d", st.Size())
-		if v, _ := w.Store.Meta("feed_modified:"+w.Cfg.Feed); v == stamp {
+		if v, _ := w.Store.Meta("feed_modified:" + w.Cfg.Feed); v == stamp {
 			return nil, commit, nil
 		}
 		raw, err = os.ReadFile(src)
@@ -178,7 +177,7 @@ func (w *Worker) handleFeed(f *Feed) error {
 	if err != nil {
 		return err
 	}
-	if boot, _ := w.Store.Meta("bootstrapped:"+w.Cfg.Feed); boot == "" {
+	if boot, _ := w.Store.Meta("bootstrapped:" + w.Cfg.Feed); boot == "" {
 		log.Printf("feed: first run, %d events remembered, none sent", len(ids))
 		return w.Store.SetMeta("bootstrapped:"+w.Cfg.Feed, now.UTC().Format(time.RFC3339))
 	}
