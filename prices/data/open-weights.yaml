@@ -1,0 +1,57 @@
+# Open-weight models whose maker publishes the weights but sells no API of its own for them.
+# Listing one here lets platform files point at it (`canonical: <maker>/<id>`) and puts it in the hosting comparison.
+# Models the maker also sells through its own API belong in data/providers/<maker>.yaml instead (with open_weights: true).
+models:
+  - key: openai/gpt-oss-120b
+    name: gpt-oss-120b
+    family: gpt-oss
+    license: Apache-2.0
+    context_window: 131072
+    source: https://openai.com/index/introducing-gpt-oss/
+    verified: 2026-12-02
+  - key: openai/gpt-oss-20b
+    name: gpt-oss-20b
+    family: gpt-oss
+    license: Apache-2.0
+    context_window: 131072
+    source: https://openai.com/index/introducing-gpt-oss/
+    verified: 2026-12-02
+  - key: google/gemma-4-31b-it
+    name: Gemma 4 31B
+    family: gemma-4
+    license: Gemma 4 license
+    context_window: 262144
+    source: https://ai.google.dev/gemma/docs/core
+    verified: 2026-12-02
+  - key: google/gemma-4-26b-a4b-it
+    name: Gemma 4 26B A4B
+    family: gemma-4
+    license: Gemma 4 license
+    context_window: 262144
+    source: https://ai.google.dev/gemma/docs/core
+    verified: 2026-12-02
+  - key: google/gemma-4-e4b-it
+    name: Gemma 4 E4B
+    family: gemma-4
+    license: Gemma 4 license
+    context_window: 131072
+    source: https://ai.google.dev/gemma/docs/core
+    verified: 2026-12-02
+  - key: google/gemma-3-27b-it
+    name: Gemma 3 27B
+    family: gemma-3
+    license: Gemma license
+    source: https://ai.google.dev/gemma/docs/core
+    verified: 2026-12-02
+  - key: google/gemma-3-12b-it
+    name: Gemma 3 12B
+    family: gemma-3
+    license: Gemma license
+    source: https://ai.google.dev/gemma/docs/core
+    verified: 2026-12-02
+  - key: google/gemma-3-4b-it
+    name: Gemma 3 4B
+    family: gemma-3
+    license: Gemma license
+    source: https://ai.google.dev/gemma/docs/core
+    verified: 2026-12-02

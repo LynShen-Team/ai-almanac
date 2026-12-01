@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://loop.firmiana.si/prices/v1/open-weights.schema.json",
+  "title": "Open-weight models without a maker API (source file data/open-weights.yaml)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["models"],
+  "properties": {
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "name", "license", "source", "verified"],
+        "properties": {
+          "key": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*/[A-Za-z0-9][A-Za-z0-9._:@-]*$", "description": "maker/model-id, as platform files write it in `canonical`" },
+          "name": { "type": "string", "minLength": 1 },
+          "family": { "type": "string" },
+          "license": { "type": "string", "minLength": 1 },
+          "context_window": { "type": "integer", "minimum": 1 },
+          "release_date": { "type": "string", "format": "date" },
+          "source": { "type": "string", "format": "uri", "pattern": "^https://" },
+          "verified": { "type": "string", "format": "date" }
+        }
+      }
+    }
+  }
+}

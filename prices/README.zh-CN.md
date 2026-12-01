@@ -37,6 +37,9 @@ OpenRouter、硅基流动等）的参考价，开放数据，每个价格都附�
 - `models.json` 只放厂商自己的官方价。
 - `offers.json` 放云平台和路由平台为别家模型公布的价格，每条用 `canonical`（厂商/模型 id）对应到 `models.json` 里的模型。
   这些是参考价，取自各平台自己的价格页或价格接口；OpenRouter 和 DeepInfra 每 6 小时从官方价格接口自动同步一次。
+- 原厂只放权重、不卖 API 的开源模型（gpt-oss、Gemma 等）登记在 `data/open-weights.yaml`，`offers.json` 的 `weights_only`
+  里也有，平台价可以指向它们。`/prices/zh/hosting.html` 把每个开源模型在各平台的价格放在一起比。各平台里只有 OpenRouter
+  和 DeepInfra 有免密钥的价格接口，其他平台按文档页手工维护。
 - `media.json` 放非文本模型。每行价格自带计费单位 `unit`（`image` 张、`second` 秒、`video` 条、`minute` 分钟、`hour` 小时、
   `1m_chars` 百万字符、`1m_tokens` 百万 token、`1k_requests` 千次），并写明适用的规格（分辨率、质量档、时长、是否带音频、模式、计量项）。
   单位统一过：按万字符标价的乘 100 记成百万字符，原价写在 `note`。源文件在 `data/media/`。页面：`/prices/zh/media.html`。
