@@ -193,3 +193,18 @@ tr.is-open td.c-list li:nth-child(n + 4) { animation: rise 0.4s var(--ease) both
   .card, .rise, tr.is-open td.c-list li { animation: none !important; }
   .card, .seg__ind, .more-btn svg { transition: none; }
 }
+
+/* coding tools side by side */
+.coding { padding-block: 26px 8px; }
+.cx-wrap { max-height: min(80vh, 860px); }
+table.cx { min-width: 960px; }
+.cx .c-prod { width: 160px; }
+.cx-free { width: 150px; }
+.cx-entry { width: 220px; }
+.cx-higher { min-width: 220px; }
+.cx-yes { display: block; font-weight: 600; }
+.cx-price { white-space: nowrap; font-weight: 600; }
+.cx-q { display: block; color: var(--muted); font-size: 12px; }
+.cx-up { margin: 0; padding: 0; list-style: none; }
+.cx-up li + li { margin-top: 6px; }
+.cx-up b { font-weight: 600; }

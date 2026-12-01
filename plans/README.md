@@ -35,6 +35,7 @@ change and once a day.
   "models":   [{ "en": "…", "zh": "…", "unverified": false, "source": null }],
   "limits":   [ … ],
   "features": [ … ],
+  "quota": { "amount": 300, "unit": "requests", "per": "month" },  // only when the vendor states a number; else null
   "sources": ["https://claude.com/pricing", "…"], "verified": "2026-11-30"
 }
 ```

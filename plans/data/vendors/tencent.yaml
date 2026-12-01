@@ -30,7 +30,11 @@ products:
             monthly: 0
             annual: null
             source: https://www.codebuddy.cn/pricing/
-            verified: 2026-11-30
+            verified: 2026-12-02
+        quota:
+          amount: 500
+          unit: credits
+          per: month
         models:
           - text: { en: "Auto model routing (all models free for a limited time)", zh: "Auto 模型调度（限时免费可选全模型）" }
         limits:
@@ -41,7 +45,7 @@ products:
           - text: { en: "Cross-file understanding; code from comments", zh: "跨文件理解；注释生成代码" }
           - text: { en: "No CLI access", zh: "不含 CLI 访问" }
         sources: [https://www.codebuddy.cn/pricing/]
-        verified: 2026-11-30
+        verified: 2026-12-02
       - id: standard
         name: Standard
         name_zh: 标准版
@@ -52,7 +56,11 @@ products:
             annual: 672
             note: { en: "Single month ¥99; auto-renew monthly (连续包月) ¥70. Annual is the 连续包年 total (list ¥1,188).", zh: "单月 ¥99；连续包月 ¥70。年价为连续包年总价（原价 ¥1,188）。" }
             source: https://www.codebuddy.cn/pricing/
-            verified: 2026-11-30
+            verified: 2026-12-02
+        quota:
+          amount: 4000
+          unit: credits
+          per: month
         models:
           - text: { en: "All models selectable", zh: "全部模型可选" }
         limits:
@@ -63,7 +71,7 @@ products:
           - text: { en: "CLI access", zh: "CLI 访问" }
           - text: { en: "Early feature access (rolled out by resources)", zh: "功能抢先体验（依资源逐步开放）" }
         sources: [https://www.codebuddy.cn/pricing/]
-        verified: 2026-11-30
+        verified: 2026-12-02
       - id: advanced
         name: Advanced
         name_zh: 高级版
@@ -74,7 +82,11 @@ products:
             annual: 1344
             note: { en: "Single month ¥199; auto-renew monthly (连续包月) ¥140. Annual is the 连续包年 total (list ¥2,388).", zh: "单月 ¥199；连续包月 ¥140。年价为连续包年总价（原价 ¥2,388）。" }
             source: https://www.codebuddy.cn/pricing/
-            verified: 2026-11-30
+            verified: 2026-12-02
+        quota:
+          amount: 9000
+          unit: credits
+          per: month
         models:
           - text: { en: "All models selectable", zh: "全部模型可选" }
         limits:
@@ -84,7 +96,7 @@ products:
         features:
           - text: { en: "CLI access", zh: "CLI 访问" }
         sources: [https://www.codebuddy.cn/pricing/]
-        verified: 2026-11-30
+        verified: 2026-12-02
       - id: flagship
         name: Flagship
         name_zh: 旗舰版
@@ -95,7 +107,11 @@ products:
             annual: 6720
             note: { en: "Promotional 连续包月 / 连续包年 prices stated in the page FAQ; the comparison table lists ¥999/month. Buddy One VIP (adds Tencent Meeting Pro, Tencent Docs Super Member Plus, 1 TB shared storage) costs the same during the promotion.", zh: "推广期连续包月/包年价，见页面常见问题；对比表原价 ¥999/月。推广期 Buddy One VIP（另含腾讯会议专业版、腾讯文档超级会员 Plus、1TB 共享存储）同价。" }
             source: https://www.codebuddy.cn/pricing/
-            verified: 2026-11-30
+            verified: 2026-12-02
+        quota:
+          amount: 50000
+          unit: credits
+          per: month
         models:
           - text: { en: "All models", zh: "全部模型" }
         limits:
@@ -106,7 +122,7 @@ products:
           - text: { en: "Priority early feature access", zh: "功能抢先体验优先" }
           - text: { en: "CLI access", zh: "CLI 访问" }
         sources: [https://www.codebuddy.cn/pricing/]
-        verified: 2026-11-30
+        verified: 2026-12-02
   - id: codebuddy-intl
     name: CodeBuddy (International)
     name_zh: CodeBuddy（国际站）
@@ -122,7 +138,12 @@ products:
             monthly: 0
             annual: null
             source: https://www.codebuddy.ai/pricing
-            verified: 2026-11-30
+            verified: 2026-12-02
+        quota:
+          amount: 100
+          unit: credits
+          per: month
+          note: { en: "Excludes daily active bonus", zh: "不含每日活跃奖励" }
         models:
           - text: { en: "Auto model routing (all models free for a limited time)", zh: "Auto 模型调度（限时免费可选全模型）" }
         limits:
@@ -132,7 +153,7 @@ products:
           - text: { en: "Experts, skills and connectors", zh: "专家、技能和连接器" }
           - text: { en: "Cross-file understanding; code from comments", zh: "跨文件理解；注释生成代码" }
         sources: [https://www.codebuddy.ai/pricing]
-        verified: 2026-11-30
+        verified: 2026-12-02
       - id: pro
         name: Pro
         audience: individual
@@ -142,7 +163,12 @@ products:
             annual: 96
             note: { en: "Monthly: $10/month after a $7 first month for new subscribers (auto-renew). Annual: shown as $8/month billed yearly ($96).", zh: "月付：新用户连续包月首月 $7，之后每月 $10。年付：页面显示 $8/月，按年计费（$96）。" }
             source: https://www.codebuddy.ai/pricing
-            verified: 2026-11-30
+            verified: 2026-12-02
+        quota:
+          amount: 2000
+          unit: credits
+          per: month
+          note: { en: "Excludes daily active bonus", zh: "不含每日活跃奖励" }
         models:
           - text: { en: "All models", zh: "可使用全部模型" }
         limits:
@@ -152,4 +178,4 @@ products:
           - text: { en: "Experts, skills and connectors", zh: "专家、技能和连接器" }
           - text: { en: "Early feature access (rolled out gradually)", zh: "功能抢先体验（逐步开放）" }
         sources: [https://www.codebuddy.ai/pricing]
-        verified: 2026-11-30
+        verified: 2026-12-02

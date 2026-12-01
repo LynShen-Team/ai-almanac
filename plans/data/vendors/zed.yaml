@@ -1,0 +1,77 @@
+vendor:
+  id: zed
+  name: Zed Industries
+  name_zh: Zed
+  region: intl
+  website: https://zed.dev
+  domains: [zed.dev]
+  pages:
+    - url: https://zed.dev/pricing
+products:
+  - id: zed
+    name: Zed
+    category: coding
+    url: https://zed.dev
+    note:
+      en: "Open-source code editor with hosted AI. No annual prices listed."
+      zh: "开源代码编辑器，附托管 AI。未列年付价。"
+    plans:
+      - id: personal
+        name: Personal
+        name_zh: 个人免费版
+        audience: individual
+        free: true
+        prices:
+          - currency: USD
+            monthly: 0
+            annual: null
+            source: https://zed.dev/pricing
+            verified: 2026-12-02
+        models:
+          - text: { en: "Your own API keys or external agents (e.g. Claude Agent, Codex CLI)", zh: "自带 API Key 或外部智能体（如 Claude Agent、Codex CLI）" }
+        limits: []
+        features: []
+        sources: [https://zed.dev/pricing]
+        verified: 2026-12-02
+      - id: pro
+        name: Pro
+        audience: individual
+        prices:
+          - currency: USD
+            monthly: 10
+            annual: null
+            note: { en: "14-day free trial with $5 of GPT-6 Luna usage, no card needed", zh: "14 天免费试用，含 $5 GPT-6 Luna 用量，无需绑卡" }
+            source: https://zed.dev/pricing
+            verified: 2026-12-02
+        quota:
+          amount: 5
+          unit: usd
+          per: month
+        models:
+          - text: { en: "Zed-hosted models, plus your own keys", zh: "Zed 托管模型，也可自带 Key" }
+        limits:
+          - text: { en: "$5 of tokens included; beyond that API list price +10%", zh: "含 $5 token；超出按 API 价加 10%" }
+          - text: { en: "Unlimited edit predictions", zh: "编辑预测不限量" }
+        features:
+          - text: { en: "Optional spending cap", zh: "可设花费上限" }
+        sources: [https://zed.dev/pricing]
+        verified: 2026-12-02
+      - id: business
+        name: Business
+        audience: team
+        prices:
+          - currency: USD
+            monthly: 30
+            annual: null
+            per_seat: true
+            note: { en: "No bundled token credit; hosted AI at standard usage rates", zh: "不含 token 额度；托管 AI 按标准用量计费" }
+            source: https://zed.dev/pricing
+            verified: 2026-12-02
+        models:
+          - text: { en: "Zed-hosted models or own keys; admins can restrict models", zh: "Zed 托管模型或自带 Key；管理员可限制模型" }
+        limits:
+          - text: { en: "Unlimited edit predictions", zh: "编辑预测不限量" }
+        features:
+          - text: { en: "Org-wide AI policies, unified spend, role-based access", zh: "组织级 AI 策略、统一花费、按角色授权" }
+        sources: [https://zed.dev/pricing]
+        verified: 2026-12-02

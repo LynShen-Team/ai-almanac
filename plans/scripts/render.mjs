@@ -78,6 +78,17 @@ const STR = {
     navTier: 'Around $20',
     navAll: 'All plans',
     navData: 'Data',
+    navCoding: 'Coding tools',
+    codingTitle: 'Coding tools side by side',
+    codingSub: (n) => `${n} coding assistants and agents, cheapest paid plan first. Individual plans, monthly price in the official currency.`,
+    colTool: 'Tool',
+    colFree: 'Free',
+    colEntry: 'Cheapest paid plan',
+    colHigher: 'Higher plans',
+    colEntryModels: 'Models (cheapest paid plan)',
+    noFree: 'No free plan',
+    quotaUnit: { requests: 'requests', credits: 'credits', usd: 'of usage', tokens: 'tokens', prompts: 'prompts', messages: 'messages', hours: 'hours' },
+    quotaPer: { month: '/mo', week: '/wk', day: '/day', '5h': '/5h' },
   },
   zh: {
     title: 'AI 会员价格对比：ChatGPT、Claude、Gemini、Cursor、Copilot、Kimi 等订阅的价格和额度',
@@ -147,6 +158,17 @@ const STR = {
     navTier: '20 美元档',
     navAll: '全部套餐',
     navData: '数据',
+    navCoding: '编程工具',
+    codingTitle: '编程工具对比',
+    codingSub: (n) => `${n} 个编程助手和智能体，按最便宜的付费档从低到高排。个人套餐，月付，官方币种。`,
+    colTool: '工具',
+    colFree: '免费档',
+    colEntry: '最便宜的付费档',
+    colHigher: '更高档位',
+    colEntryModels: '可用模型（最便宜的付费档）',
+    noFree: '无免费档',
+    quotaUnit: { requests: '次请求', credits: '点', usd: '用量', tokens: 'token', prompts: '次提示', messages: '条消息', hours: '小时' },
+    quotaPer: { month: '/月', week: '/周', day: '/天', '5h': '/5 小时' },
   },
 };
 
@@ -273,6 +295,71 @@ ${inc}
 </article>`;
 }
 
+function quotaText(q, lang, S) {
+  if (!q) return '';
+  const n = q.unit === 'usd' ? money(q.amount, 'USD', lang) : q.amount.toLocaleString(lang === 'zh' ? 'zh-CN' : 'en-US');
+  const sep = lang === 'zh' && q.unit !== 'tokens' ? '' : ' ';
+  return `${n}${sep}${S.quotaUnit[q.unit]}${S.quotaPer[q.per]}`;
+}
+
+function monthlyText(plan, lang, S) {
+  const r = plan.prices[0];
+  if (!r) return plan.free ? S.free : S.unverified;
+  if (r.monthly === 'unverified') return S.unverified;
+  if (typeof r.monthly === 'number') return r.monthly === 0 ? S.free : `${money(r.monthly, r.currency, lang)}${S.perMonth}`;
+  if (typeof r.annual === 'number') return `${money(r.annual, r.currency, lang)}${S.perYear}`;
+  return S.unverified;
+}
+
+// One row per coding product: its free plan, its cheapest paid plan (price, allowance, models) and the plans above.
+function codingSection(plans, lang, S) {
+  const groups = new Map();
+  for (const p of plans) {
+    if (p.category !== 'coding' || p.audience !== 'individual') continue;
+    const k = `${p.vendor}/${p.product}`;
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(p);
+  }
+  const usd = (p) => (typeof p.monthly_usd_equiv === 'number' ? p.monthly_usd_equiv : Infinity);
+  const rows = [...groups.values()]
+    .map((list) => {
+      const free = list.find((p) => p.free || p.monthly_usd_equiv === 0) || null;
+      const paid = list.filter((p) => p !== free && !p.free).sort((a, b) => usd(a) - usd(b));
+      return { first: list[0], free, entry: paid[0] || null, higher: paid.slice(1) };
+    })
+    .filter((g) => g.entry || g.free)
+    .sort((a, b) => (a.entry ? usd(a.entry) : Infinity) - (b.entry ? usd(b.entry) : Infinity));
+  const planLine = (p) => {
+    const q = quotaText(p.quota, lang, S);
+    return `<b>${esc(planName(p, lang))}</b> <span class="cx-price">${esc(monthlyText(p, lang, S))}</span>${q ? `<span class="cx-q">${esc(q)}</span>` : ''}`;
+  };
+  const body = rows
+    .map(({ first, free, entry, higher }) => {
+      const freeCell = free
+        ? `<span class="cx-yes">${esc(planName(free, lang))}</span>${free.quota ? `<span class="cx-q">${esc(quotaText(free.quota, lang, S))}</span>` : free.limits[0] ? `<span class="cx-q">${esc(free.limits[0][lang])}</span>` : ''}`
+        : `<span class="na">${S.noFree}</span>`;
+      const entryCell = entry ? `${planLine(entry)}${sourceLine(entry.prices[0], entry, S)}` : '<span class="na">—</span>';
+      const higherCell = higher.length ? `<ul class="cx-up">${higher.map((p) => `<li>${planLine(p)}</li>`).join('')}</ul>` : '<span class="na">—</span>';
+      return `<tr data-region="${first.vendor_region}">
+<td class="c-prod"><a class="pname" href="${esc(first.product_url)}" rel="noopener nofollow" target="_blank">${esc(productName(first, lang))}</a><span class="vname">${esc(vendorName(first, lang))}</span></td>
+<td class="cx-free">${freeCell}</td>
+<td class="cx-entry">${entryCell}</td>
+<td class="cx-higher">${higherCell}</td>
+<td class="c-list">${entry ? itemList(entry.models, lang, S, 3) : '<span class="na">—</span>'}</td>
+</tr>`;
+    })
+    .join('\n');
+  return `<section class="coding" id="coding">
+    <div class="all-head"><h2>${esc(S.codingTitle)}</h2><span class="count">${esc(S.codingSub(rows.length))}</span></div>
+    <div class="tbl-wrap cx-wrap">
+    <table class="cx">
+      <thead><tr><th>${S.colTool}</th><th>${S.colFree}</th><th>${S.colEntry}</th><th>${S.colHigher}</th><th>${S.colEntryModels}</th></tr></thead>
+      <tbody>${body}</tbody>
+    </table>
+    </div>
+  </section>`;
+}
+
 function controls(vendors, lang, S) {
   const vopts = vendors.map((v) => `<option value="${v.id}">${esc(lang === 'zh' ? v.name_zh : v.name)}</option>`).join('');
   const seg = (name, opts) =>
@@ -355,11 +442,12 @@ function page({ lang, dataset, siteUrl, repoUrl, css, js }) {
   <section class="hero" id="tier">
     <div class="phead">
       <div class="rise"><h1>${esc(S.heroTitle)}</h1><p class="sub">${esc(S.heroSub(tier.length, TIER_LOW, TIER_HIGH))}</p></div>
-      <nav class="subnav rise" style="--i:1" aria-label="${esc(S.brand)}"><a href="#tier">${esc(S.navTier)}</a><a href="#all">${esc(S.navAll)}</a><a href="#data">${esc(S.navData)}</a></nav>
+      <nav class="subnav rise" style="--i:1" aria-label="${esc(S.brand)}"><a href="#tier">${esc(S.navTier)}</a><a href="#coding">${esc(S.navCoding)}</a><a href="#all">${esc(S.navAll)}</a><a href="#data">${esc(S.navData)}</a></nav>
     </div>
     <div class="fold" id="fold"><div class="cards">${tier.map((p, i) => card(p, lang, S, fxDate, twin(p), i)).join('\n')}</div></div>
     <button type="button" class="more-btn" id="foldBtn" hidden data-more="${esc(S.showAll(tier.length))}" data-less="${esc(S.showLess)}"><span>${esc(S.showAll(tier.length))}</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </section>
+  ${codingSection(plans, lang, S)}
   <section class="all" id="all">
     <div class="all-head"><h2>${esc(S.tableTitle)}</h2><span class="count" id="count">${esc(S.shown(individual, plans.length))}</span></div>
     ${controls(dataset.vendors, lang, S)}

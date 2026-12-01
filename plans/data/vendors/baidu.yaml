@@ -28,7 +28,7 @@ products:
             monthly: 0
             annual: null
             source: https://comate.baidu.com/zh/pricing
-            verified: 2026-11-30
+            verified: 2026-12-02
         models: []
         limits:
           - text: { en: "5,000 credits once on first sign-up", zh: "首次注册赠送 5000 积分" }
@@ -37,7 +37,7 @@ products:
           - text: { en: "Spec mode; Figma to code; Mission mode", zh: "Spec 模式；Figma 转代码；Mission 工作模式" }
           - text: { en: "Custom agents, skills and rules", zh: "自定义智能体、技能、规则" }
         sources: [https://comate.baidu.com/zh/pricing]
-        verified: 2026-11-30
+        verified: 2026-12-02
       - id: pro
         name: Pro
         name_zh: 个人专业版
@@ -48,7 +48,11 @@ products:
             annual: null
             note: { en: "Page shows ¥59/month only; whether it auto-renews is not stated there.", zh: "页面仅显示 ¥59/月，未说明是否为连续包月。" }
             source: https://comate.baidu.com/zh/pricing
-            verified: 2026-11-30
+            verified: 2026-12-02
+        quota:
+          amount: 25000
+          unit: credits
+          per: month
         models:
           - text: { en: "Official models, switch freely; early access to leading Chinese models", zh: "官方模型无缝切换；优先体验国内 SOTA 模型" }
         limits:
@@ -58,7 +62,7 @@ products:
           - text: { en: "Everything in Free", zh: "包含标准版全部功能" }
           - text: { en: "High concurrency; dedicated inference service", zh: "高并发支持；专用推理服务" }
         sources: [https://comate.baidu.com/zh/pricing]
-        verified: 2026-11-30
+        verified: 2026-12-02
       - id: max
         name: Max
         name_zh: 个人旗舰版
@@ -69,7 +73,11 @@ products:
             annual: null
             note: { en: "Page shows ¥199/month only.", zh: "页面仅显示 ¥199/月。" }
             source: https://comate.baidu.com/zh/pricing
-            verified: 2026-11-30
+            verified: 2026-12-02
+        quota:
+          amount: 100000
+          unit: credits
+          per: month
         models:
           - text: { en: "Official models, switch freely; early access to leading Chinese models", zh: "官方模型无缝切换；优先体验国内 SOTA 模型" }
         limits:
@@ -80,4 +88,4 @@ products:
           - text: { en: "Everything in Pro", zh: "包含专业版全部功能" }
           - text: { en: "Early access to new features", zh: "优先体验新功能" }
         sources: [https://comate.baidu.com/zh/pricing]
-        verified: 2026-11-30
+        verified: 2026-12-02

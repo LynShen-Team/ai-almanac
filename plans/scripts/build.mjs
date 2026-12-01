@@ -126,6 +126,7 @@ function normalize(vendors, fx) {
           features: items(pl.features),
           note: pickText(pl.note),
           product_note: pickText(p.note),
+          quota: pl.quota ?? null,
           has_unverified: anyUnverified,
           sources: pl.sources,
           verified: pl.verified,
