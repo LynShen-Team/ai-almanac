@@ -10,6 +10,7 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { readJson, mainRow, money, isCurrent, esc } from './_lib.mjs';
+import { copyButtonHtml } from '../ui.mjs';
 import { THEME_CSS, THEME_HEAD_JS, HEAD_ICONS, DETAILS_JS, topBar } from '../home.mjs';
 
 const COLORS = { label: '#565048', price: '#007a8c', ok: '#3d8a55', warn: '#b8641f', bad: '#9a2a2c', none: '#8a8276' };
@@ -286,7 +287,7 @@ select{font:inherit;font-size:14px;color:var(--aa-ink);background:var(--aa-card)
 .row{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--aa-rule)}
 .row span{font-size:13px;color:var(--aa-ink-3)}
 .row code{font:12.5px/1.5 var(--aa-mono);color:var(--aa-ink);white-space:pre;overflow-x:auto;display:block;padding:2px 0}
-.row button{border:1px solid var(--aa-rule-2);background:none;color:var(--aa-ink-2);font:inherit;font-size:12.5px;border-radius:999px;padding:4px 12px;cursor:pointer;transition:background-color .2s,color .2s}
+.row button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--aa-rule-2);background:none;color:var(--aa-ink-2);font:inherit;font-size:12.5px;border-radius:999px;padding:4px 12px;cursor:pointer;transition:background-color .2s,color .2s}
 .row button:hover{background:var(--aa-hover);color:var(--aa-ink)}
 .row.hide{display:none}
 table{width:100%;border-collapse:collapse;font-size:14px}
@@ -323,10 +324,10 @@ ${topBar(lang, 'embed')}
 <select id="pick" aria-label="${esc(t.pick)}"></select></div>
 <div class="pv"><div><p class="k">${esc(t.badge)}</p><a id="blink" href="${base}" target="_blank" rel="noopener"><img id="badge" alt=""></a></div><div id="cardcol"><p class="k">${esc(t.card)}</p><iframe id="card" title="Loop" loading="lazy"></iframe></div></div>
 <div class="code">
-<div class="row"><span>Markdown</span><code id="c-md"></code><button type="button">${esc(t.copy)}</button></div>
-<div class="row"><span>HTML</span><code id="c-html"></code><button type="button">${esc(t.copy)}</button></div>
-<div class="row" data-card><span>iframe</span><code id="c-iframe"></code><button type="button">${esc(t.copy)}</button></div>
-<div class="row" data-card><span>Script</span><code id="c-js"></code><button type="button">${esc(t.copy)}</button></div>
+<div class="row"><span>Markdown</span><code id="c-md"></code>${copyButtonHtml(t.copy, t.copied, 'data-k-copy-from="prev"', 'k-copy')}</div>
+<div class="row"><span>HTML</span><code id="c-html"></code>${copyButtonHtml(t.copy, t.copied, 'data-k-copy-from="prev"', 'k-copy')}</div>
+<div class="row" data-card><span>iframe</span><code id="c-iframe"></code>${copyButtonHtml(t.copy, t.copied, 'data-k-copy-from="prev"', 'k-copy')}</div>
+<div class="row" data-card><span>Script</span><code id="c-js"></code>${copyButtonHtml(t.copy, t.copied, 'data-k-copy-from="prev"', 'k-copy')}</div>
 </div>
 </div>
 <h2>${esc(t.urls)}</h2>
@@ -364,6 +365,6 @@ set('c-js','<div data-ai-almanac="'+ck+'" data-key="'+key+'"'+(zh?' data-lang="z
 [].forEach.call(document.querySelectorAll('.seg button'),function(b){b.addEventListener('click',function(){kind=b.getAttribute('data-k');[].forEach.call(document.querySelectorAll('.seg button'),function(x){x.setAttribute('aria-pressed',x===b)});fill()})});
 sel.addEventListener('change',show);
 addEventListener('message',function(e){var d=e.data;if(d&&d.aiAlmanac==='height'&&d.id==='docs')fr.style.height=d.h+'px'});
-[].forEach.call(document.querySelectorAll('.row button'),function(b){b.addEventListener('click',function(){var s=b.previousElementSibling.textContent;(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(function(){b.textContent=B.t.copied;setTimeout(function(){b.textContent=B.t.copy},1400)},function(){var r=document.createRange();r.selectNodeContents(b.previousElementSibling);getSelection().removeAllRanges();getSelection().addRange(r)})})});
+/* copy buttons: the control kit (data-k-copy-from) */
 fill();
 })();`;

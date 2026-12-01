@@ -264,12 +264,12 @@ export function renderPage(data, lang) {
 </head>
 <body>
 <main class="wrap">
-<div class="phead"><div class="rise"><h1>${L.h1}</h1><p class="lede">${L.lede}</p></div><div class="pmeta rise" style="--i:1"><nav class="sub" aria-label="${L.h1}"><a href="#hot">${L.navHot}</a><a href="#new">${L.navNew}</a><a href="#data">${L.navData}</a></nav><p class="meta">${L.updated} <time datetime="${data.generated_at}">${data.generated_at.slice(0, 16).replace('T', ' ')} UTC</time></p></div></div>
+<div class="phead"><div class="rise"><h1>${L.h1}</h1><p class="lede">${L.lede}</p></div><div class="pmeta rise" style="--i:1"><nav class="sub" aria-label="${L.h1}"><a href="#hot">${L.navHot}</a><a href="#new">${L.navNew}</a></nav><p class="meta">${L.updated} <time datetime="${data.generated_at}">${data.generated_at.slice(0, 16).replace('T', ' ')} UTC</time></p></div></div>
 <section id="hot" class="rise" style="--i:2"><div class="shead"><h2>${L.hot}</h2><div class="tabs" role="tablist">${tabs}<span class="tind" aria-hidden="true"></span></div></div><p class="note">${L.hotNote}</p>${panels}</section>
 ${ax ? `<section id="new"><div class="shead"><h2>${L.newH}</h2></div><p class="note">${esc(L.newNote(ax.papers.length, ax.announced))}</p>
 <div class="tools"><div class="chips">${chips}</div><input id="axq" type="search" placeholder="${esc(L.search)}" aria-label="${esc(L.search)}"><span class="axc"><span class="axn">${ax.papers.length}</span></span></div>
 <div class="card"><ul class="ax">${axRows}</ul><p class="axnone" hidden>${L.none}</p></div></section>` : ''}
-<section id="data"><details class="fold card" data-anim><summary><span>${L.dataH}<small>JSON · CSV</small></span><span class="chev"></span></summary><div class="fin"><table class="data">${dataRows}</table><ul class="method">${L.method.map((m) => `<li>${m}</li>`).join('')}</ul></div></details></section>
+<section id="data"><details class="fold card" data-anim><summary><span>${lang === 'zh' ? '说明' : 'Notes'}</span><span class="chev"></span></summary><div class="fin"><ul class="method">${L.method.map((m) => `<li>${m}</li>`).join('')}</ul></div></details></section>
 </main>
 <footer><div class="wrap"><span>${L.license}</span><a href="${REPO_URL}">${L.source}</a><span>Made by LynShen-Team</span></div></footer>
 <script>${JS}</script>

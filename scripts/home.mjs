@@ -1,6 +1,7 @@
 // Home page, the site-wide theme and the one navigation bar shared by every page of the site.
 // Links between pages are relative, so the site works at any base path or domain.
 import { flagships, priceOf, money } from '../prices/site/src/lib/metrics.js';
+import { paletteCss } from './ui.mjs';
 
 export const BASE_URL = (process.env.BASE_URL || 'https://loop.firmiana.si/').replace(/\/?$/, '/');
 export const REPO_URL = 'https://github.com/LynShen-Team/loop';
@@ -150,6 +151,11 @@ const T = {
       policy: (d) => `${d.items.length} items · China, EU, US`,
     },
     soon: 'Next shutdowns',
+    moreH: 'More data',
+    uptimeH: 'Lowest availability, last 90 days',
+    bigPrices: (d) => (d ? `models from ${d.providers.length} providers, official prices` : ''),
+    bigStatus: (n) => (n ? (n === 1 ? 'provider reported incidents in 24 h' : 'providers reported incidents in 24 h') : 'providers with incidents in 24 h'),
+    bigPlans: (n) => `a month: ${n} plans around this price`,
     inDays: (n) => (n === 0 ? 'today' : `${n} d`),
     data: 'Data URLs: JSON and CSV',
     updated: 'Updated',
@@ -191,6 +197,11 @@ const T = {
       policy: (d) => `${d.items.length} 条 · 中国、欧盟、美国`,
     },
     soon: '最近要停用的模型',
+    moreH: '更多数据',
+    uptimeH: '近 90 天可用率最低的几家',
+    bigPrices: (d) => (d ? `个模型，${d.providers.length} 家厂商的官方价` : ''),
+    bigStatus: (n) => (n ? '家近 24 小时报告了故障' : '家近 24 小时有故障'),
+    bigPlans: (n) => `一个月，这个价位有 ${n} 个套餐`,
     inDays: (n) => (n === 0 ? '今天' : `${n} 天`),
     data: '数据地址：JSON 和 CSV',
     updated: '更新于',
@@ -213,16 +224,9 @@ export const rootOf = (lang, section) => '../'.repeat((section ? 1 : 0) + (lang 
 // ---------------------------------------------------------------- theme
 // One palette for the whole site: warm paper and ink, after the owner's own site; a soft charcoal night theme.
 // Light is the default; the reader's system setting is followed and can be overridden by the switch in the bar.
-const LIGHT = `--aa-bg:#f4f1ea;--aa-bg-2:#ebe6db;--aa-card:#fbf9f4;--aa-ink:#24201b;--aa-ink-2:#565048;--aa-ink-3:#736b61;--aa-rule:#e3ddd1;--aa-rule-2:#cfc6b6;--aa-hover:#f0ebe1;--aa-track:#e9e3d7;
---aa-s-a:#008a9e;--aa-s-b:#c9702a;--aa-s-off:#cfc6b6;--aa-value:rgb(0 138 158 / 7%);
---aa-ok:#3d9a5b;--aa-st1:#e2bd4f;--aa-st2:#d4622a;--aa-st3:#9a2a2c;--aa-nodata:#e3ddd1;
---aa-warn-ink:#8a5208;--aa-warn-bg:#f6ead2;--aa-shadow:0 1px 2px rgb(60 45 25 / 5%),0 12px 32px -18px rgb(60 45 25 / 22%);
---aa-grain-o:.55;--aa-mist:rgb(255 255 255 / 70%);--aa-mist-2:rgb(222 214 198 / 55%);--aa-ink-rgb:36 32 27;--aa-acc:#b2702c;--aa-acc-rgb:178 112 44;color-scheme:light`;
-const DARK = `--aa-bg:#211f1c;--aa-bg-2:#2f2b27;--aa-card:#2a2724;--aa-ink:#ede6da;--aa-ink-2:#c4bcae;--aa-ink-3:#9d9486;--aa-rule:#3a3631;--aa-rule-2:#4b463f;--aa-hover:#322e2a;--aa-track:#3a3631;
---aa-s-a:#239aa8;--aa-s-b:#d07a35;--aa-s-off:#4b463f;--aa-value:rgb(35 154 168 / 9%);
---aa-ok:#43a063;--aa-st1:#e6c86a;--aa-st2:#e0823e;--aa-st3:#b3302c;--aa-nodata:#3a3631;
---aa-warn-ink:#e7b565;--aa-warn-bg:#3a2f1f;--aa-shadow:0 1px 2px rgb(0 0 0 / 25%),0 14px 34px -18px rgb(0 0 0 / 45%);
---aa-grain-o:.35;--aa-mist:rgb(255 248 235 / 5%);--aa-mist-2:rgb(255 240 215 / 4%);--aa-ink-rgb:237 230 218;--aa-acc:#d49a5a;--aa-acc-rgb:212 154 90;color-scheme:dark`;
+// The palette lives in scripts/ui/tokens.json (color.light / color.dark), shared with the control kit (scripts/ui.mjs).
+const LIGHT = paletteCss('light');
+const DARK = paletteCss('dark');
 
 const GRAIN = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
 
@@ -468,7 +472,8 @@ h1{font:600 clamp(40px,6vw,68px)/1.02 var(--aa-serif);letter-spacing:-.02em;marg
 .latest .kd{font-size:12px;font-weight:600;color:var(--aa-ink-2)}.latest .kd-new-model{color:var(--aa-s-a)}.latest .kd-incident-opened{color:var(--aa-st2)}.latest .kd-price-change,.latest .kd-upcoming-price{color:var(--aa-s-b)}
 .latest .un{font-style:normal;font-size:11.5px;font-weight:600;padding:2px 6px;border-radius:999px;background:var(--aa-warn-bg);color:var(--aa-warn-ink)}
 .latest li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@media (max-width:640px){.latest time{width:48px}}
+@media (max-width:640px){.latest time{width:52px}}
+.latest time{white-space:nowrap}
 details.data{margin-top:22px;border-top:1px solid var(--aa-rule)}
 details.data summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:14px 0;color:var(--aa-ink-2);font-size:14px}
 details.data summary::-webkit-details-marker{display:none}
@@ -486,7 +491,49 @@ footer .wrap{display:flex;gap:6px 22px;flex-wrap:wrap}footer a{text-decoration:n
 .enter{animation:rise .7s var(--aa-ease) both;animation-delay:calc(var(--i,0) * 70ms + 60ms)}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
 @media (max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.enter{animation:none}.sec::before,.sec h2 svg{transition:none}}`;
+@media (prefers-reduced-motion:reduce){.enter{animation:none}.sec::before,.sec h2 svg{transition:none}}
+.hero{padding:clamp(28px,5vh,52px) 0 22px}
+h1{font-size:clamp(40px,5vw,60px)}
+.t1,.t2{display:grid;gap:16px;margin-bottom:16px}
+.t1{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}
+.t2{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+.pane{position:relative;display:flex;flex-direction:column;gap:12px;min-width:0;padding:22px 24px 20px;color:var(--aa-ink);text-decoration:none;border-radius:var(--k-r-lg,16px);background:var(--aa-card);border:1px solid var(--aa-rule);box-shadow:var(--aa-shadow);transition:transform .35s var(--aa-ease),box-shadow .35s var(--aa-ease),border-color .35s var(--aa-ease)}
+a.pane:hover{transform:translateY(-2px);border-color:var(--aa-rule-2);box-shadow:0 2px 4px rgb(60 45 25 / 6%),0 22px 40px -22px rgb(60 45 25 / 32%)}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ph h2{font:600 20px/1.2 var(--aa-serif);margin:0}
+.ph .go,.row .go{display:inline-grid;color:var(--aa-ink-3);transition:transform .35s var(--aa-ease),color .2s}
+a.pane:hover .go,.row:hover .go{transform:translateX(4px);color:var(--aa-ink)}
+.ph .all{display:inline-flex;align-items:center;gap:4px;font-size:13.5px;color:var(--aa-ink-2);text-decoration:none}.ph .all svg{width:15px;height:15px}.ph .all:hover{color:var(--aa-ink)}
+.big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:-2px}
+.big b{font:400 clamp(44px,5vw,64px)/1 var(--aa-disp);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.big span{color:var(--aa-ink-2);font-size:14px}
+.big.bad b{color:var(--aa-st2)}
+.pane .k{font-size:12.5px;color:var(--aa-ink-3);margin:2px 0 -4px}
+.pane ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--aa-rule)}
+.pane li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--aa-rule);font-size:14px}
+.pane li>span:first-child{display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pane li b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pane .n{margin-top:auto;color:var(--aa-ink-3);font-size:12.5px}
+.bars{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.bars li{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 70px;align-items:center;gap:14px;padding:7px 0;border:0;font-size:14px}
+.bars .nm{display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bars img{width:16px;height:16px;flex:none}
+.bars i{display:block;height:8px;border-radius:4px;background:var(--aa-track);position:relative;overflow:hidden}
+.bars i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:4px;background:var(--aa-s-b);transform-origin:left;animation:grow .9s var(--aa-ease) both;animation-delay:.25s}
+@keyframes grow{from{transform:scaleX(0)}}
+.bars b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.up{list-style:none;margin:0;padding:0;display:grid;gap:2px}.up li{display:grid;grid-template-columns:minmax(0,1fr) 70px 64px;align-items:center;gap:12px;padding:6px 0;border:0;font-size:13.5px}.up span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.up i{display:block;height:6px;border-radius:3px;background:var(--aa-track);position:relative;overflow:hidden}.up i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:3px;background:var(--aa-st1)}.up b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.latest{margin:0}.latest ul{border-top:1px solid var(--aa-rule)}.latest li{padding:0;display:block}
+.latest li a{padding:9px 2px}
+.more{margin-top:28px}.more h2{font:600 20px/1.2 var(--aa-serif);margin:0 0 10px}
+.idx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;border-top:1px solid var(--aa-rule)}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr) auto 18px;align-items:center;gap:14px;padding:13px 4px;border-bottom:1px solid var(--aa-rule);color:var(--aa-ink);text-decoration:none;transition:background-color .2s var(--aa-ease)}
+.row:hover{background:var(--aa-hover)}
+.row b{font:600 15px/1.3 var(--aa-serif)}.row .hint{color:var(--aa-ink-2);font-size:13.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .n{color:var(--aa-ink-3);font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums}.row .go svg{width:16px;height:16px}
+@media (max-width:900px){.t1,.t2{grid-template-columns:minmax(0,1fr)}.idx{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.pane{padding:18px 16px 16px}.bars li{grid-template-columns:minmax(0,1fr) 64px;row-gap:4px}.bars i{grid-column:1/-1;grid-row:2}.row{grid-template-columns:80px minmax(0,1fr) 18px}.row .n{display:none}.big b{font-size:44px}}
+@media (prefers-reduced-motion:reduce){.bars i::after{animation:none}.pane,.row,.ph .go{transition:none}}`;
 
 const ARROW = `<svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
@@ -499,6 +546,8 @@ export function renderHome(data, lang) {
 
   // Status card: who reported incidents in the last 24 hours.
   let status = '';
+  let hotN = 0;
+  let statusList = '';
   if (st) {
     const since = Date.parse(st.generated_at) - 86400000;
     const rank = { critical: 3, major: 2, minor: 1 };
@@ -516,6 +565,8 @@ export function renderHome(data, lang) {
     }
     const names = new Map(st.providers.map((p) => [p.id, p.name]));
     const list = [...hot].sort((a, b) => b[1].live - a[1].live || b[1].n - a[1].n).slice(0, 4);
+    hotN = hot.size;
+    statusList = list.map(([id, h]) => `<li><span><i class="dot ${h.sev}"></i>${esc(names.get(id))}${h.live ? ` <em class="live">${t.ongoing}</em>` : ''}</span><b>${h.n}</b></li>`).join('');
     status = hot.size
       ? `<p class="k">${t.now} · ${t.hot(hot.size)}</p><ul>${list
           .map(([id, h]) => `<li><span><i class="dot ${h.sev}"></i>${esc(names.get(id))}${h.live ? ` <em class="live">${t.ongoing}</em>` : ''}</span><b>${h.n}</b></li>`)
@@ -526,13 +577,18 @@ export function renderHome(data, lang) {
 
   // Prices card: the cheapest of the main models (flagship and light tiers).
   let prices = '';
+  let priceBars = '';
   if (data.prices) {
     const cur = lang === 'zh' ? 'CNY' : 'USD';
     const rows = flagships(data.prices.models)
       .map((m) => ({ m, p: priceOf(m, 'blended', cur) }))
       .filter((r) => r.p)
       .sort((a, b) => a.p.v - b.p.v)
-      .slice(0, 4);
+      .slice(0, 6);
+    const top = Math.max(...rows.map((r) => r.p.v));
+    priceBars = `<ol class="bars">${rows
+      .map(({ m, p }) => `<li><span class="nm"><img src="${root}prices/icons/${m.provider}.svg" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">${esc(m.name)}</span><i style="--w:${Math.max(3, Math.round((p.v / top) * 100))}%"></i><b>${esc(money(p.v, cur, p.conv))}</b></li>`)
+      .join('')}</ol>`;
     prices = `<p class="k">${t.cheapest}</p><ul>${rows
       .map(({ m, p }) => `<li><span><img src="${root}prices/icons/${m.provider}.svg" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">${esc(m.name)}</span><b>${esc(money(p.v, cur, p.conv))}</b></li>`)
       .join('')}</ul>`;
@@ -540,6 +596,8 @@ export function renderHome(data, lang) {
 
   // Plans card: what about 20 USD a month buys.
   let plans = '';
+  let tierN = 0;
+  let planList = '';
   if (data.plans) {
     const tier = data.plans.plans.filter((p) => p.audience === 'individual' && p.monthly_usd_equiv >= 15 && p.monthly_usd_equiv <= 25);
     const seen = new Set();
@@ -550,6 +608,8 @@ export function renderHome(data, lang) {
       if (v === null) return '';
       return new Intl.NumberFormat(lang === 'zh' ? 'zh-CN' : 'en-US', { style: 'currency', currency: r.currency, currencyDisplay: 'narrowSymbol', maximumFractionDigits: v % 1 ? 2 : 0 }).format(v);
     };
+    tierN = tier.length;
+    planList = pick.map((p) => `<li><span>${esc(lang === 'zh' ? p.product_name_zh : p.product_name)} ${esc(lang === 'zh' ? p.plan_name_zh : p.plan_name)}</span><b>${esc(fmt(p))}</b></li>`).join('');
     plans = `<p class="k">${t.tier(tier.length)}</p><ul>${pick
       .map((p) => `<li><span>${esc(lang === 'zh' ? p.product_name_zh : p.product_name)} ${esc(lang === 'zh' ? p.plan_name_zh : p.plan_name)}</span><b>${esc(fmt(p))}</b></li>`)
       .join('')}</ul>`;
@@ -616,15 +676,36 @@ export function renderHome(data, lang) {
     filings = `<p class="k">${esc(b.period)} · +${b.filing}</p><ul>${rows.map((r) => `<li><span>${esc(r.name)}</span><b>${esc(r.region)}</b></li>`).join('')}</ul>`;
   }
 
-  const body = { prices, plans, status, papers, deprecations, push, opensource, capabilities, filings };
-  const secs = SECTIONS.filter((s) => s.card !== false).map((s, i) => {
-    const d = data[s.id];
-    const n = d ? t.stats[s.id](d) : '';
-    return `<a class="sec enter" style="--i:${i + 1}" href="${link(s.id)}"><h2>${esc(s[lang].name)}${ARROW}</h2><p class="l">${esc(s[lang].line)}</p>${body[s.id] || ''}<span class="n">${esc(n)}</span></a>`;
+  // Layout: one wide panel (prices) and one narrow (status) on top, plans and the latest changes below, then a compact
+  // index of the other sections. Panels differ in size on purpose: the eye goes to prices first.
+  const card = (id) => SECTIONS.find((x) => x.id === id);
+  const head = (id) => `<div class="ph"><h2>${esc(card(id)[lang].name)}</h2><span class="go">${ARROW}</span></div>`;
+  const pd = data.prices;
+  // Under the 24-hour line: the five lowest 90-day availabilities, so the panel says something on a calm day too.
+  const low = st ? st.providers.filter((p) => p.status_page && p.window && p.daily?.length).sort((a, b) => a.window.availability - b.window.availability).slice(0, 5) : [];
+  const uptime = low.length ? `<p class="k">${t.uptimeH}</p><ol class="up">${low.map((p) => `<li><span>${esc(p.name)}</span><i style="--w:${Math.max(2, Math.round((1 - p.window.availability) * 100 / Math.max(0.001, 1 - low[0].window.availability)))}%"></i><b>${(p.window.availability * 100).toFixed(2)}%</b></li>`).join('')}</ol>` : '';
+  const t1 = `<div class="t1">
+<a class="pane p-prices enter" style="--i:1" href="${link('prices')}">${head('prices')}<div class="big"><b>${pd ? pd.models.length : ''}</b><span>${esc(t.bigPrices(pd))}</span></div><p class="k">${t.cheapest}</p>${priceBars}</a>
+<a class="pane p-status enter" style="--i:2" href="${link('status')}">${head('status')}<div class="big${hotN ? ' bad' : ''}"><b>${hotN}</b><span>${esc(t.bigStatus(hotN))}</span></div>${hotN ? `<ul>${statusList}</ul>` : `<div class="calm"><i class="dot ok"></i>${t.calm}</div>`}${uptime}<p class="live-st" data-live-status hidden></p><span class="n">${esc(st ? t.stats.status(st) : '')}</span></a>
+</div>`;
+  const t2 = `<div class="t2">
+<a class="pane p-plans enter" style="--i:3" href="${link('plans')}">${head('plans')}<div class="big"><b>${lang === 'zh' ? '$20' : '$20'}</b><span>${esc(t.bigPlans(tierN))}</span></div><ul>${planList}</ul><span class="n">${esc(data.plans ? t.stats.plans(data.plans) : '')}</span></a>
+${latestBlock(data.news, lang)}
+</div>`;
+  const hint = {
+    papers: day ? day.papers[0]?.title : '',
+    deprecations: (() => { const r = data.deprecations?.records.find((x) => x.status === 'upcoming' && x.kind === 'model'); return r ? `${r.models[0]} · ${t.inDays(r.days_left)}` : ''; })(),
+    filings: data.filings ? `${data.filings.batches[0].period} · +${data.filings.batches[0].filing}` : '',
+    policy: (() => { const i = data.policy?.items[0]; return i ? (lang === 'zh' ? i.title_zh : i.title_en) || i.title_original : ''; })(),
+    push: (() => { const e = data.push?.events.find((x) => x.phase !== 'resolved'); return e ? e.title[lang] : ''; })(),
+    opensource: gh ? (() => { const r = [...gh.repos].sort((a, b) => (b.gain_1d || 0) - (a.gain_1d || 0))[0]; return r ? `${r.repo}${r.gain_1d ? ` +${r.gain_1d.toLocaleString('en-US')}` : ''}` : ''; })() : '',
+    capabilities: data.capabilities ? `${t.zdrLabel} · ${data.capabilities.providers.filter((p) => ['yes', 'on_request'].includes(p.data_policy?.zdr?.v)).length}` : '',
+  };
+  const idx = SECTIONS.filter((x) => x.more && x.card !== false).map((x, i) => {
+    const d = data[x.id];
+    return `<a class="row" href="${link(x.id)}"><b>${esc(x[lang].name)}</b><span class="hint">${esc(hint[x.id] || x[lang].line)}</span><span class="n">${esc(d ? t.stats[x.id](d).split(' · ')[0] : '')}</span><span class="go">${ARROW}</span></a>`;
   }).join('');
-  const rows = SECTIONS.flatMap((s) =>
-    s.data.map(([p, kind]) => `<tr><td>${esc(s[lang].name)} · ${esc(kind)}</td><td><a href="${root}${s.id}/${p}"><code>${BASE_URL}${s.id}/${p}</code></a></td></tr>`),
-  ).join('');
+  const more = `<section class="more enter" style="--i:5"><h2>${t.moreH}</h2><div class="idx">${idx}</div></section>`;
   const updated = st?.generated_at || new Date().toISOString();
   const ld = JSON.stringify({
     '@context': 'https://schema.org',
@@ -661,9 +742,9 @@ ${HEAD_ICONS(root)}
 ${topBar(lang, null)}
 <main class="wrap">
 <div class="hero"><div class="enter"><h1>${esc(t.h1)}</h1><p class="lede">${esc(t.lede)}</p></div><p class="upd enter">${t.updated} ${esc(updated.slice(0, 16).replace('T', ' '))} UTC</p></div>
-<div class="cards">${secs}</div>
-${latestBlock(data.news, lang)}
-<details class="data enter" style="--i:5"><summary><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>${t.data}</summary><div class="data-in"><table>${rows}</table></div></details>
+${t1}
+${t2}
+${more}
 </main>
 <footer><div class="wrap"><span>${t.license}</span><a href="${REPO_URL}">GitHub</a><span>${t.updated} ${esc(updated.slice(0, 16).replace('T', ' '))} UTC</span><span>Made by LynShen-Team</span></div></footer>
 <script>${DETAILS_JS}</script>
@@ -689,7 +770,7 @@ function latestBlock(news, lang) {
     .filter((i) => i.type === 'event' && i.metrics && !i.metrics.date_only && Date.parse(i.metrics.ends_at || i.metrics.starts_at) >= now)
     .sort((a, b) => (a.metrics.starts_at < b.metrics.starts_at ? -1 : 1))
     .slice(0, 1);
-  const posts = news.items.filter((i) => i.type === 'release-note').slice(0, 7 - changes.length - next.length);
+  const posts = news.items.filter((i) => i.type === 'release-note').slice(0, 6 - changes.length - next.length);
   const pick = [...next, ...changes, ...posts];
   const link = rel(lang, null, lang, 'news');
   const fmt = (iso) => new Intl.DateTimeFormat(lang === 'zh' ? 'zh-CN' : 'en-GB', { timeZone: lang === 'zh' ? 'Asia/Shanghai' : 'UTC', month: 'short', day: 'numeric' }).format(new Date(iso));
@@ -701,7 +782,7 @@ function latestBlock(news, lang) {
       return `<li><a href="${href}"><time>${esc(fmt(i.type === 'event' ? i.metrics.starts_at : i.published_at))}</time><b class="kd kd-${esc(i.type)}">${esc(lang === 'zh' ? kz : ke)}</b>${i.status === 'unconfirmed' ? `<i class="un">${t.un}</i>` : ''}<span>${esc(title)}</span></a></li>`;
     })
     .join('');
-  return `<section class="latest enter" style="--i:4"><div class="lh"><h2>${t.h}</h2><p><a href="${link}">${t.all}</a><a href="${rootOf(lang, null)}api/v1/feeds/${lang === 'zh' ? 'zh/' : ''}all.atom">${t.feed}</a></p></div><ul>${rows}</ul></section>`;
+  return `<section class="pane latest enter" style="--i:4"><div class="ph"><h2>${t.h}</h2><a class="all" href="${link}">${t.all}${ARROW}</a></div><ul>${rows}</ul></section>`;
 }
 
 // Smooth open and close for <details> (height + fade), used on several pages. Does nothing under reduced motion.

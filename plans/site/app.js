@@ -147,19 +147,14 @@
   }
   var countEl = document.getElementById('count');
   var lastShown = null;
+  // The shown count rolls its digits (control kit, scripts/ui/kit.js); without the kit it is just set.
   function countTo(n) {
-    var tpl = S.shown || '{n} / {t}';
-    var set = function (v) { countEl.textContent = tpl.replace('{n}', v).replace('{t}', rows.length); };
-    if (calm || lastShown === null || lastShown === n) { set(n); lastShown = n; return; }
-    var from = lastShown, t0 = performance.now();
+    var text = (S.shown || '{n} / {t}').replace('{n}', n).replace('{t}', rows.length);
+    if (window.LoopUI && lastShown !== null) LoopUI.roll(countEl, text);
+    else { countEl.textContent = text; if (window.LoopUI) countEl.__kv = text; }
     lastShown = n;
-    (function step(t) {
-      var p = Math.min(1, (t - t0) / 480);
-      var e = 1 - Math.pow(1 - p, 3);
-      set(Math.round(from + (n - from) * e));
-      if (p < 1) requestAnimationFrame(step);
-    })(t0);
   }
+
 
   var pageBtn = document.getElementById('pageBtn');
   function apply(animate) {

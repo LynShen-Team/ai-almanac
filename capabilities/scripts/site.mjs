@@ -327,13 +327,13 @@ export function renderPage(data, lang) {
 </head>
 <body>
 <main class="wrap">
-<div class="phead"><div class="rise"><h1>${L.h1}</h1><p class="lede">${L.lede}</p></div><div class="pmeta rise" style="--i:1"><nav class="sub" aria-label="${L.h1}"><a href="#models">${L.nav[0]}</a><a href="#apis">${L.nav[1]}</a><a href="#limits">${L.nav[2]}</a><a href="#data">${L.nav[3]}</a></nav><p class="meta">${L.updated} ${esc(data.generated_at.slice(0, 10))}</p></div></div>
+<div class="phead"><div class="rise"><h1>${L.h1}</h1><p class="lede">${L.lede}</p></div><div class="pmeta rise" style="--i:1"><nav class="sub" aria-label="${L.h1}"><a href="#models">${L.nav[0]}</a><a href="#apis">${L.nav[1]}</a><a href="#limits">${L.nav[2]}</a></nav><p class="meta">${L.updated} ${esc(data.generated_at.slice(0, 10))}</p></div></div>
 <section id="models" class="rise" style="--i:2"><div class="shead"><h2>${L.mH}</h2>${legend}</div>
 <div class="tools"><div class="trow"><b>${L.need}</b><div class="chips need">${need}</div></div><div class="trow"><div class="chips prov">${prov}</div></div><div class="trow"><input id="mq" type="search" placeholder="${esc(L.search)}" aria-label="${esc(L.search)}"><span class="mc"><span class="mn">${nModels}</span> / ${esc(L.count(nModels))}</span></div></div>
 <div class="card tw"><table class="mx" id="mx"><thead>${head}</thead><tbody>${body}</tbody></table><p class="mnone" hidden>${L.none}</p></div></section>
 <section id="apis"><div class="shead"><h2>${L.pH}</h2></div><p class="note">${L.pNote}</p><div class="card tw"><table class="pt"><thead><tr>${L.pcols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${prows}</tbody></table></div></section>
 <section id="limits"><div class="shead"><h2>${L.rH}</h2></div><p class="note">${L.rNote}</p><div class="rl">${rl}</div></section>
-<section id="data"><details class="fold card" data-anim><summary><span>${L.dataH}<small>JSON · CSV</small></span><span class="chev"></span></summary><div class="fin"><table class="data">${dataRows}</table><ul class="method">${L.method.map((m) => `<li>${esc(m)}</li>`).join('')}</ul></div></details></section>
+<section id="data"><details class="fold card" data-anim><summary><span>${lang === 'zh' ? '说明' : 'Notes'}</span><span class="chev"></span></summary><div class="fin"><ul class="method">${L.method.map((m) => `<li>${esc(m)}</li>`).join('')}</ul></div></details></section>
 </main>
 <footer><div class="wrap"><span>${L.license}</span><a href="${REPO_URL}">${L.source}</a><span>Made by LynShen-Team</span></div></footer>
 <script>${JS}</script>

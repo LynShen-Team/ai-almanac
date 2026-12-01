@@ -150,15 +150,11 @@
   }
   add.addEventListener('input', tryAdd);
   add.addEventListener('keydown', function (e) { if (e.key === 'Enter') tryAdd(); });
-  var timer = 0, shareBtn = document.getElementById('share');
+  var shareBtn = document.getElementById('share');
   shareBtn.addEventListener('click', function () {
     var url = location.origin + location.pathname + location.search + hash();
     history.replaceState(null, '', url);
-    var done = function () {
-      shareBtn.querySelector('span').textContent = t.copied;
-      clearTimeout(timer);
-      timer = setTimeout(function () { shareBtn.querySelector('span').textContent = t.share; }, 1600);
-    };
-    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () {});
+    // The control kit (scripts/ui/kit.js) copies and shows the copied state.
+    if (window.LoopUI) LoopUI.copyText(url).then(function () { LoopUI.copied(shareBtn); }, function () { LoopUI.shake(shareBtn); });
   });
 })();

@@ -110,7 +110,7 @@ ${assets.css.map((f) => `<link rel="stylesheet" href="${base}${f}">`).join('\n')
 <script type="application/json" id="boot">${boot}</script>
 </head>
 <body>
-<div id="app" data-lang="${lang}" data-base="${base}" data-site-url="${esc(siteUrl)}" data-repo-url="${esc(repoUrl)}">${body}</div>
+<div id="app" data-k-hydrate data-lang="${lang}" data-base="${base}" data-site-url="${esc(siteUrl)}" data-repo-url="${esc(repoUrl)}">${body}</div>
 </body>
 </html>
 `;
