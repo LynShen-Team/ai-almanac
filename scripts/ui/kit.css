@@ -18,7 +18,7 @@
 /* ---------- thumb: one sliding piece for every single-choice row (segmented, tabs, filter rows) ----------
  * The leading edge moves first, the trailing edge follows a beat later and settles: the piece stretches across the
  * gap and lands. kit.js sets --k-l / --k-rr (left / right insets), --k-t / --k-h and data-k-dir. */
-[data-kt] { position: relative; isolation: isolate; }
+:where([data-kt]) { position: relative; } [data-kt] { isolation: isolate; }
 [data-kt] > * { position: relative; z-index: 1; }
 [data-kt]::before {
   content: '';
@@ -132,7 +132,7 @@ input[type='radio']:checked { border-color: var(--aa-ink); background-color: var
 :is(input[type='checkbox'], input[type='radio']):focus-visible { outline: var(--k-focus-w) solid var(--aa-ink); outline-offset: var(--k-focus-o); }
 
 /* ---------- copy (UI Moments Copy Button): the icon turns into a tick, the label rolls up ---------- */
-.k-copy { position: relative; }
+:where(.k-copy) { position: relative; }
 .k-copy__ico { display: inline-grid; flex: none; width: 14px; height: 14px; }
 .k-copy__ico svg { grid-area: 1 / 1; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: scale var(--k-d-slow) var(--k-e-spring), opacity var(--k-d-fast); }
 .k-copy__ico .k-check { stroke-width: 1.8; stroke-dasharray: 16; stroke-dashoffset: 16; color: var(--aa-ok); transition: stroke-dashoffset var(--k-d-base) var(--k-e-out) 90ms; }
