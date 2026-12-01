@@ -52,8 +52,9 @@ export const SECTIONS = [
     data: [['v1/filings.json', 'JSON'], ['v1/filings.csv', 'CSV'], ['v1/filings.schema.json', 'Schema']],
   },
   {
-    // Keep after the sections it reads (prices, plans, status, deprecations): it builds its feed from their output.
+    // Builds its events from news/v1/changes.json, so it runs after news (late 1) and before api (late 2).
     id: 'push',
+    late: 1.5,
     more: true,
     liveFx: false,
     en: { name: 'Push', line: 'New models, price changes, retirements and major outages, sent to your group or channel.' },

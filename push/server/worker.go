@@ -184,7 +184,12 @@ func (w *Worker) handleFeed(f *Feed) error {
 	var events []Event
 	for id := range fresh {
 		e := byID[id]
-		if now.Sub(e.Time) > w.Cfg.MaxAge || e.Time.Sub(now) > 24*time.Hour {
+		if e.Type == TypeLive {
+			// Sent when it starts: one announced weeks ahead waits in the queue; one long over is not news.
+			if now.Sub(e.Time) > 3*time.Hour || e.Time.Sub(now) > 60*24*time.Hour {
+				continue
+			}
+		} else if now.Sub(e.Time) > w.Cfg.MaxAge || e.Time.Sub(now) > 24*time.Hour {
 			continue // old news, or a date far in the future
 		}
 		events = append(events, e)
@@ -289,7 +294,11 @@ func (w *Worker) fanOut(events []Event, now time.Time) error {
 				rest = append(rest, a.e)
 				continue
 			}
-			if err := w.Store.Enqueue(sub.ID, a.kind, []Event{a.e}, now, a.opened); err != nil {
+			at := now
+			if a.kind == MsgLive && a.e.Time.After(now) {
+				at = a.e.Time
+			}
+			if err := w.Store.Enqueue(sub.ID, a.kind, []Event{a.e}, at, a.opened); err != nil {
 				return err
 			}
 			queued++

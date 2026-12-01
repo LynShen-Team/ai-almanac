@@ -8,7 +8,6 @@ import addFormats from 'ajv-formats';
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const SITE_ROOT = join(ROOT, '..');
 export const SITE_URL = (process.env.SITE_URL || 'https://loop.firmiana.si/push/').replace(/\/?$/, '/');
-export const BASE_URL = SITE_URL.replace(/push\/$/, '');
 export const REPO_URL = 'https://github.com/LynShen-Team/loop';
 
 // The public Telegram channel that gets every event. Set when the channel exists, e.g. 'https://t.me/<name>'.

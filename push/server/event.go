@@ -68,6 +68,10 @@ type Event struct {
 	Subject Text   `json:"subject"`          // catalog: the model or plan name
 	Phase   string `json:"phase,omitempty"`  // outage: opened or resolved
 	Ref     string `json:"ref,omitempty"`    // outage resolved: the key of its opened event
+
+	// TitleHasVendor: the title already names the vendor ("Anthropic: Elevated errors"), as in the site's
+	// change list, so messages do not put the vendor in front again.
+	TitleHasVendor bool `json:"title_has_vendor,omitempty"`
 }
 
 // catalog events are merged into one message per subscriber; the others go out at once.

@@ -77,7 +77,7 @@ func loadConfig() (Config, error) {
 	c := Config{
 		Listen:            env("PUSH_LISTEN", "127.0.0.1:8796"),
 		DB:                env("PUSH_DB", "push.db"),
-		Feed:              env("PUSH_FEED", "https://loop.firmiana.si/push/v1/events.json"),
+		Feed:              env("PUSH_FEED", "https://loop.firmiana.si/api/v1/changes.json"),
 		FeedInterval:      envDur("PUSH_FEED_INTERVAL", 5*time.Minute),
 		MaxAge:            envDur("PUSH_MAX_AGE", 72*time.Hour),
 		BaseURL:           strings.TrimRight(env("PUSH_BASE_URL", "https://loop.firmiana.si"), "/"),

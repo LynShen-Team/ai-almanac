@@ -98,6 +98,30 @@ func fact(lang, zh, en, value string) string {
 	return en + ": " + value
 }
 
+// bareTitle drops the verb a change-list title carries ("新增 X", "X 调价", "X: price changed"), since the
+// line's label already says it.
+func bareTitle(t string) string {
+	for _, p := range []string{"新增套餐 ", "移除套餐 ", "新增 ", "移除 "} {
+		if strings.HasPrefix(t, p) {
+			return strings.TrimPrefix(t, p)
+		}
+	}
+	for _, x := range []string{" 调价", ": price changed", " price changed", " added", " removed"} {
+		if strings.HasSuffix(t, x) {
+			return strings.TrimSuffix(t, x)
+		}
+	}
+	return t
+}
+
+// headline is "Vendor: title", or the title alone when it already names the vendor.
+func headline(e Event, lang string) string {
+	if e.TitleHasVendor {
+		return e.Title.In(lang)
+	}
+	return vendorOf(e, lang) + sep(lang) + e.Title.In(lang)
+}
+
 func vendorOf(e Event, lang string) string {
 	if v := e.VendorName.In(lang); v != "" {
 		return v
@@ -151,10 +175,12 @@ func changeLine(e Event, lang string) string {
 		label = c[1]
 	}
 	var s string
-	if sub := e.Subject.In(lang); sub != "" {
+	if e.TitleHasVendor && e.Subject.In(lang) == "" {
+		s = label + "｜" + bareTitle(e.Title.In(lang))
+	} else if sub := e.Subject.In(lang); sub != "" {
 		s = label + "｜" + vendorOf(e, lang) + " · " + sub
 	} else {
-		s = label + "｜" + vendorOf(e, lang) + sep(lang) + e.Title.In(lang)
+		s = label + "｜" + headline(e, lang)
 	}
 	if d := e.Summary.In(lang); d != "" {
 		s += "　" + d
@@ -213,7 +239,7 @@ func changesMessage(events []Event, lang, unsub, changesURL string, now time.Tim
 
 func outageMessage(e Event, lang, unsub string) Message {
 	m := Message{Lang: lang, Kind: MsgOutage, Unsub: unsub, Events: []Event{e}}
-	m.Title = head(lang, map[bool]string{true: "故障", false: "Outage"}[lang == "zh"]) + vendorOf(e, lang) + sep(lang) + e.Title.In(lang)
+	m.Title = head(lang, map[bool]string{true: "故障", false: "Outage"}[lang == "zh"]) + headline(e, lang)
 	if s := e.Summary.In(lang); s != "" {
 		m.Lines = append(m.Lines, s)
 	}
@@ -227,7 +253,7 @@ func outageMessage(e Event, lang, unsub string) Message {
 // resolvedMessage follows an outage message the subscriber got; openedAt is that event's time.
 func resolvedMessage(e Event, openedAt time.Time, lang, unsub string) Message {
 	m := Message{Lang: lang, Kind: MsgResolved, Unsub: unsub, Events: []Event{e}}
-	m.Title = head(lang, map[bool]string{true: "恢复", false: "Resolved"}[lang == "zh"]) + vendorOf(e, lang) + sep(lang) + e.Title.In(lang)
+	m.Title = head(lang, map[bool]string{true: "恢复", false: "Resolved"}[lang == "zh"]) + headline(e, lang)
 	if !openedAt.IsZero() && e.Time.After(openedAt) {
 		m.Lines = append(m.Lines, fact(lang, "持续", "Lasted", duration(e.Time.Sub(openedAt), lang)))
 	}
@@ -240,7 +266,7 @@ func resolvedMessage(e Event, openedAt time.Time, lang, unsub string) Message {
 
 func liveMessage(e Event, lang, unsub string) Message {
 	m := Message{Lang: lang, Kind: MsgLive, Unsub: unsub, Events: []Event{e}}
-	m.Title = head(lang, map[bool]string{true: "直播", false: "Live"}[lang == "zh"]) + vendorOf(e, lang) + sep(lang) + e.Title.In(lang)
+	m.Title = head(lang, map[bool]string{true: "直播", false: "Live"}[lang == "zh"]) + headline(e, lang)
 	if s := e.Summary.In(lang); s != "" {
 		m.Lines = append(m.Lines, s)
 	}
