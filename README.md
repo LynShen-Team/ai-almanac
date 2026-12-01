@@ -105,7 +105,7 @@ pages, which keep crawlers out of `/api/` but document that API for public use o
 
 ## Fixing a number
 
-Open an [issue](https://github.com/LynShen-Team/ai-almanac/issues) with the entry and the official link. To fix it
+Open an [issue](https://github.com/LynShen-Team/loop/issues) with the entry and the official link. To fix it
 yourself, edit the YAML under `prices/data/` or `plans/data/` and run
 
 ```sh

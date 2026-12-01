@@ -1,6 +1,6 @@
 import re
 
-import ai_almanac_data as aa
+import loop_ai_data as aa
 
 
 def test_data():

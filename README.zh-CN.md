@@ -94,7 +94,7 @@ Discord 和通用 Webhook（JSON，带 HMAC 签名）。推送服务在 [`push/s
 
 ## 纠错
 
-在 [issues](https://github.com/LynShen-Team/ai-almanac/issues) 里贴出错的条目和官网链接就行。想直接改也可以：数据都是 YAML，改 `prices/data/`、`plans/data/` 下对应的文件，跑一遍
+在 [issues](https://github.com/LynShen-Team/loop/issues) 里贴出错的条目和官网链接就行。想直接改也可以：数据都是 YAML，改 `prices/data/`、`plans/data/` 下对应的文件，跑一遍
 
 ```sh
 npm ci && npm run build

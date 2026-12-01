@@ -52,8 +52,8 @@ jobs:
           VERSION: ${{ steps.pkg.outputs.version }}
           HASH: ${{ steps.pkg.outputs.hash }}
         run: |
-          published_hash=$(npm view ai-almanac-data dataHash 2>/dev/null || true)
-          if npm view "ai-almanac-data@$VERSION" version >/dev/null 2>&1; then
+          published_hash=$(npm view loop-ai-data dataHash 2>/dev/null || true)
+          if npm view "loop-ai-data@$VERSION" version >/dev/null 2>&1; then
             echo "::notice::$VERSION is already on npm; changes after it go out tomorrow."
             echo "publish=false" >> "$GITHUB_OUTPUT"
           elif [ "$published_hash" = "$HASH" ]; then

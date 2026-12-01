@@ -2,7 +2,7 @@
 // gap, conditional requests (ETag / Last-Modified kept in a small JSON file), and exponential back-off on 429/5xx.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
-export const UA = 'AI-Almanac/1.0 (+https://loop.firmiana.si/)';
+export const UA = 'Loop/1.0 (+https://loop.firmiana.si/)';
 
 const hosts = new Map(); // host -> { chain: Promise, last: ms }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

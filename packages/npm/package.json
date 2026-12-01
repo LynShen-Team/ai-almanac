@@ -1,6 +1,6 @@
 {
-  "name": "ai-almanac-data",
-  "version": "0.0.0",
+  "name": "loop-ai-data",
+  "version": "2026.12.1",
   "description": "Official LLM API prices and AI subscription plans as data, with a few lookup and cost helpers.",
   "keywords": [
     "llm",
@@ -17,10 +17,10 @@
   "homepage": "https://loop.firmiana.si/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/LynShen-Team/ai-almanac.git",
+    "url": "git+https://github.com/LynShen-Team/loop.git",
     "directory": "packages/npm"
   },
-  "bugs": "https://github.com/LynShen-Team/ai-almanac/issues",
+  "bugs": "https://github.com/LynShen-Team/loop/issues",
   "type": "module",
   "exports": {
     ".": {
@@ -45,5 +45,6 @@
   },
   "scripts": {
     "test": "node --test test.mjs"
-  }
+  },
+  "dataHash": "79068ed17dcd5909"
 }

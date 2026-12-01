@@ -97,7 +97,7 @@ Each price row and each plan carries a `verified` date — the day a person last
 check every 12 hours flags page changes within half a day; the data is updated after review.
 
 **Can I use the data?**
-Yes. Data: [CC BY 4.0](../DATA_LICENSE.md) — credit “AI Plans, https://github.com/LynShen-Team/ai-almanac”. Code:
+Yes. Data: [CC BY 4.0](../DATA_LICENSE.md) — credit “AI Plans, https://github.com/LynShen-Team/loop”. Code:
 [MIT](../LICENSE).
 
 ## Repository layout

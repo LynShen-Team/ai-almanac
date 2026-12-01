@@ -1,4 +1,4 @@
-module github.com/LynShen-Team/ai-almanac/push/server
+module github.com/LynShen-Team/loop/push/server
 
 go 1.26.0
 

@@ -1,4 +1,6 @@
-# ai-almanac-data
+# loop-ai-data
+
+This package was called `ai-almanac-data` until December 2026. The old name stays on the registry but gets no new versions.
 
 Official LLM API prices and AI subscription plans, as JSON with a few helpers. The data is the same as on
 [loop.firmiana.si](https://loop.firmiana.si/): every price links to the provider's own page and has the date it was
@@ -7,11 +9,11 @@ last checked.
 A new version comes out when the data changes, at most once a day. The version is the date: `2026.12.2`.
 
 ```sh
-pip install ai-almanac-data
+pip install loop-ai-data
 ```
 
 ```python
-import ai_almanac_data as aa
+import loop_ai_data as aa
 
 aa.price("claude-opus-5-5")
 # {'tier': 'standard', 'currency': 'USD', 'input': 4, 'output': 20, 'cache_read': 0.2, 'source': 'https://…', …}

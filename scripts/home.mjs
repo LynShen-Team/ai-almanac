@@ -3,7 +3,7 @@
 import { flagships, priceOf, money } from '../prices/site/src/lib/metrics.js';
 
 export const BASE_URL = (process.env.BASE_URL || 'https://loop.firmiana.si/').replace(/\/?$/, '/');
-export const REPO_URL = 'https://github.com/LynShen-Team/ai-almanac';
+export const REPO_URL = 'https://github.com/LynShen-Team/loop';
 
 export const SECTIONS = [
   {

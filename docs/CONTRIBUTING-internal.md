@@ -25,7 +25,7 @@ person merges (the "merger"); everyone else opens pull requests.
   Check with `git log --format='%ae %ce'` before pushing.
 - Rebase on `origin/main` before opening the PR and again if the merger asks. Keep PRs focused; several small PRs
   merge faster than one large one.
-- Open the PR with `gh pr create -R LynShen-Team/ai-almanac`. Never merge it yourself and never use `gh pr merge` or the
+- Open the PR with `gh pr create -R LynShen-Team/loop`. Never merge it yourself and never use `gh pr merge` or the
   web button (they write a personal e-mail into history). The merger merges locally and pushes.
 - Put screenshots for review in `~/lynshen-wt/notes/oss-pricing/shots/<you>/`: 1440x900 light and dark, 390x844
   light, Chinese page; a short MP4 if the work has motion.
@@ -106,7 +106,7 @@ Pick the cadence by source, and write it into your section README's update table
     `/etc/loop-firmiana/<name>.env` (root:loopdeploy, 0640), never in the repository; the owner adds them.
   - Tell the merger in the PR what to install; the merger deploys server changes.
 - Politeness for every reader: respect robots.txt and published rate limits; send a clear User-Agent
-  (`AI-Almanac/1.0 (+https://loop.firmiana.si/)`); use conditional requests (ETag / If-Modified-Since) and store the
+  (`Loop/1.0 (+https://loop.firmiana.si/)`); use conditional requests (ETag / If-Modified-Since) and store the
   validators; limit to one request at a time per host; back off exponentially on errors; never work around
   anti-bot measures.
 

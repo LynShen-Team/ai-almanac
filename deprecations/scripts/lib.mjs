@@ -7,8 +7,8 @@ import YAML from 'yaml';
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const DATA = join(ROOT, 'data');
 export const SITE_URL = (process.env.SITE_URL || 'https://loop.firmiana.si/deprecations/').replace(/\/?$/, '/');
-export const REPO_URL = 'https://github.com/LynShen-Team/ai-almanac';
-export const UA = 'AI-Almanac/1.0 (+https://loop.firmiana.si/)';
+export const REPO_URL = 'https://github.com/LynShen-Team/loop';
+export const UA = 'Loop/1.0 (+https://loop.firmiana.si/)';
 export const DAY = 86400000;
 
 export const loadSources = () => YAML.parse(readFileSync(join(DATA, 'sources.yaml'), 'utf8'));

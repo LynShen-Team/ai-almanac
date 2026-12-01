@@ -8,7 +8,7 @@ import { ROOT, loadAll, makeAjv } from './lib.mjs';
 import { renderSite } from './render.mjs';
 
 export const SITE_URL = (process.env.SITE_URL || 'https://loop.firmiana.si/plans/').replace(/\/?$/, '/');
-export const REPO_URL = 'https://github.com/LynShen-Team/ai-almanac';
+export const REPO_URL = 'https://github.com/LynShen-Team/loop';
 const DIST = join(ROOT, 'dist');
 const ECB_XML = 'https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml';
 export const DISPLAY = ['USD', 'CNY', 'EUR'];

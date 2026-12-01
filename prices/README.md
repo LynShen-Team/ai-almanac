@@ -149,7 +149,7 @@ Rules that help when computing cost:
 3. Run `npm ci && npm run build`. The build validates every file against the schema.
 4. Open a pull request.
 
-If you would rather not edit YAML, [open an issue](https://github.com/LynShen-Team/ai-almanac/issues/new?template=price-correction.yml)
+If you would rather not edit YAML, [open an issue](https://github.com/LynShen-Team/loop/issues/new?template=price-correction.yml)
 with the official link. Values from resellers, aggregators, blog posts or screenshots without a source cannot be
 accepted. The full format is in [CONTRIBUTING.md](CONTRIBUTING.md).
 

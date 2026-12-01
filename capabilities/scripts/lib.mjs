@@ -9,7 +9,7 @@ import addFormats from 'ajv-formats';
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const DATA = join(ROOT, 'data');
 export const SITE_URL = (process.env.SITE_URL || 'https://loop.firmiana.si/capabilities/').replace(/\/?$/, '/');
-export const REPO_URL = 'https://github.com/LynShen-Team/ai-almanac';
+export const REPO_URL = 'https://github.com/LynShen-Team/loop';
 
 export const MODEL_FIELDS = ['context_window', 'max_output_tokens', 'knowledge_cutoff', 'tools', 'structured_output', 'vision', 'audio_in', 'audio_out', 'prompt_caching', 'batch', 'streaming', 'reasoning'];
 export const API_FIELDS = ['openai_compatible', 'anthropic_compatible', 'batch_api', 'streaming', 'prompt_caching', 'structured_output'];

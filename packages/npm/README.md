@@ -1,4 +1,6 @@
-# ai-almanac-data
+# loop-ai-data
+
+This package was called `ai-almanac-data` until December 2026. The old name stays on the registry but gets no new versions.
 
 Official LLM API prices and AI subscription plans, as JSON with a few helpers. The data is the same as on
 [loop.firmiana.si](https://loop.firmiana.si/): every price links to the provider's own page and has the date it was
@@ -7,11 +9,11 @@ last checked.
 A new version comes out when the data changes, at most once a day. The version is the date: `2026.12.2`.
 
 ```sh
-npm install ai-almanac-data
+npm install loop-ai-data
 ```
 
 ```js
-import { model, price, cost, cheapest, plans } from 'ai-almanac-data';
+import { model, price, cost, cheapest, plans } from 'loop-ai-data';
 
 price('claude-opus-5-5');
 // { tier: 'standard', currency: 'USD', input: 4, output: 20, cache_read: 0.2, source: 'https://…', … }
@@ -37,6 +39,6 @@ plans({ product: 'chatgpt' });
 Prices are stored in the currency each provider publishes (Chinese providers in CNY). Converted amounts use the ECB
 reference rate of the date in `meta.fx` and are for comparison only.
 
-Raw files: `ai-almanac-data/data/models.json`, `…/plans.json`, `…/meta.json`.
+Raw files: `loop-ai-data/data/models.json`, `…/plans.json`, `…/meta.json`.
 
 Code MIT, data CC BY 4.0. Please credit "Loop" with a link when you publish numbers from it.

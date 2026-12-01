@@ -8,7 +8,7 @@ import addFormats from 'ajv-formats';
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const DATA = join(ROOT, 'data');
 export const SITE_URL = (process.env.SITE_URL || 'https://loop.firmiana.si/opensource/').replace(/\/?$/, '/');
-export const REPO_URL = 'https://github.com/LynShen-Team/ai-almanac';
+export const REPO_URL = 'https://github.com/LynShen-Team/loop';
 
 export const iso = (v) => {
   if (v === null || v === undefined || v === '') return null;

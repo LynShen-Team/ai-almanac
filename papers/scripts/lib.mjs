@@ -8,7 +8,7 @@ import addFormats from 'ajv-formats';
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const DATA = join(ROOT, 'data');
 export const SITE_URL = (process.env.SITE_URL || 'https://loop.firmiana.si/papers/').replace(/\/?$/, '/');
-export const REPO_URL = 'https://github.com/LynShen-Team/ai-almanac';
+export const REPO_URL = 'https://github.com/LynShen-Team/loop';
 
 export const SOURCES = [
   { id: 'hf-daily-papers', name: 'Hugging Face Daily Papers', url: 'https://huggingface.co/papers', terms: 'Public API (huggingface.co/api/daily_papers); robots.txt allows all.' },

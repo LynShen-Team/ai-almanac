@@ -1,6 +1,6 @@
 {
   "$comment": "Sources read by deploy/server/live-poller.mjs to spot new models, official posts and release notes. class: official = the maker's own site, docs, SDK or feed; aggregator = a public model catalogue; forum = a public discussion site. A model seen only on aggregator or forum sources stays 'unconfirmed' until an official source lists it. Prices never change from these sources. every = seconds between reads.",
-  "user_agent": "AI-Almanac/1.0 (+https://loop.firmiana.si/)",
+  "user_agent": "Loop/1.0 (+https://loop.firmiana.si/)",
   "providers": {
     "openai": {
       "name": "OpenAI",

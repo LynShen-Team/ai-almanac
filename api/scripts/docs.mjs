@@ -180,7 +180,7 @@ ${groups}
 <section id="freq" class="grp"><h2>${L.freq}</h2><div class="tw tall"><table class="fq"><thead><tr>${L.freqCols.map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${freqRows}</tbody></table></div></section>
 </div></div>
 </main>
-<footer><div class="wrap"><span>${L.license}</span><a href="https://github.com/LynShen-Team/ai-almanac">GitHub</a><span>Made by LynShen-Team</span></div></footer>
+<footer><div class="wrap"><span>${L.license}</span><a href="https://github.com/LynShen-Team/loop">GitHub</a><span>Made by LynShen-Team</span></div></footer>
 <script>${JS}</script>
 </body>
 </html>

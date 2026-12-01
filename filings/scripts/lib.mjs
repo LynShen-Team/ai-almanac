@@ -7,8 +7,8 @@ export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const DATA = join(ROOT, 'data');
 export const BATCH_DIR = join(DATA, 'batches');
 export const SITE_URL = (process.env.SITE_URL || 'https://loop.firmiana.si/filings/').replace(/\/?$/, '/');
-export const REPO_URL = 'https://github.com/LynShen-Team/ai-almanac';
-export const UA = 'AI-Almanac/1.0 (+https://loop.firmiana.si/)';
+export const REPO_URL = 'https://github.com/LynShen-Team/loop';
+export const UA = 'Loop/1.0 (+https://loop.firmiana.si/)';
 // The CAC page that carries every batch as an attachment, updated with each new batch.
 export const NOTICE_URL = 'https://www.cac.gov.cn/2024-04/02/c_1713729983803145.htm';
 

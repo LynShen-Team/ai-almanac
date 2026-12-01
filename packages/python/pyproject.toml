@@ -3,8 +3,8 @@ requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
-name = "ai-almanac-data"
-version = "0.0.0"
+name = "loop-ai-data"
+version = "2026.12.1"
 description = "Official LLM API prices and AI subscription plans as data, with a few lookup and cost helpers."
 readme = "README.md"
 license = "MIT AND CC-BY-4.0"
@@ -20,11 +20,11 @@ classifiers = [
 
 [project.urls]
 Homepage = "https://loop.firmiana.si/"
-Source = "https://github.com/LynShen-Team/ai-almanac"
-Issues = "https://github.com/LynShen-Team/ai-almanac/issues"
+Source = "https://github.com/LynShen-Team/loop"
+Issues = "https://github.com/LynShen-Team/loop/issues"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/ai_almanac_data"]
+packages = ["src/loop_ai_data"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src/ai_almanac_data", "README.md", "LICENSE", "tests"]
+include = ["src/loop_ai_data", "README.md", "LICENSE", "tests"]

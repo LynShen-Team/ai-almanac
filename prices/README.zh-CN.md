@@ -87,7 +87,7 @@ const cost = (inputTokens * p.input + outputTokens * p.output) / 1e6; // 币种�
 3. 运行 `npm ci && npm run build`，构建时会按 schema 校验所有文件。
 4. 提交 PR。
 
-不想改 YAML 的话，可以[开一个 issue](https://github.com/LynShen-Team/ai-almanac/issues/new?template=price-correction.yml)，
+不想改 YAML 的话，可以[开一个 issue](https://github.com/LynShen-Team/loop/issues/new?template=price-correction.yml)，
 附上官网链接。来自代理商、聚合平台、博客或没有出处的截图的数字不能采用。完整格式见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 每小时的检查怎么做

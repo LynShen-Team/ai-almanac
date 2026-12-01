@@ -209,7 +209,7 @@ export function renderNews({ items, events, generated_at, now }, lang) {
 <p class="none" id="empty" hidden>${L.empty}</p>
 <section class="follow"><h2>${L.feeds}</h2><p>${L.feedsLine} <a href="${apiRoot}events.ics">events.ics</a></p><p class="fl">${feeds.map(([n, h]) => `<a href="${h}">${n}</a>`).join('')}<a href="${api}">${L.api}</a></p><p class="small">${L.more(list.length)} <a href="${apiRoot}news.json">news.json</a>.</p></section>
 </main>
-<footer><div class="wrap"><span>${L.license}</span><a href="https://github.com/LynShen-Team/ai-almanac">${L.source}</a><span>Made by LynShen-Team</span></div></footer>
+<footer><div class="wrap"><span>${L.license}</span><a href="https://github.com/LynShen-Team/loop">${L.source}</a><span>Made by LynShen-Team</span></div></footer>
 <script>${JS}</script>
 </body>
 </html>

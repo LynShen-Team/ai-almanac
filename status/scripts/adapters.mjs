@@ -3,7 +3,7 @@
 // longer looks the way they expect, so the problem gets reported instead of being skipped.
 import { iso } from './lib.mjs';
 
-const UA = 'ai-almanac-status/1.0 (+https://github.com/LynShen-Team/ai-almanac)';
+const UA = 'ai-almanac-status/1.0 (+https://github.com/LynShen-Team/loop)';
 const BROWSER_UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36';
 
 export async function get(url, { as = 'json', browser = false, tries = 3 } = {}) {

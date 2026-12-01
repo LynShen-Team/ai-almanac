@@ -1,6 +1,6 @@
 // Build the npm and PyPI data packages from the built site data (run `npm run build` first).
 //   node packages/build.mjs [--version 2026.12.2]     version defaults to today's UTC date, YYYY.M.D
-// Writes packages/npm/data/ and packages/python/src/ai_almanac_data/data/ (both generated, not in git) and sets the
+// Writes packages/npm/data/ and packages/python/src/loop_ai_data/data/ (both generated, not in git) and sets the
 // version in package.json and pyproject.toml. Prints the data hash, which changes only when prices or plans change.
 import { readFileSync, writeFileSync, appendFileSync, mkdirSync, cpSync, rmSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -43,7 +43,7 @@ const meta = {
   source: prices.repository,
 };
 
-for (const out of [join(HERE, 'npm', 'data'), join(HERE, 'python', 'src', 'ai_almanac_data', 'data')]) {
+for (const out of [join(HERE, 'npm', 'data'), join(HERE, 'python', 'src', 'loop_ai_data', 'data')]) {
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
   writeFileSync(join(out, 'models.json'), JSON.stringify(data.models));

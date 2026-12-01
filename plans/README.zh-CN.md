@@ -49,7 +49,7 @@ GitHub Actions 每 12 小时（北京时间 09:47 和 21:47）打开所有官方
 每个价格行和每个套餐都有 `verified` 日期，是人最后一次在来源页核对的日期。每日检查一天内发现页面变化，人工核对后更新。
 
 **数据能用吗？**
-可以。数据 [CC BY 4.0](../DATA_LICENSE.md)，注明“AI Plans, https://github.com/LynShen-Team/ai-almanac”即可；代码 [MIT](../LICENSE)。
+可以。数据 [CC BY 4.0](../DATA_LICENSE.md)，注明“AI Plans, https://github.com/LynShen-Team/loop”即可；代码 [MIT](../LICENSE)。
 
 ## 本地构建
 

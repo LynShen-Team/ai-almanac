@@ -41,7 +41,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 
-UA_DEFAULT = "AI-Almanac/1.0 (+https://loop.firmiana.si/)"
+UA_DEFAULT = "Loop/1.0 (+https://loop.firmiana.si/)"
 # Some status pages answer only to a browser user agent; the existing GitHub reader uses the same one for them.
 BROWSER_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
 MAX_BYTES = 12 * 1024 * 1024

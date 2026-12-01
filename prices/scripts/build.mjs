@@ -12,7 +12,7 @@ import { validateExtras, buildExtras } from './extra/index.mjs';
 import { buildRankings, validateRankings, SCHEMA_PATH as RANKINGS_SCHEMA, RANKINGS_ROOT } from '../../rankings/scripts/build.mjs';
 
 export const SITE_URL = (process.env.SITE_URL || 'https://loop.firmiana.si/prices/').replace(/\/?$/, '/');
-export const REPO_URL = 'https://github.com/LynShen-Team/ai-almanac';
+export const REPO_URL = 'https://github.com/LynShen-Team/loop';
 const DIST = join(ROOT, 'dist');
 const ECB_XML = 'https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml';
 

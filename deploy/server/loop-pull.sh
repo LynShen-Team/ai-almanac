@@ -5,7 +5,7 @@
 # Roll back by pointing `current` at an older release:  ln -sfn releases/<commit> current.new && mv -Tf current.new current
 set -euo pipefail
 BASE=${BASE:-/srv/loop-firmiana}
-REPO=${REPO:-LynShen-Team/ai-almanac}
+REPO=${REPO:-LynShen-Team/loop}
 cd "$BASE"
 sha=$(curl -fsS --max-time 30 -H 'Accept: application/vnd.github.sha' "https://api.github.com/repos/$REPO/commits/site-dist")
 [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || { echo "could not read site-dist commit" >&2; exit 1; }
