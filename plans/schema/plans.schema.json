@@ -101,6 +101,18 @@
         }
       }
     },
+    "quota": {
+      "description": "A countable allowance the vendor states, for comparing coding plans. Omitted when the vendor gives only multiples or nothing countable.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["amount", "unit", "per"],
+      "properties": {
+        "amount": { "type": "number", "minimum": 0 },
+        "unit": { "enum": ["requests", "credits", "usd", "tokens", "prompts", "messages", "hours"] },
+        "per": { "enum": ["month", "week", "day", "5h"] },
+        "note": { "$ref": "#/$defs/text" }
+      }
+    },
     "plan": {
       "type": "object",
       "additionalProperties": false,
@@ -128,6 +140,7 @@
         "models": { "type": "array", "items": { "$ref": "#/$defs/item" } },
         "limits": { "type": "array", "items": { "$ref": "#/$defs/item" } },
         "features": { "type": "array", "items": { "$ref": "#/$defs/item" } },
+        "quota": { "oneOf": [{ "$ref": "#/$defs/quota" }, { "type": "null" }] },
         "note": { "$ref": "#/$defs/text" },
         "product_note": { "$ref": "#/$defs/text" },
         "has_unverified": { "type": "boolean" },

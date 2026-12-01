@@ -31,7 +31,12 @@ products:
             monthly: 0
             annual: null
             source: https://www.jetbrains.com/store/ai/?section=personal&billing=yearly
-            verified: 2026-11-30
+            verified: 2026-12-02
+        quota:
+          amount: 3
+          unit: credits
+          per: month
+          note: { en: "Per 30 days; 1 credit = $1", zh: "每 30 天；1 个 = 1 美元" }
         models:
           - text: { en: "Model list for Free not stated", zh: "免费版可用模型未写明" }
             unverified: true
@@ -43,7 +48,7 @@ products:
             source: https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html
           - text: { en: "Use your own models, API keys or ACP agents", zh: "可接自己的模型、API Key 或 ACP 智能体" }
         sources: [https://www.jetbrains.com/store/ai/?section=personal&billing=yearly, https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html]
-        verified: 2026-11-30
+        verified: 2026-12-02
       - id: pro
         name: AI Pro
         audience: individual
@@ -54,7 +59,12 @@ products:
             tax: excluded
             note: { en: "Yearly $100 per user (\"save 2 months\"); prices shown are approximate", zh: "年付每人 100 美元（省两个月）；页面价格为参考价" }
             source: https://www.jetbrains.com/store/ai/?section=personal&billing=yearly
-            verified: 2026-11-30
+            verified: 2026-12-02
+        quota:
+          amount: 10
+          unit: credits
+          per: month
+          note: { en: "Per 30 days; 1 credit = $1", zh: "每 30 天；1 个 = 1 美元" }
         models:
           - text: { en: "Agents: Junie, Claude Agent, Codex, Gemini", zh: "智能体：Junie、Claude Agent、Codex、Gemini" }
         limits:
@@ -65,7 +75,7 @@ products:
           - text: { en: "Coding agents in JetBrains Air and IDEs", zh: "JetBrains Air 和 IDE 中的编程智能体" }
           - text: { en: "Free 30-day trial", zh: "30 天免费试用" }
         sources: [https://www.jetbrains.com/store/ai/?section=personal&billing=yearly, https://www.jetbrains.com/store/ai/?section=personal&billing=monthly, https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html]
-        verified: 2026-11-30
+        verified: 2026-12-02
       - id: ultimate
         name: AI Ultimate
         audience: individual
@@ -76,7 +86,12 @@ products:
             tax: excluded
             note: { en: "Yearly $300 per user (\"save 2 months\"); prices shown are approximate", zh: "年付每人 300 美元（省两个月）；页面价格为参考价" }
             source: https://www.jetbrains.com/store/ai/?section=personal&billing=yearly
-            verified: 2026-11-30
+            verified: 2026-12-02
+        quota:
+          amount: 35
+          unit: credits
+          per: month
+          note: { en: "Per 30 days; 1 credit = $1", zh: "每 30 天；1 个 = 1 美元" }
         models:
           - text: { en: "Agents: Junie, Claude Agent, Codex, Gemini", zh: "智能体：Junie、Claude Agent、Codex、Gemini" }
         limits:
@@ -86,4 +101,4 @@ products:
         features:
           - text: { en: "Built for frequent coding agent use", zh: "面向高频使用编程智能体" }
         sources: [https://www.jetbrains.com/store/ai/?section=personal&billing=yearly, https://www.jetbrains.com/store/ai/?section=personal&billing=monthly, https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html]
-        verified: 2026-11-30
+        verified: 2026-12-02

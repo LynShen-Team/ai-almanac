@@ -1,0 +1,211 @@
+vendor:
+  id: amazon
+  name: Amazon (AWS)
+  name_zh: 亚马逊（AWS）
+  region: intl
+  website: https://kiro.dev
+  domains: [kiro.dev, aws.amazon.com]
+  pages:
+    - url: https://kiro.dev/pricing/
+      note: Individual tiers, Teams credit pooling, FAQ (models, trial, add-on credits)
+    - url: https://kiro.dev/docs/billing/
+      expect_prices: false
+      note: Credits per plan, changes from 2026-11-01
+    - url: https://aws.amazon.com/q/developer/pricing/
+      note: Amazon Q Developer Free / Pro
+products:
+  - id: kiro
+    name: Kiro
+    category: coding
+    url: https://kiro.dev
+    note:
+      en: "Usage is metered in credits (fractional, per request; heavier models cost more). Paid tiers can buy add-on credits at $0.04 each, valid 12 months. First upgrade from Free makes the rest of that month free and adds 500 trial credits. Monthly billing on the 1st; no annual price listed. Prices exclude tax."
+      zh: "用量按 credit 计（按请求小数计，模型越重越贵）。付费档可加购，每个 $0.04，12 个月有效。首次从免费版升级，当月剩余时间免费并送 500 试用 credit。每月 1 日扣费；未列年付价。价格不含税。"
+    plans:
+      - id: free
+        name: Kiro Free
+        name_zh: 免费版
+        audience: individual
+        free: true
+        prices:
+          - currency: USD
+            monthly: 0
+            annual: null
+            source: https://kiro.dev/pricing/
+            verified: 2026-12-02
+        quota:
+          amount: 50
+          unit: credits
+          per: month
+        models:
+          - text: { en: "Open-weight models and Claude Sonnet 4.5", zh: "开源权重模型和 Claude Sonnet 4.5" }
+        limits:
+          - text: { en: "50 credits per month; no add-on credits", zh: "每月 50 credit；不能加购" }
+        features:
+          - text: { en: "IDE, CLI, web and mobile apps", zh: "IDE、CLI、网页和移动端" }
+        sources: [https://kiro.dev/pricing/, https://kiro.dev/docs/billing/]
+        verified: 2026-12-02
+      - id: pro
+        name: Kiro Pro
+        audience: individual
+        prices:
+          - currency: USD
+            monthly: 20
+            annual: null
+            tax: excluded
+            source: https://kiro.dev/pricing/
+            verified: 2026-12-02
+        quota:
+          amount: 1000
+          unit: credits
+          per: month
+        models:
+          - text: { en: "Auto plus premium models: Claude Opus 5.5/5, Sonnet 5.5, Haiku 5.5; GPT-5.6 Sol/Terra/Luna; Grok 4.7; Kimi K3, DeepSeek, MiniMax, GLM, Qwen3 Coder", zh: "Auto 及高级模型：Claude Opus 5.5/5、Sonnet 5.5、Haiku 5.5；GPT-5.6 Sol/Terra/Luna；Grok 4.7；Kimi K3、DeepSeek、MiniMax、GLM、Qwen3 Coder" }
+        limits:
+          - text: { en: "1,000 credits per month; add-on credits $0.04 each", zh: "每月 1,000 credit；加购每个 $0.04" }
+        features:
+          - text: { en: "IDE, CLI, Kiro Web, mobile apps, ACP-compatible IDEs, CI/CD", zh: "IDE、CLI、Kiro Web、移动端、ACP 兼容 IDE、CI/CD" }
+        sources: [https://kiro.dev/pricing/, https://kiro.dev/docs/billing/]
+        verified: 2026-12-02
+      - id: pro-plus
+        name: Kiro Pro+
+        audience: individual
+        prices:
+          - currency: USD
+            monthly: 40
+            annual: null
+            tax: excluded
+            source: https://kiro.dev/pricing/
+            verified: 2026-12-02
+        quota:
+          amount: 2000
+          unit: credits
+          per: month
+        models:
+          - text: { en: "Same as Pro", zh: "同 Pro" }
+        limits:
+          - text: { en: "2,000 credits per month; add-on credits $0.04 each", zh: "每月 2,000 credit；加购每个 $0.04" }
+        features: []
+        sources: [https://kiro.dev/pricing/, https://kiro.dev/docs/billing/]
+        verified: 2026-12-02
+      - id: pro-max
+        name: Kiro Pro Max
+        audience: individual
+        prices:
+          - currency: USD
+            monthly: 100
+            annual: null
+            tax: excluded
+            source: https://kiro.dev/pricing/
+            verified: 2026-12-02
+        quota:
+          amount: 5000
+          unit: credits
+          per: month
+        models:
+          - text: { en: "Same as Pro", zh: "同 Pro" }
+        limits:
+          - text: { en: "5,000 credits per month; add-on credits $0.04 each", zh: "每月 5,000 credit；加购每个 $0.04" }
+        features: []
+        sources: [https://kiro.dev/pricing/, https://kiro.dev/docs/billing/]
+        verified: 2026-12-02
+      - id: power
+        name: Kiro Power
+        audience: individual
+        prices:
+          - currency: USD
+            monthly: 200
+            annual: null
+            tax: excluded
+            source: https://kiro.dev/pricing/
+            verified: 2026-12-02
+        quota:
+          amount: 10000
+          unit: credits
+          per: month
+        models:
+          - text: { en: "Same as Pro", zh: "同 Pro" }
+        limits:
+          - text: { en: "10,000 credits per month; add-on credits $0.04 each", zh: "每月 10,000 credit；加购每个 $0.04" }
+        features: []
+        sources: [https://kiro.dev/pricing/, https://kiro.dev/docs/billing/]
+        verified: 2026-12-02
+      - id: teams
+        name: Teams (credit pooling)
+        audience: team
+        prices:
+          - currency: USD
+            monthly: 20
+            annual: null
+            per_seat: true
+            tax: excluded
+            note: { en: "2+ seats; each seat adds 500 credits a month to a shared pool", zh: "2 席起；每席每月向共享池加 500 credit" }
+            source: https://kiro.dev/pricing/
+            verified: 2026-12-02
+        quota:
+          amount: 500
+          unit: credits
+          per: month
+          note: { en: "Per seat, pooled", zh: "每席，团队共用" }
+        models:
+          - text: { en: "Same as Pro", zh: "同 Pro" }
+        limits:
+          - text: { en: "Extra pool credits $0.04 each, valid 12 months", zh: "池内加购每个 $0.04，12 个月有效" }
+        features:
+          - text: { en: "Usage limits per user/group, dashboards, centralized billing, SSO", zh: "按人/组限额、看板、统一账单、SSO" }
+        sources: [https://kiro.dev/pricing/]
+        verified: 2026-12-02
+  - id: q-developer
+    name: Amazon Q Developer
+    category: coding
+    url: https://aws.amazon.com/q/developer/
+    note:
+      en: "Still listed with sign-up on the AWS pricing page. Pro is billed per user through AWS."
+      zh: "AWS 定价页仍在销售。Pro 按用户经 AWS 计费。"
+    plans:
+      - id: free
+        name: Free
+        name_zh: 免费版
+        audience: individual
+        free: true
+        prices:
+          - currency: USD
+            monthly: 0
+            annual: null
+            source: https://aws.amazon.com/q/developer/pricing/
+            verified: 2026-12-02
+        quota:
+          amount: 50
+          unit: requests
+          per: month
+          note: { en: "Agentic requests (chat and agentic coding in IDE/CLI)", zh: "智能体请求（IDE/CLI 中的问答与智能编程）" }
+        models:
+          - text: { en: "Models not listed on the pricing page", zh: "定价页未列模型" }
+            unverified: true
+        limits:
+          - text: { en: "50 agentic requests per month", zh: "每月 50 次智能体请求" }
+          - text: { en: "Java upgrade transformation 1,000 lines of code per month", zh: "Java 升级转换每月 1,000 行代码" }
+        features: []
+        sources: [https://aws.amazon.com/q/developer/pricing/]
+        verified: 2026-12-02
+      - id: pro
+        name: Pro
+        audience: team
+        prices:
+          - currency: USD
+            monthly: 19
+            annual: null
+            per_seat: true
+            source: https://aws.amazon.com/q/developer/pricing/
+            verified: 2026-12-02
+        models:
+          - text: { en: "Models not listed on the pricing page", zh: "定价页未列模型" }
+            unverified: true
+        limits:
+          - text: { en: "Agentic requests included with limits (number not stated)", zh: "含智能体请求，有上限（未写具体数）" }
+            unverified: true
+          - text: { en: "Java transformation 4,000 lines per user per month, pooled; extra $0.003 per line", zh: "Java 转换每人每月 4,000 行，账号内共用；超出每行 $0.003" }
+        features:
+          - text: { en: "Admin dashboard and IP indemnity", zh: "管理后台和知识产权赔偿" }
+        sources: [https://aws.amazon.com/q/developer/pricing/]
+        verified: 2026-12-02

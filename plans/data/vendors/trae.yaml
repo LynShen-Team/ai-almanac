@@ -29,7 +29,7 @@ products:
             monthly: 0
             annual: null
             source: https://www.trae.ai/pricing
-            verified: 2026-11-30
+            verified: 2026-12-02
         models:
           - text: { en: "Auto mode only", zh: "仅 Auto 模式" }
         limits:
@@ -38,7 +38,7 @@ products:
           - text: { en: "5,000 autocompletions per month; 2 concurrent cloud tasks; standard queue", zh: "每月 5000 次自动补全；2 个云端任务并发；标准队列" }
         features: []
         sources: [https://www.trae.ai/pricing]
-        verified: 2026-11-30
+        verified: 2026-12-02
       - id: pro
         name: Pro
         audience: individual
@@ -48,7 +48,11 @@ products:
             annual: 200.04
             note: { en: "Yearly view shows $16.67/month billed yearly (save 17%); annual = 12 × $16.67.", zh: "年付页面显示 $16.67/月，按年计费（省 17%）；年价 = 12 × $16.67。" }
             source: https://www.trae.ai/pricing
-            verified: 2026-11-30
+            verified: 2026-12-02
+        quota:
+          amount: 20
+          unit: usd
+          per: month
         models:
           - text: { en: "Auto + all models", zh: "Auto + 全部模型" }
         limits:
@@ -56,7 +60,7 @@ products:
           - text: { en: "Unlimited autocompletion; up to 10 concurrent cloud tasks; fast queue", zh: "无限自动补全；最多 10 个云端任务并发；快速队列" }
         features: []
         sources: [https://www.trae.ai/pricing]
-        verified: 2026-11-30
+        verified: 2026-12-02
       - id: pro-plus
         name: Pro+
         audience: individual
@@ -66,7 +70,11 @@ products:
             annual: 600
             note: { en: "Yearly view shows $50/month billed yearly.", zh: "年付页面显示 $50/月，按年计费。" }
             source: https://www.trae.ai/pricing
-            verified: 2026-11-30
+            verified: 2026-12-02
+        quota:
+          amount: 60
+          unit: usd
+          per: month
         models:
           - text: { en: "Auto + all models", zh: "Auto + 全部模型" }
         limits:
@@ -75,7 +83,7 @@ products:
         features:
           - text: { en: "Everything in Pro", zh: "包含 Pro 全部权益" }
         sources: [https://www.trae.ai/pricing]
-        verified: 2026-11-30
+        verified: 2026-12-02
       - id: ultra
         name: Ultra
         audience: individual
@@ -85,7 +93,11 @@ products:
             annual: 2000.04
             note: { en: "Yearly view shows $166.67/month billed yearly; annual = 12 × $166.67.", zh: "年付页面显示 $166.67/月，按年计费；年价 = 12 × $166.67。" }
             source: https://www.trae.ai/pricing
-            verified: 2026-11-30
+            verified: 2026-12-02
+        quota:
+          amount: 200
+          unit: usd
+          per: month
         models:
           - text: { en: "Auto + all models; new-model early access", zh: "Auto + 全部模型；新模型抢先体验" }
         limits:
@@ -94,7 +106,7 @@ products:
         features:
           - text: { en: "Everything in Pro+", zh: "包含 Pro+ 全部权益" }
         sources: [https://www.trae.ai/pricing]
-        verified: 2026-11-30
+        verified: 2026-12-02
   - id: trae-cn
     name: TRAE (China)
     name_zh: TRAE（中国版）
@@ -114,7 +126,11 @@ products:
             monthly: 0
             annual: null
             source: https://www.trae.cn/pricing
-            verified: 2026-11-30
+            verified: 2026-12-02
+        quota:
+          amount: 500
+          unit: credits
+          per: month
         models:
           - text: { en: "Seed-2.1-Turbo and Seed-Code at 50% off; DeepSeek-V4.1-Flash and DeepSeek-V4-Pro 50% off off-peak", zh: "Seed-2.1-Turbo、Seed-Code 5 折；DeepSeek-V4.1-Flash、DeepSeek-V4-Pro 闲时 5 折" }
         limits:
@@ -122,7 +138,7 @@ products:
         features:
           - text: { en: "All features available", zh: "所有功能均可免费使用" }
         sources: [https://www.trae.cn/pricing]
-        verified: 2026-11-30
+        verified: 2026-12-02
       - id: lite
         name: Lite
         name_zh: 会员 Lite
@@ -133,7 +149,12 @@ products:
             annual: "unverified"
             note: { en: "Card shows 'from ¥39/month' with a first-month offer, ¥49 shown as the original price; the page does not say which billing option each figure is, and no yearly price is shown.", zh: "卡片显示「首月优惠 低至 ¥39/月」，原价 ¥49，未说明分别对应单月/连续包月/包年；页面未显示包年价。" }
             source: https://www.trae.cn/pricing
-            verified: 2026-11-30
+            verified: 2026-12-02
+        quota:
+          amount: 2000
+          unit: credits
+          per: month
+          note: { en: "Excludes check-in bonus", zh: "不含签到积分" }
         models:
           - text: { en: "Seed-2.1-Turbo and Seed-Code at 25% of list; DeepSeek-V4.1-Flash / V4-Pro 50% off off-peak", zh: "Seed-2.1-Turbo、Seed-Code 2.5 折；DeepSeek-V4.1-Flash / V4-Pro 闲时 5 折" }
         limits:
@@ -141,7 +162,7 @@ products:
         features:
           - text: { en: "Priority at peak times", zh: "高峰期优先响应" }
         sources: [https://www.trae.cn/pricing]
-        verified: 2026-11-30
+        verified: 2026-12-02
       - id: pro
         name: Pro
         name_zh: 会员 Pro
@@ -152,7 +173,12 @@ products:
             annual: "unverified"
             note: { en: "Card shows 'from ¥69/month' with a first-month offer, original price ¥99; billing option for each figure not stated.", zh: "卡片显示「首月优惠 低至 ¥69/月」，原价 ¥99，未说明对应的购买方式。" }
             source: https://www.trae.cn/pricing
-            verified: 2026-11-30
+            verified: 2026-12-02
+        quota:
+          amount: 4000
+          unit: credits
+          per: month
+          note: { en: "Excludes check-in bonus", zh: "不含签到积分" }
         models:
           - text: { en: "Seed-2.1-Turbo and Seed-Code at 25% of list; DeepSeek-V4.1-Flash / V4-Pro 50% off off-peak", zh: "Seed-2.1-Turbo、Seed-Code 2.5 折；DeepSeek-V4.1-Flash / V4-Pro 闲时 5 折" }
         limits:
@@ -160,7 +186,7 @@ products:
         features:
           - text: { en: "Priority at peak times", zh: "高峰期优先响应" }
         sources: [https://www.trae.cn/pricing]
-        verified: 2026-11-30
+        verified: 2026-12-02
       - id: pro-plus
         name: Pro+
         name_zh: 会员 Pro+
@@ -171,7 +197,12 @@ products:
             annual: "unverified"
             note: { en: "Card shows 'from ¥219/month', original price ¥239; billing option for each figure not stated.", zh: "卡片显示「低至 ¥219/月」，原价 ¥239，未说明对应的购买方式。" }
             source: https://www.trae.cn/pricing
-            verified: 2026-11-30
+            verified: 2026-12-02
+        quota:
+          amount: 12000
+          unit: credits
+          per: month
+          note: { en: "Excludes check-in bonus", zh: "不含签到积分" }
         models:
           - text: { en: "Seed-2.1-Turbo and Seed-Code at 25% of list; DeepSeek-V4.1-Flash / V4-Pro 50% off off-peak", zh: "Seed-2.1-Turbo、Seed-Code 2.5 折；DeepSeek-V4.1-Flash / V4-Pro 闲时 5 折" }
         limits:
@@ -179,7 +210,7 @@ products:
         features:
           - text: { en: "Priority at peak times", zh: "高峰期优先响应" }
         sources: [https://www.trae.cn/pricing]
-        verified: 2026-11-30
+        verified: 2026-12-02
       - id: ultra
         name: Ultra
         name_zh: 会员 Ultra
@@ -190,7 +221,12 @@ products:
             annual: "unverified"
             note: { en: "Card shows 'from ¥629/month', original price ¥699; billing option for each figure not stated.", zh: "卡片显示「低至 ¥629/月」，原价 ¥699，未说明对应的购买方式。" }
             source: https://www.trae.cn/pricing
-            verified: 2026-11-30
+            verified: 2026-12-02
+        quota:
+          amount: 40000
+          unit: credits
+          per: month
+          note: { en: "Excludes check-in bonus", zh: "不含签到积分" }
         models:
           - text: { en: "Seed-2.1-Turbo and Seed-Code at 25% of list; DeepSeek-V4.1-Flash / V4-Pro 50% off off-peak; new-model priority", zh: "Seed-2.1-Turbo、Seed-Code 2.5 折；DeepSeek-V4.1-Flash / V4-Pro 闲时 5 折；新模型优先体验" }
         limits:
@@ -198,4 +234,4 @@ products:
         features:
           - text: { en: "Priority at peak times", zh: "高峰期优先响应" }
         sources: [https://www.trae.cn/pricing]
-        verified: 2026-11-30
+        verified: 2026-12-02

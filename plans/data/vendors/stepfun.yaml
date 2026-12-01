@@ -115,6 +115,10 @@ products:
             note: { en: "Quarterly ¥269.", zh: "季付 ¥269。" }
             source: https://platform.stepfun.com/docs/zh/step-plan/pricing
             verified: 2026-11-30
+        quota:
+          amount: 1600000000
+          unit: credits
+          per: month
         models:
           - text: { en: "Full model list not on the pricing page (Step 5 Preview named)", zh: "定价页未列完整模型（提及 Step 5 Preview）" }
             unverified: true
@@ -133,6 +137,10 @@ products:
             note: { en: "Quarterly ¥539.", zh: "季付 ¥539。" }
             source: https://platform.stepfun.com/docs/zh/step-plan/pricing
             verified: 2026-11-30
+        quota:
+          amount: 8000000000
+          unit: credits
+          per: month
         models:
           - text: { en: "Full model list not on the pricing page", zh: "定价页未列完整模型" }
             unverified: true
@@ -151,6 +159,10 @@ products:
             note: { en: "Quarterly ¥1,129.", zh: "季付 ¥1,129。" }
             source: https://platform.stepfun.com/docs/zh/step-plan/pricing
             verified: 2026-11-30
+        quota:
+          amount: 20000000000
+          unit: credits
+          per: month
         models:
           - text: { en: "Full model list not on the pricing page", zh: "定价页未列完整模型" }
             unverified: true

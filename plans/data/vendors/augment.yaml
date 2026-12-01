@@ -1,0 +1,68 @@
+vendor:
+  id: augment
+  name: Augment Code
+  name_zh: Augment Code
+  region: intl
+  website: https://www.augmentcode.com
+  domains: [augmentcode.com]
+  pages:
+    - url: https://www.augmentcode.com/pricing
+products:
+  - id: augment
+    name: Augment Code
+    category: coding
+    url: https://www.augmentcode.com
+    note:
+      en: "Flat monthly price per account (not per seat), up to 50 seats. LLM usage billed at provider API list price plus a 40% service fee; compute has no fee. Top-ups pay as you go. No annual prices listed."
+      zh: "按账号固定月费（不按席位），最多 50 席。模型用量按厂商 API 原价加 40% 服务费，算力不加费。超出可充值。未列年付价。"
+    plans:
+      - id: standard
+        name: Standard
+        audience: individual
+        prices:
+          - currency: USD
+            monthly: 20
+            annual: null
+            per_seat: false
+            note: { en: "Flat, up to 50 seats", zh: "固定价，最多 50 席" }
+            source: https://www.augmentcode.com/pricing
+            verified: 2026-12-02
+        quota:
+          amount: 20
+          unit: usd
+          per: month
+          note: { en: "Across LLM, Context Engine and compute", zh: "含模型、上下文引擎和算力" }
+        models:
+          - text: { en: "Models not listed on the pricing page", zh: "定价页未列模型" }
+            unverified: true
+        limits:
+          - text: { en: "$20 of usage a month; 50 concurrent sessions", zh: "每月 $20 用量；50 个并行会话" }
+        features:
+          - text: { en: "Context Engine, coding agent, CLI, MCP, Cosmos, daemon mode", zh: "上下文引擎、编程智能体、CLI、MCP、Cosmos、守护模式" }
+        sources: [https://www.augmentcode.com/pricing]
+        verified: 2026-12-02
+      - id: business
+        name: Business
+        audience: team
+        prices:
+          - currency: USD
+            monthly: 100
+            annual: null
+            per_seat: false
+            note: { en: "Flat, up to 50 seats", zh: "固定价，最多 50 席" }
+            source: https://www.augmentcode.com/pricing
+            verified: 2026-12-02
+        quota:
+          amount: 100
+          unit: usd
+          per: month
+          note: { en: "Across LLM, Context Engine and compute", zh: "含模型、上下文引擎和算力" }
+        models:
+          - text: { en: "Models not listed on the pricing page", zh: "定价页未列模型" }
+            unverified: true
+        limits:
+          - text: { en: "$100 of usage a month; 50 concurrent sessions", zh: "每月 $100 用量；50 个并行会话" }
+        features:
+          - text: { en: "Same features as Standard", zh: "功能同 Standard" }
+        sources: [https://www.augmentcode.com/pricing]
+        verified: 2026-12-02
