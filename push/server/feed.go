@@ -32,19 +32,26 @@ func (t *Text) UnmarshalJSON(b []byte) error {
 	return nil
 }
 
+// apiChange gives the catalog line label for an API item type.
+var apiChange = map[string]string{
+	"new-model": "new-model", "new-plan": "new", "price-change": "change", "upcoming-price": "change",
+	"plan-change": "change", "removed": "removed", "deprecated": "removed",
+}
+
 // apiTypes maps item types of the API change list to push types.
 var apiTypes = map[string]string{
-	"new-model":        TypeNew,
-	"new-plan":         TypeNew,
-	"price-change":     TypePrice,
-	"upcoming-price":   TypePrice,
-	"plan-change":      TypePrice,
-	"removed":          TypeRetire,
-	"deprecated":       TypeRetire,
-	"incident-opened":  TypeOutage,
-	"event":            TypeLive,
-	"livestream":       TypeLive,
-	"livestream-start": TypeLive,
+	"new-model":         TypeNew,
+	"new-plan":          TypeNew,
+	"price-change":      TypePrice,
+	"upcoming-price":    TypePrice,
+	"plan-change":       TypePrice,
+	"removed":           TypeRetire,
+	"deprecated":        TypeRetire,
+	"incident-opened":   TypeOutage,
+	"incident-resolved": TypeOutage,
+	"event":             TypeLive,
+	"livestream":        TypeLive,
+	"livestream-start":  TypeLive,
 }
 
 type apiItem struct {
@@ -124,10 +131,19 @@ func parseFeed(raw []byte) (*Feed, error) {
 		if name.En == "" && name.Zh == "" {
 			name = Text{En: it.Provider, Zh: it.Provider}
 		}
-		f.Events = append(f.Events, Event{
+		e := Event{
 			ID: it.ID, Type: typ, Time: it.PublishedAt, Vendor: it.Provider, VendorName: name,
 			Title: it.Title, Summary: it.Summary, URL: it.SourceURL, Page: pageLink(it.Links),
-		})
+			Change: apiChange[it.Type],
+		}
+		if typ == TypeOutage {
+			// Opened and resolved items of one incident share its status page link.
+			e.Phase, e.Ref = "opened", "url:"+it.SourceURL
+			if it.Type == "incident-resolved" {
+				e.Phase = "resolved"
+			}
+		}
+		f.Events = append(f.Events, e)
 	}
 	return f, nil
 }

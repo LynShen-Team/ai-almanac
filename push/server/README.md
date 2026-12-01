@@ -83,6 +83,10 @@ addresses.
 
 ## Sending
 
+What goes out when is described in [the section README](../README.md#messages). In short: catalog changes wait
+5 quiet minutes (30 at most) and go out as one message; an outage goes out at once, once per vendor per 30 minutes,
+and its recovery only where the outage message went; past 10 alerts in one read, the rest become a summary.
+
 - Each destination gets at most one message at a time, spaced under the platform's published limit (DingTalk and
   WeCom 20 a minute, Telegram about 20 a minute per group, Feishu 5 a second, Discord 5 per 2 seconds).
 - When a platform says "too many requests", the message waits as long as it asks.
@@ -92,6 +96,9 @@ addresses.
 - The generic webhook only reaches public addresses; the check happens when connecting, after DNS. No redirects.
 
 ## Tests
+
+Not yet tried against the real platforms; the tests use simulated receivers.
+
 
 ```sh
 go test ./...

@@ -4,3 +4,7 @@ dist/
 tools/
 .DS_Store
 dist-pages/
+
+# go build output of the push service
+push/server/server
+push/server/almanac-push

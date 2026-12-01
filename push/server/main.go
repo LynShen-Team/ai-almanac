@@ -1,4 +1,4 @@
-// almanac-push sends AI Almanac change events (new models, price changes, retirements, major outages,
+// almanac-push sends Loop change events (new models, price changes, retirements, major outages,
 // livestreams) to group bots and channels: Feishu, DingTalk, WeCom, Telegram, Discord and any webhook.
 //
 // It reads the site's change feed, keeps subscriptions in a local SQLite file, and serves a small API

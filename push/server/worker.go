@@ -88,7 +88,7 @@ func (w *Worker) readFeed(ctx context.Context) (f *Feed, commit func(), err erro
 		if err != nil {
 			return nil, nil, err
 		}
-		req.Header.Set("User-Agent", "AI-Almanac-Push/1.0 (+https://loop.firmiana.si/push/)")
+		req.Header.Set("User-Agent", "Loop-Push/1.0 (+https://loop.firmiana.si/push/)")
 		if v, _ := w.Store.Meta("feed_etag:" + w.Cfg.Feed); v != "" {
 			req.Header.Set("If-None-Match", v)
 		}
@@ -201,37 +201,107 @@ func (w *Worker) handleFeed(f *Feed) error {
 	return w.fanOut(events, now)
 }
 
+const (
+	changesQuiet   = 5 * time.Minute  // a changes message goes out this long after the last change…
+	changesMaxWait = 30 * time.Minute // …or this long after the first, whichever comes first
+	outageQuiet    = 30 * time.Minute // no second outage message about one vendor within this
+)
+
+func (w *Worker) changesURL(lang string) string {
+	u := w.Cfg.ChangesURL
+	if lang == "zh" {
+		u += "zh/"
+	}
+	return u + "#recent"
+}
+
+// fanOut hands new events to each subscriber that wants them:
+//   - catalog changes wait in pending and go out merged (FlushPending);
+//   - an outage goes out at once, unless the subscriber got one about the same vendor in the last
+//     30 minutes; its recovery goes out only to subscribers that got the outage message, and not when
+//     both arrive in the same read (the outage message already says it is over);
+//   - livestreams go out at once;
+//   - past 10 such messages from one read, the rest become one summary.
 func (w *Worker) fanOut(events []Event, now time.Time) error {
 	subs, err := w.Store.ActiveSubs()
 	if err != nil {
 		return err
 	}
-	queued := 0
+	openedHere := map[string]bool{}
+	for _, e := range events {
+		if e.Type == TypeOutage && !e.resolved() {
+			openedHere[e.alertKey()] = true
+		}
+	}
+	queued, held := 0, 0
 	for _, sub := range subs {
-		var mine []Event
+		var changes []Event
+		type alert struct {
+			kind   string
+			e      Event
+			opened time.Time
+		}
+		var alerts []alert
+		vendorDone := map[string]bool{}
 		for _, e := range events {
-			if sub.wants(e) {
-				mine = append(mine, e)
+			if !sub.wants(e) {
+				continue
 			}
-		}
-		if len(mine) == 0 {
-			continue
-		}
-		if len(mine) <= maxSingle {
-			for _, e := range mine {
-				if err := w.Store.Enqueue(sub.ID, []Event{e}, now); err != nil {
+			switch {
+			case e.catalog():
+				changes = append(changes, e)
+			case e.Type == TypeLive:
+				alerts = append(alerts, alert{MsgLive, e, time.Time{}})
+			case e.resolved():
+				if openedHere[e.alertKey()] {
+					continue
+				}
+				at, ok, err := w.Store.OutageSent(sub.ID, e.alertKey())
+				if err != nil {
 					return err
 				}
-				queued++
+				if ok {
+					alerts = append(alerts, alert{MsgResolved, e, at})
+				}
+			case e.Type == TypeOutage:
+				if vendorDone[e.Vendor] {
+					continue
+				}
+				recent, err := w.Store.RecentOutage(sub.ID, e.Vendor, now.Add(-outageQuiet))
+				if err != nil {
+					return err
+				}
+				vendorDone[e.Vendor] = true
+				if !recent {
+					alerts = append(alerts, alert{MsgOutage, e, time.Time{}})
+				}
 			}
-		} else {
-			if err := w.Store.Enqueue(sub.ID, mine, now); err != nil {
+		}
+		if len(changes) > 0 {
+			if err := w.Store.AddPending(sub.ID, changes, now); err != nil {
+				return err
+			}
+			held += len(changes)
+		}
+		var rest []Event
+		for i, a := range alerts {
+			if i >= maxAlertsBatch {
+				rest = append(rest, a.e)
+				continue
+			}
+			if err := w.Store.Enqueue(sub.ID, a.kind, []Event{a.e}, now, a.opened); err != nil {
+				return err
+			}
+			queued++
+		}
+		if len(rest) > 0 {
+			if err := w.Store.Enqueue(sub.ID, MsgSummary, rest, now, time.Time{}); err != nil {
 				return err
 			}
 			queued++
 		}
 	}
-	log.Printf("feed: %d new events, %d messages queued", len(events), queued)
+	log.Printf("feed: %d new events, %d messages queued, %d changes waiting to be merged", len(events), queued, held)
 	w.Wake()
 	return nil
 }
@@ -271,6 +341,9 @@ func (w *Worker) RunDispatch(ctx context.Context) {
 // platform's limit, and at most 8 at a time overall.
 func (w *Worker) DispatchOnce(ctx context.Context) {
 	now := w.now()
+	if _, err := w.Store.FlushPending(now, changesQuiet, changesMaxWait); err != nil {
+		log.Printf("pending: %v", err)
+	}
 	jobs, err := w.Store.DueJobs(now, 200)
 	if err != nil {
 		log.Printf("queue: %v", err)
@@ -324,16 +397,21 @@ func (w *Worker) process(ctx context.Context, j Job) {
 		_ = w.Store.DeleteJob(j.ID)
 		return
 	}
+	unsub := w.unsubURL(sub)
 	var m Message
-	if len(j.Events) == 1 {
-		m = eventMessage(j.Events[0], sub.Lang, w.unsubURL(sub))
-	} else {
-		changes := w.Cfg.ChangesURL
-		if sub.Lang == "zh" {
-			changes += "zh/"
-		}
-		m = digestMessage(j.Events, sub.Lang, w.unsubURL(sub), changes+"#recent")
+	switch {
+	case j.Kind == MsgOutage && len(j.Events) == 1:
+		m = outageMessage(j.Events[0], sub.Lang, unsub)
+	case j.Kind == MsgResolved && len(j.Events) == 1:
+		m = resolvedMessage(j.Events[0], j.OpenedAt, sub.Lang, unsub)
+	case j.Kind == MsgLive && len(j.Events) == 1:
+		m = liveMessage(j.Events[0], sub.Lang, unsub)
+	case j.Kind == MsgSummary:
+		m = summaryMessage(j.Events, sub.Lang, unsub, w.changesURL(sub.Lang))
+	default:
+		m = changesMessage(j.Events, sub.Lang, unsub, w.changesURL(sub.Lang), w.now())
 	}
+	m.Key = fmt.Sprintf("%s:%d:%d", m.Kind, sub.ID, j.ID)
 	sctx, cancel := context.WithTimeout(ctx, 20*time.Second)
 	res := w.Sender.Send(sctx, sub.Target, m)
 	cancel()
@@ -349,6 +427,12 @@ func (w *Worker) process(ctx context.Context, j Job) {
 	case res.OK:
 		_ = w.Store.DeleteJob(j.ID)
 		_ = w.Store.RecordOK(sub.ID, now)
+		if len(j.Events) == 1 {
+			e := j.Events[0]
+			if j.Kind == MsgOutage {
+				_ = w.Store.RecordOutage(sub.ID, e.alertKey(), e.Vendor, e.Time, now)
+			}
+		}
 	case res.RetryAfter > 0 && j.Limited < maxLimited:
 		_ = w.Store.Reschedule(j.ID, now.Add(res.RetryAfter), j.Attempts, j.Limited+1)
 		log.Printf("send: sub %d rate limited, retry in %s", sub.ID, res.RetryAfter.Round(time.Second))

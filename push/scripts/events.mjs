@@ -24,15 +24,16 @@ function mainRow(rows) {
 }
 const sig = (r) => (r ? `${r.currency}|${r.input}|${r.output}` : null);
 
-function priceLine(a, b) {
-  const per = T(' per 1M tokens', ' / 百万 token');
+function priceLine(a, b, from) {
   const part = (k, en, zh) => {
     if (a[k] === b[k]) return null;
     return T(`${en} ${money(a.currency, a[k])} → ${money(b.currency, b[k])}`, `${zh} ${money(a.currency, a[k])} → ${money(b.currency, b[k])}`);
   };
   const parts = [part('input', 'input', '输入'), part('output', 'output', '输出')].filter(Boolean);
-  return T(parts.map((p) => p.en).join(', ') + per.en, parts.map((p) => p.zh).join('，') + per.zh);
+  const pre = from ? T(`from ${from}: `, `${from} 起，`) : T('', '');
+  return T(`${pre.en}${parts.map((p) => p.en).join(', ')} (per 1M tokens)`, `${pre.zh}${parts.map((p) => p.zh).join('，')}（每百万 tokens）`);
 }
+const changeOf = (dir) => (dir === 'down' ? 'cut' : dir === 'up' ? 'increase' : 'change');
 
 function direction(a, b) {
   const before = (a.input ?? 0) + (a.output ?? 0);
@@ -87,6 +88,8 @@ function priceEvents(now, prev, cur, base, statusRetire) {
         time: now,
         vendor: m.provider,
         title: T(`New model: ${m.name}`, `新模型：${m.name}`),
+        change: 'new-model',
+        subject: T(m.name),
         summary: bits.length ? T(bits.map((b) => b.en).join(' · '), bits.map((b) => b.zh).join(' · ')) : null,
         url,
         page,
@@ -104,6 +107,8 @@ function priceEvents(now, prev, cur, base, statusRetire) {
         vendor: m.provider,
         title: dir === 'down' ? T(`${m.name} price cut`, `${m.name} 降价`) : dir === 'up' ? T(`${m.name} price increase`, `${m.name} 涨价`) : T(`${m.name} price change`, `${m.name} 调价`),
         summary: priceLine(a, b),
+        change: changeOf(dir),
+        subject: T(m.name),
         url: b.source || url,
         page,
       });
@@ -120,7 +125,9 @@ function priceEvents(now, prev, cur, base, statusRetire) {
         time: now,
         vendor: m.provider,
         title: dir === 'down' ? T(`${m.name} price cut from ${when}`, `${m.name} ${when} 起降价`) : dir === 'up' ? T(`${m.name} price increase from ${when}`, `${m.name} ${when} 起涨价`) : T(`${m.name} price change from ${when}`, `${m.name} ${when} 起调价`),
-        summary: priceLine(b, nu),
+        summary: priceLine(b, nu, when),
+        change: changeOf(dir),
+        subject: T(m.name),
         url: nu.source || url,
         page,
       });
@@ -134,6 +141,8 @@ function priceEvents(now, prev, cur, base, statusRetire) {
         vendor: m.provider,
         title: T(`${m.name} deprecated`, `${m.name} 已弃用`),
         summary: null,
+        change: 'removed',
+        subject: T(m.name),
         url,
         page,
       });
@@ -168,6 +177,8 @@ function planEvents(now, prev, cur, base) {
         vendor: p.vendor,
         title: T(`New plan: ${name.en}`, `新套餐：${name.zh}`),
         summary: r && !p.free ? T(`${money(r.currency, r.monthly)} a month`, `每月 ${money(r.currency, r.monthly)}`) : null,
+        change: 'new',
+        subject: name,
         url,
         page,
       });
@@ -183,6 +194,8 @@ function planEvents(now, prev, cur, base) {
         vendor: p.vendor,
         title: up ? T(`${name.en} price increase`, `${name.zh} 涨价`) : T(`${name.en} price cut`, `${name.zh} 降价`),
         summary: T(`${money(a.currency, a.monthly)} → ${money(r.currency, r.monthly)} a month`, `月费 ${money(a.currency, a.monthly)} → ${money(r.currency, r.monthly)}`),
+        change: up ? 'increase' : 'cut',
+        subject: name,
         url,
         page,
       });
@@ -200,7 +213,7 @@ function outageEvents(now, status, base) {
     const big = i.severity === 'critical' || (i.severity === 'major' && i.api);
     if (!big || !i.url?.startsWith('https://')) continue;
     const t = Date.parse(i.started_at);
-    if (!(t > now - 7 * DAY)) continue;
+    if (!(t > now - KEEP_DAYS * DAY)) continue;
     const state = i.ongoing ? T('ongoing', '进行中') : T(`resolved after ${Math.round(i.duration_minutes)} min`, `已恢复，持续 ${Math.round(i.duration_minutes)} 分钟`);
     out.push({
       id: `outage:${i.provider}:${i.id}`,
@@ -211,24 +224,48 @@ function outageEvents(now, status, base) {
       summary: T(`Official status page: ${SEV[i.severity].en} · ${state.en}`, `官方状态页标为${SEV[i.severity].zh} · ${state.zh}`),
       url: i.url,
       page: `${base}status/`,
+      phase: 'opened',
     });
+    // Its end, as its own event: the push service sends it only to those who got the outage message.
+    if (i.resolved_at) {
+      out.push({
+        id: `outage-resolved:${i.provider}:${i.id}`,
+        type: 'outage',
+        time: Date.parse(i.resolved_at),
+        vendor: i.provider,
+        title: T(i.title),
+        summary: T(`Resolved after ${Math.round(i.duration_minutes)} min`, `已恢复，持续 ${Math.round(i.duration_minutes)} 分钟`),
+        url: i.url,
+        page: `${base}status/`,
+        phase: 'resolved',
+        ref: `outage:${i.provider}:${i.id}`,
+      });
+    }
   }
   return out;
 }
 
+// Deprecation notices first seen in the last 30 days. The records of a vendor's first read are history, not news
+// (the first read of a source only sets the baseline), and so is a notice announced long ago.
 function deprecationEvents(now, dep, base) {
   const out = [];
+  const firstRead = new Map();
+  for (const r of dep?.records || []) {
+    if (r.first_seen && (!firstRead.has(r.vendor) || r.first_seen < firstRead.get(r.vendor))) firstRead.set(r.vendor, r.first_seen);
+  }
   for (const r of dep?.records || []) {
     if (r.kind !== 'model' || !r.first_seen || !r.source?.startsWith('https://')) continue;
+    if (r.first_seen === firstRead.get(r.vendor)) continue;
+    if (r.announced && Date.parse(r.announced + 'T00:00:00Z') < now - 30 * DAY) continue;
     const t = Date.parse(r.first_seen + 'T00:00:00Z');
-    if (!(t > now - 7 * DAY)) continue;
+    if (!(t > now - KEEP_DAYS * DAY)) continue;
     const what = r.label || r.models.slice(0, 3).join(', ') + (r.models.length > 3 ? ` +${r.models.length - 3}` : '');
     let title;
     if (r.shutdown && r.status === 'upcoming') title = T(`${what} shuts down on ${r.shutdown}`, `${what} 将于 ${r.shutdown} 停用`);
     else if (r.shutdown) title = T(`${what} shut down on ${r.shutdown}`, `${what} 已于 ${r.shutdown} 停用`);
     else title = T(`${what} deprecated, no shutdown date yet`, `${what} 已弃用，停用日期未定`);
     const rep = r.replacement?.length ? T(`Move to ${r.replacement.join(', ')}`, `替代：${r.replacement.join('、')}`) : null;
-    out.push({ id: `retire:${r.id}`, type: 'retire', time: t, vendor: r.vendor, title, summary: rep, url: r.source, page: `${base}deprecations/` });
+    out.push({ id: `retire:${r.id}`, type: 'retire', time: t, vendor: r.vendor, title, summary: rep, url: r.source, page: `${base}deprecations/`, change: 'removed', subject: T(what) });
   }
   return out;
 }
@@ -248,11 +285,17 @@ export function buildFeed({ now = Date.now(), cur, prev = {}, prevFeed = null, e
   const byId = new Map();
   // Events already published keep their first time; dated sources (outages, notices) refresh their wording, so an
   // outage that has ended says so. Events found by comparing builds cannot be found again and are kept as they were.
-  for (const e of prevFeed?.events || []) byId.set(e.id, e);
+  // Outages and deprecation notices are worked out again from their dated sources every time, so a rule change
+  // reaches the whole feed; only what comparing builds found is carried over from the live copy.
+  const dated = (e) => e.type === 'outage' || (e.type === 'retire' && !e.id.startsWith('retire:model:'));
+  for (const e of prevFeed?.events || []) if (!dated(e)) byId.set(e.id, { change: null, subject: null, phase: null, ref: null, ...e });
   for (const e of [...fresh, ...extra]) {
     const old = byId.get(e.id);
     if (old) {
-      if (e.type === 'outage' || e.type === 'retire' || e.type === 'live') byId.set(e.id, { ...old, title: e.title, summary: e.summary ?? null, url: e.url });
+      const keep = { ...old };
+      for (const k of ['change', 'subject', 'phase', 'ref']) keep[k] = old[k] ?? e[k] ?? null; // fields added later
+      if (e.type === 'outage' || e.type === 'retire' || e.type === 'live') Object.assign(keep, { title: e.title, summary: e.summary ?? null, url: e.url });
+      byId.set(e.id, keep);
       continue;
     }
     byId.set(e.id, {
@@ -265,6 +308,10 @@ export function buildFeed({ now = Date.now(), cur, prev = {}, prevFeed = null, e
       summary: e.summary ?? null,
       url: e.url,
       page: e.page ?? null,
+      change: e.change ?? null,
+      subject: e.subject ?? null,
+      phase: e.phase ?? null,
+      ref: e.ref ?? null,
     });
   }
   const events = [...byId.values()]

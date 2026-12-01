@@ -43,7 +43,7 @@ for (const dir of existsSync(SITE_DIST) ? readdirSync(SITE_DIST) : []) {
   const f = join(SITE_DIST, dir, 'v1', 'push-events.json');
   if (!existsSync(f)) continue;
   for (const e of JSON.parse(readFileSync(f, 'utf8')).events || []) {
-    const errs = checkEvent({ vendor_name: { en: e.vendor, zh: e.vendor }, summary: null, page: null, ...e });
+    const errs = checkEvent({ vendor_name: { en: e.vendor, zh: e.vendor }, summary: null, page: null, change: null, subject: null, phase: null, ref: null, ...e });
     if (errs.length) console.warn(`push: skipped ${dir} event ${e.id}: ${errs[0]}`);
     else extra.push(e);
   }
@@ -77,7 +77,7 @@ const x = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<'
 const typeZh = Object.fromEntries(feed.types.map((t) => [t.id, t.zh]));
 const atom = `<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-<title>AI 年鉴 · AI Almanac</title>
+<title>Loop</title>
 <id>${SITE_URL}v1/events.xml</id>
 <link rel="self" href="${SITE_URL}v1/events.xml"/>
 <link href="${SITE_URL}zh/"/>

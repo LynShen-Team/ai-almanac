@@ -10,7 +10,6 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"html"
 	"io"
 	"net/http"
 	"net/url"
@@ -18,6 +17,7 @@ import (
 	"strconv"
 	"strings"
 	"time"
+	"unicode/utf8"
 )
 
 // Channel kinds.
@@ -146,102 +146,44 @@ func (t *Target) normalize() (string, error) {
 	return t.Kind + ":" + t.URL, nil
 }
 
-// Message is what gets sent, before it is put in a platform's format.
-type Message struct {
-	Lang   string
-	Title  string
-	Lines  []Line
-	Unsub  string
-	Test   bool
-	Events []Event // for the generic webhook body
-}
+var reURL = regexp.MustCompile(`https?://[^\s<>（）]+`)
 
-type Line struct {
-	Text string
-	URL  string
-}
-
-func (m Message) unsubWord() string {
-	if m.Lang == "zh" {
-		return "退订"
-	}
-	return "Unsubscribe"
-}
-
-func (m Message) brand() string {
-	if m.Lang == "zh" {
-		return "AI 年鉴"
-	}
-	return "AI Almanac"
-}
-
-// plain is the message as one block of text, for kinds without rich formatting.
-func (m Message) plain() string {
+// discordText escapes Markdown so names and titles show as typed; links are left as they are, so they
+// still work. Mentions are off in the body anyway.
+func discordText(s string) string {
+	r := strings.NewReplacer(`\`, `\\`, "*", `\*`, "_", `\_`, "~", `\~`, "`", "\\`", "|", `\|`, ">", `\>`, "#", `\#`, "[", `\[`, "]", `\]`)
 	var b strings.Builder
-	b.WriteString(m.Title)
-	for _, l := range m.Lines {
-		b.WriteString("\n")
-		b.WriteString(l.Text)
-		if l.URL != "" {
-			b.WriteString(" " + l.URL)
-		}
+	last := 0
+	for _, loc := range reURL.FindAllStringIndex(s, -1) {
+		b.WriteString(r.Replace(s[last:loc[0]]))
+		b.WriteString(s[loc[0]:loc[1]])
+		last = loc[1]
 	}
-	if m.Unsub != "" {
-		b.WriteString("\n\n" + m.brand() + " · " + m.unsubWord() + ": " + m.Unsub)
-	}
+	b.WriteString(r.Replace(s[last:]))
 	return b.String()
 }
 
-func mdText(s string) string {
-	r := strings.NewReplacer("[", "(", "]", ")", "\n", " ")
-	return r.Replace(s)
+func cut(s string, n int) string {
+	if len(s) <= n {
+		return s
+	}
+	for n > 0 && !utf8.RuneStart(s[n]) {
+		n--
+	}
+	return s[:n-3] + "…"
 }
 
-func (m Message) markdown() string {
-	var b strings.Builder
-	b.WriteString("**" + mdText(m.Title) + "**\n")
-	for _, l := range m.Lines {
-		b.WriteString("\n")
-		if l.URL != "" {
-			b.WriteString("[" + mdText(l.Text) + "](" + l.URL + ")")
-		} else {
-			b.WriteString(mdText(l.Text))
-		}
-		b.WriteString("\n")
-	}
-	if m.Unsub != "" {
-		b.WriteString("\n" + m.brand() + " · [" + m.unsubWord() + "](" + m.Unsub + ")")
-	}
-	return b.String()
-}
-
-// request builds the HTTP request for a target. now is passed in so signatures are testable.
+// buildRequest puts a message in the platform's format. Every platform gets the same plain text; now
+// is passed in so signatures are testable.
 func buildRequest(ctx context.Context, t Target, m Message, now time.Time, tgDefaultToken string) (*http.Request, error) {
 	var (
 		body any
 		dest = t.URL
+		text = m.Text()
 	)
 	switch t.Kind {
 	case KindFeishu:
-		var rows [][]map[string]string
-		for _, l := range m.Lines {
-			if l.URL != "" {
-				rows = append(rows, []map[string]string{{"tag": "a", "text": l.Text, "href": l.URL}})
-			} else {
-				rows = append(rows, []map[string]string{{"tag": "text", "text": l.Text}})
-			}
-		}
-		if m.Unsub != "" {
-			rows = append(rows, []map[string]string{{"tag": "text", "text": m.brand() + " · "}, {"tag": "a", "text": m.unsubWord(), "href": m.Unsub}})
-		}
-		lang := "en_us"
-		if m.Lang == "zh" {
-			lang = "zh_cn"
-		}
-		p := map[string]any{
-			"msg_type": "post",
-			"content":  map[string]any{"post": map[string]any{lang: map[string]any{"title": m.Title, "content": rows}}},
-		}
+		p := map[string]any{"msg_type": "text", "content": map[string]string{"text": text}}
 		if t.Secret != "" {
 			ts := strconv.FormatInt(now.Unix(), 10)
 			mac := hmac.New(sha256.New, []byte(ts+"\n"+t.Secret))
@@ -250,7 +192,7 @@ func buildRequest(ctx context.Context, t Target, m Message, now time.Time, tgDef
 		}
 		body = p
 	case KindDingTalk:
-		body = map[string]any{"msgtype": "markdown", "markdown": map[string]string{"title": m.Title, "text": m.markdown()}}
+		body = map[string]any{"msgtype": "text", "text": map[string]string{"content": text}}
 		if t.Secret != "" {
 			ts := strconv.FormatInt(now.UnixMilli(), 10)
 			mac := hmac.New(sha256.New, []byte(t.Secret))
@@ -258,7 +200,7 @@ func buildRequest(ctx context.Context, t Target, m Message, now time.Time, tgDef
 			dest += "&timestamp=" + ts + "&sign=" + url.QueryEscape(base64.StdEncoding.EncodeToString(mac.Sum(nil)))
 		}
 	case KindWeCom:
-		body = map[string]any{"msgtype": "markdown", "markdown": map[string]string{"content": m.markdown()}}
+		body = map[string]any{"msgtype": "text", "text": map[string]string{"content": text}}
 	case KindTelegram:
 		tok := t.BotToken
 		if tok == "" {
@@ -268,59 +210,39 @@ func buildRequest(ctx context.Context, t Target, m Message, now time.Time, tgDef
 			return nil, errors.New("no telegram bot token")
 		}
 		dest = "https://api.telegram.org/bot" + tok + "/sendMessage"
-		var b strings.Builder
-		b.WriteString("<b>" + html.EscapeString(m.Title) + "</b>")
-		for _, l := range m.Lines {
-			b.WriteString("\n")
-			if l.URL != "" {
-				b.WriteString(`<a href="` + html.EscapeString(l.URL) + `">` + html.EscapeString(l.Text) + "</a>")
-			} else {
-				b.WriteString(html.EscapeString(l.Text))
-			}
-		}
-		if m.Unsub != "" {
-			b.WriteString("\n\n" + html.EscapeString(m.brand()) + ` · <a href="` + html.EscapeString(m.Unsub) + `">` + m.unsubWord() + "</a>")
-		}
 		body = map[string]any{
 			"chat_id":              t.ChatID,
-			"text":                 b.String(),
-			"parse_mode":           "HTML",
+			"text":                 cut(text, 4000),
 			"link_preview_options": map[string]bool{"is_disabled": true},
 		}
 	case KindDiscord:
 		var b strings.Builder
-		for i, l := range m.Lines {
-			if i > 0 {
-				b.WriteString("\n")
-			}
-			if l.URL != "" {
-				b.WriteString("[" + mdText(l.Text) + "](" + l.URL + ")")
-			} else {
-				b.WriteString(l.Text)
-			}
+		b.WriteString("**" + discordText(m.Title) + "**")
+		for _, l := range m.Lines {
+			b.WriteString("\n" + discordText(l))
 		}
 		if m.Unsub != "" {
-			b.WriteString("\n\n[" + m.unsubWord() + "](" + m.Unsub + ")")
-		}
-		desc := b.String()
-		if len(desc) > 4000 {
-			desc = desc[:4000]
-		}
-		title := m.Title
-		if len(title) > 250 {
-			title = title[:250]
+			b.WriteString("\n\n" + fact(m.Lang, "退订", "Unsubscribe", "<"+m.Unsub+">"))
 		}
 		body = map[string]any{
-			"username":         m.brand(),
+			"username":         brand(m.Lang),
+			"content":          cut(b.String(), 1990),
 			"allowed_mentions": map[string]any{"parse": []string{}},
-			"embeds":           []map[string]any{{"title": title, "description": desc, "color": 0x2b2b2b, "footer": map[string]string{"text": m.brand()}}},
+			"flags":            4, // no link embeds
 		}
 	case KindWebhook:
 		events := m.Events
 		if events == nil {
 			events = []Event{}
 		}
-		body = map[string]any{"type": "ai-almanac.push", "test": m.Test, "lang": m.Lang, "title": m.Title, "text": m.plain(), "events": events, "unsubscribe_url": m.Unsub}
+		lines := m.Lines
+		if lines == nil {
+			lines = []string{}
+		}
+		body = map[string]any{
+			"type": "ai-almanac.push", "kind": m.Kind, "test": m.Test, "lang": m.Lang, "title": m.Title, "lines": lines,
+			"text": text, "events": events, "unsubscribe_url": m.Unsub, "dedupe_key": m.Key,
+		}
 	default:
 		return nil, fmt.Errorf("unknown kind")
 	}
@@ -333,7 +255,7 @@ func buildRequest(ctx context.Context, t Target, m Message, now time.Time, tgDef
 		return nil, err
 	}
 	req.Header.Set("Content-Type", "application/json; charset=utf-8")
-	req.Header.Set("User-Agent", "AI-Almanac-Push/1.0 (+https://loop.firmiana.si/push/)")
+	req.Header.Set("User-Agent", "Loop-Push/1.0 (+https://loop.firmiana.si/push/)")
 	if t.Kind == KindWebhook && t.Secret != "" {
 		ts := strconv.FormatInt(now.Unix(), 10)
 		req.Header.Set("X-Almanac-Timestamp", ts)
