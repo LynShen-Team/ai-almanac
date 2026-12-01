@@ -239,7 +239,7 @@ const t=new Date(),T=Date.UTC(t.getFullYear(),t.getMonth(),t.getDate());const dl
 const left=${L.left.toString()},ago=${L.ago.toString()};
 document.querySelectorAll('.cdl[data-date]').forEach(e=>{const n=dl(e.dataset.date);if(n>=0){e.textContent=left(n);e.classList.toggle('soon',n<=30)}else{e.textContent=ago(-n);e.classList.remove('soon')}});
 const still=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.querySelectorAll('.big[data-date]').forEach((e,i)=>{const n=Math.max(0,dl(e.dataset.date));if(n===0){e.textContent=${JSON.stringify(L.todayBig)};e.nextElementSibling&&(e.nextElementSibling.hidden=true);return}
+document.querySelectorAll('.big[data-date]').forEach((e,i)=>{const n0=dl(e.dataset.date);if(n0<0){const c=e.closest('.nx');if(c&&c.parentElement.querySelectorAll('.nx:not([hidden])').length>1)c.hidden=true;return}const n=n0;if(n===0){e.textContent=${JSON.stringify(L.todayBig)};e.nextElementSibling&&(e.nextElementSibling.hidden=true);return}
 if(!still){e.textContent=n;return}const t0=performance.now()+i*120,dur=900;e.textContent='0';const f=k=>{const p=Math.min(1,Math.max(0,(k-t0)/dur));e.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
 const list=document.getElementById('tl');if(list){let v='',feat=false;const chips=[...document.querySelectorAll('.chip[data-v]')],tog=document.getElementById('feat');
 const apply=()=>{list.querySelectorAll('.row').forEach(r=>{r.hidden=(v&&r.dataset.v!==v)||(!feat&&r.dataset.k==='feature')});list.querySelectorAll('.grp').forEach(g=>{g.hidden=!g.querySelector('.row:not([hidden])')});const e=document.getElementById('none');if(e)e.hidden=!!list.querySelector('.grp:not([hidden])')};
