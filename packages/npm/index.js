@@ -1,4 +1,4 @@
-// Lookups over the AI Almanac data. Prices are per 1M tokens, in the currency each provider publishes.
+// Lookups over the Loop dataset. Prices are per 1M tokens, in the currency each provider publishes.
 import modelsData from './data/models.json' with { type: 'json' };
 import plansData from './data/plans.json' with { type: 'json' };
 import metaData from './data/meta.json' with { type: 'json' };

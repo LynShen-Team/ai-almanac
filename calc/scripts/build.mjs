@@ -44,7 +44,7 @@ const data = { generated_at: ds.generated_at, fx: ds.fx, models };
 
 const STR = {
   en: {
-    title: 'Monthly cost calculator · AI Almanac',
+    title: 'Monthly cost calculator · Loop',
     h1: 'Monthly cost',
     lede: 'Your daily traffic on several models, at each model’s official main price. 30 days.',
     desc: 'Compare the monthly cost of LLM APIs for your traffic: requests a day, input, cached and output tokens, on several models at their official prices.',
@@ -63,7 +63,7 @@ const STR = {
     prices: 'All prices',
   },
   zh: {
-    title: '每月成本计算器 · AI 年鉴',
+    title: '每月成本计算器 · Loop',
     h1: '每月成本',
     lede: '同一份每日用量放到几个模型上，按各模型的官方主价格算，每月按 30 天。',
     desc: '按你的用量比较大模型 API 每月成本：每天请求数、输入、缓存和输出 token，多个模型按官方价格计算。',

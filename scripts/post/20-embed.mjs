@@ -129,7 +129,7 @@ export default async function embed({ dist, baseUrl: base }) {
 // ------------------------------------------------------------------ card (inside the iframe)
 // Self-contained: one HTML file, inline CSS and JS, reads cards.json next to it. Follows the reader's light or
 // dark setting unless ?theme= is given. Reports its height to embed.js.
-const CARD_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>AI Almanac card</title>
+const CARD_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Loop card</title>
 <style>
 :root{--bg:#fbf9f4;--ink:#24201b;--ink2:#565048;--ink3:#736b61;--rule:#e3ddd1;--a:#008a9e;--ok:#3d9a5b;--st1:#e2bd4f;--st2:#d4622a;--st3:#9a2a2c;--nd:#e3ddd1;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#2a2724;--ink:#ede6da;--ink2:#c4bcae;--ink3:#9d9486;--rule:#3a3631;--a:#239aa8;--ok:#43a063;--st1:#e6c86a;--st2:#e0823e;--st3:#b3302c;--nd:#3a3631;color-scheme:dark}}
@@ -160,8 +160,8 @@ h1{font:600 19px/1.2 "Source Serif 4","Songti SC","STSong","Noto Serif SC",Georg
 var q=new URLSearchParams(location.search),zh=q.get('lang')==='zh',th=q.get('theme');
 if(th==='dark'||th==='light')document.documentElement.dataset.theme=th;
 if(zh)document.documentElement.lang='zh-CN';
-var T=zh?{inp:'输入',out:'输出',cr:'缓存读取',per:'每百万 token',src:'来源',chk:'核对',none:'没有找到这一项',ok:'过去 24 小时没有事故',on:'事故进行中',inc:function(n){return '过去 24 小时 '+n+' 起事故'},up:function(d){return d+' 天可用率'},nodata:'暂无官方状态页数据',mo:'每月',yr:'每年',seat:'每人',ago:'30 天前',today:'今天',page:'状态页',site:'AI 年鉴'}
-:{inp:'Input',out:'Output',cr:'Cache read',per:'per 1M tokens',src:'Source',chk:'checked',none:'Not found',ok:'No incidents in the last 24 hours',on:'Incident ongoing',inc:function(n){return n+(n===1?' incident':' incidents')+' in the last 24 hours'},up:function(d){return d+'-day uptime'},nodata:'No official status page data',mo:'per month',yr:'per year',seat:'per seat',ago:'30 days ago',today:'today',page:'Status page',site:'AI Almanac'};
+var T=zh?{inp:'输入',out:'输出',cr:'缓存读取',per:'每百万 token',src:'来源',chk:'核对',none:'没有找到这一项',ok:'过去 24 小时没有事故',on:'事故进行中',inc:function(n){return '过去 24 小时 '+n+' 起事故'},up:function(d){return d+' 天可用率'},nodata:'暂无官方状态页数据',mo:'每月',yr:'每年',seat:'每人',ago:'30 天前',today:'今天',page:'状态页',site:'Loop'}
+:{inp:'Input',out:'Output',cr:'Cache read',per:'per 1M tokens',src:'Source',chk:'checked',none:'Not found',ok:'No incidents in the last 24 hours',on:'Incident ongoing',inc:function(n){return n+(n===1?' incident':' incidents')+' in the last 24 hours'},up:function(d){return d+'-day uptime'},nodata:'No official status page data',mo:'per month',yr:'per year',seat:'per seat',ago:'30 days ago',today:'today',page:'Status page',site:'Loop'};
 var SYM={USD:'$',CNY:'¥',EUR:'€'};
 function e(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function m(v,c){return v==null?'—':(SYM[c]||c+' ')+(+v.toFixed(4))}
@@ -185,14 +185,14 @@ addEventListener('resize',size);
 `;
 
 // ------------------------------------------------------------------ embed.js (on the host page)
-const EMBED_JS = (base) => `/* AI Almanac embed: <div data-ai-almanac="price|status|plan" data-key="…" data-lang="en|zh" data-theme="light|dark"></div> */
+const EMBED_JS = (base) => `/* Loop embed: <div data-ai-almanac="price|status|plan" data-key="…" data-lang="en|zh" data-theme="light|dark"></div> */
 (function(){
 var src=(document.currentScript&&document.currentScript.src)||'${base}embed/v1/embed.js';
 var card=new URL('card.html',src).href,n=0;
 function mount(el){if(el.__aa)return;el.__aa=1;var kind=el.getAttribute('data-ai-almanac'),key=el.getAttribute('data-key');if(!kind||!key)return;
 var id='aa'+(++n),q=new URLSearchParams();q.set(kind,key);q.set('id',id);
 ['lang','theme'].forEach(function(a){var v=el.getAttribute('data-'+a);if(v)q.set(a,v)});
-var f=document.createElement('iframe');f.src=card+'?'+q;f.title='AI Almanac';f.loading='lazy';f.setAttribute('data-aa',id);
+var f=document.createElement('iframe');f.src=card+'?'+q;f.title='Loop';f.loading='lazy';f.setAttribute('data-aa',id);
 f.style.cssText='border:0;width:100%;max-width:420px;height:150px;display:block;color-scheme:normal;background:transparent';
 f.setAttribute('allowtransparency','true');el.appendChild(f)}
 addEventListener('message',function(e){var d=e.data;if(!d||d.aiAlmanac!=='height')return;var f=document.querySelector('iframe[data-aa="'+d.id+'"]');if(f)f.style.height=d.h+'px'});
@@ -204,7 +204,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 // ------------------------------------------------------------------ docs page
 const D = {
   en: {
-    title: 'Badges and widgets · AI Almanac',
+    title: 'Badges and widgets · Loop',
     h1: 'Badges and widgets',
     lede: 'Put a live price or status into a README, a doc or a web page. Free, no key. Keep the link back to the source.',
     kinds: { price: 'API price', status: 'Status', uptime: 'Uptime', plan: 'Plan' },
@@ -235,7 +235,7 @@ const D = {
     other: 'zh/',
   },
   zh: {
-    title: '徽章与小组件 · AI 年鉴',
+    title: '徽章与小组件 · Loop',
     h1: '徽章与小组件',
     lede: '把实时价格或服务状态放进 README、文档或网页。免费，不用密钥。请保留来源链接。',
     kinds: { price: 'API 价格', status: '状态', uptime: '可用率', plan: '会员套餐' },
@@ -320,7 +320,7 @@ ${topBar(lang, 'embed')}
 <div class="box">
 <div class="ctl"><div class="seg" role="group">${Object.entries(t.kinds).map(([k, v], i) => `<button type="button" data-k="${k}" aria-pressed="${i === 0}">${esc(v)}</button>`).join('')}</div>
 <select id="pick" aria-label="${esc(t.pick)}"></select></div>
-<div class="pv"><div><p class="k">${esc(t.badge)}</p><a id="blink" href="${base}" target="_blank" rel="noopener"><img id="badge" alt=""></a></div><div id="cardcol"><p class="k">${esc(t.card)}</p><iframe id="card" title="AI Almanac" loading="lazy"></iframe></div></div>
+<div class="pv"><div><p class="k">${esc(t.badge)}</p><a id="blink" href="${base}" target="_blank" rel="noopener"><img id="badge" alt=""></a></div><div id="cardcol"><p class="k">${esc(t.card)}</p><iframe id="card" title="Loop" loading="lazy"></iframe></div></div>
 <div class="code">
 <div class="row"><span>Markdown</span><code id="c-md"></code><button type="button">${esc(t.copy)}</button></div>
 <div class="row"><span>HTML</span><code id="c-html"></code><button type="button">${esc(t.copy)}</button></div>
@@ -358,7 +358,7 @@ var ck=kind==='uptime'?'status':kind,hasCard=true;
 [].forEach.call(document.querySelectorAll('[data-card]'),function(r){r.classList.toggle('hide',!hasCard)});
 var q=ck+'='+encodeURIComponent(key).replace(/%2F/g,'/')+(zh?'&lang=zh':'');
 fr.src=root+'embed/v1/card.html?'+q+'&id=docs';
-set('c-iframe','<iframe src="'+base+'embed/v1/card.html?'+q+'" width="420" height="150" style="border:0;max-width:100%" loading="lazy" title="AI Almanac"></iframe>');
+set('c-iframe','<iframe src="'+base+'embed/v1/card.html?'+q+'" width="420" height="150" style="border:0;max-width:100%" loading="lazy" title="Loop"></iframe>');
 set('c-js','<div data-ai-almanac="'+ck+'" data-key="'+key+'"'+(zh?' data-lang="zh"':'')+'></div>\\n<script src="'+base+'embed/v1/embed.js" async><\\/script>');}
 [].forEach.call(document.querySelectorAll('.seg button'),function(b){b.addEventListener('click',function(){kind=b.getAttribute('data-k');[].forEach.call(document.querySelectorAll('.seg button'),function(x){x.setAttribute('aria-pressed',x===b)});fill()})});
 sel.addEventListener('change',show);

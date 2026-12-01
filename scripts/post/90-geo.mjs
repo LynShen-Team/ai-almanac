@@ -7,9 +7,9 @@ import { SECTIONS, renderLlmsTxt } from '../home.mjs';
 
 const L = {
   en: {
-    site: 'AI Almanac',
+    site: 'Loop',
     updated: 'Updated',
-    license: 'Data: CC BY 4.0. Cite as "AI Almanac", with the page URL.',
+    license: 'Data: CC BY 4.0. Cite as "Loop", with the page URL.',
     prices: 'LLM API prices (official)',
     pricesLede: (n, p) => `Official list prices of ${n} current models from ${p} providers, per 1M tokens, in the currency each provider publishes. Each row names the official page the price was read from and the date it was last checked.`,
     cols: ['Model', 'Input', 'Output', 'Cache read', 'Cache write', 'Context', 'Source', 'Checked'],
@@ -26,7 +26,7 @@ const L = {
     recent: 'Incidents in the last 14 days',
     ongoing: 'ongoing',
     min: 'min',
-    home: 'AI Almanac',
+    home: 'Loop',
     homeLede: 'Official LLM API prices, consumer AI plans, and API incidents and uptime. Official sources only, open data.',
     data: 'Data',
     page: 'Page',
@@ -34,9 +34,9 @@ const L = {
     perM: 'per 1M tokens',
   },
   zh: {
-    site: 'AI 年鉴',
+    site: 'Loop',
     updated: '更新时间',
-    license: '数据采用 CC BY 4.0。引用请注明「AI 年鉴」和页面地址。',
+    license: '数据采用 CC BY 4.0。引用请注明「Loop」和页面地址。',
     prices: '大模型 API 官方价格',
     pricesLede: (n, p) => `${p} 家厂商 ${n} 个在售模型的官方价格，每百万 token，币种按官网原样。每行注明价格出自哪个官方页面、最后核对日期。`,
     cols: ['模型', '输入', '输出', '缓存读取', '缓存写入', '上下文', '来源', '核对日期'],
@@ -53,7 +53,7 @@ const L = {
     recent: '最近 14 天的事故',
     ongoing: '进行中',
     min: '分钟',
-    home: 'AI 年鉴',
+    home: 'Loop',
     homeLede: '大模型 API 官方价格、AI 会员套餐、API 故障与可用率。只收官方来源，数据全部开放。',
     data: '数据',
     page: '页面',
@@ -267,7 +267,7 @@ function catalogLd(base) {
     '@graph': [
       {
         '@type': 'DataCatalog',
-        name: 'AI Almanac',
+        name: 'Loop',
         url: base,
         license: 'https://creativecommons.org/licenses/by/4.0/',
         isAccessibleForFree: true,
@@ -332,7 +332,7 @@ export default async function geo({ dist, baseUrl: base }) {
   writeFileSync(join(dist, 'llms.txt'), llms.join('\n') + '\n');
 
   const full = [
-    '# AI Almanac — full text',
+    '# Loop — full text',
     '',
     `> Official LLM API prices, consumer AI plans, and API incidents and uptime. Generated ${new Date().toISOString().replace(/\.\d+Z$/, 'Z')}. Data CC BY 4.0. Source: ${base}`,
     '',

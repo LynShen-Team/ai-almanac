@@ -1,6 +1,6 @@
 """Official LLM API prices and AI subscription plans, with a few lookup and cost helpers.
 
-Prices are per 1M tokens, in the currency each provider publishes. Data: AI Almanac (CC BY 4.0).
+Prices are per 1M tokens, in the currency each provider publishes. Data: Loop (CC BY 4.0).
 """
 
 import json
