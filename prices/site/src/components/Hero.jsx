@@ -44,7 +44,6 @@ export default function Hero({ lang, data, base, enter, onFind, onReveal }) {
               <a href="#compare">{S.navCompare}</a>
               <a href="#changes">{S.tabRecent}</a>
               <a href="#prices">{S.navAll}</a>
-              <a href="#data">{S.navData}</a>
             </nav>
           </div>
           <div className="hero__find" data-enter-item>

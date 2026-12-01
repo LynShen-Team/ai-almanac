@@ -401,7 +401,7 @@ export function renderPage(data, lang) {
 <div class="tl card" id="tl">${groups}${tbaGroup}<p class="empty" id="none" hidden>${L.nothing}</p></div></section>
 <section id="data" class="folds">
 <details class="fold card" data-anim><summary><span>${L.past}<small>${L.items(past.length)} · ${L.pastNote}</small></span>${CHEV}</summary><div class="fin"><div class="pl">${pastRows}</div></div></details>
-<details class="fold card" data-anim open><summary><span>${L.subscribe}<small>ICS · Atom · JSON · CSV</small></span>${CHEV}</summary><div class="fin"><table class="data">${subRows}</table><ul class="method">${L.method.map((m) => `<li>${m}</li>`).join('')}</ul><div class="srcs"><span>${L.sources}:</span>${srcs}</div></div></details>
+<details class="fold card" data-anim open><summary><span>${lang === 'zh' ? '说明' : 'Notes'}</span>${CHEV}</summary><div class="fin"><ul class="method">${L.method.map((m) => `<li>${m}</li>`).join('')}</ul><div class="srcs"><span>${L.sources}:</span>${srcs}</div></div></details>
 </section>
 </main>
 <footer><div class="wrap"><span>${L.license}</span><a href="${REPO_URL}">${L.repo}</a></div></footer>

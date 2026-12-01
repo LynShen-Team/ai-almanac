@@ -261,11 +261,11 @@ export function renderPage(data, lang) {
 </head>
 <body>
 <main class="wrap">
-<div class="phead"><div class="rise"><h1>${L.h1}</h1><p class="lede">${L.lede}</p></div><div class="pmeta rise" style="--i:1"><nav class="sub" aria-label="${L.h1}"><a href="#github">${L.nav[0]}</a><a href="#hf">${L.nav[1]}</a><a href="#ollama">${L.nav[2]}</a><a href="#data">${L.nav[3]}</a></nav><p class="meta">${L.updated} <time datetime="${data.generated_at}">${data.generated_at.slice(0, 16).replace('T', ' ')} UTC</time></p></div></div>
+<div class="phead"><div class="rise"><h1>${L.h1}</h1><p class="lede">${L.lede}</p></div><div class="pmeta rise" style="--i:1"><nav class="sub" aria-label="${L.h1}"><a href="#github">${L.nav[0]}</a><a href="#hf">${L.nav[1]}</a><a href="#ollama">${L.nav[2]}</a></nav><p class="meta">${L.updated} <time datetime="${data.generated_at}">${data.generated_at.slice(0, 16).replace('T', ' ')} UTC</time></p></div></div>
 <section id="github" class="rise" style="--i:2"><div class="shead"><h2>${L.ghH}</h2><div class="tabs" role="tablist">${tabs}<span class="tind" aria-hidden="true"></span></div></div><p class="note">${esc(L.ghNote(repos.length, gh.latest || '—'))}</p>${ghPanels}</section>
 <section id="hf"><div class="shead"><h2>${L.hfH}</h2></div><div class="two"><div class="card col"><h3>${L.hfTrend}</h3><ul class="mlist mscroll">${trend}</ul></div><div class="card col"><h3>${L.hfNew}</h3><p class="note">${esc(L.hfNewNote(hf.orgs.length))}</p><ul class="mlist mscroll">${fresh60}</ul></div></div></section>
 <section id="ollama"><div class="shead"><h2>${L.olH}</h2></div><p class="note">${L.olNote}</p><div class="ol">${ol}</div></section>
-<section id="data"><details class="fold card" data-anim><summary><span>${L.dataH}<small>JSON · CSV</small></span><span class="chev"></span></summary><div class="fin"><table class="data">${dataRows}</table><ul class="method">${L.method.map((m) => `<li>${m}</li>`).join('')}</ul></div></details></section>
+<section id="data"><details class="fold card" data-anim><summary><span>${lang === 'zh' ? '说明' : 'Notes'}</span><span class="chev"></span></summary><div class="fin"><ul class="method">${L.method.map((m) => `<li>${m}</li>`).join('')}</ul></div></details></section>
 </main>
 <footer><div class="wrap"><span>${L.license}</span><a href="${REPO_URL}">${L.source}</a><span>Made by LynShen-Team</span></div></footer>
 <script>${JS}</script>

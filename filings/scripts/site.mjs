@@ -280,7 +280,7 @@ export function renderPage(data, lang) {
 </section>
 <section class="folds">
 <details class="fold card" data-anim><summary><span>${L.regions}<small>${regionList.length}</small></span><span class="chev"></span></summary><div class="fin"><ul class="rg">${regionList.map(([r, n]) => `<li><span>${esc(r)}</span><b>${n}</b></li>`).join('')}</ul></div></details>
-<details class="fold card" data-anim open><summary><span>${L.dataH}<small>JSON · CSV</small></span><span class="chev"></span></summary><div class="fin"><table class="data">${L.dataRows.map(([l, p]) => `<tr><td>${l}</td><td><a href="${base}${p}"><code>${SITE_URL}${p}</code></a></td></tr>`).join('')}</table><ul class="method">${L.method.map((m) => `<li>${m}</li>`).join('')}</ul><p class="note">${L.sourceLine}: <a href="${NOTICE_URL}" rel="nofollow noopener">cac.gov.cn</a></p></div></details>
+<details class="fold card" data-anim open><summary><span>${lang === 'zh' ? '说明' : 'Notes'}</span><span class="chev"></span></summary><div class="fin"><ul class="method">${L.method.map((m) => `<li>${m}</li>`).join('')}</ul><p class="note">${L.sourceLine}: <a href="${NOTICE_URL}" rel="nofollow noopener">cac.gov.cn</a></p></div></details>
 </section>
 </main>
 <footer><div class="wrap"><span>${L.license}</span><a href="${REPO_URL}">${L.repo}</a></div></footer>

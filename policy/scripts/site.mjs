@@ -172,7 +172,7 @@ export function renderPage(data, lang) {
 ${next ? `<h2 class="rise">${L.next}</h2><div class="next">${next}</div>` : ''}
 <div class="chips rise" style="--i:2">${chips}</div>
 <div class="feed card rise" style="--i:3">${list}</div>
-<details class="data card" data-anim><summary>${L.dataH}</summary><div class="fin"><table class="dt">${L.dataRows.map(([l, p]) => `<tr><td>${l}</td><td><a href="${base}${p}"><code>${SITE_URL}${p}</code></a></td></tr>`).join('')}</table><ul class="method">${L.method.map((m) => `<li>${m}</li>`).join('')}</ul></div></details>
+<details class="data card" data-anim><summary>${lang === 'zh' ? '说明' : 'Notes'}</summary><div class="fin"><ul class="method">${L.method.map((m) => `<li>${m}</li>`).join('')}</ul></div></details>
 </main>
 <footer><div class="wrap"><span>${L.license}</span><a href="${REPO_URL}">${L.repo}</a></div></footer>
 <script>${JS}</script>

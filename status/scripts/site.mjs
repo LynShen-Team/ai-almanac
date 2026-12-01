@@ -34,7 +34,9 @@ const S = {
     sev: { none: 'notice', minor: 'minor', major: 'major', critical: 'critical', unknown: 'not stated' },
     noPage: 'No official status page',
     noPageNote: 'These providers publish no status page, so no numbers are shown for them.',
-    dataH: 'Use the data',
+    dataH: 'How it is counted',
+    sum: ['Ongoing now', 'Incidents, last 24 h', 'Lowest 90-day availability'],
+    sumOf: (n, t) => `of ${t} providers`,
     dataRows: [
       ['All incidents and daily / monthly figures (JSON)', 'v1/incidents.json'],
       ['Incidents (CSV)', 'v1/incidents.csv'],
@@ -55,7 +57,7 @@ const S = {
     legend: [['0', 'No incident'], ['1', 'Under 1 h'], ['2', '1–4 h'], ['3', '4 h or more'], ['x', 'No data']],
     navNow: 'Last 24 h',
     navDays: '90 days',
-    navData: 'Data',
+    navData: 'Method',
     tip: (d, a, m) => `${d} · ${a} · ${m}`,
   },
   zh: {
@@ -89,7 +91,9 @@ const S = {
     sev: { none: '通知', minor: '轻微', major: '较重', critical: '严重', unknown: '未标注' },
     noPage: '没有官方状态页',
     noPageNote: '这些厂商没有公开的状态页，这里不给出数字。',
-    dataH: '使用数据',
+    dataH: '计算方法',
+    sum: ['正在故障', '近 24 小时事故', '近 90 天最低可用率'],
+    sumOf: (n, t) => `共 ${t} 家`,
     dataRows: [
       ['全部事故和每天、每月数据（JSON）', 'v1/incidents.json'],
       ['事故列表（CSV）', 'v1/incidents.csv'],
@@ -110,7 +114,7 @@ const S = {
     legend: [['0', '无事故'], ['1', '不到 1 小时'], ['2', '1–4 小时'], ['3', '4 小时以上'], ['x', '无数据']],
     navNow: '过去 24 小时',
     navDays: '近 90 天',
-    navData: '数据',
+    navData: '方法',
     tip: (d, a, m) => `${d} · ${a} · ${m}`,
   },
 };
@@ -226,6 +230,11 @@ h2{font:600 22px/1.2 var(--aa-serif);margin:0}
 .fold>summary .chev{flex:none}
 .fold[open]>summary .chev{transform:rotate(-135deg);margin-top:4px}
 .fold .fin{padding:0 18px 16px}
+.sumrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:4px 0 28px}
+.sum{display:flex;flex-direction:column;gap:2px;padding:14px 18px 16px;border-radius:16px;background:var(--aa-card);border:1px solid var(--aa-rule);box-shadow:var(--aa-shadow)}
+.sum span{font-size:12.5px;color:var(--aa-ink-3)}.sum b{font:500 clamp(30px,3.4vw,40px)/1.1 var(--aa-disp);font-variant-numeric:tabular-nums;letter-spacing:-.01em}.sum small{font-size:12.5px;color:var(--aa-ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sum.bad b{color:var(--aa-st2)}
+@media (max-width:640px){.sumrow{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sum{padding:10px 12px 12px;border-radius:12px}.sum b{font-size:26px}.sum span,.sum small{font-size:11.5px}}
 .nopage div{display:grid;grid-template-columns:minmax(110px,160px) 1fr;gap:4px 18px;padding:10px 0;border-top:1px solid var(--rule)}
 .nopage b{font-weight:600}.nopage span{color:var(--ink2);font-size:14px}
 table.data{border-collapse:collapse;width:100%;font-size:13.5px}
@@ -308,6 +317,12 @@ export function renderPage(data, lang) {
   }
   if (hot.length && quiet.length) quietLine = `<p class="quiet"><span class="dot ok"></span><span>${L.quiet(quiet.length, quiet.map((p) => esc(p.name)).join(lang === 'zh' ? '、' : ', '))}</span></p>`;
 
+  // --- summary: three figures above everything else, the first thing a reader looks for.
+  const ongoingN = tracked.filter((p) => byProv.get(p.id).some((i) => i.api && i.ongoing)).length;
+  const inc24 = hot.reduce((n, h) => n + h.recent.length, 0);
+  const worst = tracked.filter((p) => p.daily.length && p.window).sort((a, b) => a.window.availability - b.window.availability)[0];
+  const summary = `<div class="sumrow rise" style="--i:1"><div class="sum${ongoingN ? ' bad' : ''}"><span>${L.sum[0]}</span><b>${ongoingN}</b><small>${L.sumOf(ongoingN, tracked.length)}</small></div><div class="sum"><span>${L.sum[1]}</span><b>${inc24}</b><small>${hot.map((h) => esc(h.p.name)).slice(0, 3).join(lang === 'zh' ? '、' : ', ') || '—'}</small></div><div class="sum"><span>${L.sum[2]}</span><b>${worst ? pct(worst.window.availability) : '—'}</b><small>${worst ? esc(worst.name) : ''}</small></div></div>`;
+
   // --- 90 days
   const rows = tracked
     .map((p, r) => {
@@ -330,7 +345,6 @@ export function renderPage(data, lang) {
     .join('\n');
 
   const nopage = untracked.map((p) => `<div><b>${esc(p.name)}</b><span>${esc(p.note?.[lang] || '')}</span></div>`).join('');
-  const dataRows = L.dataRows.map(([label, path]) => `<tr><td>${label}</td><td><a href="${base}${path}"><code>${SITE_URL}${path}</code></a></td></tr>`).join('');
 
   const desc = lang === 'en'
     ? `Which LLM API had an outage today? Incidents and 90-day uptime of ${tracked.map((p) => p.name).join(', ')}, from official status pages only. Free JSON and CSV.`
@@ -372,13 +386,14 @@ export function renderPage(data, lang) {
 </head>
 <body>
 <main class="wrap">
-<div class="phead"><div class="rise"><h1>${L.h1}</h1><p class="lede">${L.lede}</p></div><div class="pmeta rise" style="--i:1"><nav class="sub" aria-label="${L.h1}"><a href="#now">${L.navNow}</a><a href="#days">${L.navDays}</a><a href="#data">${L.navData}</a></nav><p class="meta">${L.updated} ${time(data.generated_at)}</p></div></div>
+<div class="phead"><div class="rise"><h1>${L.h1}</h1><p class="lede">${L.lede}</p></div><div class="pmeta rise" style="--i:1"><nav class="sub" aria-label="${L.h1}"><a href="#now">${L.navNow}</a><a href="#days">${L.navDays}</a><a href="#notes">${L.navData}</a></nav><p class="meta">${L.updated} ${time(data.generated_at)}</p></div></div>
+${summary}
 <section id="now"><div class="shead"><h2>${L.last24}</h2></div>${today}${quietLine}</section>
 <section id="days"><div class="shead"><h2>${L.days90}</h2><div class="legend" aria-label="${esc(L.colDays)}">${L.legend.map(([l, t]) => `<span><i data-l="${l}"></i>${t}</span>`).join('')}</div></div><p class="note">${L.days90Note}</p>
 <div class="grid card"><div class="ghead"><span>${L.colProvider}</span><span class="num">${L.colAvail}</span><span class="num">${L.colCount}</span><span class="num">${L.colTime}</span><span>${L.colDays}</span><span></span></div>
 ${rows}</div></section>
-<section id="data" class="folds">
-<details class="fold card" data-anim><summary><span>${L.dataH}<small>JSON · CSV</small></span><span class="chev"></span></summary><div class="fin"><table class="data">${dataRows}</table><ul class="method">${L.method.map((m) => `<li>${m}</li>`).join('')}</ul></div></details>
+<section id="notes" class="folds">
+<details class="fold card" data-anim><summary><span>${L.dataH}</span><span class="chev"></span></summary><div class="fin"><ul class="method">${L.method.map((m) => `<li>${m}</li>`).join('')}</ul></div></details>
 <details class="fold card" data-anim><summary><span>${L.noPage}<small>${untracked.length}</small></span><span class="chev"></span></summary><div class="fin"><p class="note">${L.noPageNote}</p><div class="nopage">${nopage}</div></div></details>
 </section>
 </main>

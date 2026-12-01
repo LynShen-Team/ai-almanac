@@ -293,3 +293,18 @@ input[type='search']::-webkit-search-cancel-button { -webkit-appearance: none; w
 :where(.btn.ghost, .btn--ghost):hover { background: var(--aa-hover); }
 :where(.k-field) { height: var(--k-h-md); padding: 0 14px; border: 1px solid var(--aa-rule-2); border-radius: var(--k-r-pill); background: var(--aa-card); color: var(--aa-ink); font: inherit; font-size: 14px; }
 :where(.k-field)::placeholder { color: var(--aa-ink-3); }
+
+/* ---------- filter bar: a section's filters stay under the site bar while its list scrolls (wide screens) ---------- */
+@media (min-width: 761px) {
+  .tools, .controls, [data-k-bar] {
+    position: sticky;
+    top: var(--aa-bar-h);
+    z-index: 20;
+    margin-inline: -12px;
+    padding: 10px 12px;
+    border-radius: 0 0 var(--k-r-md) var(--k-r-md);
+    background: color-mix(in srgb, var(--aa-bg) 90%, transparent);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+}
