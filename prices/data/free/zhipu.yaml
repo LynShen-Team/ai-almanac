@@ -1,0 +1,48 @@
+# Zhipu free GLM Flash models and referral tokens. Source: BigModel docs.
+provider:
+  id: zhipu
+  name: Zhipu AI
+  name_zh: 智谱
+  region: cn
+  website: https://www.zhipuai.cn
+  domains: [bigmodel.cn, z.ai, zhipuai.cn]
+offers:
+  - id: glm-flash-free-models
+    kind: free_model
+    title: { en: "Free GLM Flash models", zh: "免费 GLM Flash 模型" }
+    amount: null
+    amount_unit: null
+    per: null
+    validity_days: null
+    models:
+      - glm-4.7-flash
+      - glm-4-flash-250414
+      - glm-z1-flash
+      - glm-4.6v-flash
+      - glm-4v-flash
+      - glm-4.1v-thinking-flash
+      - cogview-3-flash
+      - cogvideox-flash
+    limits:
+      - { en: "Listed as free on the China price page; concurrency limits apply", zh: "国内价格页标为免费；有并发限制" }
+    conditions:
+      - { en: "API calls do not require real-name verification", zh: "调用 API 不强制实名认证" }
+    until: null
+    source: https://docs.bigmodel.cn/cn/guide/start/pricing
+    verified: 2026-12-02
+  - id: zhipu-referral-tokens
+    kind: promo
+    title: { en: "Referral tokens", zh: "邀请好友赠 tokens" }
+    amount: 20000000
+    amount_unit: tokens
+    per: once
+    validity_days: null
+    models: [glm-4.5-air]
+    limits:
+      - { en: "Inviter and invitee each get 20M GLM-4.5-Air tokens; invitee also gets a 25M-token new-user pack", zh: "邀请双方各得 2000 万 GLM-4.5-Air tokens；被邀请人另得 2500 万 tokens 新人礼包" }
+      - { en: "Up to 10 invites and 200M tokens per month", zh: "每月最多邀请 10 人、2 亿 tokens" }
+    conditions:
+      - { en: "Invitee registers via invite link and completes real-name verification", zh: "被邀请人经邀请链接注册并实名认证" }
+    until: null
+    source: https://docs.bigmodel.cn/cn/update/promotion
+    verified: 2026-12-02

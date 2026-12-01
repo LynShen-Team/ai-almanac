@@ -1,0 +1,40 @@
+# Alibaba Cloud Model Studio (Bailian) new-user free quota. Source: Model Studio help docs.
+provider:
+  id: alibaba
+  name: Alibaba Cloud
+  name_zh: 阿里云
+  region: cn
+  website: https://www.aliyun.com
+  domains: [aliyun.com, alibabacloud.com]
+offers:
+  - id: bailian-new-user-quota-beijing
+    kind: signup_credit
+    title: { en: "Model Studio new-user free quota (Beijing)", zh: "百炼新人免费额度（北京）" }
+    amount: 1000000
+    amount_unit: tokens
+    per: once
+    validity_days: 90
+    limits:
+      - { en: "Typically 1M tokens per model, not shared across models; real-time inference only", zh: "一般每个模型 100 万 tokens，模型间不互通；仅实时推理" }
+      - { en: "Only China (Beijing) region models; some models (e.g. qwen-plus) no longer granted", zh: "仅华北2（北京）地域模型；部分模型（如 qwen-plus）已不再赠送" }
+    conditions:
+      - { en: "Real-name verification required; 90 days from activation or model release", zh: "需实名认证；自开通或模型上线起 90 天" }
+      - { en: "Billed after use unless 'stop when free quota used up' is enabled", zh: "未开启「免费额度用完即停」时超出部分按量计费" }
+    until: null
+    source: https://help.aliyun.com/zh/model-studio/new-free-quota
+    verified: 2026-12-02
+  - id: model-studio-new-user-quota-singapore
+    kind: signup_credit
+    title: { en: "Model Studio new-user free quota (Singapore)", zh: "百炼国际站新人免费额度（新加坡）" }
+    amount: 1000000
+    amount_unit: tokens
+    per: once
+    validity_days: 90
+    limits:
+      - { en: "Typically 1M tokens per model; Singapore region only; real-time inference only", zh: "一般每个模型 100 万 tokens；仅新加坡地域；仅实时推理" }
+    conditions:
+      - { en: "Account information must be completed before activation", zh: "开通前需补全账号信息" }
+      - { en: "Billed after use unless 'Free Quota Only' is enabled", zh: "未开启「仅用免费额度」时超出部分按量计费" }
+    until: null
+    source: https://www.alibabacloud.com/help/en/model-studio/new-free-quota
+    verified: 2026-12-02

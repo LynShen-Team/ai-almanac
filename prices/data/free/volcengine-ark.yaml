@@ -1,0 +1,41 @@
+# Volcano Engine Ark free inference quota and collaboration rewards. Source: Volcengine docs.
+provider:
+  id: volcengine-ark
+  name: Volcano Engine Ark
+  name_zh: 火山方舟
+  region: cn
+  website: https://www.volcengine.com/product/ark
+  domains: [volcengine.com]
+offers:
+  - id: ark-new-user-free-quota
+    kind: signup_credit
+    title: { en: "Ark new-user free inference quota", zh: "方舟新用户免费推理额度" }
+    amount: 500000
+    amount_unit: tokens
+    per: once
+    validity_days: null
+    limits:
+      - { en: "500K tokens per text model, 2M tokens per video model, 200 images per image model", zh: "文本模型每个 50 万 tokens，视频模型每个 200 万 tokens，图像模型每个 200 张" }
+      - { en: "Online inference only; not batch, plugins, knowledge base or cache storage", zh: "仅在线推理；不含批量推理、插件、知识库、缓存存储" }
+    conditions:
+      - { en: "Volcengine account sign-up; real-name verification needed to continue after the quota", zh: "注册火山引擎账号即得；用完后续用需实名认证" }
+      - { en: "Optional safe-trial mode stops service before charges", zh: "可开安心体验模式，额度将尽时停服不扣费" }
+    until: null
+    source: https://docs.volcengine.com/docs/87301/2106521?lang=zh
+    verified: 2026-12-02
+  - id: ark-collaboration-reward
+    kind: promo
+    title: { en: "Ark collaboration reward program", zh: "方舟协作奖励计划" }
+    amount: 2000000
+    amount_unit: tokens
+    per: day
+    validity_days: 30
+    limits:
+      - { en: "Per model per day: 2M tokens for individuals, 5M for verified enterprises; returned next day, valid 30 days", zh: "每模型每天：个人 200 万、企业认证 500 万 tokens；次日返还，30 天有效" }
+      - { en: "Rules list the period to 2026-09-30; some models exited on 2026-09-01 and 2026-10-08", zh: "规则写合作期至 2026-09-30；部分模型已于 9-01、10-08 退出" }
+    conditions:
+      - { en: "Inference data is licensed to Volcengine for model training", zh: "调用数据授权火山引擎用于模型优化训练" }
+      - { en: "Personal or enterprise real-name verification; one account per entity", zh: "需个人或企业实名；同一主体限一个账号" }
+    until: null
+    source: https://docs.volcengine.com/docs/ark/collaboration-reward-program?lang=zh
+    verified: 2026-12-02

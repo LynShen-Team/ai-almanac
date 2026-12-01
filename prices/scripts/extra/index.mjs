@@ -1,15 +1,17 @@
 // Datasets and pages beside the main price table: non-text model prices (media.json, /prices/media.html) and
-// open-weight models across hosting platforms (/prices/hosting.html).
+// open-weight models across hosting platforms (/prices/hosting.html), free API quotas (free.json, /prices/free.html).
 import { readFileSync, writeFileSync, cpSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../lib.mjs';
 import { loadMedia, buildMedia, mediaCsv } from './media.mjs';
 import { renderMediaPages } from './media-page.mjs';
 import { renderHostingPages } from './hosting-page.mjs';
+import { loadFree, buildFree } from './free.mjs';
+import { renderFreePages } from './free-page.mjs';
 
 export function validateExtras() {
   const media = loadMedia();
-  return { errors: [...media.errors], count: media.docs.reduce((n, d) => n + d.models.length, 0) };
+  return { errors: [...media.errors, ...loadFree().errors], count: media.docs.reduce((n, d) => n + d.models.length, 0) };
 }
 
 function check(ajv, schemaFile, data, label) {
@@ -35,5 +37,16 @@ export function buildExtras({ ajv, fx, models, offersSet, openWeights, dist, sit
   cpSync(join(ROOT, 'schema', 'media-source.schema.json'), join(dist, 'v1', 'media-source.schema.json'));
   renderMediaPages({ media, dist, siteUrl });
   const open = renderHostingPages({ models, offersSet, openWeights, dist, siteUrl });
-  return `${media.models.length} media models; ${open} open models on the hosting page`;
+  const freeSrc = loadFree();
+  if (freeSrc.errors.length) {
+    for (const e of freeSrc.errors) console.error('✗ ' + e);
+    process.exit(1);
+  }
+  const free = buildFree(freeSrc.docs, { homepage: siteUrl, repository: repoUrl, generatedAt, rank });
+  check(ajv, 'free.schema.json', free, 'free.json');
+  writeFileSync(join(dist, 'v1', 'free.json'), JSON.stringify(free, null, 1) + '\n');
+  cpSync(join(ROOT, 'schema', 'free.schema.json'), join(dist, 'v1', 'free.schema.json'));
+  cpSync(join(ROOT, 'schema', 'free-source.schema.json'), join(dist, 'v1', 'free-source.schema.json'));
+  renderFreePages({ free, dist, siteUrl });
+  return `${media.models.length} media models; ${open} open models on the hosting page; ${free.offers.length} free offers`;
 }

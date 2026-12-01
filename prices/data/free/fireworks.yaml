@@ -1,0 +1,22 @@
+# Fireworks AI starter credit. Source: Fireworks docs.
+provider:
+  id: fireworks
+  name: Fireworks AI
+  region: intl
+  website: https://fireworks.ai
+  domains: [fireworks.ai]
+offers:
+  - id: fireworks-starter-credit
+    kind: signup_credit
+    title: { en: "$1 starter credit", zh: "1 美元起步额度" }
+    amount: 1
+    amount_unit: USD
+    per: once
+    validity_days: null
+    limits:
+      - { en: "10 RPM account-wide without a payment method", zh: "未绑定付款方式时全账号每分钟 10 次" }
+    conditions:
+      - { en: "Account is suspended when the credit runs out until a payment method is added", zh: "额度用完后需绑定付款方式，否则账号暂停" }
+    until: null
+    source: https://docs.fireworks.ai/faq-new/billing-pricing/what-happens-when-i-finish-my-1-dollar-credit
+    verified: 2026-12-02

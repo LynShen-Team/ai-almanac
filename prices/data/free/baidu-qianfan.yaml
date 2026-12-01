@@ -1,0 +1,41 @@
+# Baidu Qianfan new-user free tokens. Source: Qianfan docs.
+provider:
+  id: baidu-qianfan
+  name: Baidu AI Cloud Qianfan
+  name_zh: 百度智能云千帆
+  region: cn
+  website: https://cloud.baidu.com/product/qianfan.html
+  domains: [baidu.com]
+offers:
+  - id: qianfan-new-user-tokens
+    kind: signup_credit
+    title: { en: "Qianfan new-user free tokens", zh: "千帆新用户免费 Tokens" }
+    amount: 1000000
+    amount_unit: tokens
+    per: once
+    validity_days: 90
+    models:
+      - ERNIE-4.5-Turbo-128K
+      - ERNIE-4.5-Turbo-32K
+      - ERNIE-4.5-Turbo-VL
+      - ERNIE-X1-Turbo-32K
+      - DeepSeek-R1
+      - DeepSeek-R1-250528
+      - DeepSeek-V3-250324
+      - DeepSeek-V3.1-250821
+      - DeepSeek-V3.1-Think-250821
+      - Kimi-K2-Instruct
+      - Qwen3-235B-A22B-Instruct-2507
+      - Qwen3-30B-A3B-Instruct-2507
+      - Qwen3-Coder-30B-A3B-Instruct
+      - Qwen3-Coder-480B-A35B-Instruct
+      - bge-large-en
+      - bge-large-zh
+      - qianfan-sug-8k
+    limits:
+      - { en: "1M tokens per listed model, valid 3 months; online inference only, not batch", zh: "所列每个模型 100 万 tokens，3 个月有效；仅在线推理，不含批量" }
+    conditions:
+      - { en: "Granted automatically on first platform access after accepting the user agreement", zh: "首次访问平台并同意用户协议后自动发放" }
+    until: null
+    source: https://cloud.baidu.com/doc/qianfan/s/Imi2rpirg
+    verified: 2026-12-02

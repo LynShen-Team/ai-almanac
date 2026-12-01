@@ -1,0 +1,40 @@
+# OpenAI complimentary daily tokens for shared traffic. Source: OpenAI Help Center.
+provider:
+  id: openai
+  name: OpenAI
+  name_zh: OpenAI
+  region: intl
+  website: https://openai.com
+  domains: [openai.com]
+offers:
+  - id: openai-data-sharing-daily-tokens
+    kind: promo
+    title: { en: "Free daily tokens for traffic shared with OpenAI", zh: "共享数据换每日免费 tokens" }
+    amount: 1000000
+    amount_unit: tokens
+    per: day
+    validity_days: 1
+    models:
+      - gpt-6.1-sol
+      - gpt-6-sol
+      - gpt-5.6-sol
+      - gpt-5.5-2026-04-23
+      - gpt-4.1-2025-04-14
+      - o3-2025-04-16
+      - gpt-5.6-terra
+      - gpt-5.6-luna
+      - gpt-5.4-mini-2026-03-17
+      - gpt-5.4-nano-2026-03-17
+      - gpt-5-mini-2025-08-07
+      - gpt-4.1-mini-2025-04-14
+      - gpt-4o-mini-2024-07-18
+      - o4-mini-2025-04-16
+    limits:
+      - { en: "Large-model group 1M/day (250K on Build tier); small-model group 10M/day (2.5M on Build)", zh: "大模型组每天 100 万（Build 档 25 万）；小模型组每天 1000 万（Build 档 250 万）" }
+      - { en: "Resets 00:00 UTC; fine-tuning, evals and tool use excluded", zh: "UTC 0 点重置；微调、评测、工具调用不计入" }
+    conditions:
+      - { en: "Eligible orgs only; inputs and outputs shared with OpenAI for training", zh: "仅限符合资格的组织；输入输出共享给 OpenAI 用于训练" }
+      - { en: "Needs a positive account balance; 30 days notice before program ends", zh: "账户需有正余额；结束前提前 30 天通知" }
+    until: null
+    source: https://help.openai.com/en/articles/10306912
+    verified: 2026-12-02

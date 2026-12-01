@@ -1,0 +1,23 @@
+# Groq free plan. Source: GroqDocs billing FAQ and rate limits.
+provider:
+  id: groq
+  name: Groq
+  region: intl
+  website: https://groq.com
+  domains: [groq.com]
+offers:
+  - id: groq-free-plan
+    kind: free_tier
+    title: { en: "Groq Free plan", zh: "Groq 免费套餐" }
+    amount: null
+    amount_unit: null
+    per: null
+    validity_days: null
+    limits:
+      - { en: "Free-plan per-model limits are shown only in the console; lower than Developer plan", zh: "免费档各模型限额只在控制台显示，低于 Developer 档" }
+      - { en: "Speech-to-text files up to 25 MB; no spend limits, Batch or Flex", zh: "语音转写文件上限 25 MB；无支出上限、Batch、Flex" }
+    conditions:
+      - { en: "Upgrading to Developer plan needs a payment method", zh: "升级 Developer 档需绑定付款方式" }
+    until: null
+    source: https://console.groq.com/docs/billing-faqs
+    verified: 2026-12-02

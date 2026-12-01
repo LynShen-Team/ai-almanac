@@ -1,0 +1,35 @@
+# OpenRouter free (:free) models. Source: API limits docs and models API.
+provider:
+  id: openrouter
+  name: OpenRouter
+  region: intl
+  website: https://openrouter.ai
+  domains: [openrouter.ai]
+offers:
+  - id: openrouter-free-models
+    kind: free_model
+    title: { en: "Free (:free) model variants", zh: "免费（:free）模型" }
+    amount: 50
+    amount_unit: requests
+    per: day
+    validity_days: null
+    models:
+      - scaledown/toolcall:free
+      - baidu/ernie-5.5-flash-preview:free
+      - liquid/lfm-3-1.7b:free
+      - particle-ai/particle-1:free
+      - recursive/flint-v1.0:free
+      - nvidia/nemotron-3.5-super-vl:free
+      - nvidia/nemotron-3.5-lightning:free
+      - nvidia/nemotron-3-ultra-550b-a55b:free
+      - nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
+      - google/gemma-4-26b-a4b-it:free
+      - google/gemma-4-31b-it:free
+    limits:
+      - { en: "20 requests per minute", zh: "每分钟 20 次" }
+      - { en: "50 requests per day; 1,000 per day after buying at least 10 credits", zh: "每天 50 次；累计购买至少 10 credits 后每天 1000 次" }
+    conditions:
+      - { en: "Free model list changes often (11 models in the API on 2026-12-02)", zh: "免费模型名单常变（2026-12-02 接口中 11 个）" }
+    until: null
+    source: https://openrouter.ai/docs/api/reference/limits
+    verified: 2026-12-02
