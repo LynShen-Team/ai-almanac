@@ -6,8 +6,8 @@
 import { execFileSync } from 'node:child_process';
 import { cpSync, rmSync, mkdirSync, readdirSync, readFileSync, writeFileSync, statSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { SECTIONS, BASE_URL, renderHome, renderLlmsTxt, topBar, THEME_CSS, THEME_HEAD_JS, DETAILS_JS, rootOf } from './home.mjs';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { SECTIONS, BASE_URL, renderHome, topBar, THEME_CSS, THEME_HEAD_JS, DETAILS_JS, rootOf } from './home.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -73,18 +73,15 @@ writeFileSync(join(DIST, 'index.html'), renderHome(data, 'en'));
 writeFileSync(join(DIST, 'zh', 'index.html'), renderHome(data, 'zh'));
 
 writeFileSync(join(DIST, '.nojekyll'), '');
-writeFileSync(join(DIST, 'llms.txt'), renderLlmsTxt());
-writeFileSync(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${BASE_URL}sitemap.xml\n`);
-const today = new Date().toISOString().slice(0, 10);
-const urls = ['', 'zh/', ...SECTIONS.flatMap((s) => [`${s.id}/`, `${s.id}/zh/`])].filter((p) => p === '' || existsSync(join(DIST, p, 'index.html')));
-writeFileSync(
-  join(DIST, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-    urls.map((p) => `  <url><loc>${BASE_URL}${p}</loc><lastmod>${today}</lastmod></url>`).join('\n') +
-    `\n</urlset>\n`,
-);
 writeFileSync(
   join(DIST, '404.html'),
   `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Not found</title><meta name="color-scheme" content="light dark"><script>${THEME_HEAD_JS}</script><style>${THEME_CSS(BASE_URL)}body{margin:0;color:var(--aa-ink);font:16px/1.6 var(--aa-sans)}main{padding:64px 24px;text-align:center}main a{color:inherit}</style></head><body><main><p>Page not found. <a href="${BASE_URL}">AI Almanac</a> · <a href="${BASE_URL}zh/">AI 年鉴</a></p></main></body></html>`,
 );
+// Post-build steps: every scripts/post/*.mjs (not starting with _) in name order, each with a default export
+// ({ dist, baseUrl }). They add files built from the finished site: Markdown copies, llms.txt, sitemap, badges.
+const POST = join(ROOT, 'scripts', 'post');
+for (const f of existsSync(POST) ? readdirSync(POST).filter((n) => n.endsWith('.mjs') && !n.startsWith('_')).sort() : []) {
+  const step = await import(pathToFileURL(join(POST, f)).href);
+  await step.default({ dist: DIST, baseUrl: BASE_URL });
+}
 console.log(`\nsite: ${pages} section pages + home → dist/`);
