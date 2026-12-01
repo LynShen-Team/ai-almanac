@@ -84,6 +84,10 @@ jobs:
       - name: Build site and data
         if: always() && steps.fetch.outcome != 'skipped'
         run: node scripts/build.mjs --live-fx --status-report "$RUNNER_TEMP/fetch.json"
+      - name: Publish the build to the site-dist branch (pulled by the web server)
+        run: deploy/publish-dist.sh dist
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

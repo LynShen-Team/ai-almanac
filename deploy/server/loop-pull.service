@@ -1,0 +1,9 @@
+[Unit]
+Description=Pull the latest ai-almanac site build into /srv/loop-firmiana
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=loopdeploy
+ExecStart=/srv/loop-firmiana/bin/loop-pull.sh
