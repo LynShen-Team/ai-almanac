@@ -333,8 +333,8 @@ export function signalItems(signals, sources, providers, datasetIndex) {
     out.push(item({
       id: p.id, type: p.type, status: null, provider: p.provider ?? null, published_at: p.published_at,
       title: p.title, title_zh: null,
-      summary: p.summary || (isTalk ? `On ${name}${where}${hEn ? `, ${hEn}` : ''}.` : `From ${name} (${cEn}).`),
-      summary_zh: p.summary ? null : isTalk ? `${nameZh}${where} 讨论${hZh ? `，${hZh}` : ''}。` : `来自 ${nameZh}（${cZh}）。`,
+      summary: p.summary || (isTalk ? `On ${name}${where}${hEn ? `, ${hEn}` : ''}.` : p.type === 'sdk-release' ? null : `From ${name} (${cEn}).`),
+      summary_zh: p.summary || p.type === 'sdk-release' ? null : isTalk ? `${nameZh}${where} 讨论${hZh ? `，${hZh}` : ''}。` : `来自 ${nameZh}（${cZh}）。`,
       source_url: p.source_url,
       links: isTalk && p.metrics?.link && p.metrics.link !== p.source_url ? [{ label: 'link', url: p.metrics.link }] : [],
       metrics: { source: s?.id || p.source, source_name: name, source_name_zh: nameZh, class: p.class, ...(p.metrics || {}) },
