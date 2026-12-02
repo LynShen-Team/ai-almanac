@@ -578,14 +578,21 @@ class Signals:
         self.by_canon[c] = m
         self.changed = True
 
-    def post(self, src, title, url, published, summary=None, provider=None, kind="release-note", metrics=None):
+    def post(self, src, title, url, published, summary=None, provider=None, kind="release-note", metrics=None, date_only=False):
+        """date_only: the source gives a day but no time. Such a post is placed at the end of that day (15:59:59 UTC,
+        23:59:59 Beijing) so no clock time is invented. A time in the future is moved back to now."""
         if not title or not url:
             return
+        if date_only:
+            published = int(published // 86400 * 86400 + 86400 - 1 - 8 * 3600)
+        published = min(published, now_ts())
         pid = "news:%s:%s" % (kind, short_hash(url + "|" + title))
         if pid in self.posts:
             return
         p = {"id": pid, "type": kind, "title": title[:200], "summary": summary, "provider": provider or src.get("provider"),
              "published_at": iso(published), "source_url": url, "source": src["id"], "class": src["class"], "seen_at": iso(now_ts())}
+        if date_only:
+            p["date_only"] = True
         if metrics:
             p["metrics"] = metrics
         self.doc["posts"].append(p)
@@ -674,6 +681,28 @@ def changelog_posts(md, bullets=False):
     return out
 
 
+def day_of(raw):
+    """Midnight UTC of the feed's own calendar day when a feed date carries no real time (missing, or 00:00:00), else None."""
+    if not raw:
+        return None
+    s = raw.strip()
+    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})(?:T00:00(?::00(?:\.0+)?)?(?:Z|[+-]\d{2}:?\d{2})?)?$", s)
+    if m:
+        y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    else:
+        m = re.match(r"^(?:\w{3},\s*)?(\d{1,2})\s+(\w{3})\w*\s+(\d{4})(?:\s+00:00(?::00)?(?:\s+\S+)?)?$", s)
+        if not m:
+            return None
+        mon = {k[:3]: v for k, v in MONTHS.items()}.get(m.group(2)[:3].title())
+        if not mon:
+            return None
+        y, mo, d = int(m.group(3)), mon, int(m.group(1))
+    try:
+        return int(datetime(y, mo, d, tzinfo=timezone.utc).timestamp())
+    except ValueError:
+        return None
+
+
 HEADING_SKIP = re.compile(r"^(changelog|release notes|what'?s new|updates?|bug fixes|improvements|deprecations?|new features|"
                           r"documentation index|overview|summary|january|february|march|april|may|june|july|august|september|"
                           r"october|november|december|\d{4}|[a-z]+ \d{4}|版本记录|更新日志|发布记录)$", re.I)
@@ -724,14 +753,22 @@ MAKERS = re.compile(r"\b(OpenAI|Anthropic|Claude|Gemini|DeepMind|xAI|Grok|DeepSe
                     r"|大模型|豆包|通义|千问|文心|混元|智谱|月之暗面|阶跃|百川|零一万物|火山方舟|百炼")
 
 
+# On boards that are about AI already, a topic still has to be about models, APIs, prices or accounts ...
+AI_TOPIC = re.compile(r"\bAPI\b|模型|价格|涨价|降价|封号|风控|额度|限额|限速|降智|[Tt]oken|订阅|会员|Plus\b|Pro\b|Max\b|Cursor|"
+                      r"Agent|编程|代码|上下文|推理|部署|显卡|GPU|量化|微调|开源|发布|更新|基准|评测|跑分|\bvs\b|对比")
+# ... and shopping, top-ups and account trading never count.
+SHOPPING = re.compile(r"礼品卡|充值|代充|支付宝|微信支付|信用卡|虚拟卡|拼车|合租|车位|出售|转让|求购|收购|代购|出号|买号|卖号|发卡|"
+                      r"\b(?:gift card|for sale|WTS|WTB)\b", re.I)
+
+
 def community_post(sig, src, providers, found, title, url, when, metrics, topical=False, text=None):
     title = (title or "").strip()
-    if not title or not url:
+    if not title or not url or SHOPPING.search(title):
         return
     names = extract(title + " " + (text or ""), providers, ("names",))
     for pid, n in names:
         found.append((pid, n, url, when))
-    if names or topical or MAKERS.search(title):
+    if names or MAKERS.search(title) or (topical and AI_TOPIC.search(title)):
         sig.post(src, title, url, when, None, names[0][0] if names else None, "discussion", metrics)
 
 
@@ -770,7 +807,7 @@ def read_signal_source(f, src, cfg, sig, sstate, baseline):
                 if when > t + 86400:
                     continue
                 before = len(sig.doc["posts"])
-                sig.post(src, title, src.get("page") or src["url"], when, None, kind=ptype)
+                sig.post(src, title, src.get("page") or src["url"], when, None, kind=ptype, date_only=True)
                 room -= len(sig.doc["posts"]) - before
     elif kind == "feed":
         changed, xml = f.get(src["url"], as_json=False)
@@ -782,6 +819,9 @@ def read_signal_source(f, src, cfg, sig, sstate, baseline):
         for it in feed_items(xml)[:60]:
             dated = parse_time(it["date"])
             when = dated or t
+            day_only = day_of(it["date"])
+            if day_only is not None:
+                when = day_only
             text = it["title"] + " " + strip_tags(it["description"])[:20000]
             if src.get("models") is not False:
                 names = extract(text, providers, ("ids", "names"), only=src.get("provider"))
@@ -794,7 +834,7 @@ def read_signal_source(f, src, cfg, sig, sstate, baseline):
                 if room <= 0:
                     break
                 summary = None if src.get("type") == "sdk-release" else first_sentence(it["description"])  # release bodies are commit lists
-                sig.post(src, it["title"], it["link"], when, summary, kind=src.get("type", "release-note"))
+                sig.post(src, it["title"], it["link"], when, summary, kind=src.get("type", "release-note"), date_only=day_only is not None)
                 room -= len(sig.doc["posts"]) - before
     elif kind == "openrouter":
         changed, d = f.get(src["url"])

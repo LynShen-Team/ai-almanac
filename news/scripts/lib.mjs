@@ -337,7 +337,7 @@ export function signalItems(signals, sources, providers, datasetIndex) {
       summary_zh: p.summary || p.type === 'sdk-release' ? null : isTalk ? `${nameZh}${where} 讨论${hZh ? `，${hZh}` : ''}。` : `来自 ${nameZh}（${cZh}）。`,
       source_url: p.source_url,
       links: isTalk && p.metrics?.link && p.metrics.link !== p.source_url ? [{ label: 'link', url: p.metrics.link }] : [],
-      metrics: { source: s?.id || p.source, source_name: name, source_name_zh: nameZh, class: p.class, ...(p.metrics || {}) },
+      metrics: { source: s?.id || p.source, source_name: name, source_name_zh: nameZh, class: p.class, ...(p.date_only ? { date_only: true } : {}), ...(p.metrics || {}) },
     }));
   }
   return out;
