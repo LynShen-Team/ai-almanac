@@ -650,7 +650,7 @@ models:
       output: [text]
     prices:
       - currency: USD
-        input: 0.6322
+        input: 0.62206
         output: 1.5875
         cache_read: 0.22
     sources:
@@ -3031,14 +3031,15 @@ models:
     canonical: alibaba/qwen3.6-27b
     status: active
     context_window: 262144
-    max_output: 81920
+    max_output: 65536
     modalities:
       input: [text, image, video]
       output: [text]
     prices:
       - currency: USD
-        input: 0.32
-        output: 3.2
+        input: 0.25
+        output: 2
+        cache_read: 0.025
     sources:
       pricing: https://openrouter.ai/qwen/qwen3.6-27b
     verified: 2026-12-02
