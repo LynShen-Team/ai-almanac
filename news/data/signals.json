@@ -38,6 +38,35 @@
  ],
  "posts": [
   {
+   "id": "news:release-note:e9da65c7bf",
+   "type": "release-note",
+   "title": "Amazon Ergo 1.0 on the Orchestrator API",
+   "summary": null,
+   "provider": "perplexity",
+   "published_at": "2026-12-02T19:04:29Z",
+   "source_url": "https://docs.perplexity.ai/changelog/changelog",
+   "source": "perplexity-changelog",
+   "class": "official",
+   "seen_at": "2026-12-02T19:04:31Z"
+  },
+  {
+   "id": "news:discussion:cf6f871f2f",
+   "type": "discussion",
+   "title": "Gemini 4 Live and Gemini 4 Live Translate",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-02T17:13:01Z",
+   "source_url": "https://news.ycombinator.com/item?id=50732125",
+   "source": "hacker-news",
+   "class": "forum",
+   "seen_at": "2026-12-02T19:04:25Z",
+   "metrics": {
+    "points": 63,
+    "comments": 6,
+    "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+   }
+  },
+  {
    "id": "news:release-note:388bd0afca",
    "type": "release-note",
    "title": "Post-Training NVIDIA Nemotron to Increase Accuracy in Your Scientific Domain",
@@ -2749,5 +2778,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-02T18:50:03Z"
+ "updated_at": "2026-12-02T19:04:43Z"
 }
