@@ -70,8 +70,12 @@ A new model seen only on catalogues or forums is marked `unconfirmed` until the 
 - Early signs of new models, marked unconfirmed until a maker's own page lists them: the public model lists of
   OpenRouter (openrouter.ai/api/v1/models) and models.dev (models.dev/api.json), new repositories of the makers' own
   Hugging Face organisations (huggingface.co/api/models), and Hacker News stories with 60 or more points that name a
-  model, through the public Algolia API (hn.algolia.com). Only names, times and links are kept. Reddit is not read:
-  its robots.txt disallows it.
+  model, through the public Algolia API (hn.algolia.com). Only names, times and links are kept.
+- Community posts, the most discussed ones that name a model or maker: Hacker News (60+ points), V2EX through its
+  public API v1 (the openai, claude, gemini, deepseek, grok and localllm nodes and the hot list, 20+ replies), Juejin's
+  AI category (read 800+ times, through the public list API its own pages use) and DEV Community (api/articles, 30+
+  reactions). Not read: Reddit and Lobsters (robots.txt disallows them), LINUX DO (no access without a browser
+  check).
 - Livestreams and keynotes: the organiser's own event page, copied by hand with the date it was checked (for example
   aws.amazon.com/events/reinvent, nvidia.com/gtc). YouTube feeds are not read: robots.txt disallows them. Streams play
   only through the platform's official embed player, after a click.
@@ -92,7 +96,7 @@ any webhook (JSON, HMAC-signed). The service is in [`push/server`](push/server);
 | Model lists, docs indexes, release notes | every 10 minutes on the web server, every 15 on GitHub | small files read with conditional requests; new models show up here first |
 | SDK release feeds, official blog feeds | every 15 minutes | these change a few times a day |
 | models.dev, Alibaba Cloud new-model page | every 30 minutes | large files |
-| Hacker News | every 10 minutes | stories with 60+ points only |
+| Hacker News, V2EX, Juejin, DEV Community | every 10 to 30 minutes | popular posts only |
 | Platform price APIs (OpenRouter, DeepInfra) | every 30 minutes | committed only when a price changed |
 | Pricing pages (snapshots) | every hour | rendered in a browser, so not more often; a change opens an issue and a person checks the page before any price changes |
 | Plan and help pages (snapshots) | every 12 hours | they rarely change; same review as pricing pages |

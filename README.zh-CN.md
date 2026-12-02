@@ -62,7 +62,10 @@ curl -s https://loop.firmiana.si/api/v1/changes.json | jq '.items[:5][] | [.publ
 - 新模型的早期线索，在厂商官网列出之前标为待确认：OpenRouter 的公开模型列表（openrouter.ai/api/v1/models）、
   models.dev（models.dev/api.json）、厂商自己的 Hugging Face 组织下的新仓库（huggingface.co/api/models），以及
   Hacker News 上提到模型名、60 分以上的帖子（通过公开的 Algolia 接口 hn.algolia.com）。只记名字、时间和链接。
-  Reddit 不读：它的 robots.txt 不允许。
+- 社区热帖，只收提到模型或厂商、讨论多的：Hacker News（60 分以上）、V2EX 公开 API v1（openai、claude、gemini、
+  deepseek、grok、localllm 节点和热门榜，20 条回复以上）、掘金人工智能分类（阅读 800 以上，用掘金网页自己用的公开
+  列表接口）、DEV 社区（api/articles，30 个点赞以上）。不读：Reddit 和 Lobsters（robots.txt 不允许）、LINUX DO
+  （要过浏览器验证才能访问）。
 - 直播和发布会：取主办方自己的活动页，人工录入并写明核对日期（例如 aws.amazon.com/events/reinvent、nvidia.com/gtc）。
   YouTube 订阅源不读：robots.txt 不允许。视频只通过平台官方的嵌入播放器播放，点了才加载。
 
@@ -82,7 +85,7 @@ Discord 和通用 Webhook（JSON，带 HMAC 签名）。推送服务在 [`push/s
 | 模型列表、文档索引、发布说明 | 网页服务器每 10 分钟，GitHub 每 15 分钟 | 文件小，用条件请求；新模型一般最先出现在这里 |
 | SDK 发布订阅源、官方博客订阅源 | 每 15 分钟 | 一天只变几次 |
 | models.dev、阿里云模型上架页 | 每 30 分钟 | 文件大 |
-| Hacker News | 每 10 分钟 | 只看 60 分以上的帖子 |
+| Hacker News、V2EX、掘金、DEV 社区 | 每 10 到 30 分钟 | 只收热帖 |
 | 平台价格接口（OpenRouter、DeepInfra） | 每 30 分钟 | 价格变了才提交 |
 | 价格页（快照） | 每小时 | 要用浏览器渲染，不宜更频繁；有变化开 issue，人核对官网后才改价格 |
 | 套餐和帮助页（快照） | 每 12 小时 | 很少变；同样人工核对 |

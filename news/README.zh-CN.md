@@ -25,7 +25,7 @@
 ## 新模型：已确认与待确认
 
 名字第一次出现在官方来源（厂商文档、发布说明、SDK 发布订阅源、新闻订阅源）为 `confirmed`；只出现在聚合站（OpenRouter、
-models.dev、厂商的 Hugging Face 组织）或论坛（Hacker News）的为 `unconfirmed`，等官方列出后转为已确认。同一个模型来自多个来源时合并成一条。
+models.dev、厂商的 Hugging Face 组织）或论坛（Hacker News、V2EX、掘金、DEV 社区）的为 `unconfirmed`，等官方列出后转为已确认。同一个模型来自多个来源时合并成一条。
 比较名字时去掉大小写、标点、日期和量化后缀。只记名字、时间和链接，不抄文章。价格不会因此改变。
 
 ## 更新频率

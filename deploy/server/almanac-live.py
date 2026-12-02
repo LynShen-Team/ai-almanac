@@ -183,10 +183,10 @@ class Fetcher:
         if wait > 0:
             time.sleep(wait)
 
-    def _raw(self, url, headers, timeout=25):
+    def _raw(self, url, headers, timeout=25, data=None):
         host = urllib.parse.urlsplit(url).hostname
         self._wait_host(host)
-        req = urllib.request.Request(url, headers=headers)
+        req = urllib.request.Request(url, headers=headers, data=data)
         try:
             res = self.opener.open(req, timeout=timeout)
         except urllib.error.HTTPError as e:
@@ -223,10 +223,13 @@ class Fetcher:
         rp.parse(r["text"].splitlines())
         return rp.can_fetch(self.ua, url)
 
-    def get(self, url, as_json=True, browser=False, conditional=True, documented=None):
+    def get(self, url, as_json=True, browser=False, conditional=True, documented=None, body=None):
         """Returns (changed, data). changed is False on 304 Not Modified (data is None then).
         documented: why this URL is a published machine interface although robots.txt keeps crawlers out of it
-        (only for status APIs and feeds the provider documents for public use; recorded in the state)."""
+        (only for status APIs and feeds the provider documents for public use; recorded in the state).
+        body: a JSON object to POST (for public list APIs that take their query as a JSON body); never conditional."""
+        if body is not None:
+            conditional = False
         if not self.robots_ok(url):
             if not documented:
                 raise RuntimeError("robots.txt does not allow %s" % url)
@@ -240,7 +243,11 @@ class Fetcher:
                 headers["If-None-Match"] = v["etag"]
             if v.get("last_modified"):
                 headers["If-Modified-Since"] = v["last_modified"]
-        status, h, body = self._raw(url, headers)
+        data = None
+        if body is not None:
+            data = json.dumps(body).encode("utf-8")
+            headers["Content-Type"] = "application/json"
+        status, h, body = self._raw(url, headers, data=data)
         if status == 304:
             return False, None
         if conditional:
@@ -663,6 +670,24 @@ def changelog_posts(md):
     return out
 
 
+# Community sources: a post is kept when it passes the source's popularity threshold (min_points: points, replies,
+# reactions or views, whichever the site counts best) and names a tracked model or maker. topical: true keeps every
+# post over the threshold, for boards that are about AI models already (V2EX's openai, claude... nodes).
+MAKERS = re.compile(r"\b(OpenAI|Anthropic|Claude|Gemini|DeepMind|xAI|Grok|DeepSeek|Qwen|Alibaba Cloud|Kimi|Moonshot|Zhipu|GLM|MiniMax|Mistral|Llama|NVIDIA|ChatGPT|Codex|LLMs?)\b"
+                    r"|大模型|豆包|通义|千问|文心|混元|智谱|月之暗面|阶跃|百川|零一万物|火山方舟|百炼")
+
+
+def community_post(sig, src, providers, found, title, url, when, metrics, topical=False, text=None):
+    title = (title or "").strip()
+    if not title or not url:
+        return
+    names = extract(title + " " + (text or ""), providers, ("names",))
+    for pid, n in names:
+        found.append((pid, n, url, when))
+    if names or topical or MAKERS.search(title):
+        sig.post(src, title, url, when, None, names[0][0] if names else None, "discussion", metrics)
+
+
 def read_signal_source(f, src, cfg, sig, sstate, baseline):
     providers = cfg["providers"]
     seen = set(sstate.get("seen", []))
@@ -757,6 +782,54 @@ def read_signal_source(f, src, cfg, sig, sstate, baseline):
                 prov = names[0][0] if names else None
                 sig.post(src, title, "https://news.ycombinator.com/item?id=%s" % h.get("objectID"), when, None, prov, "discussion",
                          {"points": h.get("points"), "comments": h.get("num_comments"), "link": link})
+    elif kind == "v2ex":
+        # V2EX public API v1 (no token): the newest topics of each AI node, and the site-wide hot list.
+        lim = src.get("min_points", 20)
+        errs = {}
+        lists = [("hot", "%shot.json" % src["url"], False)] + [(n, "%sshow.json?node_name=%s" % (src["url"], urllib.parse.quote(n)), True) for n in src.get("nodes", [])]
+        ok = 0
+        for key, url, topical in lists:
+            try:
+                _, lst = f.get(url, conditional=False)
+            except Exception as e:
+                errs[key] = str(e)[:200]
+                continue
+            if not isinstance(lst, list):
+                errs[key] = "not a list: %s" % str(lst)[:120]
+                continue
+            ok += 1
+            for tp in lst:
+                if (tp.get("replies") or 0) < lim:
+                    continue
+                node = (tp.get("node") or {}).get("name")
+                community_post(sig, src, providers, found, tp.get("title"), tp.get("url"), tp.get("created") or t,
+                               {"replies": tp.get("replies"), "node": node}, topical or node in src.get("nodes", []))
+        sstate["list_errors"] = errs
+        if not ok:
+            raise RuntimeError("; ".join("%s: %s" % kv for kv in errs.items()) or "no list read")
+    elif kind == "devto":
+        # DEV Community public API: the day's top articles per tag.
+        lim = src.get("min_points", 30)
+        for tag in src.get("tags", ["ai"]):
+            _, lst = f.get("%s?tag=%s&top=2&per_page=50" % (src["url"], urllib.parse.quote(tag)), conditional=False)
+            for a in lst or []:
+                if (a.get("positive_reactions_count") or 0) < lim:
+                    continue
+                community_post(sig, src, providers, found, a.get("title"), a.get("url"), parse_time(a.get("published_at")) or t,
+                               {"reactions": a.get("positive_reactions_count"), "comments": a.get("comments_count")}, text=a.get("description"))
+    elif kind == "juejin":
+        # Juejin's public list API for the AI category (the same JSON the site's own list uses, no login): hot in 3 days.
+        lim = src.get("min_points", 800)  # views: likes on Juejin are few even on widely read articles
+        _, d = f.get(src["url"], body={"id_type": 2, "sort_type": 3, "cate_id": src["category"], "cursor": "0", "limit": 50})
+        if not isinstance(d, dict) or d.get("err_no") not in (0, None):
+            raise RuntimeError("juejin: %s" % (d.get("err_msg") if isinstance(d, dict) else "bad response"))
+        for x in d.get("data") or []:
+            a = x.get("article_info") or {}
+            if int(a.get("view_count") or 0) < lim or not a.get("article_id"):
+                continue
+            community_post(sig, src, providers, found, a.get("title"), "https://juejin.cn/post/%s" % a["article_id"],
+                           int(a.get("ctime") or t), {"likes": a.get("digg_count"), "comments": a.get("comment_count"), "views": a.get("view_count")},
+                           text=a.get("brief_content"))
     else:
         raise RuntimeError("unknown source kind %s" % kind)
 

@@ -286,6 +286,19 @@ const canon = (s) => {
 };
 export { canon };
 
+// How popular a community post is, in the site's own count (points, replies, reactions or reads), plus comments.
+function heat(m) {
+  const n = (x) => Number(x).toLocaleString('en-US');
+  const main = m.points != null ? [`${n(m.points)} points`, `${n(m.points)} 分`]
+    : m.replies != null ? [`${n(m.replies)} replies`, `${n(m.replies)} 条回复`]
+    : m.reactions != null ? [`${n(m.reactions)} reactions`, `${n(m.reactions)} 个点赞`]
+    : m.views != null ? [`${n(m.views)} reads`, `${n(m.views)} 次阅读`]
+    : null;
+  const c = m.comments != null && m.replies == null ? [`${n(m.comments)} comments`, `${n(m.comments)} 条评论`] : null;
+  if (!main) return c || ['', ''];
+  return c ? [`${main[0]}, ${c[0]}`, `${main[1]}，${c[1]}`] : main;
+}
+
 const CLASS = { official: ['official', '官方'], aggregator: ['catalogue', '聚合站'], forum: ['forum', '论坛'] };
 
 // Model signals and posts found by deploy/server/almanac-live.py (durable copy in data/signals.json).
@@ -312,15 +325,19 @@ export function signalItems(signals, sources, providers, datasetIndex) {
     const s = srcName.get(p.source);
     const host = new URL(p.source_url).hostname.replace(/^www\./, '');
     const [cEn, cZh] = CLASS[p.class] || CLASS.official;
-    const isHn = p.type === 'discussion';
+    const isTalk = p.type === 'discussion';
+    const name = s?.name || host;
+    const nameZh = s?.name_zh || name;
+    const [hEn, hZh] = isTalk ? heat(p.metrics || {}) : ['', ''];
+    const where = p.metrics?.node ? ` › ${p.metrics.node}` : '';
     out.push(item({
       id: p.id, type: p.type, status: null, provider: p.provider ?? null, published_at: p.published_at,
       title: p.title, title_zh: null,
-      summary: p.summary || (isHn ? `On Hacker News, ${p.metrics?.points ?? 0} points.` : `Posted on ${host} (${cEn}).`),
-      summary_zh: p.summary ? null : isHn ? `Hacker News 讨论，${p.metrics?.points ?? 0} 分。` : `发布于 ${host}（${cZh}）。`,
+      summary: p.summary || (isTalk ? `On ${name}${where}${hEn ? `, ${hEn}` : ''}.` : `Posted on ${host} (${cEn}).`),
+      summary_zh: p.summary ? null : isTalk ? `${nameZh}${where} 讨论${hZh ? `，${hZh}` : ''}。` : `发布于 ${host}（${cZh}）。`,
       source_url: p.source_url,
-      links: isHn && p.metrics?.link && p.metrics.link !== p.source_url ? [{ label: 'link', url: p.metrics.link }] : [],
-      metrics: { source: s?.id || p.source, class: p.class, ...(p.metrics || {}) },
+      links: isTalk && p.metrics?.link && p.metrics.link !== p.source_url ? [{ label: 'link', url: p.metrics.link }] : [],
+      metrics: { source: s?.id || p.source, source_name: name, source_name_zh: nameZh, class: p.class, ...(p.metrics || {}) },
     }));
   }
   return out;
