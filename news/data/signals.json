@@ -1,6 +1,41 @@
 {
  "version": 1,
- "models": [],
+ "models": [
+  {
+   "id": "news:new-model:google/gemini4live",
+   "canon": "gemini4live",
+   "name": "gemini-4-live",
+   "provider": "google",
+   "status": "confirmed",
+   "first_seen": "2026-12-02T17:19:21Z",
+   "confirmed_at": "2026-12-02T17:19:21Z",
+   "sources": [
+    {
+     "source": "google-gemini-changelog",
+     "class": "official",
+     "url": "https://aistudio.google.com/docs/changelog.md.txt",
+     "seen_at": "2026-12-02T17:19:21Z"
+    }
+   ]
+  },
+  {
+   "id": "news:new-model:google/gemini4livetranslate",
+   "canon": "gemini4livetranslate",
+   "name": "gemini-4-live-translate",
+   "provider": "google",
+   "status": "confirmed",
+   "first_seen": "2026-12-02T17:19:21Z",
+   "confirmed_at": "2026-12-02T17:19:21Z",
+   "sources": [
+    {
+     "source": "google-gemini-changelog",
+     "class": "official",
+     "url": "https://aistudio.google.com/docs/changelog.md.txt",
+     "seen_at": "2026-12-02T17:19:21Z"
+    }
+   ]
+  }
+ ],
  "posts": [
   {
    "id": "news:release-note:388bd0afca",
@@ -13,6 +48,32 @@
    "source": "nvidia-dev-blog",
    "class": "official",
    "seen_at": "2026-12-02T17:04:28Z"
+  },
+  {
+   "id": "news:release-note:633a5ff805",
+   "type": "release-note",
+   "title": "Gemini 4 Live (gemini-4-live)",
+   "summary": null,
+   "provider": "google",
+   "published_at": "2026-12-02T15:59:59Z",
+   "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
+   "source": "google-gemini-changelog",
+   "class": "official",
+   "seen_at": "2026-12-02T17:19:22Z",
+   "date_only": true
+  },
+  {
+   "id": "news:release-note:23e35ce97f",
+   "type": "release-note",
+   "title": "Gemini 4 Live Translate (gemini-4-live-translate)",
+   "summary": null,
+   "provider": "google",
+   "published_at": "2026-12-02T15:59:59Z",
+   "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
+   "source": "google-gemini-changelog",
+   "class": "official",
+   "seen_at": "2026-12-02T17:19:22Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:831cfbb104",
@@ -2688,5 +2749,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-02T17:04:40Z"
+ "updated_at": "2026-12-02T17:19:51Z"
 }
