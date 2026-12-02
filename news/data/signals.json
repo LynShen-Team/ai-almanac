@@ -356,6 +356,18 @@
    }
   },
   {
+   "id": "news:release-note:6eaa8162bd",
+   "type": "release-note",
+   "title": "OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots",
+   "summary": "OpenAI and Salesforce expand their partnership to bring sales, marketing, and revenue operations workflows to ChatGPT and dots through the updated plugin.",
+   "provider": "openai",
+   "published_at": "2026-12-02T01:05:00Z",
+   "source_url": "https://openai.com/index/expanding-our-salesforce-partnership",
+   "source": "openai-news",
+   "class": "official",
+   "seen_at": "2026-12-02T21:49:22Z"
+  },
+  {
    "id": "news:sdk-release:8dcb7ee4df",
    "type": "sdk-release",
    "title": "b12921: llama : refactor decision model api (#33305)",
@@ -2888,5 +2900,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-02T21:34:57Z"
+ "updated_at": "2026-12-02T21:49:45Z"
 }
