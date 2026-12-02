@@ -1,10 +1,64 @@
 {
  "schema": "https://loop.firmiana.si/news/v1/news.schema.json",
  "version": 1,
- "generated_at": "2026-12-02T12:26:46Z",
+ "generated_at": "2026-12-02T12:42:44Z",
  "license": "CC-BY-4.0",
  "description": "Recorded change log (prices and plans), newest first. Seeded from git history after cc6bbb4.",
  "items": [
+  {
+   "id": "prices:platform-listing:openrouter/stepfun/step-5:2026-12-02",
+   "type": "platform-listing",
+   "title": "OpenRouter lists Step 5",
+   "title_zh": "OpenRouter 上架 Step 5",
+   "summary": "Reference price on OpenRouter: $1 in / $2.7 out per 1M tokens.",
+   "summary_zh": "OpenRouter 参考价：每百万 token 输入 $1，输出 $2.7。",
+   "provider": "openrouter",
+   "published_at": "2026-12-02T12:42:44Z",
+   "source_url": "https://openrouter.ai/stepfun/step-5",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "platform",
+    "model": "openrouter/stepfun/step-5",
+    "canonical": "stepfun/step-5",
+    "price": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 1,
+     "output": 2.7,
+     "cache_read": 0.1,
+     "cache_write": null
+    }
+   }
+  },
+  {
+   "id": "prices:platform-listing:openrouter/z-ai/glm-5.4:2026-12-02",
+   "type": "platform-listing",
+   "title": "OpenRouter lists GLM 5.4",
+   "title_zh": "OpenRouter 上架 GLM 5.4",
+   "summary": "Reference price on OpenRouter: $1.4 in / $4.4 out per 1M tokens.",
+   "summary_zh": "OpenRouter 参考价：每百万 token 输入 $1.4，输出 $4.4。",
+   "provider": "openrouter",
+   "published_at": "2026-12-02T12:42:44Z",
+   "source_url": "https://openrouter.ai/z-ai/glm-5.4",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "platform",
+    "model": "openrouter/z-ai/glm-5.4",
+    "canonical": "zhipu/glm-5.4",
+    "price": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 1.4,
+     "output": 4.4,
+     "cache_read": 0.26,
+     "cache_write": null
+    }
+   }
+  },
   {
    "id": "prices:new-model:stepfun/step-5",
    "type": "new-model",
