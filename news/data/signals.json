@@ -3,6 +3,19 @@
  "models": [],
  "posts": [
   {
+   "id": "news:release-note:831cfbb104",
+   "type": "release-note",
+   "title": "Bringing dots to more people in ChatGPT",
+   "summary": "Dots are now available with ChatGPT Plus worldwide.",
+   "provider": "openai",
+   "published_at": "2026-12-02T15:04:21Z",
+   "source_url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+   "source": "openai-news",
+   "class": "official",
+   "seen_at": "2026-12-02T15:04:21Z",
+   "date_only": true
+  },
+  {
    "id": "news:release-note:ad598644ba",
    "type": "release-note",
    "title": "Keyrings and TextOrca: a diversity-preserving, distortion-free watermark and a stronger detector, served under speculative decoding",
@@ -2646,5 +2659,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-02T14:49:44Z"
+ "updated_at": "2026-12-02T15:04:42Z"
 }
