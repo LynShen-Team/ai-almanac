@@ -226,7 +226,7 @@ export function renderNews({ items, events, generated_at, now, providers = {} },
     const g = groupOf(i.type);
     const sev = i.metrics?.severity ? ` sev-${esc(i.metrics.severity)}` : '';
     rows.push(
-      `<li class="it g-${g}${sev}" id="${esc(i.id.replace(/[^A-Za-z0-9_-]/g, '_'))}" data-g="${g}"${i.metrics?.source ? ` data-src="${esc(i.metrics.source)}"` : ''}${i.provider ? ` data-pv="${esc(i.provider)}"` : ''}><time datetime="${esc(i.published_at)}">${esc(hm(i.published_at, L.tz))}</time><div class="bd"><p class="mt"><span class="ty">${esc(lang === 'zh' ? tz : te)}</span>${sn}${i.provider ? `<span class="pv">${esc(pvName(i.provider))}</span>` : ''}${badge}</p><h4>${i.source_url ? `<a href="${esc(i.source_url)}" rel="noopener nofollow">${esc(title)}</a>` : esc(title)}</h4>${sum ? `<p class="sm">${esc(sum)}</p>` : ''}${links ? `<p class="ln">${links}</p>` : ''}</div></li>`,
+      `<li class="it g-${g}${sev}" id="${esc(i.id.replace(/[^A-Za-z0-9_-]/g, '_'))}" data-g="${g}"${i.metrics?.source ? ` data-src="${esc(i.metrics.source)}"` : ''}${i.provider ? ` data-pv="${esc(i.provider)}"` : ''}><time datetime="${esc(i.metrics?.date_only ? i.published_at.slice(0, 10) : i.published_at)}">${i.metrics?.date_only ? '' : esc(hm(i.published_at, L.tz))}</time><div class="bd"><p class="mt"><span class="ty">${esc(lang === 'zh' ? tz : te)}</span>${sn}${i.provider ? `<span class="pv">${esc(pvName(i.provider))}</span>` : ''}${badge}</p><h4>${i.source_url ? `<a href="${esc(i.source_url)}" rel="noopener nofollow">${esc(title)}</a>` : esc(title)}</h4>${sum ? `<p class="sm">${esc(sum)}</p>` : ''}${links ? `<p class="ln">${links}</p>` : ''}</div></li>`,
     );
   }
 

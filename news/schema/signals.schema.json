@@ -57,6 +57,7 @@
           "source": { "type": "string" },
           "class": { "enum": ["official", "aggregator", "forum", "media"] },
           "seen_at": { "type": "string", "format": "date-time" },
+          "date_only": { "const": true, "description": "The source gives a day but no time; published_at is the end of that day (Beijing), never later than seen_at" },
           "metrics": { "type": "object" }
         }
       }
