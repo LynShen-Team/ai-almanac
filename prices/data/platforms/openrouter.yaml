@@ -3354,6 +3354,25 @@ models:
     verified: 2026-12-02
     notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
 
+  - id: stepfun/step-5
+    name: Step 5
+    canonical: stepfun/step-5
+    status: active
+    context_window: 1000000
+    max_output: 64000
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 1
+        output: 2.7
+        cache_read: 0.1
+    sources:
+      pricing: https://openrouter.ai/stepfun/step-5
+    verified: 2026-12-02
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
   - id: stepfun/step-5-preview
     name: Step 5 Preview
     canonical: stepfun/step-5-preview
@@ -4025,6 +4044,25 @@ models:
         cache_read: 0.075
     sources:
       pricing: https://openrouter.ai/z-ai/glm-5.3-flashx-legal
+    verified: 2026-12-02
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: z-ai/glm-5.4
+    name: GLM 5.4
+    canonical: zhipu/glm-5.4
+    status: active
+    context_window: 1048576
+    max_output: 943718
+    modalities:
+      input: [text, image, video]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 1.4
+        output: 4.4
+        cache_read: 0.26
+    sources:
+      pricing: https://openrouter.ai/z-ai/glm-5.4
     verified: 2026-12-02
     notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
 
