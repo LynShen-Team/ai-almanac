@@ -636,6 +636,23 @@
    }
   },
   {
+   "id": "news:discussion:be81486ff4",
+   "type": "discussion",
+   "title": "From one Claude Code session to a team of agents",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-01T02:30:07Z",
+   "source_url": "https://news.ycombinator.com/item?id=50710011",
+   "source": "hacker-news",
+   "class": "forum",
+   "seen_at": "2026-12-02T16:49:23Z",
+   "metrics": {
+    "points": 60,
+    "comments": 34,
+    "link": "https://rjcorwin.github.io/blog/from-one-claude-code-session-to-a-team-of-agents.html"
+   }
+  },
+  {
    "id": "news:sdk-release:e931ea669a",
    "type": "sdk-release",
    "title": "v1.0.0",
@@ -2659,5 +2676,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-02T16:34:44Z"
+ "updated_at": "2026-12-02T16:49:43Z"
 }
