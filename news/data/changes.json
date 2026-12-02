@@ -1,10 +1,80 @@
 {
  "schema": "https://loop.firmiana.si/news/v1/news.schema.json",
  "version": 1,
- "generated_at": "2026-12-02T15:42:37Z",
+ "generated_at": "2026-12-02T16:12:34Z",
  "license": "CC-BY-4.0",
  "description": "Recorded change log (prices and plans), newest first. Seeded from git history after cc6bbb4.",
  "items": [
+  {
+   "id": "prices:price-change:openrouter/deepseek/deepseek-v4-pro:2026-12-02T16:12:34Z",
+   "type": "price-change",
+   "title": "OpenRouter: DeepSeek V4 Pro 0423 price changed",
+   "title_zh": "OpenRouter：DeepSeek V4 Pro 0423 调价",
+   "summary": "input $0.814586 → $0.79444 (per 1M tokens).",
+   "summary_zh": "输入 $0.814586 → $0.79444（每百万 token）。",
+   "provider": "openrouter",
+   "published_at": "2026-12-02T16:12:34Z",
+   "source_url": "https://openrouter.ai/deepseek/deepseek-v4-pro",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "platform",
+    "model": "openrouter/deepseek/deepseek-v4-pro",
+    "old": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.814586,
+     "output": 1.5581,
+     "cache_read": 0.2,
+     "cache_write": null
+    },
+    "new": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.79444,
+     "output": 1.5581,
+     "cache_read": 0.2,
+     "cache_write": null
+    }
+   }
+  },
+  {
+   "id": "prices:price-change:openrouter/qwen/qwen3.6-27b:2026-12-02T16:12:34Z",
+   "type": "price-change",
+   "title": "OpenRouter: Qwen3.6 27B price changed",
+   "title_zh": "OpenRouter：Qwen3.6 27B 调价",
+   "summary": "input $0.25 → $0.32, output $2 → $3.2, cache read $0.025 → – (per 1M tokens).",
+   "summary_zh": "输入 $0.25 → $0.32，输出 $2 → $3.2，缓存读取 $0.025 → –（每百万 token）。",
+   "provider": "openrouter",
+   "published_at": "2026-12-02T16:12:34Z",
+   "source_url": "https://openrouter.ai/qwen/qwen3.6-27b",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "platform",
+    "model": "openrouter/qwen/qwen3.6-27b",
+    "old": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.25,
+     "output": 2,
+     "cache_read": 0.025,
+     "cache_write": null
+    },
+    "new": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.32,
+     "output": 3.2,
+     "cache_read": null,
+     "cache_write": null
+    }
+   }
+  },
   {
    "id": "prices:price-change:openrouter/deepseek/deepseek-v4-pro:2026-12-02T15:42:37Z",
    "type": "price-change",
