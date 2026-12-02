@@ -29,7 +29,7 @@
         "required": ["id", "kind", "class", "url", "every", "note"],
         "properties": {
           "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
-          "kind": { "enum": ["page", "feed", "openrouter", "modelsdev", "hf", "hn"] },
+          "kind": { "enum": ["page", "feed", "openrouter", "modelsdev", "hf", "hn", "v2ex", "juejin", "devto"] },
           "class": { "enum": ["official", "aggregator", "forum"] },
           "provider": { "type": "string" },
           "url": { "type": "string", "format": "uri" },
@@ -40,7 +40,12 @@
           "note": { "type": "string" },
           "map": { "type": "object", "additionalProperties": { "type": "string" } },
           "orgs": { "type": "object", "additionalProperties": { "type": "string" } },
-          "min_points": { "type": "integer" }
+          "min_points": { "type": "integer", "description": "Popularity threshold: points, replies, reactions or views, whichever the site counts" },
+          "name": { "type": "string", "description": "Display name of a forum source" },
+          "name_zh": { "type": "string" },
+          "nodes": { "type": "array", "items": { "type": "string" } },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "category": { "type": "string" }
         }
       }
     },

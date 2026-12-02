@@ -352,7 +352,55 @@
       "url": "https://hn.algolia.com/api/v1/search",
       "every": 600,
       "min_points": 60,
-      "note": "Hacker News stories via the public Algolia API, only stories with 60+ points that name a tracked model or maker."
+      "note": "Hacker News stories via the public Algolia API, only stories with 60+ points that name a tracked model or maker.",
+      "name": "Hacker News",
+      "name_zh": "Hacker News"
+    },
+    {
+      "id": "v2ex",
+      "kind": "v2ex",
+      "class": "forum",
+      "name": "V2EX",
+      "name_zh": "V2EX",
+      "url": "https://www.v2ex.com/api/topics/",
+      "every": 900,
+      "min_points": 20,
+      "nodes": [
+        "openai",
+        "claude",
+        "gemini",
+        "deepseek",
+        "grok",
+        "localllm"
+      ],
+      "note": "V2EX public API v1 (no token): newest topics of the AI nodes and the site-wide hot list; topics with 20+ replies. Hot-list topics outside those nodes must name a tracked model or maker."
+    },
+    {
+      "id": "juejin",
+      "kind": "juejin",
+      "class": "forum",
+      "name": "Juejin",
+      "name_zh": "掘金",
+      "url": "https://api.juejin.cn/recommend_api/v1/article/recommend_cate_feed",
+      "category": "6809637773935378440",
+      "every": 1800,
+      "min_points": 800,
+      "note": "Juejin AI category, hot in the last three days, through the public list API the site itself uses (no login); articles read 800+ times that name a tracked model or maker."
+    },
+    {
+      "id": "devto",
+      "kind": "devto",
+      "class": "forum",
+      "name": "DEV Community",
+      "name_zh": "DEV 社区",
+      "url": "https://dev.to/api/articles",
+      "every": 1800,
+      "min_points": 30,
+      "tags": [
+        "ai",
+        "llm"
+      ],
+      "note": "DEV Community public API: top articles of the last two days tagged ai or llm, with 30+ reactions, that name a tracked model or maker."
     }
   ]
 }

@@ -29,7 +29,7 @@ build. The log was seeded from the git history after this repository was created
 
 A model name that appears for the first time on an official source (the maker's docs, release notes, SDK release
 feed or news feed) is `confirmed`. One that appears only on aggregators (OpenRouter, models.dev, the makers' Hugging
-Face organisations) or forums (Hacker News) is `unconfirmed` until an official source lists it. The same model from
+Face organisations) or forums (Hacker News, V2EX, Juejin, DEV Community) is `unconfirmed` until an official source lists it. The same model from
 several sources is one item with all its sources. Names are compared after removing case, punctuation, date and
 quantisation suffixes. Only names, times and links are kept; never article text. Prices never change from here.
 
