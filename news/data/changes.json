@@ -1,10 +1,74 @@
 {
  "schema": "https://loop.firmiana.si/news/v1/news.schema.json",
  "version": 1,
- "generated_at": "2026-12-02T10:12:39Z",
+ "generated_at": "2026-12-02T12:26:46Z",
  "license": "CC-BY-4.0",
  "description": "Recorded change log (prices and plans), newest first. Seeded from git history after cc6bbb4.",
  "items": [
+  {
+   "id": "prices:new-model:stepfun/step-5",
+   "type": "new-model",
+   "title": "Step 5 (StepFun) added",
+   "title_zh": "新增 Step 5（StepFun）",
+   "summary": "Now tracked with its official price: ¥7 in / ¥20 out per 1M tokens. Released 2026-12-01.",
+   "summary_zh": "已收录官方价格：每百万 token 输入 ¥7，输出 ¥20。发布于 2026-12-01。",
+   "provider": "stepfun",
+   "published_at": "2026-12-02T12:26:46Z",
+   "source_url": "https://platform.stepfun.com/docs/zh/guides/pricing/details",
+   "links": [
+    {
+     "label": "API",
+     "url": "https://loop.firmiana.si/api/v1/models/stepfun/step-5.json"
+    }
+   ],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "maker",
+    "model": "stepfun/step-5",
+    "release_date": "2026-12-01",
+    "price": {
+     "tier": "standard",
+     "region": null,
+     "currency": "CNY",
+     "input": 7,
+     "output": 20,
+     "cache_read": 0.7,
+     "cache_write": null
+    }
+   }
+  },
+  {
+   "id": "prices:new-model:zhipu/glm-5.4",
+   "type": "new-model",
+   "title": "GLM-5.4 (Zhipu AI) added",
+   "title_zh": "新增 GLM-5.4（Zhipu AI）",
+   "summary": "Now tracked with its official price: ¥8 in / ¥28 out per 1M tokens. Released 2026-11-23.",
+   "summary_zh": "已收录官方价格：每百万 token 输入 ¥8，输出 ¥28。发布于 2026-11-23。",
+   "provider": "zhipu",
+   "published_at": "2026-12-02T12:26:46Z",
+   "source_url": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+   "links": [
+    {
+     "label": "API",
+     "url": "https://loop.firmiana.si/api/v1/models/zhipu/glm-5.4.json"
+    }
+   ],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "maker",
+    "model": "zhipu/glm-5.4",
+    "release_date": "2026-11-23",
+    "price": {
+     "tier": "standard",
+     "region": null,
+     "currency": "CNY",
+     "input": 8,
+     "output": 28,
+     "cache_read": 2,
+     "cache_write": null
+    }
+   }
+  },
   {
    "id": "prices:price-change:openrouter/qwen/qwen3.6-35b-a3b:2026-12-02T10:12:39Z",
    "type": "price-change",
