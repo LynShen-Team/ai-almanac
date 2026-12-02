@@ -626,8 +626,9 @@ DATE_LINE = re.compile(
 MONTHS = {m: i + 1 for i, m in enumerate("January February March April May June July August September October November December".split())}
 
 
-def changelog_posts(md):
-    """Dated entries of a Markdown change log: (date, title). Titles are headings or one-line entry names."""
+def changelog_posts(md, bullets=False):
+    """Dated entries of a Markdown change log: (date, title). Titles are headings or one-line entry names.
+    bullets: also take plain bullet lines (first sentence), for logs that list each change as a bullet under a date."""
     out = []
     cur = None
     taken = 0
@@ -653,7 +654,10 @@ def changelog_posts(md):
         if cur is None or taken >= 6:
             continue
         title = None
-        if re.match(r"^#{2,5}\s", line):
+        if bullets:
+            if taken < 3 and re.match(r"^[*-]\s+\S", line):
+                title = first_sentence(re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", line[1:].strip()), 140)
+        elif re.match(r"^#{2,5}\s", line):
             title = re.sub(r"^#+\s*", "", line)
         elif re.match(r"^[*-]\s+\*\*[^*]{3,}\*\*", line):
             title = re.match(r"^[*-]\s+\*\*([^*]+)\*\*", line).group(1)
@@ -668,6 +672,49 @@ def changelog_posts(md):
                 out.append((cur, title))
                 taken += 1
     return out
+
+
+HEADING_SKIP = re.compile(r"^(changelog|release notes|what'?s new|updates?|bug fixes|improvements|deprecations?|new features|"
+                          r"documentation index|overview|summary|january|february|march|april|may|june|july|august|september|"
+                          r"october|november|december|\d{4}|[a-z]+ \d{4}|版本记录|更新日志|发布记录)$", re.I)
+
+
+def headings(md):
+    """Entry titles of a change log without reliable dates: Markdown headings and whole-line bold lines."""
+    out = []
+    for raw in md.splitlines():
+        line = raw.strip()
+        m = re.match(r"^#{1,4}\s+(.+)$", line) or re.match(r"^\*\*([^*]{4,160})\*\*$", line)
+        if not m:
+            continue
+        t = re.sub(r"([A-Za-z])\[", r"\1: [", m.group(1))
+        t = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", t)
+        t = re.sub(r"[*`\\]", "", t).strip().rstrip(":：")
+        if len(t) < 4 or len(t) > 160 or HEADING_SKIP.match(t) or DATE_LINE.search(t):
+            continue
+        if t not in out:
+            out.append(t)
+    return out
+
+
+def post_filter(src, providers):
+    """(keep(title, text), exclude) for sources that publish more than AI model news: match is a regex, or "makers"."""
+    m = src.get("match")
+    if not m:
+        return lambda title, text: True
+    if m == "makers":
+        return lambda title, text: bool(MAKERS.search(title) or extract(title, providers, ("names",)))
+    rx = re.compile(m)
+    return lambda title, text: bool(rx.search(title) or rx.search(text[:2000]))
+
+
+def room_today(sig, src):
+    """How many more posts this source may add today (max_per_day keeps busy feeds from flooding the page)."""
+    cap = src.get("max_per_day")
+    if not cap:
+        return 10 ** 6
+    cut = now_ts() - 86400
+    return cap - sum(1 for p in sig.doc["posts"] if p["source"] == src["id"] and (parse_time(p.get("seen_at")) or 0) >= cut)
 
 
 # Community sources: a post is kept when it passes the source's popularity threshold (min_points: points, replies,
@@ -699,30 +746,56 @@ def read_signal_source(f, src, cfg, sig, sstate, baseline):
         changed, text = f.get(src["url"], as_json=False)
         if not changed:
             return False
-        for pid, n in extract(text, providers, ("ids",), only=src.get("provider")):
-            found.append((pid, n, src["url"], t))
-        if src.get("posts"):
-            for when, title in changelog_posts(text):
+        if src.get("models") is not False:
+            for pid, n in extract(text, providers, ("ids",), only=src.get("provider")):
+                found.append((pid, n, src["url"], t))
+        ptype = src.get("type", "release-note")
+        if src.get("posts") == "diff":
+            # No reliable dates: a heading that was not there on the last read is a new entry, dated now.
+            hs = headings(text)
+            old = set(sstate.get("headings", []))
+            if "headings" in sstate:
+                for title in [h for h in hs if h not in old][:max(0, min(5, room_today(sig, src)))]:
+                    sig.post(src, title, src.get("page") or src["url"], t, None, kind=ptype)
+            if sstate.get("headings") != hs[:300]:
+                sstate["headings"] = hs[:300]
+                sig.changed = True
+        elif src.get("posts"):
+            room = room_today(sig, src)
+            for when, title in changelog_posts(text, src.get("bullets", False)):
+                if room <= 0:
+                    break
                 if baseline and t - when > POST_DAYS * 86400:
                     continue
                 if when > t + 86400:
                     continue
-                sig.post(src, title, src.get("page") or src["url"], when, None)
+                before = len(sig.doc["posts"])
+                sig.post(src, title, src.get("page") or src["url"], when, None, kind=ptype)
+                room -= len(sig.doc["posts"]) - before
     elif kind == "feed":
         changed, xml = f.get(src["url"], as_json=False)
         if not changed:
             return False
+        keep = post_filter(src, providers)
+        skip = re.compile(src["exclude"]) if src.get("exclude") else None
+        room = room_today(sig, src)
         for it in feed_items(xml)[:60]:
             dated = parse_time(it["date"])
             when = dated or t
             text = it["title"] + " " + strip_tags(it["description"])[:20000]
-            names = extract(text, providers, ("ids", "names"), only=src.get("provider"))
-            for pid, n in names:
-                found.append((pid, n, it["link"] or src["url"], when))
+            if src.get("models") is not False:
+                names = extract(text, providers, ("ids", "names"), only=src.get("provider"))
+                for pid, n in names:
+                    found.append((pid, n, it["link"] or src["url"], when))
             if src.get("posts") and it["link"] and it["title"] and dated:
-                if baseline and t - when > POST_DAYS * 86400:
+                if t - when > POST_DAYS * 86400 or (skip and skip.search(it["title"])) or not keep(it["title"], text):
                     continue
-                sig.post(src, it["title"], it["link"], when, first_sentence(it["description"]))
+                before = len(sig.doc["posts"])
+                if room <= 0:
+                    break
+                summary = None if src.get("type") == "sdk-release" else first_sentence(it["description"])  # release bodies are commit lists
+                sig.post(src, it["title"], it["link"], when, summary, kind=src.get("type", "release-note"))
+                room -= len(sig.doc["posts"]) - before
     elif kind == "openrouter":
         changed, d = f.get(src["url"])
         if not changed:

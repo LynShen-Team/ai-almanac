@@ -114,8 +114,8 @@ export const ENDPOINTS = [
   },
   {
     group: 'news', path: 'api/v1/news.json', schema: 'news', updated: U.news,
-    en: 'Everything on the Latest page: the change log plus official release notes and blog posts, popular community posts (Hacker News, V2EX, Juejin, DEV Community), and livestreams. Same item fields as changes.json.',
-    zh: '“最新动态”页的全部内容：变动记录，加上官方发布说明和博客、社区热帖（Hacker News、V2EX、掘金、DEV 社区）、直播与发布会。字段同 changes.json。',
+    en: 'Everything on the Latest page: the change log plus official release notes and blog posts, popular community posts (Hacker News, V2EX, Juejin, DEV Community), open-source releases, AI media and research blogs, and livestreams. Same item fields as changes.json.',
+    zh: '“最新动态”页的全部内容：变动记录，加上官方发布说明和博客、社区热帖（Hacker News、V2EX、掘金、DEV 社区）、开源发布、AI 媒体和研究博客、直播与发布会。字段同 changes.json。',
     fields: ['items[].type', 'items[].status', 'items[].links[]'], jq: `.items[] | select(.type=="release-note") | [.provider, .title] | @tsv`,
   },
   {

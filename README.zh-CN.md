@@ -66,6 +66,13 @@ curl -s https://loop.firmiana.si/api/v1/changes.json | jq '.items[:5][] | [.publ
   deepseek、grok、localllm 节点和热门榜，20 条回复以上）、掘金人工智能分类（阅读 800 以上，用掘金网页自己用的公开
   列表接口）、DEV 社区（api/articles，30 个点赞以上）。不读：Reddit 和 Lobsters（robots.txt 不允许）、LINUX DO
   （要过浏览器验证才能访问）。
+- 更多官方更新、开源发布和媒体，每个源都有关键词过滤和每日上限，不会一个源刷屏：Claude 平台、xAI、Perplexity、Groq、
+  Together、Fireworks、Cerebras 的更新日志（Markdown 文档），Vertex AI、Mistral、Cohere、DeepMind、Azure 更新、AWS
+  What's New（Bedrock）、NVIDIA、Meta 工程博客的订阅源；官方 SDK 以及 vLLM、SGLang、llama.cpp、Ollama、Transformers、
+  LangChain、Vercel AI SDK、Codex、Gemini CLI 的 GitHub 发布订阅源（跳过预发布版）；Hugging Face、Google Research、
+  微软研究院、BAIR 博客，The Verge、TechCrunch、Ars Technica、Simon Willison、量子位、少数派（只收提到模型或厂商的）。
+  完整列表和读取间隔见 `news/v1/sources.json`。只在浏览器里才显示内容的页面（火山方舟、百度千帆、腾讯混元、讯飞、商汤、
+  零一万物、硅基流动、OpenAI 更新日志）和没有订阅源的网站（Anthropic 和 xAI 新闻、Meta AI 博客、机器之心、36氪）不读。
 - 直播和发布会：取主办方自己的活动页，人工录入并写明核对日期（例如 aws.amazon.com/events/reinvent、nvidia.com/gtc）。
   YouTube 订阅源不读：robots.txt 不允许。视频只通过平台官方的嵌入播放器播放，点了才加载。
 

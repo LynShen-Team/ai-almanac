@@ -299,7 +299,7 @@ function heat(m) {
   return c ? [`${main[0]}, ${c[0]}`, `${main[1]}，${c[1]}`] : main;
 }
 
-const CLASS = { official: ['official', '官方'], aggregator: ['catalogue', '聚合站'], forum: ['forum', '论坛'] };
+const CLASS = { official: ['official', '官方'], aggregator: ['catalogue', '聚合站'], forum: ['forum', '论坛'], media: ['media', '媒体'] };
 
 // Model signals and posts found by deploy/server/almanac-live.py (durable copy in data/signals.json).
 export function signalItems(signals, sources, providers, datasetIndex) {
@@ -333,8 +333,8 @@ export function signalItems(signals, sources, providers, datasetIndex) {
     out.push(item({
       id: p.id, type: p.type, status: null, provider: p.provider ?? null, published_at: p.published_at,
       title: p.title, title_zh: null,
-      summary: p.summary || (isTalk ? `On ${name}${where}${hEn ? `, ${hEn}` : ''}.` : `Posted on ${host} (${cEn}).`),
-      summary_zh: p.summary ? null : isTalk ? `${nameZh}${where} 讨论${hZh ? `，${hZh}` : ''}。` : `发布于 ${host}（${cZh}）。`,
+      summary: p.summary || (isTalk ? `On ${name}${where}${hEn ? `, ${hEn}` : ''}.` : `From ${name} (${cEn}).`),
+      summary_zh: p.summary ? null : isTalk ? `${nameZh}${where} 讨论${hZh ? `，${hZh}` : ''}。` : `来自 ${nameZh}（${cZh}）。`,
       source_url: p.source_url,
       links: isTalk && p.metrics?.link && p.metrics.link !== p.source_url ? [{ label: 'link', url: p.metrics.link }] : [],
       metrics: { source: s?.id || p.source, source_name: name, source_name_zh: nameZh, class: p.class, ...(p.metrics || {}) },

@@ -31,7 +31,7 @@
               "required": ["source", "class", "url", "seen_at"],
               "properties": {
                 "source": { "type": "string" },
-                "class": { "enum": ["official", "aggregator", "forum"] },
+                "class": { "enum": ["official", "aggregator", "forum", "media"] },
                 "url": { "type": "string", "format": "uri" },
                 "seen_at": { "type": "string", "format": "date-time" }
               }
@@ -48,14 +48,14 @@
         "required": ["id", "type", "title", "summary", "provider", "published_at", "source_url", "source", "class", "seen_at"],
         "properties": {
           "id": { "type": "string" },
-          "type": { "enum": ["release-note", "discussion"] },
+          "type": { "enum": ["release-note", "discussion", "sdk-release", "article"] },
           "title": { "type": "string", "maxLength": 200 },
           "summary": { "type": ["string", "null"], "maxLength": 200 },
           "provider": { "type": ["string", "null"] },
           "published_at": { "type": "string", "format": "date-time" },
           "source_url": { "type": "string", "format": "uri" },
           "source": { "type": "string" },
-          "class": { "enum": ["official", "aggregator", "forum"] },
+          "class": { "enum": ["official", "aggregator", "forum", "media"] },
           "seen_at": { "type": "string", "format": "date-time" },
           "metrics": { "type": "object" }
         }

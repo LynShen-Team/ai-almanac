@@ -83,6 +83,9 @@ const datasetIndex = new Map();
 for (const m of built.models?.models || []) for (const n of [m.id, m.name, ...m.aliases]) datasetIndex.set(canon(n), m.key);
 const status = statusSources();
 const providers = cfg.providers;
+// Display names for the maker filter on the Latest page: price-data providers and platforms, then the signal providers.
+const pageProviders = { ...providers };
+for (const x of [...(built.models?.providers || []), ...(built.offers?.platforms || [])]) pageProviders[x.id] = { name: x.name, name_zh: x.name_zh };
 let sig = signalItems(signals, cfg.signals, providers, datasetIndex);
 // A spotted model that is now in the dataset is shown once: the dataset item gets the signal's sources.
 const changeItems = mergeItems(pending, store.items);
@@ -177,8 +180,8 @@ put('events.json', evDoc);
 put('sources.json', sourcesDoc);
 writeFileSync(join(DIST, 'v1', 'events.ics'), toIcs(evDoc.events, at));
 for (const f of ['news.schema.json', 'events.schema.json', 'events-source.schema.json', 'sources.schema.json']) copyFileSync(join(ROOT, 'schema', f), join(DIST, 'v1', f));
-writeFileSync(join(DIST, 'index.html'), renderNews({ items: news, events: evDoc.events, generated_at: at, now: NOW }, 'en'));
-writeFileSync(join(DIST, 'zh', 'index.html'), renderNews({ items: news, events: evDoc.events, generated_at: at, now: NOW }, 'zh'));
+writeFileSync(join(DIST, 'index.html'), renderNews({ items: news, events: evDoc.events, generated_at: at, now: NOW, providers: pageProviders }, 'en'));
+writeFileSync(join(DIST, 'zh', 'index.html'), renderNews({ items: news, events: evDoc.events, generated_at: at, now: NOW, providers: pageProviders }, 'zh'));
 
 const counts = news.reduce((m, i) => ((m[i.type] = (m[i.type] || 0) + 1), m), {});
 console.log(`built: ${news.length} news items (${Object.entries(counts).map(([k, v]) => `${v} ${k}`).join(', ')}), ${changes.length} changes, ${evDoc.events.length} events`);
