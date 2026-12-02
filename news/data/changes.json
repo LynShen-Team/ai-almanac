@@ -1,10 +1,62 @@
 {
  "schema": "https://loop.firmiana.si/news/v1/news.schema.json",
  "version": 1,
- "generated_at": "2026-12-02T00:42:50Z",
+ "generated_at": "2026-12-02T02:42:38Z",
  "license": "CC-BY-4.0",
  "description": "Recorded change log (prices and plans), newest first. Seeded from git history after cc6bbb4.",
  "items": [
+  {
+   "id": "prices:price-change:openrouter/deepseek/deepseek-v4-pro:2026-12-02T02:42:38Z",
+   "type": "price-change",
+   "title": "OpenRouter: DeepSeek V4 Pro 0423 price changed",
+   "title_zh": "OpenRouter：DeepSeek V4 Pro 0423 调价",
+   "summary": "input $0.75386 → $0.888188, output $1.5099 → $1.5082, cache read $0.21 → $0.2 (per 1M tokens).",
+   "summary_zh": "输入 $0.75386 → $0.888188，输出 $1.5099 → $1.5082，缓存读取 $0.21 → $0.2（每百万 token）。",
+   "provider": "openrouter",
+   "published_at": "2026-12-02T02:42:38Z",
+   "source_url": "https://openrouter.ai/deepseek/deepseek-v4-pro",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "platform",
+    "model": "openrouter/deepseek/deepseek-v4-pro",
+    "old": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.75386,
+     "output": 1.5099,
+     "cache_read": 0.21,
+     "cache_write": null
+    },
+    "new": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.888188,
+     "output": 1.5082,
+     "cache_read": 0.2,
+     "cache_write": null
+    }
+   }
+  },
+  {
+   "id": "prices:removed:openrouter/inclusionai/ling-3.2-flash:2026-12-02",
+   "type": "removed",
+   "title": "OpenRouter no longer lists Ling 3.2 Flash",
+   "title_zh": "OpenRouter 下架 Ling 3.2 Flash",
+   "summary": "No longer in the platform's price list.",
+   "summary_zh": "已不在该平台的价格表里。",
+   "provider": "openrouter",
+   "published_at": "2026-12-02T02:42:38Z",
+   "source_url": "https://openrouter.ai/inclusionai/ling-3.2-flash",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "platform",
+    "model": "openrouter/inclusionai/ling-3.2-flash"
+   }
+  },
   {
    "id": "prices:price-change:openrouter/deepseek/deepseek-v4-pro:2026-12-02T00:42:50Z",
    "type": "price-change",
