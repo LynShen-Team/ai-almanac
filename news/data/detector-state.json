@@ -54,7 +54,7 @@
     "veo31generatepreviewmd",
     "veo31litegeneratepreviewmd"
    ],
-   "last": 1796190555.089618,
+   "last": 1796190807.1509995,
    "fails": 0,
    "ok": true,
    "error": null
@@ -154,7 +154,7 @@
     "veo31generate",
     "veo31litegenerate"
    ],
-   "last": 1796190556.1703799,
+   "last": 1796190808.3371387,
    "fails": 0,
    "ok": true,
    "error": null
@@ -165,7 +165,7 @@
     "grok46md",
     "grok47md"
    ],
-   "last": 1796190555.065207,
+   "last": 1796190807.0895505,
    "fails": 0,
    "ok": true,
    "error": null
@@ -181,7 +181,7 @@
     "grok46",
     "grok47"
    ],
-   "last": 1796190556.1222281,
+   "last": 1796190808.1686788,
    "fails": 0,
    "ok": true,
    "error": null
@@ -190,7 +190,7 @@
    "seen": [
     "voxtral2"
    ],
-   "last": 1796190555.0173824,
+   "last": 1796190807.0316985,
    "fails": 0,
    "ok": true,
    "error": null
@@ -213,7 +213,7 @@
     "deepseekv4flashvision",
     "deepseekv4pro"
    ],
-   "last": 1796190555.1523705,
+   "last": 1796190807.1758347,
    "fails": 0,
    "ok": true,
    "error": null
@@ -244,7 +244,7 @@
     "glm5turbo",
     "glm5vturbo"
    ],
-   "last": 1796190554.9930005,
+   "last": 1796190807.0134172,
    "fails": 0,
    "ok": true,
    "error": null
@@ -262,7 +262,7 @@
     "minimaxm3",
     "minimaxm31f"
    ],
-   "last": 1796190559.0903962,
+   "last": 1796190815.1307297,
    "fails": 0,
    "ok": true,
    "error": null
@@ -274,7 +274,7 @@
     "kimik3toolcallingbestpracticemd",
     "kimik3tosetupagentmd"
    ],
-   "last": 1796190558.3990097,
+   "last": 1796190811.5816386,
    "fails": 0,
    "ok": true,
    "error": null
@@ -406,7 +406,7 @@
     "qwenplus20251201us",
     "qwenvlocr"
    ],
-   "last": 1796190559.0604458,
+   "last": 1796190811.183353,
    "fails": 0,
    "ok": true,
    "error": null
@@ -415,7 +415,7 @@
    "seen": [
     "gpt62"
    ],
-   "last": 1796190556.534043,
+   "last": 1796190809.4960585,
    "fails": 0,
    "ok": true,
    "error": null
@@ -427,7 +427,7 @@
     "claudeopus45",
     "claudesonnet45"
    ],
-   "last": 1796190557.3216496,
+   "last": 1796190810.232557,
    "fails": 0,
    "ok": true,
    "error": null
@@ -438,13 +438,13 @@
     "gemini4carbon",
     "gemini4hydrogen"
    ],
-   "last": 1796190558.570596,
+   "last": 1796190811.2791266,
    "fails": 0,
    "ok": true,
    "error": null
   },
   "signal:mistral-python-releases": {
-   "last": 1796190559.4899886,
+   "last": 1796190812.26086,
    "fails": 0,
    "ok": true,
    "error": null
@@ -453,7 +453,7 @@
    "seen": [
     "grok46"
    ],
-   "last": 1796190560.4912212,
+   "last": 1796190813.4538078,
    "fails": 0,
    "ok": true,
    "error": null
@@ -464,13 +464,13 @@
     "gpt61",
     "gpt62"
    ],
-   "last": 1796190557.239599,
+   "last": 1796190809.4547265,
    "fails": 0,
    "ok": true,
    "error": null
   },
   "signal:google-ai-blog": {
-   "last": 1796190557.301419,
+   "last": 1796190810.2320352,
    "fails": 0,
    "ok": true,
    "error": null
@@ -480,7 +480,7 @@
     "gemini25flash",
     "gemma4"
    ],
-   "last": 1796190558.4841127,
+   "last": 1796190810.6551502,
    "fails": 0,
    "ok": true,
    "error": null
@@ -536,7 +536,7 @@
     "qwenmax",
     "qwq32b"
    ],
-   "last": 1796190558.3105874,
+   "last": 1796190811.2424479,
    "fails": 0,
    "ok": true,
    "error": null
@@ -842,7 +842,7 @@
     "qwenplus",
     "voxtralsmall24b"
    ],
-   "last": 1796190559.614913,
+   "last": 1796190811.7093623,
    "fails": 0,
    "ok": true,
    "error": null
@@ -1034,7 +1034,7 @@
     "voxtralminitts",
     "voxtralsmall"
    ],
-   "last": 1796190559.452957,
+   "last": 1796190812.2448645,
    "fails": 0,
    "ok": true,
    "error": null
@@ -1208,7 +1208,7 @@
     "voxtralmini4brealtime",
     "voxtralmini4brealtimearabic"
    ],
-   "last": 1796190573.5150685,
+   "last": 1796190826.269473,
    "fails": 0,
    "ok": true,
    "error": null
@@ -1218,7 +1218,7 @@
     "gpt6",
     "llama31"
    ],
-   "last": 1796190560.3472342,
+   "last": 1796190812.8687158,
    "fails": 0,
    "ok": true,
    "error": null
@@ -1228,19 +1228,763 @@
    "seen": [
     "deepseekv41"
    ],
-   "last": 1796190566.4338398,
+   "last": 1796190818.8569722,
    "fails": 0,
    "ok": true,
    "error": null
   },
   "signal:juejin": {
-   "last": 1796190565.134351,
+   "last": 1796190814.907032,
    "fails": 0,
    "ok": true,
    "error": null
   },
   "signal:devto": {
-   "last": 1796190561.6264856,
+   "last": 1796190814.8846815,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:anthropic-release-notes": {
+   "seen": [
+    "claude35haiku",
+    "claude35sonnet",
+    "claude37sonnet",
+    "claude3haiku",
+    "claude3opus",
+    "claude4",
+    "claudefable5",
+    "claudefable51",
+    "claudefable52",
+    "claudefable5andclaudemythos5",
+    "claudehaiku45",
+    "claudehaiku55",
+    "claudemythos5",
+    "claudemythos51",
+    "claudemythos52",
+    "claudeopus4",
+    "claudeopus41",
+    "claudeopus45",
+    "claudeopus46",
+    "claudeopus47",
+    "claudeopus48",
+    "claudeopus5",
+    "claudeopus55",
+    "claudesonnet4",
+    "claudesonnet45",
+    "claudesonnet46",
+    "claudesonnet5",
+    "claudesonnet55"
+   ],
+   "last": 1796190816.1032422,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:anthropic-docs-index": {
+   "seen": [
+    "claudefable51md",
+    "claudefable52md",
+    "claudefable5md",
+    "claudehaiku35md",
+    "claudehaiku3md",
+    "claudehaiku45md",
+    "claudehaiku55md",
+    "claudeopus3md",
+    "claudeopus41md",
+    "claudeopus45md",
+    "claudeopus46md",
+    "claudeopus47md",
+    "claudeopus48md",
+    "claudeopus4md",
+    "claudeopus55md",
+    "claudeopus5md",
+    "claudesonnet35md",
+    "claudesonnet37md",
+    "claudesonnet45md",
+    "claudesonnet46md",
+    "claudesonnet4md",
+    "claudesonnet55md",
+    "claudesonnet5md"
+   ],
+   "last": 1796190815.948528,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:openai-docs-index": {
+   "last": 1796190816.9789915,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:vertex-ai-release-notes": {
+   "last": 1796190817.4648793,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:deepmind-blog": {
+   "last": 1796190818.0203483,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:mistral-news": {
+   "seen": [
+    "codestral2508",
+    "devstral2",
+    "mistral3",
+    "mistrallarge4",
+    "mistralmedium35",
+    "mistralsmall4",
+    "voxtral3"
+   ],
+   "last": 1796190818.5624835,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:xai-release-notes": {
+   "headings": [
+    "grok-build-0.1 end of life",
+    "grok-imagine-image-quality retired",
+    "Custom moderation controls",
+    "Grok Voice 3.0 is available",
+    "Grok Voice 2.0 deprecation",
+    "grok-voice-transcribe-1.0 end of life",
+    "safety_identifier request field",
+    "Grok 4.7",
+    "Grok Voice Transcribe 2.0",
+    "grok-imagine-image-quality retirement on November 2",
+    "Image API updates",
+    "Grok 4.6",
+    "Grok Bot",
+    "grok-imagine-video-1.5 modalities",
+    "Grok Voice 2.0 is available",
+    "Adjustable VAD threshold for Speech to Text",
+    "Grok 4.5 available in the EU",
+    "Grok 4.5",
+    "Priority processing",
+    "Public URLs and Files API ↔ image & video integration",
+    "Smart turn for streaming STT",
+    "Context compaction",
+    "WebSocket Responses API mode",
+    "Image search in web search",
+    "Grok Build 0.1",
+    "Grok Build",
+    "Custom voices",
+    "Cost tracking",
+    "Files API TTL",
+    "Grok Voice 1.0 is available",
+    "Speech to Text is available",
+    "Text-to-speech is available",
+    "Batch API supports image and video generation",
+    "Batch API JSONL file upload",
+    "Grok 4.20 and Grok 4.20 multi-agent are live",
+    "Video generation & next-gen image generation",
+    "Batch API is released",
+    "Grok Speech to Speech API is released",
+    "Grok 4.1 Fast is available in Enterprise API",
+    "Agent tools adapt to Grok 4.1 Fast models and tool prices dropped",
+    "Files API is generally available",
+    "New tools available",
+    "Tools are now generally available",
+    "Responses API is generally available",
+    "Collections API is released",
+    "Grok 4 is released",
+    "Management API is released",
+    "Cached prompt is now available",
+    "Live search is available on API",
+    "Grok 3 models launch on API",
+    "Image generation model available on API",
+    "Audit logs",
+    "Docs dark mode",
+    "Status page",
+    "Replit & SpaceXSI",
+    "Tokenizer playground",
+    "Structured outputs",
+    "Released the new grok-2-1212 and grok-2-vision-1212 models",
+    "LangChain & SpaceXSI",
+    "API public beta"
+   ],
+   "seen": [
+    "grok2",
+    "grok2vision",
+    "grok41fast",
+    "grok45",
+    "grok46",
+    "grok47"
+   ],
+   "last": 1796190809.1075528,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:cohere-changelog": {
+   "seen": [
+    "commandr08",
+    "commandr7b"
+   ],
+   "last": 1796190819.184108,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:meta-engineering": {
+   "last": 1796190819.580252,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:perplexity-changelog": {
+   "headings": [
+    "Agent API: Code Mode",
+    "Pricing for GPT-5.6 Sol, Gemini 4 Argon, and Gemini 4 Carbon",
+    "$0.00 rates for DeepSeek V4.1 Flash and GLM 5.3 Flash on the Orchestrator API",
+    "Time Machine: request limits",
+    "Perplexity API MCP Server: perplexity_context tool",
+    "Time Machine: snapshot_as_of on the Search API and the Context API",
+    "Gemini 4 Neon and Gemini 4 Hydrogen on the Orchestrator API",
+    "Perplexity Computer MCP Server: incognito conversations, answer tool changes, and usage_get",
+    "Gemini 4 Neon",
+    "Monitor API: Agent monitors",
+    "xhigh now uses GPT-6.2 Sol",
+    "GPT-6.2 Sol and GPT-6.2 Astra on the Orchestrator API",
+    "Embeddings API: pplx-embed-v2-context-9b and pplx-embed-v2-context-0.6b",
+    "Orchestrator API: more models, the Responses format, and model routing",
+    "Sign-up credits don't unlock the Agent API, the Orchestrator API, or batch creation",
+    "GPT-6.2 Sol and GPT-6.2 Astra",
+    "New: Context API",
+    "Agent API: prompt caching controls",
+    "New: Monitor API",
+    "Decisions API: pplx-decider-v1.3, pplx-decider-flash-v1.3, and locate questions",
+    "Automatic output-token limits",
+    "Gemini 4 Hydrogen",
+    "Gemini 4 Carbon",
+    "Claude Fable 5.2",
+    "Agent API: the ultra effort level",
+    "Decisions API: URL fetching and page freshness",
+    "Decisions API: web grounding",
+    "Analytics API: credit-usage response update",
+    "Agent API: effort level updates and the ultra-preview effort level",
+    "Agent API: preset renamed to effort",
+    "New: Batch API",
+    "New: Decider for Mac",
+    "Perplexity Computer MCP Server: MCP Tasks",
+    "New: Audit API",
+    "Tool approvals for MCP and connector calls",
+    "Older models removed from the model docs; GPT-6 Astra and DeepSeek V4 Pro added",
+    "Gemini 4 Argon",
+    "NVIDIA Nemotron 3.5 Super",
+    "xhigh preset output budget raised to 512,000 tokens",
+    "Claude Haiku 5.5",
+    "Decisions API: pplx-decider-v1.2 and pplx-decider-flash-v1.2",
+    "Decisions API: pplx-decider-v1.1-27b replaces v1",
+    "New: Decisions API",
+    "Native document input",
+    "Image Search",
+    "Accurate sandbox extraction usage and costs",
+    "Low, medium, high, and xhigh presets use Fast Search",
+    "GPT-6.1 Sol",
+    "Claude Sonnet 5.5",
+    "xhigh preset uses Claude Opus 5.5",
+    "Low, medium, and high presets use GPT-6",
+    "Upcoming retirement of older OpenAI models",
+    "Fast preset uses Fast Search",
+    "Fast Search",
+    "GPT-6 Sol",
+    "GPT-6 Luna",
+    "Claude Opus 5.5",
+    "Grok 4.7",
+    "Custom connectors: Bring your own MCP server",
+    "Sign in with Perplexity for the remote MCP server",
+    "Gemini 3.8 Flash",
+    "GLM 5.3 Flash",
+    "GLM 5.3",
+    "Prompt caching for presets",
+    "Fast preset updated",
+    "Gemini 3.7 Flash",
+    "Grok 4.6",
+    "NVIDIA Nemotron 3 Ultra",
+    "GPT-5.6 price cuts and Sol Fast mode",
+    "New: Orchestrator API",
+    "Key features",
+    "Remote MCP Server",
+    "Low preset updated",
+    "Inline citations for research presets",
+    "MCP Server 1.0: now backed by the Agent API",
+    "Sonar Chat Completions migration",
+    "Agent API: New Models",
+    "Claude Opus 5",
+    "GPT-5.6 Family",
+    "Gemini Flash Models",
+    "Grok 4.5",
+    "Kimi K3",
+    "Retired: Gemini 3.1 Flash Lite Preview",
+    "Finance Search: Now Available",
+    "Highlights",
+    "Agent API: New Third-Party Models",
+    "API Key Management: Security Upgrade",
+    "New Integration: n8n",
+    "New Integration: OpenClaw",
+    "API Credits now available through the AWS Marketplace",
+    "/v1/models Endpoint",
+    "Model Deprecations: Gemini 2.5 Flash & Gemini 2.5 Pro",
+    "Agent API Endpoint: /v1/agent",
+    "Agent API: Now Available",
+    "Embeddings API: Now Available",
+    "Model Deprecation: sonar-reasoning Removed",
+    "New: Media Classifier for Intelligent Visual Content",
+    "Key capabilities",
+    "Search API Enhancements",
+    "Ecosystem & Community",
+    "Pro Search: Now Generally Available",
+    "MCP Server: One-Click Installation",
+    "Official Perplexity SDKs",
+    "Installation",
+    "Python",
+    "Typescript",
+    "Features",
+    "Interactive Search API Playground",
+    "New Search API Capabilities",
+    "New: File Attachments Support",
+    "New: Search-only API",
+    "Perfect for",
+    "New: API Key Rotation Mechanism",
+    "How it works",
+    "Best practices",
+    "API model deprecation notice",
+    "New: Detailed Cost Information in API Responses",
+    "What's included",
+    "New: SEC Filings Filter for Financial Research",
+    "Example",
+    "Enhanced: Date Range Filtering with Latest Updated Field",
+    "New fields available",
+    "New: Academic Filter for Scholarly Research",
+    "New: Reasoning Effort Parameter for Sonar Deep Research",
+    "Options",
+    "New: Asynchronous API for Sonar Deep Research",
+    "Enhanced API Responses with Search Results",
+    "New API Portal for Organization Management",
+    "New: Location filtering in search",
+    "Image uploads now available for all users!",
+    "New: Date range filtering in search",
+    "Clarified: Search context pricing update",
+    "All features now available to everyone",
+    "Structured Outputs Available for All Users",
+    "What's available now",
+    "Improved Sonar Models: New Search Modes",
+    "Build with Perplexity's new APIs",
+    "Citations Public Release and Increased Default Rate Limits",
+    "Introducing New and Improved Sonar Models",
+    "Model Deprecation Notice"
+   ],
+   "last": 1796190820.0475287,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:azure-updates": {
+   "last": 1796190820.2876377,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:aws-whats-new": {
+   "last": 1796190820.6315634,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:nvidia-dev-blog": {
+   "last": 1796190821.2388587,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:groq-changelog": {
+   "headings": [
+    "Deprecated: Qwen 3.6 27B",
+    "Removed: Compound and Compound Mini",
+    "Changed: Batch API Checks Model Access at Validation",
+    "Changed: Python SDK v1.7.0 and TypeScript SDK v1.6.0",
+    "Added: MiniMax M2.7 (Enterprise)",
+    "Added: Qwen 3.6 27B",
+    "Added: Input and Output Token Rate Limits (ITPM / OTPM)",
+    "Deprecated: Llama 3.1 8B Instant and Llama 3.3 70B Versatile",
+    "Removed: Qwen 3 32B and Llama 4 Scout 17B",
+    "Removed: Compound browser_automation Tool",
+    "Changed: Python SDK v1.6.0 and TypeScript SDK v1.5.0",
+    "Added: MiniMax M2.5 and Qwen3-VL 32B Instruct (Enterprise)",
+    "Added: New Voices for Orpheus Arabic Saudi",
+    "Changed: Python SDK v1.2.0 and TypeScript SDK v1.1.2",
+    "Changed: Platform-wide Migration from PlayAI to Orpheus TTS",
+    "Added: MCP Connectors (Beta)",
+    "Available Connectors",
+    "Key Features",
+    "Available Tools by Connector",
+    "Example Usage",
+    "Added: OpenAI GPT-OSS-Safeguard 20B",
+    "Use Cases",
+    "Best Practices",
+    "Added: Prompt Caching Enabled for GPT-OSS 120B",
+    "Changed: Python SDK v0.33.0, TypeScript SDK v0.34.0",
+    "Key Changes",
+    "Added: Prompt Caching Enabled for GPT-OSS 20B",
+    "Added: Remote Model Context Protocol (MCP)",
+    "Why Remote MCP Matters",
+    "Added: Moonshot AI Kimi K2 Instruct 0905",
+    "Added: Groq Compound and Compound Mini",
+    "Enhanced Capabilities",
+    "Changed: Python SDK v0.31.1, TypeScript SDK v0.32.0",
+    "Added: Prompt Caching",
+    "How It Works",
+    "Added: OpenAI GPT-OSS 20B & OpenAI GPT-OSS 120B",
+    "Performance Metrics (20B)",
+    "Performance Metrics (120B)",
+    "Added: Responses API (Beta)",
+    "Changed: Python SDK v0.31.0, TypeScript SDK v0.30.0",
+    "Added: Structured Outputs",
+    "Key Benefits",
+    "Changed: Python SDK v0.30.0, TypeScript SDK v0.27.0",
+    "Added: Moonshot AI Kimi 2 Instruct",
+    "Performance Metrics",
+    "Changed: Python SDK v0.29.0, TypeScript SDK v0.26.0",
+    "Changed: Python SDK v0.28.0, TypeScript SDK v0.25.0",
+    "Added: Qwen 3 32B",
+    "Changed: Python SDK v0.27.0, TypeScript SDK v0.24.0",
+    "Changed: Python SDK v0.26.0, TypeScript SDK v0.23.0",
+    "Added: Meta Llama Prompt Guard 2 Models",
+    "Performance (llama-prompt-guard-2-22m)",
+    "Performance (llama-prompt-guard-2-86m)",
+    "Changed: Python SDK v0.25.0, TypeScript SDK v0.22.0",
+    "Added: Llama Guard 4 12B",
+    "Added: Compound Beta Search Settings",
+    "Changed: Python SDK v0.24.0, TypeScript SDK v0.21.0",
+    "Changed: Python SDK v0.23.0, TypeScript SDK v0.20.0",
+    "Added: Compound Beta and Compound Beta Mini Systems",
+    "Performance",
+    "Added: Meta Llama 4 Support",
+    "Performance (as benchmarked by AA)",
+    "Looking for older changelogs?"
+   ],
+   "last": 1796190821.8325677,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:together-changelog": {
+   "last": 1796190821.756631,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:fireworks-changelog": {
+   "headings": [
+    "Spot now available on Kimi K3, DeepSeek V4.1 Flash, and DeepSeek V4.1 Flash 1017",
+    "Kimi K3.1 Pro Ultra-fast (preview)",
+    "Flex tier now available for GLM 5.3 and GLM 5.3 Flash at 50% off Standard",
+    "Ultra-fast is now generally available",
+    "Tripled serverless rate limits for medium and large models",
+    "New Serverless mode: Spot",
+    "Dataset creation, upload, and download APIs retired",
+    "Cookbook migration and first PyPI release",
+    "New Serverless mode: Ultra-fast (preview)",
+    "Serverless Training deprecation: DeepSeek V4 Flash (0731)",
+    "New model on Serverless: Rune 26B-A4B",
+    "Training SDK 1.2.30: clearer TITO errors and trajectory discard",
+    "Errors identify their source",
+    "Unparseable trajectories are discarded",
+    "Failure traces are saved locally",
+    "Image inputs for FiretitanSamplingClient.sample",
+    "Upcoming Serverless deprecation: GPT OSS 120B, Inkling, Nemotron, and US endpoints for MiniMax M3 and GLM 5.3 Flash",
+    "Action required",
+    "Recommended migrations",
+    "New models on Serverless",
+    "Upcoming Serverless Training deprecation: DeepSeek V4 Flash (0731)",
+    "New Serverless Training model: DeepSeek V4.1 Flash 1017",
+    "New training model: NVIDIA Nemotron 3.5 Super VL",
+    "Expanded small serverless rate-limit tier",
+    "New Serverless Training model: Muse Spark Open",
+    "Doubled serverless rate limits for small models",
+    "Higher serverless rate limits for small models",
+    "Managed RFT is paused; try RL on the Training API",
+    "Managed SFT and DPO are unaffected.",
+    "Models no longer available for fine-tuning",
+    "Serverless pricing update: DeepSeek V4.1 Flash",
+    "New training model: DeepSeek V4.1 Flash",
+    "Serverless deprecation: DeepSeek V4 Pro (0813), DeepSeek V4 Flash (0731), and related models",
+    "New Serverless Training model: GLM 5.3 Flash",
+    "New Serverless Training model: GLM 5.3",
+    "New deployment creation flags: deploymentShape: \"default\" and acceptShapelessRisk",
+    "New training model: GLM 5.3 Flash",
+    "Upcoming Serverless deprecation: older DeepSeek, GLM, Muse, and Kimi models",
+    "Training cost estimator",
+    "Training skill for coding agents",
+    "Deployment tags and annotation API changes",
+    "New training model: GLM 5.3",
+    "Serverless rate limit ceilings now scale by model size",
+    "New Serverless Training models: DeepSeek V4 Flash 0731, Qwen 3.8 27B, and Muse Glimmer 30B",
+    "Serverless deprecation: MiniMax M2.7, GPT OSS 20B, Kimi K2.6 Turbo/Fast, Kimi K2.7 Code Fast, DeepSeek V4 Pro",
+    "Serverless Training deprecation: Qwen 3.5 9B and Qwen 3.6 27B",
+    "SSO documentation: IdP-initiated SAML",
+    "Serverless deprecation: DeepSeek V4 Flash",
+    "SFT learning rate scheduler documentation",
+    "Serverless deprecation: Kimi K2.5 and Qwen 3.6 Plus",
+    "Serverless deprecation: MiniMax M2.5",
+    "New model: GLM 5.2",
+    "New models: Kimi K2.7 Code, MiniMax M3, and Qwen 3.7 Plus",
+    "Audio inference and image generation deprecation",
+    "Serverless migration guide",
+    "Video & audio models, AWS S3 training integration, and SSO improvements",
+    "Video & audio input models",
+    "AWS S3 integration for training datasets",
+    "Just-in-time (JIT) user provisioning for SSO (enterprise)",
+    "📚 Documentation updates",
+    "Warm-start training and Azure model uploads",
+    "Warm-start training for reinforcement fine-tuning",
+    "Azure federated identity for model uploads",
+    "Playground categories, new user roles, fine-tuning improvements, and new models",
+    "Playground categories",
+    "User roles: Contributor and Inference",
+    "Fine-tuning improvements",
+    "✨ New models",
+    "Reasoning guide, prompt caching updates, new models and CLI updates",
+    "Reasoning guide",
+    "Prompt caching updates",
+    "DeepSeek V3.2 on Serverless, cached token pricing, and new models",
+    "☁️ Serverless",
+    "Cached token pricing display",
+    "Evaluations dashboard improvements",
+    "Audit logs, dataset download, weighted training for reinforcement fine-tuning, and new model",
+    "Audit logs in web app",
+    "Dataset download",
+    "Weighted training for reinforcement fine-tuning",
+    "Evaluator improvements, Kimi K2 Thinking on Serverless, and new API endpoints",
+    "Improved evaluator creation experience",
+    "MLOps & observability integrations",
+    "📚 New REST API endpoints",
+    "☀️ Sunsetting Build SDK",
+    "🚀 Improved RFT Experience",
+    "Supervised Fine-Tuning",
+    "🎨 Vision-language model fine-tuning",
+    "Supported models",
+    "Features",
+    "🔧 Build SDK: Deployment Configuration Application Requirement",
+    "Key changes",
+    "Migration guide",
+    "🚀 Bring Your Own Rollout and Reward Development for Reinforcement Learning",
+    "Supervised Fine-Tuning V2",
+    "🏗️ Build SDK LLM Deployment Logic Refactor",
+    "🚀 Support for Responses API in Python SDK",
+    "Support for LinkedIn authentication",
+    "How it works",
+    "Support for GitHub authentication",
+    "🚨 Document Inlining Deprecation",
+    "Migration recommendations",
+    "🎯 Build SDK: Reward-kit integration for evaluator development",
+    "Key features",
+    "Added new Responses API for advanced conversational workflows and integrations",
+    "Reinforcement Fine-Tuning (RFT)",
+    "Diarization and batch processing support added to audio inference",
+    "🚀 Easier & faster LoRA fine-tune deployments on Fireworks"
+   ],
+   "last": 1796190822.3144228,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:cerebras-deprecations": {
+   "headings": [
+    "Gemma 4 31B availability changes with Shared Inference",
+    "Deprecated zai-glm-4.7",
+    "Deprecated llama3.1-8b and qwen-3-235b-a22b-instruct-2507",
+    "Deprecating disable_reasoning parameter for zai-glm-4.7",
+    "Deprecated qwen-3-32b and llama-3.3-70b",
+    "Deprecated zai-glm-4.6",
+    "Deprecated qwen-3-235b-a22b-thinking-2507",
+    "Deprecated qwen-3-coder-480b",
+    "Deprecated llama-4-scout-17b-16e-instruct",
+    "Deprecated llama-4-maverick-17b-128e-instruct",
+    "Deprecated deepseek-r1-distill-llama-70b",
+    "Deprecated qwen-3-235b-a22b"
+   ],
+   "last": 1796190822.51972,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:stepfun-docs-index": {
+   "seen": [
+    "step35flashmd",
+    "step37flashmd",
+    "step5md",
+    "step5previewmd",
+    "step5previewpriceadjustmentmd"
+   ],
+   "last": 1796190828.3891888,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:zhipu-docs-index": {
+   "seen": [
+    "glm52",
+    "glm52md",
+    "glm53",
+    "glm53flash",
+    "glm53flashmd",
+    "glm53md",
+    "glm54",
+    "glm54md"
+   ],
+   "last": 1796190808.0505447,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:minimax-docs-index": {
+   "seen": [
+    "minimaxh3",
+    "minimaxh3image",
+    "minimaxm27",
+    "minimaxm3",
+    "minimaxm31flash"
+   ],
+   "last": 1796190820.1981332,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:openai-node-releases": {
+   "last": 1796190814.6313043,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:anthropic-sdk-typescript-releases": {
+   "last": 1796190815.235211,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:openai-codex-releases": {
+   "last": 1796190816.0770004,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:gemini-cli-releases": {
+   "last": 1796190817.072054,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:vercel-ai-releases": {
+   "last": 1796190821.396896,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:langchain-releases": {
+   "last": 1796190822.234885,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:llama-cpp-releases": {
+   "last": 1796190822.427298,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:vllm-releases": {
+   "last": 1796190823.4808478,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:ollama-releases": {
+   "last": 1796190824.420313,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:transformers-releases": {
+   "last": 1796190825.5110023,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:sglang-releases": {
+   "last": 1796190828.398063,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:huggingface-blog": {
+   "last": 1796190827.3057513,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:the-verge-ai": {
+   "last": 1796190822.8482647,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:techcrunch-ai": {
+   "last": 1796190823.3348415,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:ars-technica-ai": {
+   "last": 1796190823.6523457,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:simon-willison": {
+   "last": 1796190823.8913612,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:qbitai": {
+   "last": 1796190826.5662677,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:sspai": {
+   "last": 1796190826.2531497,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:google-research-blog": {
+   "last": 1796190825.3980587,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:microsoft-research-blog": {
+   "last": 1796190821.437998,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:bair-blog": {
+   "last": 1796190826.8562615,
+   "fails": 0,
+   "ok": true,
+   "error": null
+  },
+  "signal:nvidia-blog": {
+   "last": 1796190827.3134854,
    "fails": 0,
    "ok": true,
    "error": null
@@ -1308,7 +2052,7 @@
    "last_modified": null
   },
   "https://huggingface.co/api/models?author=MiniMaxAI&sort=createdAt&direction=-1&limit=30": {
-   "etag": "W/\"2b85-WOB/piJEhrwF7unN4nnbBkecn5s\"",
+   "etag": "W/\"2b85-tq//SdS/G6ht+VxGvDqDM2DVokw\"",
    "last_modified": null
   },
   "https://huggingface.co/api/models?author=mistralai&sort=createdAt&direction=-1&limit=30": {
@@ -1316,7 +2060,7 @@
    "last_modified": null
   },
   "https://huggingface.co/api/models?author=google&sort=createdAt&direction=-1&limit=30": {
-   "etag": "W/\"3bf3-Vofaxr7yHBhXzJZKWHcLB49JhVQ\"",
+   "etag": "W/\"3bf3-225+CCUmf76URoP0YZ2eY40mBaw\"",
    "last_modified": null
   },
   "https://huggingface.co/api/models?author=meta-llama&sort=createdAt&direction=-1&limit=30": {
@@ -1354,7 +2098,155 @@
   "https://huggingface.co/api/models?author=CohereLabs&sort=createdAt&direction=-1&limit=30": {
    "etag": "W/\"4e1a-o87taJlSROhVqhwf1CiXQFkNxTg\"",
    "last_modified": null
+  },
+  "https://docs.bigmodel.cn/llms.txt": {
+   "etag": "W/\"xhPXVlG0wZbmRS6Sa4o23waRTig3JVtOfPiuNhPzQXM\"",
+   "last_modified": null
+  },
+  "https://github.com/openai/openai-node/releases.atom": {
+   "etag": "W/\"5f01f519343c0952d328feb304330bc4\"",
+   "last_modified": null
+  },
+  "https://github.com/anthropics/anthropic-sdk-typescript/releases.atom": {
+   "etag": "W/\"780466134b3610bd40a5059ba76a44fb\"",
+   "last_modified": null
+  },
+  "https://docs.claude.com/llms.txt": {
+   "etag": null,
+   "last_modified": "Wed, 02 Dec 2026 05:48:51 GMT"
+  },
+  "https://github.com/openai/codex/releases.atom": {
+   "etag": "W/\"5df13cddeaa9836c1beae122b2fffb34\"",
+   "last_modified": null
+  },
+  "https://developers.openai.com/llms.txt": {
+   "etag": "W/\"110e3e97e7d05cf166186b7c682189a5\"",
+   "last_modified": "Wed, 02 Dec 2026 05:37:30 GMT"
+  },
+  "https://github.com/google-gemini/gemini-cli/releases.atom": {
+   "etag": "W/\"7f5ef3f546ecedcc14daac6c4d247877\"",
+   "last_modified": null
+  },
+  "https://cloud.google.com/feeds/vertex-ai-release-notes.xml": {
+   "etag": null,
+   "last_modified": "Mon, 13 Jul 2026 20:16:44 GMT"
+  },
+  "https://deepmind.google/blog/rss.xml": {
+   "etag": "\"1llyHw\"",
+   "last_modified": null
+  },
+  "https://mistral.ai/rss.xml": {
+   "etag": "W/\"c09bc043639a5423d83e0123214edf59-ssl\"",
+   "last_modified": null
+  },
+  "https://docs.cohere.com/changelog.rss": {
+   "etag": "W/\"68107895067e38d32fc85bea1ca7d604\"",
+   "last_modified": null
+  },
+  "https://engineering.fb.com/feed/": {
+   "etag": "W/\"111b89c0cd88826161de5c9d6a10d183\"",
+   "last_modified": "Tue, 01 Dec 2026 23:19:07 GMT"
+  },
+  "https://docs.perplexity.ai/changelog/changelog.md": {
+   "etag": null,
+   "last_modified": "Wed, 02 Dec 2026 01:20:17 GMT"
+  },
+  "https://platform.minimaxi.com/docs/llms.txt": {
+   "etag": "W/\"mfNYJHUjKbEkqeYpxEH2nia8gJj3o-hlCNaBQ81qjTs\"",
+   "last_modified": null
+  },
+  "https://aws.amazon.com/about-aws/whats-new/recent/feed/": {
+   "etag": null,
+   "last_modified": "Wed, 02 Dec 2026 05:03:02 GMT"
+  },
+  "https://developer.nvidia.com/blog/feed": {
+   "etag": "\"bb78a042f21027acd3ef74e739cc8dd7\"",
+   "last_modified": "Tue, 01 Dec 2026 22:38:11 GMT"
+  },
+  "https://github.com/vercel/ai/releases.atom": {
+   "etag": "W/\"d57de0b1de4df0b07bbaf126cf30c669\"",
+   "last_modified": null
+  },
+  "https://www.microsoft.com/en-us/research/feed/": {
+   "etag": "\"72933d636b47533954395171ceee23e7\"",
+   "last_modified": "Wed, 02 Dec 2026 00:16:32 GMT"
+  },
+  "https://docs.together.ai/docs/changelog.md": {
+   "etag": null,
+   "last_modified": "Wed, 02 Dec 2026 02:38:11 GMT"
+  },
+  "https://github.com/langchain-ai/langchain/releases.atom": {
+   "etag": "W/\"c60eccdd471b87906c01282626877c9f\"",
+   "last_modified": null
+  },
+  "https://docs.fireworks.ai/updates/changelog.md": {
+   "etag": null,
+   "last_modified": "Wed, 02 Dec 2026 01:21:24 GMT"
+  },
+  "https://github.com/ggml-org/llama.cpp/releases.atom": {
+   "etag": "W/\"93e7de63c7092c72bbd7e12e14cbb95a\"",
+   "last_modified": null
+  },
+  "https://inference-docs.cerebras.ai/support/deprecation.md": {
+   "etag": null,
+   "last_modified": "Wed, 02 Dec 2026 02:02:53 GMT"
+  },
+  "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml": {
+   "etag": "W/\"3d17f585e0e91a54c17573d95de4f543\"",
+   "last_modified": null
+  },
+  "https://techcrunch.com/category/artificial-intelligence/feed/": {
+   "etag": "W/\"1755a636a6afde40dbd9f976801faa77\"",
+   "last_modified": "Wed, 02 Dec 2026 00:40:07 GMT"
+  },
+  "https://github.com/vllm-project/vllm/releases.atom": {
+   "etag": "W/\"c62d67f34d68f61d232a95f8c0f1f352\"",
+   "last_modified": null
+  },
+  "https://arstechnica.com/ai/feed/": {
+   "etag": "\"a3677c17d8eb1183edfdaeac6f2de953\"",
+   "last_modified": "Tue, 01 Dec 2026 23:28:38 GMT"
+  },
+  "https://simonwillison.net/atom/everything/": {
+   "etag": null,
+   "last_modified": "Tue, 01 Dec 2026 23:59:01 GMT"
+  },
+  "https://github.com/ollama/ollama/releases.atom": {
+   "etag": "W/\"982b8968d06c569d7ab4d8f0719b4cca\"",
+   "last_modified": null
+  },
+  "https://research.google/blog/rss/": {
+   "etag": null,
+   "last_modified": "Mon, 30 Nov 2026 19:25:53 GMT"
+  },
+  "https://github.com/huggingface/transformers/releases.atom": {
+   "etag": "W/\"0918c72e090f35d9f066443f50db5cc6\"",
+   "last_modified": null
+  },
+  "https://www.qbitai.com/feed": {
+   "etag": "W/\"09a1a80e17a37bd6e9868f5902a94d7e\"",
+   "last_modified": null
+  },
+  "https://bair.berkeley.edu/blog/feed.xml": {
+   "etag": "\"58b85-6619f741cc200-gzip\"",
+   "last_modified": "Wed, 02 Dec 2026 04:55:36 GMT"
+  },
+  "https://huggingface.co/blog/feed.xml": {
+   "etag": "W/\"429de-4Duptz3uUS/wfke/uvBmZ2A1NWE\"",
+   "last_modified": null
+  },
+  "https://blogs.nvidia.com/feed/": {
+   "etag": "\"a5185b37c17f8713aadc7d51a17503c7-gzip\"",
+   "last_modified": "Wed, 02 Dec 2026 01:35:07 GMT"
+  },
+  "https://github.com/sgl-project/sglang/releases.atom": {
+   "etag": "W/\"b228a45a063f00b4616b267dab0bbd09\"",
+   "last_modified": null
+  },
+  "https://platform.stepfun.com/docs/llms.txt": {
+   "etag": "W/\"oFVFAc9wtq51MzP_Y_l6Q11y2t9kvY_e9VtqqR5BfxI\"",
+   "last_modified": null
   }
  },
- "updated_at": "2026-12-02T05:49:33Z"
+ "updated_at": "2026-12-02T05:53:48Z"
 }

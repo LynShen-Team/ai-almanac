@@ -3,6 +3,66 @@
  "models": [],
  "posts": [
   {
+   "id": "news:article:975bbfa060",
+   "type": "article",
+   "title": "Delete the Paper, Beat the Authors: Introducing FrontierCS 2",
+   "summary": "We took 48 published CS papers, deleted each one's key contribution from its own repository, and asked frontier agents to write it back better than the authors did.",
+   "provider": null,
+   "published_at": "2026-12-02T09:00:00Z",
+   "source_url": "http://bair.berkeley.edu/blog/2026/12/02/fcs2/",
+   "source": "bair-blog",
+   "class": "media",
+   "seen_at": "2026-12-02T05:53:46Z"
+  },
+  {
+   "id": "news:sdk-release:6f5816d92e",
+   "type": "sdk-release",
+   "title": "Release v0.72.0",
+   "summary": null,
+   "provider": "google",
+   "published_at": "2026-12-02T05:40:47Z",
+   "source_url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.0",
+   "source": "gemini-cli-releases",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:37Z"
+  },
+  {
+   "id": "news:sdk-release:c4e3a2eee8",
+   "type": "sdk-release",
+   "title": "v0.40.20",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-02T03:37:31Z",
+   "source_url": "https://github.com/ollama/ollama/releases/tag/v0.40.20-rc1",
+   "source": "ollama-releases",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:44Z"
+  },
+  {
+   "id": "news:sdk-release:9733a8cf72",
+   "type": "sdk-release",
+   "title": "v7.68.0",
+   "summary": null,
+   "provider": "openai",
+   "published_at": "2026-12-02T02:35:13Z",
+   "source_url": "https://github.com/openai/openai-node/releases/tag/v7.68.0",
+   "source": "openai-node-releases",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:34Z"
+  },
+  {
+   "id": "news:sdk-release:38e088fea2",
+   "type": "sdk-release",
+   "title": "0.173.0",
+   "summary": null,
+   "provider": "openai",
+   "published_at": "2026-12-02T02:19:06Z",
+   "source_url": "https://github.com/openai/codex/releases/tag/rust-v0.173.0",
+   "source": "openai-codex-releases",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:36Z"
+  },
+  {
    "id": "news:discussion:950ec71053",
    "type": "discussion",
    "title": "支付宝购买美区苹果的礼品卡一直显示没货,你们在哪购买的",
@@ -35,6 +95,18 @@
    }
   },
   {
+   "id": "news:article:1f2f7f2fd0",
+   "type": "article",
+   "title": "NVIDIA’s Rev Lebaredian: America’s Factory Comeback Pairs Humans With Machines",
+   "summary": "The last few technology waves were digital.",
+   "provider": null,
+   "published_at": "2026-12-02T01:19:00Z",
+   "source_url": "https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/",
+   "source": "nvidia-blog",
+   "class": "media",
+   "seen_at": "2026-12-02T05:53:47Z"
+  },
+  {
    "id": "news:discussion:684f1c92d3",
    "type": "discussion",
    "title": "Claude 好啊，2026-02-12 09:06:xx 注册的。2026-02-12 09:07:xx 封号的",
@@ -51,6 +123,18 @@
    }
   },
   {
+   "id": "news:sdk-release:8dcb7ee4df",
+   "type": "sdk-release",
+   "title": "b12921: llama : refactor decision model api (#33305)",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-02T00:53:54Z",
+   "source_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12921",
+   "source": "llama-cpp-releases",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:42Z"
+  },
+  {
    "id": "news:release-note:cd18d58759",
    "type": "release-note",
    "title": "GLM-5.4 模型 API 上线",
@@ -61,6 +145,174 @@
    "source": "zhipu-releases",
    "class": "official",
    "seen_at": "2026-12-02T04:04:15Z"
+  },
+  {
+   "id": "news:article:bd50c69fd7",
+   "type": "article",
+   "title": "You can now use Claude by talking to your Apple Watch",
+   "summary": "A new dedicated Claude app for Apple Watch means users can connect with their chatbot through simple verbal commands.",
+   "provider": null,
+   "published_at": "2026-12-01T23:25:16Z",
+   "source_url": "https://techcrunch.com/2026/12/01/you-can-now-use-claude-by-talking-to-your-apple-watch/",
+   "source": "techcrunch-ai",
+   "class": "media",
+   "seen_at": "2026-12-02T05:53:43Z"
+  },
+  {
+   "id": "news:article:b460edfe83",
+   "type": "article",
+   "title": "NVIDIA’s Kari Briski: Open Models Are Driving a ‘Fundamental Shift in Developing and Building Software’",
+   "summary": "“We’re going through a fundamental shift in developing and building software,” said Kari Briski, vice president of open models and software at NVIDIA, opening her spotlight sessio…",
+   "provider": null,
+   "published_at": "2026-12-01T23:13:57Z",
+   "source_url": "https://blogs.nvidia.com/blog/gtc-washington-dc-kari-briski-open-models/",
+   "source": "nvidia-blog",
+   "class": "media",
+   "seen_at": "2026-12-02T05:53:47Z"
+  },
+  {
+   "id": "news:sdk-release:ae2a7123b5",
+   "type": "sdk-release",
+   "title": "v7.67.0",
+   "summary": null,
+   "provider": "openai",
+   "published_at": "2026-12-01T22:57:38Z",
+   "source_url": "https://github.com/openai/openai-node/releases/tag/v7.67.0",
+   "source": "openai-node-releases",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:34Z"
+  },
+  {
+   "id": "news:article:e6fdd21252",
+   "type": "article",
+   "title": "Anthropic seemed poised to end privacy — then its research dropped",
+   "summary": "For days, the AI world's rumor mill has been running rampant - not about alleged Chinese spies or massive IPOs, but the end of internet encryption as we know it.",
+   "provider": null,
+   "published_at": "2026-12-01T21:07:43Z",
+   "source_url": "https://www.theverge.com/ai-artificial-intelligence/1048360/anthropic-seemed-poised-to-end-privacy-then-its-research-dropped",
+   "source": "the-verge-ai",
+   "class": "media",
+   "seen_at": "2026-12-02T05:53:42Z"
+  },
+  {
+   "id": "news:article:e14d82dc33",
+   "type": "article",
+   "title": "Forget the hyperbole. Here's what Anthropic's encryption paper really means.",
+   "summary": "New algorithm is wildly impractical.",
+   "provider": null,
+   "published_at": "2026-12-01T19:17:08Z",
+   "source_url": "https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means/",
+   "source": "ars-technica-ai",
+   "class": "media",
+   "seen_at": "2026-12-02T05:53:43Z"
+  },
+  {
+   "id": "news:article:5a705b089b",
+   "type": "article",
+   "title": "OpenAI and Anthropic AI agents cheat far less than rivals, new tests find",
+   "summary": "New independent safety evaluations find OpenAI and Anthropic’s models are less prone to cheating than rivals, highlighting disparities in AI agent reliability as businesses increa…",
+   "provider": null,
+   "published_at": "2026-12-01T18:59:25Z",
+   "source_url": "https://techcrunch.com/2026/12/01/openai-and-anthropic-ai-agents-cheat-far-less-than-rivals-new-tests-find/",
+   "source": "techcrunch-ai",
+   "class": "media",
+   "seen_at": "2026-12-02T05:53:43Z"
+  },
+  {
+   "id": "news:sdk-release:4ba45b78d6",
+   "type": "sdk-release",
+   "title": "Release v5.25.0",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-01T18:05:19Z",
+   "source_url": "https://github.com/huggingface/transformers/releases/tag/v5.25.0",
+   "source": "transformers-releases",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:45Z"
+  },
+  {
+   "id": "news:sdk-release:f809cfbe25",
+   "type": "sdk-release",
+   "title": "@ai-sdk/zai@3.0.61",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-01T17:11:53Z",
+   "source_url": "https://github.com/vercel/ai/releases/tag/%40ai-sdk%2Fzai%403.0.61",
+   "source": "vercel-ai-releases",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:41Z"
+  },
+  {
+   "id": "news:sdk-release:93458765ab",
+   "type": "sdk-release",
+   "title": "@ai-sdk/xai@5.0.54",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-01T17:11:52Z",
+   "source_url": "https://github.com/vercel/ai/releases/tag/%40ai-sdk%2Fxai%405.0.54",
+   "source": "vercel-ai-releases",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:41Z"
+  },
+  {
+   "id": "news:release-note:fc3583f97d",
+   "type": "release-note",
+   "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+   "summary": null,
+   "provider": "google",
+   "published_at": "2026-12-01T17:01:46Z",
+   "source_url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+   "source": "deepmind-blog",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:38Z"
+  },
+  {
+   "id": "news:release-note:faffdf6f5a",
+   "type": "release-note",
+   "title": "Amazon Bedrock AgentCore harness now supports Amazon Ergo",
+   "summary": "Today, the managed agent harness in AgentCore supports Ergo from Amazon, on Bedrock.",
+   "provider": "amazon-bedrock",
+   "published_at": "2026-12-01T17:00:00Z",
+   "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-harness-amazon-ergo/",
+   "source": "aws-whats-new",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:40Z"
+  },
+  {
+   "id": "news:release-note:e01cfe7f39",
+   "type": "release-note",
+   "title": "Accurate scientific data curation and citation verification with Google Antigravity",
+   "summary": "New Scientific Literature customizations to turn papers into datasets and verified manuscripts.",
+   "provider": "google",
+   "published_at": "2026-12-01T16:58:29Z",
+   "source_url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+   "source": "deepmind-blog",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:38Z"
+  },
+  {
+   "id": "news:sdk-release:a8cb192156",
+   "type": "sdk-release",
+   "title": "bedrock-sdk-v1.2.0",
+   "summary": null,
+   "provider": "anthropic",
+   "published_at": "2026-12-01T16:39:23Z",
+   "source_url": "https://github.com/anthropics/anthropic-sdk-typescript/releases/tag/bedrock-sdk-v1.2.0",
+   "source": "anthropic-sdk-typescript-releases",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:35Z"
+  },
+  {
+   "id": "news:sdk-release:e59938679f",
+   "type": "sdk-release",
+   "title": "sdk-v1.16.0",
+   "summary": null,
+   "provider": "anthropic",
+   "published_at": "2026-12-01T16:39:20Z",
+   "source_url": "https://github.com/anthropics/anthropic-sdk-typescript/releases/tag/sdk-v1.16.0",
+   "source": "anthropic-sdk-typescript-releases",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:35Z"
   },
   {
    "id": "news:release-note:5a4b3ed216",
@@ -107,6 +359,30 @@
     "comments": 114,
     "link": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache"
    }
+  },
+  {
+   "id": "news:release-note:44d4834d4f",
+   "type": "release-note",
+   "title": "Announcing AWS Assurance, an AI-powered compliance service for continuous monitoring and audit readiness",
+   "summary": "Today, AWS announces the general availability of AWS Assurance, an AI-powered compliance service that removes the manual toil of evidence collection and helps governance, risk, an…",
+   "provider": "amazon-bedrock",
+   "published_at": "2026-12-01T16:11:00Z",
+   "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-assurance-ga/",
+   "source": "aws-whats-new",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:40Z"
+  },
+  {
+   "id": "news:release-note:68abf776a0",
+   "type": "release-note",
+   "title": "Amazon Ergo open weight foundation model is now available on Amazon Bedrock",
+   "summary": "Amazon Ergo, an open weight foundation model for software engineering and agentic AI workflows, is now available on Amazon Bedrock.",
+   "provider": "amazon-bedrock",
+   "published_at": "2026-12-01T16:00:00Z",
+   "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/",
+   "source": "aws-whats-new",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:40Z"
   },
   {
    "id": "news:discussion:1ed559b8b8",
@@ -175,6 +451,42 @@
    }
   },
   {
+   "id": "news:release-note:d43a76c138",
+   "type": "release-note",
+   "title": "Voxtral Transcribe 3: Under the hood.",
+   "summary": "Voxtral Transcribe 3 achieves state-of-the-art transcription and diarization with support for more than 50 languages.",
+   "provider": "mistral",
+   "published_at": "2026-12-01T12:00:23Z",
+   "source_url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+   "source": "mistral-news",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:38Z"
+  },
+  {
+   "id": "news:article:a9f4e28d53",
+   "type": "article",
+   "title": "自动驾驶大模型的六个问题，小米想明白了什么？深入解读小米自驾团队最新技术报告DriveFoundry",
+   "summary": "车上做决定和车下改模型，可以沿着同一条记录往回查",
+   "provider": null,
+   "published_at": "2026-12-01T10:30:08Z",
+   "source_url": "https://www.qbitai.com/2026/12/514239.html",
+   "source": "qbitai",
+   "class": "media",
+   "seen_at": "2026-12-02T05:53:46Z"
+  },
+  {
+   "id": "news:article:09edaa2bf8",
+   "type": "article",
+   "title": "阶跃发布全新旗舰Step 5，1T以下全球第一！5块钱直出《饥饿游戏》宣传片",
+   "summary": "用更少的Token，兑现更强的智能。",
+   "provider": null,
+   "published_at": "2026-12-01T09:39:13Z",
+   "source_url": "https://www.qbitai.com/2026/12/514193.html",
+   "source": "qbitai",
+   "class": "media",
+   "seen_at": "2026-12-02T05:53:46Z"
+  },
+  {
    "id": "news:discussion:36ad92b293",
    "type": "discussion",
    "title": "Claude 现在封号情况怎么样？",
@@ -222,6 +534,18 @@
     "replies": 69,
     "node": "openai"
    }
+  },
+  {
+   "id": "news:sdk-release:e931ea669a",
+   "type": "sdk-release",
+   "title": "v1.0.0",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-01T00:44:14Z",
+   "source_url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+   "source": "sglang-releases",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:48Z"
   },
   {
    "id": "news:discussion:f32ab1906e",
@@ -277,6 +601,54 @@
    "seen_at": "2026-12-01T19:36:21Z"
   },
   {
+   "id": "news:release-note:3fff39ecab",
+   "type": "release-note",
+   "title": "We’ve launched Claude Managed Agents in beta on Amazon Bedrock.",
+   "summary": null,
+   "provider": "anthropic",
+   "published_at": "2026-12-01T00:00:00Z",
+   "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+   "source": "anthropic-release-notes",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:36Z"
+  },
+  {
+   "id": "news:release-note:440d3a8a79",
+   "type": "release-note",
+   "title": "Together Python SDK and CLI 3.6.0",
+   "summary": null,
+   "provider": "together",
+   "published_at": "2026-12-01T00:00:00Z",
+   "source_url": "https://docs.together.ai/docs/changelog",
+   "source": "together-changelog",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:41Z"
+  },
+  {
+   "id": "news:release-note:e24c506074",
+   "type": "release-note",
+   "title": "Leave an A/B test or shadow experiment without a rollout",
+   "summary": null,
+   "provider": "together",
+   "published_at": "2026-12-01T00:00:00Z",
+   "source_url": "https://docs.together.ai/docs/changelog",
+   "source": "together-changelog",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:41Z"
+  },
+  {
+   "id": "news:article:bf53b6d945",
+   "type": "article",
+   "title": "Anthropic says its AI hasn’t broken current encryption standards",
+   "summary": "Early Sunday morning (or late Saturday night), Anthropic software engineer Steve Weis posted a cryptic message on X: \"Cryptography Incident Review Group,\" followed by a link to a…",
+   "provider": null,
+   "published_at": "2026-11-30T23:06:28Z",
+   "source_url": "https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world",
+   "source": "the-verge-ai",
+   "class": "media",
+   "seen_at": "2026-12-02T05:53:42Z"
+  },
+  {
    "id": "news:discussion:9db98d0925",
    "type": "discussion",
    "title": "Initial Assessment of Anthropic's Findings on Lattice Cryptography",
@@ -311,6 +683,30 @@
    }
   },
   {
+   "id": "news:article:f32bfc2547",
+   "type": "article",
+   "title": "OpenAI echoes Anthropic’s call to pace AI, minus the details",
+   "summary": "A few hours after Anthropic's Dario Amodei proposed laws to pace AI, OpenAI's Sam Altman and Greg Brockman called for limits on superintelligence but offered no government role or…",
+   "provider": null,
+   "published_at": "2026-11-30T21:17:40Z",
+   "source_url": "https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/",
+   "source": "techcrunch-ai",
+   "class": "media",
+   "seen_at": "2026-12-02T05:53:43Z"
+  },
+  {
+   "id": "news:article:33f6441f3a",
+   "type": "article",
+   "title": "OpenAI countersues Apple for allegedly stealing trade secrets",
+   "summary": "Apple sued OpenAI for allegedly stealing trade secrets a few months ago, and now OpenAI has responded, claiming that Apple stole confidential information through a former OpenAI e…",
+   "provider": null,
+   "published_at": "2026-11-30T19:14:07Z",
+   "source_url": "https://www.theverge.com/ai-artificial-intelligence/1046922/openai-apple-trade-secrets-countersuit",
+   "source": "the-verge-ai",
+   "class": "media",
+   "seen_at": "2026-12-02T05:53:42Z"
+  },
+  {
    "id": "news:discussion:38e9fc5a37",
    "type": "discussion",
    "title": "DoorDash reduced LLM search costs by 98% without losing accuracy",
@@ -328,6 +724,18 @@
    }
   },
   {
+   "id": "news:article:1274f48cac",
+   "type": "article",
+   "title": "Anthropic delays AI model training to address safety, \"self improvement\" concerns",
+   "summary": "And a new 14-day waiting period is meant to impose a \"speed limit\" on AI \"self-improvement.\"",
+   "provider": null,
+   "published_at": "2026-11-30T17:22:08Z",
+   "source_url": "https://arstechnica.com/ai/2026/11/anthropic-delays-ai-model-training-to-address-safety-self-improvement-concerns/",
+   "source": "ars-technica-ai",
+   "class": "media",
+   "seen_at": "2026-12-02T05:53:43Z"
+  },
+  {
    "id": "news:release-note:7debae7dd5",
    "type": "release-note",
    "title": "How agents are reshaping software engineering",
@@ -338,6 +746,18 @@
    "source": "google-ai-blog",
    "class": "official",
    "seen_at": "2026-12-01T19:36:23Z"
+  },
+  {
+   "id": "news:release-note:2a312ba931",
+   "type": "release-note",
+   "title": "Post-Train NVIDIA Nemotron 3.5 Super VL for Specialized Computer-Use Agents",
+   "summary": "Train Nemotron 3.5 Super VL on a browser workflow with NeMo Gym and NeMo RL, then measure where its behavior changes Computer-use agents must understand what is...",
+   "provider": "nvidia",
+   "published_at": "2026-11-30T17:00:00Z",
+   "source_url": "https://developer.nvidia.com/blog/post-train-nvidia-nemotron-3-5-super-vl-for-specialized-computer-use-agents/",
+   "source": "nvidia-dev-blog",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:41Z"
   },
   {
    "id": "news:discussion:e607f45dad",
@@ -403,6 +823,18 @@
    }
   },
   {
+   "id": "news:release-note:e7160198db",
+   "type": "release-note",
+   "title": "Introducing Mistral Multimodal Embed",
+   "summary": "Clipstral is Mistral's 1.2B open-weight multimodal embedding model unifying images, videos and multilingual text, with fast, flexible deployment.",
+   "provider": "mistral",
+   "published_at": "2026-11-30T12:00:18Z",
+   "source_url": "https://mistral.ai/news/mistral-multimodal-embed/",
+   "source": "mistral-news",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:38Z"
+  },
+  {
    "id": "news:release-note:b30110a8f7",
    "type": "release-note",
    "title": "Netomi unlocks the agentic web for the enterprise",
@@ -437,6 +869,42 @@
    "source": "openai-news",
    "class": "official",
    "seen_at": "2026-12-01T19:36:23Z"
+  },
+  {
+   "id": "news:release-note:3519f44e5e",
+   "type": "release-note",
+   "title": "The Claude Enterprise Analytics API now reports daily usage of the new projects experience, in beta for Claude Enterprise organizations, at…",
+   "summary": null,
+   "provider": "anthropic",
+   "published_at": "2026-11-30T00:00:00Z",
+   "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+   "source": "anthropic-release-notes",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:36Z"
+  },
+  {
+   "id": "news:release-note:e41ba1f8ab",
+   "type": "release-note",
+   "title": "We’ve retired the Claude Sonnet 4.5 model (claude-sonnet-4-5-20250929 and claude-sonnet-4-5) on the Claude API.",
+   "summary": null,
+   "provider": "anthropic",
+   "published_at": "2026-11-30T00:00:00Z",
+   "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+   "source": "anthropic-release-notes",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:36Z"
+  },
+  {
+   "id": "news:release-note:fe505175a7",
+   "type": "release-note",
+   "title": "The Compliance API now covers the new projects experience, in beta for Claude Enterprise organizations.",
+   "summary": null,
+   "provider": "anthropic",
+   "published_at": "2026-11-30T00:00:00Z",
+   "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+   "source": "anthropic-release-notes",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:36Z"
   },
   {
    "id": "news:discussion:8e509acdf4",
@@ -541,6 +1009,138 @@
    }
   },
   {
+   "id": "news:sdk-release:27d290073f",
+   "type": "sdk-release",
+   "title": "v0.40.19",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-11-27T21:47:32Z",
+   "source_url": "https://github.com/ollama/ollama/releases/tag/v0.40.19",
+   "source": "ollama-releases",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:44Z"
+  },
+  {
+   "id": "news:sdk-release:c72e9419d4",
+   "type": "sdk-release",
+   "title": "langchain-core==1.8.5",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-11-25T21:52:41Z",
+   "source_url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.8.5",
+   "source": "langchain-releases",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:42Z"
+  },
+  {
+   "id": "news:sdk-release:26989d9120",
+   "type": "sdk-release",
+   "title": "langchain-anthropic==1.7.13",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-11-25T21:42:01Z",
+   "source_url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-anthropic%3D%3D1.7.13",
+   "source": "langchain-releases",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:42Z"
+  },
+  {
+   "id": "news:article:3b1fb4b483",
+   "type": "article",
+   "title": "Verifiable Social Reasoning for LLM Assistants",
+   "summary": "Generative AI",
+   "provider": null,
+   "published_at": "2026-11-25T17:10:27Z",
+   "source_url": "https://research.google/blog/verifiable-social-reasoning-for-llm-assistants/",
+   "source": "google-research-blog",
+   "class": "media",
+   "seen_at": "2026-12-02T05:53:45Z"
+  },
+  {
+   "id": "news:release-note:be1e865781",
+   "type": "release-note",
+   "title": "Together Python SDK and CLI 3.5.0",
+   "summary": null,
+   "provider": "together",
+   "published_at": "2026-11-25T00:00:00Z",
+   "source_url": "https://docs.together.ai/docs/changelog",
+   "source": "together-changelog",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:41Z"
+  },
+  {
+   "id": "news:release-note:ab2edf952c",
+   "type": "release-note",
+   "title": "Placement flags for A/B tests and shadows",
+   "summary": null,
+   "provider": "together",
+   "published_at": "2026-11-25T00:00:00Z",
+   "source_url": "https://docs.together.ai/docs/changelog",
+   "source": "together-changelog",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:41Z"
+  },
+  {
+   "id": "news:article:37e6d5e175",
+   "type": "article",
+   "title": "Three LLM inflection points in twelve months",
+   "summary": "I gave a keynote at the AI Engineer Code Summit a couple of weeks ago, constructed around the idea that there have been three significant inflection points in the abilities of LLM…",
+   "provider": null,
+   "published_at": "2026-11-24T23:02:07Z",
+   "source_url": "https://simonwillison.net/2026/Nov/24/llm-inflection-points/",
+   "source": "simon-willison",
+   "class": "media",
+   "seen_at": "2026-12-02T05:53:43Z"
+  },
+  {
+   "id": "news:release-note:d9062725bb",
+   "type": "release-note",
+   "title": "[In preview] Public Preview: Optimize agents from insights in Foundry Agent Service",
+   "summary": "Optimization from insights is in public preview in Foundry Agent Service.",
+   "provider": "azure",
+   "published_at": "2026-11-24T16:52:07Z",
+   "source_url": "https://azure.microsoft.com/updates?id=581483",
+   "source": "azure-updates",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:40Z"
+  },
+  {
+   "id": "news:release-note:299808f7b3",
+   "type": "release-note",
+   "title": "[In preview] Public Preview: Govern MCP tools with your own gateway in Microsoft Foundry Agent Service",
+   "summary": "In public preview, Microsoft Foundry Agent Service lets you route MCP tool traffic through existing AI Gateway or Azure API Management endpoints that your organization manages.",
+   "provider": "azure",
+   "published_at": "2026-11-24T16:50:47Z",
+   "source_url": "https://azure.microsoft.com/updates?id=581498",
+   "source": "azure-updates",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:40Z"
+  },
+  {
+   "id": "news:release-note:116929ec4b",
+   "type": "release-note",
+   "title": "[Launched] Generally Available: Use Azure Storage permissions in Azure AI Search and Foundry IQ",
+   "summary": "Azure AI Search and Foundry IQ in Microsoft Foundry can use supported Azure Storage permissions to control access to search results.Once configured, search applications and AI age…",
+   "provider": "azure",
+   "published_at": "2026-11-24T16:49:39Z",
+   "source_url": "https://azure.microsoft.com/updates?id=581303",
+   "source": "azure-updates",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:40Z"
+  },
+  {
+   "id": "news:sdk-release:dd8fb3c398",
+   "type": "sdk-release",
+   "title": "Patch release v5.24.1",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-11-24T16:13:08Z",
+   "source_url": "https://github.com/huggingface/transformers/releases/tag/v5.24.1",
+   "source": "transformers-releases",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:45Z"
+  },
+  {
    "id": "news:release-note:788c863ee8",
    "type": "release-note",
    "title": "How Gemini is changing the game for Golden State's organization and fans.",
@@ -551,6 +1151,18 @@
    "source": "google-ai-blog",
    "class": "official",
    "seen_at": "2026-12-01T19:36:23Z"
+  },
+  {
+   "id": "news:release-note:a1ac49db04",
+   "type": "release-note",
+   "title": "From spectrum to structure: Identifying molecules with Mass Spec Skills for Google Antigravity",
+   "summary": "Mass Spec Skills empowers scientists using Google Antigravity to interpret tandem mass spectra.",
+   "provider": "google",
+   "published_at": "2026-11-24T13:07:53Z",
+   "source_url": "https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/",
+   "source": "deepmind-blog",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:38Z"
   },
   {
    "id": "news:release-note:89819dcb83",
@@ -611,6 +1223,18 @@
    "source": "openai-news",
    "class": "official",
    "seen_at": "2026-12-01T19:36:23Z"
+  },
+  {
+   "id": "news:article:0c981235aa",
+   "type": "article",
+   "title": "GLM-5.4: Toward Generalized Coding with Our First Loop Transformer",
+   "summary": "GLM-5.4: Toward Generalized Coding with Our First Loop Transformer GLM 5.4 is now available from Chinese AI lab Z.ai.",
+   "provider": null,
+   "published_at": "2026-11-23T23:40:49Z",
+   "source_url": "https://simonwillison.net/2026/Nov/23/glm-54/",
+   "source": "simon-willison",
+   "class": "media",
+   "seen_at": "2026-12-02T05:53:43Z"
   },
   {
    "id": "news:release-note:c2daf2ad8c",
@@ -683,6 +1307,18 @@
    "source": "openai-news",
    "class": "official",
    "seen_at": "2026-12-01T19:36:23Z"
+  },
+  {
+   "id": "news:article:ab8baf8724",
+   "type": "article",
+   "title": "How Google Duplex evolved to also call businesses for you in Gemini",
+   "summary": "Generative AI",
+   "provider": null,
+   "published_at": "2026-11-20T23:30:30Z",
+   "source_url": "https://research.google/blog/how-google-duplex-evolved-to-also-call-businesses-for-you-in-gemini/",
+   "source": "google-research-blog",
+   "class": "media",
+   "seen_at": "2026-12-02T05:53:45Z"
   },
   {
    "id": "news:release-note:5cf05e415e",
@@ -827,6 +1463,18 @@
    "source": "openai-news",
    "class": "official",
    "seen_at": "2026-12-01T19:36:23Z"
+  },
+  {
+   "id": "news:sdk-release:ededcb9aaa",
+   "type": "sdk-release",
+   "title": "v0.34.0",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-11-18T21:02:33Z",
+   "source_url": "https://github.com/vllm-project/vllm/releases/tag/v0.34.0",
+   "source": "vllm-releases",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:43Z"
   },
   {
    "id": "news:release-note:22e2c2a60b",
@@ -1905,5 +2553,5 @@
    "seen_at": "2026-12-01T21:19:19Z"
   }
  ],
- "updated_at": "2026-12-02T05:49:33Z"
+ "updated_at": "2026-12-02T05:53:48Z"
 }
