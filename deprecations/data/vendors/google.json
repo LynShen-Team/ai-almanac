@@ -12,6 +12,25 @@
   "checked_at": "2026-12-02",
   "records": [
     {
+      "key": "gemini-4-argon",
+      "kind": "model",
+      "models": [
+        "gemini-4-argon"
+      ],
+      "label": null,
+      "state": "deprecated",
+      "announced": null,
+      "shutdown": "2026-12-15",
+      "precision": "earliest",
+      "replacement": [
+        "gemini-4-carbon"
+      ],
+      "replacement_text": null,
+      "note": "gemini-4-argon is deprecated. Effective December 15, 2026, API requests will automatically route to gemini-4-carbon. Consider gemini-4-neon for faster responses.",
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "first_seen": "2026-12-02"
+    },
+    {
       "key": "gemini-3.1-flash-lite",
       "kind": "model",
       "models": [
