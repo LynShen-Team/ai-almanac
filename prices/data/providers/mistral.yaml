@@ -18,7 +18,7 @@ models:
     status: active
     family: mistral-large
     context_window: 1000000
-    release_date: 2026-10-05
+    release_date: 2026-10-06
     modalities:
       input: [text, image]
       output: [text]

@@ -18,6 +18,7 @@ provider:
 models:
   - id: hy4
     name: Hy4
+    release_date: 2026-11-04
     status: active
     family: hy4
     context_window: 1000000
@@ -54,7 +55,7 @@ models:
       pricing: https://cloud.tencent.com/document/product/1823/130055
       specs: https://cloud.tencent.com/document/product/1823/130051
     verified: 2026-11-30
-    unverified: [release_date, knowledge, open_weights, cache_write]
+    unverified: [knowledge, open_weights, cache_write]
     notes: >-
       Model list: context 1M, max input 960K, max output 64K; deep thinking (preserved thinking), structured
       output, function calling, cache and image understanding. List price CNY 6 / 18 / 0.3 (input / output / cache
@@ -62,6 +63,7 @@ models:
 
   - id: hy4-flash
     name: Hy4 flash
+    release_date: 2026-11-16
     status: active
     family: hy4
     context_window: 1000000
@@ -84,7 +86,7 @@ models:
       pricing: https://cloud.tencent.com/document/product/1823/130055
       specs: https://cloud.tencent.com/document/product/1823/130051
     verified: 2026-11-30
-    unverified: [release_date, knowledge, open_weights]
+    unverified: [knowledge, open_weights]
     notes: >-
       Model list: context 1M, max input 960K, max output 64K. A 50% launch discount ran until 2026-11-30 12:00
       Beijing time; the list price is shown. No Batch price listed.
@@ -155,6 +157,7 @@ models:
 
   - id: hy-mt3-pro
     name: Hy-MT3-Pro
+    release_date: 2026-11-25
     aliases: [hy-mt2-pro]
     status: active
     family: hy-mt
@@ -177,11 +180,12 @@ models:
       pricing: https://cloud.tencent.com/document/product/1823/130055
       specs: https://cloud.tencent.com/document/product/1823/130051
     verified: 2026-11-30
-    unverified: [tools, reasoning, structured_output, release_date, knowledge, open_weights]
+    unverified: [tools, reasoning, structured_output, knowledge, open_weights]
     notes: Translation model. Context 8K, max input 4K, max output 4K. hy-mt2-pro is listed as a second call id.
 
   - id: hy-mt3-plus
     name: Hy-MT3-Plus
+    release_date: 2026-11-25
     aliases: [hy-mt2-plus]
     status: active
     family: hy-mt
@@ -204,11 +208,12 @@ models:
       pricing: https://cloud.tencent.com/document/product/1823/130055
       specs: https://cloud.tencent.com/document/product/1823/130051
     verified: 2026-11-30
-    unverified: [tools, reasoning, structured_output, release_date, knowledge, open_weights]
+    unverified: [tools, reasoning, structured_output, knowledge, open_weights]
     notes: Translation model. Context 8K, max input 4K, max output 4K. hy-mt2-plus is listed as a second call id.
 
   - id: hy-mt3-lite
     name: Hy-MT3-Lite
+    release_date: 2026-11-25
     aliases: [hy-mt2-lite]
     status: active
     family: hy-mt
@@ -231,7 +236,7 @@ models:
       pricing: https://cloud.tencent.com/document/product/1823/130055
       specs: https://cloud.tencent.com/document/product/1823/130051
     verified: 2026-11-30
-    unverified: [tools, reasoning, structured_output, release_date, knowledge, open_weights]
+    unverified: [tools, reasoning, structured_output, knowledge, open_weights]
     notes: Translation model. Context 8K, max input 4K, max output 4K. hy-mt2-lite is listed as a second call id.
 
   - id: hunyuan-role-latest

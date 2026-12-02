@@ -12,8 +12,43 @@ provider:
       note: International site, USD. Server-rendered Mintlify page.
 
 models:
+  - id: step-5
+    name: Step 5
+    status: active
+    family: step-5
+    context_window: 1000000
+    release_date: 2026-12-01
+    modalities:
+      input: [text]
+      output: [text]
+    capabilities:
+      tools: null
+      vision: null
+      reasoning: true
+      prompt_caching: true
+      structured_output: null
+    prices:
+      - currency: CNY
+        input: 7
+        output: 20
+        cache_read: 0.7
+      - region: intl
+        currency: USD
+        input: 1
+        output: 2.7
+        cache_read: 0.1
+        note: Cache-miss input price includes writing new content to the cache.
+        source: https://platform.stepfun.ai/docs/en/guides/pricing/details
+    sources:
+      pricing: https://platform.stepfun.com/docs/zh/guides/pricing/details
+      specs: https://www.stepfun.com/step-5
+    verified: 2026-12-02
+    unverified: [knowledge, max_output, open_weights, modalities, tools, vision, structured_output]
+    notes: The release page says it is available today through the StepFun API but gives no date; 2026-12-01 is the earliest date the page is known to exist (not exact).
+
   - id: step-5-preview
     name: Step 5 Preview
+    release_date: 2026-09-20
     status: preview
     family: step-5
     context_window: 1000000
@@ -47,7 +82,7 @@ models:
       pricing: https://platform.stepfun.com/docs/zh/guides/pricing/details
       specs: https://platform.stepfun.com/docs/zh/guides/models/step-5-preview
     verified: 2026-11-30
-    unverified: [release_date, knowledge]
+    unverified: [knowledge]
     notes: >-
       Open weights: https://huggingface.co/stepfun-ai/Step-5-Preview (StepFun's official org, custom licence). JSON Mode and strict JSON Schema output (https://platform.stepfun.com/docs/zh/guides/developer/json-mode).
       Text, image and video input. Reasoning effort low/medium/high. Page lists context as 1M tokens and max output
