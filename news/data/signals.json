@@ -3,6 +3,38 @@
  "models": [],
  "posts": [
   {
+   "id": "news:discussion:950ec71053",
+   "type": "discussion",
+   "title": "支付宝购买美区苹果的礼品卡一直显示没货,你们在哪购买的",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-02T02:10:13Z",
+   "source_url": "https://www.v2ex.com/t/1261477",
+   "source": "v2ex",
+   "class": "forum",
+   "seen_at": "2026-12-02T05:33:11Z",
+   "metrics": {
+    "replies": 25,
+    "node": "openai"
+   }
+  },
+  {
+   "id": "news:discussion:684f1c92d3",
+   "type": "discussion",
+   "title": "Claude 好啊，2026-02-12 09:06:xx 注册的。2026-02-12 09:07:xx 封号的",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-02T01:11:13Z",
+   "source_url": "https://www.v2ex.com/t/1261441",
+   "source": "v2ex",
+   "class": "forum",
+   "seen_at": "2026-12-02T05:33:11Z",
+   "metrics": {
+    "replies": 33,
+    "node": "claude"
+   }
+  },
+  {
    "id": "news:release-note:cd18d58759",
    "type": "release-note",
    "title": "GLM-5.4 模型 API 上线",
@@ -95,6 +127,54 @@
    }
   },
   {
+   "id": "news:discussion:b17aeb5d2b",
+   "type": "discussion",
+   "title": "想搞个机器部署本地大模型供全家流畅使用，用什么方案比较好？",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-01T15:12:18Z",
+   "source_url": "https://www.v2ex.com/t/1261398",
+   "source": "v2ex",
+   "class": "forum",
+   "seen_at": "2026-12-02T05:33:01Z",
+   "metrics": {
+    "replies": 45,
+    "node": "localllm"
+   }
+  },
+  {
+   "id": "news:discussion:2be9aa88d2",
+   "type": "discussion",
+   "title": "How we made an AI workflow 100x cheaper and 27% faster: we stopped asking an LLM to decide",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-01T14:47:06Z",
+   "source_url": "https://dev.to/anis_meziani_52aab42304a8/how-we-made-an-ai-workflow-100x-cheaper-and-27-faster-we-stopped-asking-an-llm-to-decide-k7i",
+   "source": "devto",
+   "class": "forum",
+   "seen_at": "2026-12-02T05:33:03Z",
+   "metrics": {
+    "reactions": 32,
+    "comments": 51
+   }
+  },
+  {
+   "id": "news:discussion:36ad92b293",
+   "type": "discussion",
+   "title": "Claude 现在封号情况怎么样？",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-01T09:16:38Z",
+   "source_url": "https://www.v2ex.com/t/1261324",
+   "source": "v2ex",
+   "class": "forum",
+   "seen_at": "2026-12-02T05:33:11Z",
+   "metrics": {
+    "replies": 25,
+    "node": "claude"
+   }
+  },
+  {
    "id": "news:discussion:a9594ee355",
    "type": "discussion",
    "title": "It seems a Gemini ban might not be limited to just Gemini",
@@ -109,6 +189,22 @@
     "points": 60,
     "comments": 24,
     "link": "https://flaviocopes.com/google-ai-account-bans/"
+   }
+  },
+  {
+   "id": "news:discussion:f07d59d5c8",
+   "type": "discussion",
+   "title": "Codex 明天上午 8 点重置",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-01T06:28:11Z",
+   "source_url": "https://www.v2ex.com/t/1261254",
+   "source": "v2ex",
+   "class": "forum",
+   "seen_at": "2026-12-02T05:33:01Z",
+   "metrics": {
+    "replies": 69,
+    "node": "openai"
    }
   },
   {
@@ -392,6 +488,23 @@
     "points": 596,
     "comments": 373,
     "link": "https://twitter.com/complex_maths/status/2126864616538165581"
+   }
+  },
+  {
+   "id": "news:discussion:829eae07d8",
+   "type": "discussion",
+   "title": "国产大模型排行调研：四张榜单，四个头部名单",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-11-29T08:54:35Z",
+   "source_url": "https://juejin.cn/post/7713307070553571368",
+   "source": "juejin",
+   "class": "forum",
+   "seen_at": "2026-12-02T05:33:06Z",
+   "metrics": {
+    "likes": 5,
+    "comments": 2,
+    "views": 1008
    }
   },
   {
@@ -1264,6 +1377,22 @@
    "seen_at": "2026-12-01T22:19:32Z"
   },
   {
+   "id": "news:discussion:f735e1c17f",
+   "type": "discussion",
+   "title": "有没有可以笔记本部署比较不错的代码模型",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-11-06T02:25:58Z",
+   "source_url": "https://www.v2ex.com/t/1254907",
+   "source": "v2ex",
+   "class": "forum",
+   "seen_at": "2026-12-02T05:33:15Z",
+   "metrics": {
+    "replies": 32,
+    "node": "localllm"
+   }
+  },
+  {
    "id": "news:release-note:9d64951e70",
    "type": "release-note",
    "title": "Gemini Embedding 2 Preview deprecation",
@@ -1394,6 +1523,22 @@
    "source": "google-gemini-changelog",
    "class": "official",
    "seen_at": "2026-12-01T21:19:19Z"
+  },
+  {
+   "id": "news:discussion:b1febc9458",
+   "type": "discussion",
+   "title": "DeepSeek V4.1 Flash 1017 一周跑了 35 万亿 token 登顶 OpenRouter，你们 agent 默认模型换了吗？",
+   "summary": null,
+   "provider": "deepseek",
+   "published_at": "2026-10-28T01:36:29Z",
+   "source_url": "https://www.v2ex.com/t/1252413",
+   "source": "v2ex",
+   "class": "forum",
+   "seen_at": "2026-12-02T05:33:14Z",
+   "metrics": {
+    "replies": 30,
+    "node": "deepseek"
+   }
   },
   {
    "id": "news:release-note:64bdd868fb",
@@ -1744,5 +1889,5 @@
    "seen_at": "2026-12-01T21:19:19Z"
   }
  ],
- "updated_at": "2026-12-02T05:19:38Z"
+ "updated_at": "2026-12-02T05:33:15Z"
 }
