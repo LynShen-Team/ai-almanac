@@ -68,9 +68,60 @@
      "seen_at": "2026-12-02T17:19:21Z"
     }
    ]
+  },
+  {
+   "id": "news:new-model:deepseek/deepseekv41flash1017tee",
+   "canon": "deepseekv41flash1017tee",
+   "name": "deepseek-v4.1-flash-1017:tee",
+   "provider": "deepseek",
+   "status": "unconfirmed",
+   "first_seen": "2026-10-17T08:27:04Z",
+   "confirmed_at": null,
+   "sources": [
+    {
+     "source": "openrouter-models",
+     "class": "aggregator",
+     "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017:tee",
+     "seen_at": "2026-10-17T08:27:04Z"
+    }
+   ]
+  },
+  {
+   "id": "news:new-model:zhipu/glm53flashtee",
+   "canon": "glm53flashtee",
+   "name": "glm-5.3-flash:tee",
+   "provider": "zhipu",
+   "status": "unconfirmed",
+   "first_seen": "2026-08-26T13:59:01Z",
+   "confirmed_at": null,
+   "sources": [
+    {
+     "source": "openrouter-models",
+     "class": "aggregator",
+     "url": "https://openrouter.ai/z-ai/glm-5.3-flash:tee",
+     "seen_at": "2026-08-26T13:59:01Z"
+    }
+   ]
   }
  ],
  "posts": [
+  {
+   "id": "news:discussion:6772664893",
+   "type": "discussion",
+   "title": "Anthropic and OpenAI should release their secret internal models",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-02T20:28:54Z",
+   "source_url": "https://news.ycombinator.com/item?id=50735572",
+   "source": "hacker-news",
+   "class": "forum",
+   "seen_at": "2026-12-02T21:19:19Z",
+   "metrics": {
+    "points": 67,
+    "comments": 17,
+    "link": "https://www.dwarkesh.com/p/no-internal-external-gap"
+   }
+  },
   {
    "id": "news:release-note:d323696389",
    "type": "release-note",
@@ -2837,5 +2888,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-02T21:05:02Z"
+ "updated_at": "2026-12-02T21:19:37Z"
 }
