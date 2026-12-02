@@ -3,6 +3,18 @@
  "models": [],
  "posts": [
   {
+   "id": "news:release-note:cd18d58759",
+   "type": "release-note",
+   "title": "GLM-5.4 模型 API 上线",
+   "summary": null,
+   "provider": "zhipu",
+   "published_at": "2026-12-02T00:00:00Z",
+   "source_url": "https://docs.bigmodel.cn/cn/update/new-releases",
+   "source": "zhipu-releases",
+   "class": "official",
+   "seen_at": "2026-12-02T04:04:15Z"
+  },
+  {
    "id": "news:release-note:5a4b3ed216",
    "type": "release-note",
    "title": "OpenAI and AWS expand partnership at re:Invent",
@@ -1732,5 +1744,5 @@
    "seen_at": "2026-12-01T21:19:19Z"
   }
  ],
- "updated_at": "2026-12-02T03:49:37Z"
+ "updated_at": "2026-12-02T04:04:33Z"
 }
