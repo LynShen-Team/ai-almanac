@@ -3,6 +3,18 @@
  "models": [],
  "posts": [
   {
+   "id": "news:release-note:ad598644ba",
+   "type": "release-note",
+   "title": "Keyrings and TextOrca: a diversity-preserving, distortion-free watermark and a stronger detector, served under speculative decoding",
+   "summary": null,
+   "provider": "mistral",
+   "published_at": "2026-12-02T10:46:44Z",
+   "source_url": "https://mistral.ai/news/keyrings-textorca-watermark/",
+   "source": "mistral-news",
+   "class": "official",
+   "seen_at": "2026-12-02T14:19:52Z"
+  },
+  {
    "id": "news:article:a129cee459",
    "type": "article",
    "title": "刚刚，「云计算一哥」首个开源大模型发布！有美版DeepSeek那味儿了",
@@ -2634,5 +2646,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-02T14:04:42Z"
+ "updated_at": "2026-12-02T14:20:05Z"
 }
