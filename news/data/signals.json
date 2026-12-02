@@ -3,6 +3,18 @@
  "models": [],
  "posts": [
   {
+   "id": "news:article:a129cee459",
+   "type": "article",
+   "title": "刚刚，「云计算一哥」首个开源大模型发布！有美版DeepSeek那味儿了",
+   "summary": "万亿参数，2200 Token/s",
+   "provider": null,
+   "published_at": "2026-12-02T06:22:10Z",
+   "source_url": "https://www.qbitai.com/2026/12/514404.html",
+   "source": "qbitai",
+   "class": "media",
+   "seen_at": "2026-12-02T08:04:37Z"
+  },
+  {
    "id": "news:article:975bbfa060",
    "type": "article",
    "title": "Delete the Paper, Beat the Authors: Introducing FrontierCS 2",
@@ -2622,5 +2634,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-02T07:49:37Z"
+ "updated_at": "2026-12-02T08:04:47Z"
 }
