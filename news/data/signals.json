@@ -8,7 +8,7 @@
    "title": "Delete the Paper, Beat the Authors: Introducing FrontierCS 2",
    "summary": "We took 48 published CS papers, deleted each one's key contribution from its own repository, and asked frontier agents to write it back better than the authors did.",
    "provider": null,
-   "published_at": "2026-12-02T09:00:00Z",
+   "published_at": "2026-12-02T05:53:46Z",
    "source_url": "http://bair.berkeley.edu/blog/2026/12/02/fcs2/",
    "source": "bair-blog",
    "class": "media",
@@ -61,22 +61,6 @@
    "source": "openai-codex-releases",
    "class": "official",
    "seen_at": "2026-12-02T05:53:36Z"
-  },
-  {
-   "id": "news:discussion:950ec71053",
-   "type": "discussion",
-   "title": "支付宝购买美区苹果的礼品卡一直显示没货,你们在哪购买的",
-   "summary": null,
-   "provider": null,
-   "published_at": "2026-12-02T02:10:13Z",
-   "source_url": "https://www.v2ex.com/t/1261477",
-   "source": "v2ex",
-   "class": "forum",
-   "seen_at": "2026-12-02T05:33:11Z",
-   "metrics": {
-    "replies": 25,
-    "node": "openai"
-   }
   },
   {
    "id": "news:discussion:cd35454700",
@@ -140,11 +124,12 @@
    "title": "GLM-5.4 模型 API 上线",
    "summary": null,
    "provider": "zhipu",
-   "published_at": "2026-12-02T00:00:00Z",
+   "published_at": "2026-12-02T04:04:15Z",
    "source_url": "https://docs.bigmodel.cn/cn/update/new-releases",
    "source": "zhipu-releases",
    "class": "official",
-   "seen_at": "2026-12-02T04:04:15Z"
+   "seen_at": "2026-12-02T04:04:15Z",
+   "date_only": true
   },
   {
    "id": "news:article:bd50c69fd7",
@@ -570,11 +555,12 @@
    "title": "Gemini 2.5 Pro deprecation and automatic routing",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-12-01T00:00:00Z",
+   "published_at": "2026-12-01T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T19:36:21Z"
+   "seen_at": "2026-12-01T19:36:21Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:03944dcfb9",
@@ -582,11 +568,12 @@
    "title": "Gemini 2.5 Flash deprecation and automatic routing",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-12-01T00:00:00Z",
+   "published_at": "2026-12-01T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T19:36:21Z"
+   "seen_at": "2026-12-01T19:36:21Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:ccdd746fe9",
@@ -594,11 +581,12 @@
    "title": "Gemini 4 Carbon and Gemini 4 Argon standard pricing",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-12-01T00:00:00Z",
+   "published_at": "2026-12-01T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T19:36:21Z"
+   "seen_at": "2026-12-01T19:36:21Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:3fff39ecab",
@@ -606,11 +594,12 @@
    "title": "We’ve launched Claude Managed Agents in beta on Amazon Bedrock.",
    "summary": null,
    "provider": "anthropic",
-   "published_at": "2026-12-01T00:00:00Z",
+   "published_at": "2026-12-01T15:59:59Z",
    "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
    "source": "anthropic-release-notes",
    "class": "official",
-   "seen_at": "2026-12-02T05:53:36Z"
+   "seen_at": "2026-12-02T05:53:36Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:440d3a8a79",
@@ -618,11 +607,12 @@
    "title": "Together Python SDK and CLI 3.6.0",
    "summary": null,
    "provider": "together",
-   "published_at": "2026-12-01T00:00:00Z",
+   "published_at": "2026-12-01T15:59:59Z",
    "source_url": "https://docs.together.ai/docs/changelog",
    "source": "together-changelog",
    "class": "official",
-   "seen_at": "2026-12-02T05:53:41Z"
+   "seen_at": "2026-12-02T05:53:41Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:e24c506074",
@@ -630,11 +620,12 @@
    "title": "Leave an A/B test or shadow experiment without a rollout",
    "summary": null,
    "provider": "together",
-   "published_at": "2026-12-01T00:00:00Z",
+   "published_at": "2026-12-01T15:59:59Z",
    "source_url": "https://docs.together.ai/docs/changelog",
    "source": "together-changelog",
    "class": "official",
-   "seen_at": "2026-12-02T05:53:41Z"
+   "seen_at": "2026-12-02T05:53:41Z",
+   "date_only": true
   },
   {
    "id": "news:article:bf53b6d945",
@@ -852,11 +843,12 @@
    "title": "People must remain in control of the future",
    "summary": "OpenAI proposes a starting point for shared AI safety standards to help ensure people remain in control as AI becomes more capable.",
    "provider": "openai",
-   "published_at": "2026-11-30T00:00:00Z",
+   "published_at": "2026-11-30T15:59:59Z",
    "source_url": "https://openai.com/index/people-must-remain-in-control-of-the-future",
    "source": "openai-news",
    "class": "official",
-   "seen_at": "2026-12-01T19:36:23Z"
+   "seen_at": "2026-12-01T19:36:23Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:9602d18b88",
@@ -864,11 +856,12 @@
    "title": "Smart Biz iT builds a cyber coach for small businesses with dots",
    "summary": "Founder Shawn Thornton’s dot coordinates tasks and follow-ups and catches issues, helping his small team serve clients while developing SecuriNav.",
    "provider": "openai",
-   "published_at": "2026-11-30T00:00:00Z",
+   "published_at": "2026-11-30T15:59:59Z",
    "source_url": "https://openai.com/business/customer-stories/smart-biz-it-dots",
    "source": "openai-news",
    "class": "official",
-   "seen_at": "2026-12-01T19:36:23Z"
+   "seen_at": "2026-12-01T19:36:23Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:3519f44e5e",
@@ -876,11 +869,12 @@
    "title": "The Claude Enterprise Analytics API now reports daily usage of the new projects experience, in beta for Claude Enterprise organizations, at…",
    "summary": null,
    "provider": "anthropic",
-   "published_at": "2026-11-30T00:00:00Z",
+   "published_at": "2026-11-30T15:59:59Z",
    "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
    "source": "anthropic-release-notes",
    "class": "official",
-   "seen_at": "2026-12-02T05:53:36Z"
+   "seen_at": "2026-12-02T05:53:36Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:e41ba1f8ab",
@@ -888,11 +882,12 @@
    "title": "We’ve retired the Claude Sonnet 4.5 model (claude-sonnet-4-5-20250929 and claude-sonnet-4-5) on the Claude API.",
    "summary": null,
    "provider": "anthropic",
-   "published_at": "2026-11-30T00:00:00Z",
+   "published_at": "2026-11-30T15:59:59Z",
    "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
    "source": "anthropic-release-notes",
    "class": "official",
-   "seen_at": "2026-12-02T05:53:36Z"
+   "seen_at": "2026-12-02T05:53:36Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:fe505175a7",
@@ -900,11 +895,12 @@
    "title": "The Compliance API now covers the new projects experience, in beta for Claude Enterprise organizations.",
    "summary": null,
    "provider": "anthropic",
-   "published_at": "2026-11-30T00:00:00Z",
+   "published_at": "2026-11-30T15:59:59Z",
    "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
    "source": "anthropic-release-notes",
    "class": "official",
-   "seen_at": "2026-12-02T05:53:36Z"
+   "seen_at": "2026-12-02T05:53:36Z",
+   "date_only": true
   },
   {
    "id": "news:discussion:8e509acdf4",
@@ -1062,11 +1058,12 @@
    "title": "Together Python SDK and CLI 3.5.0",
    "summary": null,
    "provider": "together",
-   "published_at": "2026-11-25T00:00:00Z",
+   "published_at": "2026-11-25T15:59:59Z",
    "source_url": "https://docs.together.ai/docs/changelog",
    "source": "together-changelog",
    "class": "official",
-   "seen_at": "2026-12-02T05:53:41Z"
+   "seen_at": "2026-12-02T05:53:41Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:ab2edf952c",
@@ -1074,11 +1071,12 @@
    "title": "Placement flags for A/B tests and shadows",
    "summary": null,
    "provider": "together",
-   "published_at": "2026-11-25T00:00:00Z",
+   "published_at": "2026-11-25T15:59:59Z",
    "source_url": "https://docs.together.ai/docs/changelog",
    "source": "together-changelog",
    "class": "official",
-   "seen_at": "2026-12-02T05:53:41Z"
+   "seen_at": "2026-12-02T05:53:41Z",
+   "date_only": true
   },
   {
    "id": "news:article:37e6d5e175",
@@ -1194,11 +1192,12 @@
    "title": "How Intentful uses dots to make more time for growth",
    "summary": "Marina Petrova’s dot Aria helps research websites and build proposals, while proactively flagging messages and resolving issues.",
    "provider": "openai",
-   "published_at": "2026-11-24T00:00:00Z",
+   "published_at": "2026-11-24T15:59:59Z",
    "source_url": "https://openai.com/business/customer-stories/intentful-dots",
    "source": "openai-news",
    "class": "official",
-   "seen_at": "2026-12-01T19:36:23Z"
+   "seen_at": "2026-12-01T19:36:23Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:6fd032350a",
@@ -1206,11 +1205,12 @@
    "title": "Clay helps sales teams win with Codex and ChatGPT",
    "summary": "ChatGPT and Codex integrations help Clay’s users research deals and turn data into go-to-market plays, with GPT-6 models handling the reasoning.",
    "provider": "openai",
-   "published_at": "2026-11-24T00:00:00Z",
+   "published_at": "2026-11-24T15:59:59Z",
    "source_url": "https://openai.com/business/customer-stories/clay-plugins-openai",
    "source": "openai-news",
    "class": "official",
-   "seen_at": "2026-12-01T19:36:23Z"
+   "seen_at": "2026-12-01T19:36:23Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:31fd0b6a0d",
@@ -1218,11 +1218,12 @@
    "title": "How iFood scales coding agents across 15,000 repositories",
    "summary": null,
    "provider": "openai",
-   "published_at": "2026-11-24T00:00:00Z",
+   "published_at": "2026-11-24T15:59:59Z",
    "source_url": "https://openai.com/business/customer-stories/ifood",
    "source": "openai-news",
    "class": "official",
-   "seen_at": "2026-12-01T19:36:23Z"
+   "seen_at": "2026-12-01T19:36:23Z",
+   "date_only": true
   },
   {
    "id": "news:article:0c981235aa",
@@ -1290,11 +1291,12 @@
    "title": "GLM-5.4 新一代旗舰模型上线",
    "summary": null,
    "provider": "zhipu",
-   "published_at": "2026-11-23T00:00:00Z",
+   "published_at": "2026-11-23T15:59:59Z",
    "source_url": "https://docs.bigmodel.cn/cn/update/new-releases",
    "source": "zhipu-releases",
    "class": "official",
-   "seen_at": "2026-12-01T19:36:19Z"
+   "seen_at": "2026-12-01T19:36:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:833f56061f",
@@ -1302,11 +1304,12 @@
    "title": "Perplexity and Intelligence",
    "summary": "How perplexity measures progress in AI models, and why it could help developers establish a shared approach to evaluating emerging capabilities.",
    "provider": "openai",
-   "published_at": "2026-11-22T00:00:00Z",
+   "published_at": "2026-11-22T15:59:59Z",
    "source_url": "https://openai.com/index/perplexity-and-intelligence",
    "source": "openai-news",
    "class": "official",
-   "seen_at": "2026-12-01T19:36:23Z"
+   "seen_at": "2026-12-01T19:36:23Z",
+   "date_only": true
   },
   {
    "id": "news:article:ab8baf8724",
@@ -1338,11 +1341,12 @@
    "title": "Hebbia sees improvements in financial research with GPT-6 Astra",
    "summary": "Hebbia tested GPT-6 Astra for financial research.",
    "provider": "openai",
-   "published_at": "2026-11-20T00:00:00Z",
+   "published_at": "2026-11-20T15:59:59Z",
    "source_url": "https://openai.com/business/customer-stories/hebbia",
    "source": "openai-news",
    "class": "official",
-   "seen_at": "2026-12-01T19:36:23Z"
+   "seen_at": "2026-12-01T19:36:23Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:ea03f2b324",
@@ -1350,11 +1354,12 @@
    "title": "Can AI help scientists identify promising drug candidates?",
    "summary": "MedChemBench evaluates how well AI models interpret molecular structures, reason from experimental evidence, and select compounds in early drug discovery.",
    "provider": "openai",
-   "published_at": "2026-11-20T00:00:00Z",
+   "published_at": "2026-11-20T15:59:59Z",
    "source_url": "https://openai.com/index/introducing-medchembench",
    "source": "openai-news",
    "class": "official",
-   "seen_at": "2026-12-01T19:36:23Z"
+   "seen_at": "2026-12-01T19:36:23Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:c804ff585e",
@@ -1398,11 +1403,12 @@
    "title": "Genie 4 (genie-4) generally available (GA)",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-11-19T00:00:00Z",
+   "published_at": "2026-11-19T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T19:36:21Z"
+   "seen_at": "2026-12-01T19:36:21Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:37565314a5",
@@ -1410,11 +1416,12 @@
    "title": "Tool retrieval (Preview)",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-11-19T00:00:00Z",
+   "published_at": "2026-11-19T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T19:36:21Z"
+   "seen_at": "2026-12-01T19:36:21Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:2547d1c163",
@@ -1422,11 +1429,12 @@
    "title": "Deploying Daybreak Red",
    "summary": "Explore a reference architecture for supervised security investigations with Daybreak Red, including safety controls, setup, and monitoring.",
    "provider": "openai",
-   "published_at": "2026-11-19T00:00:00Z",
+   "published_at": "2026-11-19T15:59:59Z",
    "source_url": "https://openai.com/business/learn/deploying-daybreak-red",
    "source": "openai-news",
    "class": "official",
-   "seen_at": "2026-12-01T19:36:23Z"
+   "seen_at": "2026-12-01T19:36:23Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:a6c02fc727",
@@ -1434,11 +1442,12 @@
    "title": "See PR scans in action",
    "summary": "Watch a walkthrough of PR scans and see how the presenter reviews scan results in a pull request workflow.",
    "provider": "openai",
-   "published_at": "2026-11-19T00:00:00Z",
+   "published_at": "2026-11-19T15:59:59Z",
    "source_url": "https://openai.com/business/learn/pr-scans-demo",
    "source": "openai-news",
    "class": "official",
-   "seen_at": "2026-12-01T19:36:23Z"
+   "seen_at": "2026-12-01T19:36:23Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:674ed4f8ab",
@@ -1446,11 +1455,12 @@
    "title": "Explore the Codex Security Plugin",
    "summary": "Watch a demo of the Codex Security Plugin and see the workflow in action, from getting started to reviewing the results shown in the recording.",
    "provider": "openai",
-   "published_at": "2026-11-19T00:00:00Z",
+   "published_at": "2026-11-19T15:59:59Z",
    "source_url": "https://openai.com/business/learn/codex-security-plugin-demo",
    "source": "openai-news",
    "class": "official",
-   "seen_at": "2026-12-01T19:36:23Z"
+   "seen_at": "2026-12-01T19:36:23Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:70aa8ae83f",
@@ -1458,11 +1468,12 @@
    "title": "Get started with Daybreak Blue",
    "summary": "Watch a walkthrough of onboarding to Daybreak Blue, with a closer look at the setup experience and how to get started.",
    "provider": "openai",
-   "published_at": "2026-11-19T00:00:00Z",
+   "published_at": "2026-11-19T15:59:59Z",
    "source_url": "https://openai.com/business/learn/daybreak-blue-onboarding-demo",
    "source": "openai-news",
    "class": "official",
-   "seen_at": "2026-12-01T19:36:23Z"
+   "seen_at": "2026-12-01T19:36:23Z",
+   "date_only": true
   },
   {
    "id": "news:sdk-release:ededcb9aaa",
@@ -1554,11 +1565,12 @@
    "title": "Gemini 4 Neon (gemini-4-neon) generally available (GA)",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-11-18T00:00:00Z",
+   "published_at": "2026-11-18T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T19:36:21Z"
+   "seen_at": "2026-12-01T19:36:21Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:0fadb66474",
@@ -1566,11 +1578,12 @@
    "title": "Multimodal file processing and slicing",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-11-18T00:00:00Z",
+   "published_at": "2026-11-18T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T19:36:21Z"
+   "seen_at": "2026-12-01T19:36:21Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:0c0b4de741",
@@ -1578,11 +1591,12 @@
    "title": "Le Groupe Figaro and OpenAI partner to bring Le Figaro journalism to ChatGPT",
    "summary": "Le Groupe Figaro and OpenAI partner to bring Le Figaro’s journalism to ChatGPT through summaries and excerpts, with links to original stories.",
    "provider": "openai",
-   "published_at": "2026-11-18T00:00:00Z",
+   "published_at": "2026-11-18T15:59:59Z",
    "source_url": "https://openai.com/index/le-groupe-figaro-and-openai-announce-partnership",
    "source": "openai-news",
    "class": "official",
-   "seen_at": "2026-12-01T19:36:23Z"
+   "seen_at": "2026-12-01T19:36:23Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:67ac08b6af",
@@ -1590,11 +1604,12 @@
    "title": "Advancing chip design with OpenAI models",
    "summary": "OpenAI models optimized circuits used in Jalapeño silicon and improved RISC‑V core designs, showing progress in AI-assisted chip design with GPT‑6 Astra.",
    "provider": "openai",
-   "published_at": "2026-11-18T00:00:00Z",
+   "published_at": "2026-11-18T15:59:59Z",
    "source_url": "https://openai.com/index/advancing-chip-design-with-our-models",
    "source": "openai-news",
    "class": "official",
-   "seen_at": "2026-12-01T19:36:23Z"
+   "seen_at": "2026-12-01T19:36:23Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:bffe6a2fa5",
@@ -1626,11 +1641,12 @@
    "title": "Voice editing in Gemini 3.5 Transcribe",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-11-17T00:00:00Z",
+   "published_at": "2026-11-17T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:459350c16e",
@@ -1638,11 +1654,12 @@
    "title": "Strengthening NATO and allied cyber defenses with AI",
    "summary": "How OpenAI is working with NATO and allied cyber agencies to help trusted defenders find vulnerabilities, test fixes and protect essential systems.",
    "provider": "openai",
-   "published_at": "2026-11-17T00:00:00Z",
+   "published_at": "2026-11-17T15:59:59Z",
    "source_url": "https://openai.com/index/strengthening-nato-allied-cyber-defences-ai",
    "source": "openai-news",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:61e1173e46",
@@ -1650,11 +1667,12 @@
    "title": "Astra for Law leads in legal intelligence",
    "summary": "Astra for Law ranked first in a launch evaluation spanning 24 areas of law.",
    "provider": "openai",
-   "published_at": "2026-11-17T00:00:00Z",
+   "published_at": "2026-11-17T15:59:59Z",
    "source_url": "https://openai.com/index/astra-law-6-2",
    "source": "openai-news",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:9aed0b2765",
@@ -1662,11 +1680,12 @@
    "title": "Introducing OpenAI for Chile",
    "summary": "OpenAI and the Government of Chile are partnering to support responsible AI adoption, build public-sector skills and help local startups develop AI applications.",
    "provider": "openai",
-   "published_at": "2026-11-17T00:00:00Z",
+   "published_at": "2026-11-17T15:59:59Z",
    "source_url": "https://openai.com/index/introducing-openai-for-chile",
    "source": "openai-news",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:b22ce6eb40",
@@ -1770,11 +1789,12 @@
    "title": "The King’s Trust and OpenAI launch £1m partnership",
    "summary": "The King’s Trust and OpenAI launch a £1m partnership to help up to 25,000 young people across the UK build practical AI skills for work.",
    "provider": "openai",
-   "published_at": "2026-11-16T00:00:00Z",
+   "published_at": "2026-11-16T15:59:59Z",
    "source_url": "https://openai.com/index/the-kings-trust-and-openai",
    "source": "openai-news",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:365b398d1a",
@@ -1782,11 +1802,12 @@
    "title": "At Holiday Extras, dots get to work before anyone asks",
    "summary": "Dots deliver launch reports unprompted, flag issues people might miss, and talk through upcoming meetings on the commute to work.",
    "provider": "openai",
-   "published_at": "2026-11-16T00:00:00Z",
+   "published_at": "2026-11-16T15:59:59Z",
    "source_url": "https://openai.com/business/customer-stories/holiday-extras-dots",
    "source": "openai-news",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:a97b6ece7a",
@@ -1878,11 +1899,12 @@
    "title": "Gemini 4 Hydrogen (gemini-4-hydrogen) generally available (GA)",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-11-12T00:00:00Z",
+   "published_at": "2026-11-12T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:03c26f0a86",
@@ -1890,11 +1912,12 @@
    "title": "Supporting research on AI and children’s safety",
    "summary": "OpenAI commits $2 million to research on AI and children’s safety.",
    "provider": "openai",
-   "published_at": "2026-11-12T00:00:00Z",
+   "published_at": "2026-11-12T15:59:59Z",
    "source_url": "https://openai.com/index/children-first-declaration",
    "source": "openai-news",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:5900c31e7d",
@@ -1902,11 +1925,12 @@
    "title": "ChatGPT Ads increases its market presence in 44 countries",
    "summary": "Aleph selected as ChatGPT Ads’ exclusive reseller in 44 countries to offer local invoicing, in-person support and local market expertise to brands and agencies",
    "provider": "openai",
-   "published_at": "2026-11-12T00:00:00Z",
+   "published_at": "2026-11-12T15:59:59Z",
    "source_url": "https://openai.com/ads/blog/chatgpt-ads-increases-its-market-presence",
    "source": "openai-news",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:a610dfb905",
@@ -1914,11 +1938,12 @@
    "title": "Gilbert + Tobin rethinks the business of law with AI",
    "summary": "A conversation with Sam Nickless, Partner and Chief Executive Officer at Gilbert + Tobin.",
    "provider": "openai",
-   "published_at": "2026-11-12T00:00:00Z",
+   "published_at": "2026-11-12T15:59:59Z",
    "source_url": "https://openai.com/index/gilbert-tobin-sam-nickless",
    "source": "openai-news",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:5885c8acf9",
@@ -1938,11 +1963,12 @@
    "title": "Gemini Decision 1 and the Decisions API",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-11-11T00:00:00Z",
+   "published_at": "2026-11-11T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:7f03bb12e4",
@@ -1950,11 +1976,12 @@
    "title": "JioStar’s chief architect on AI discovery at 500M-user scale",
    "summary": "JioStar’s Vijay Seshadri explains AI discovery at 500M-user scale.",
    "provider": "openai",
-   "published_at": "2026-11-11T00:00:00Z",
+   "published_at": "2026-11-11T15:59:59Z",
    "source_url": "https://openai.com/index/jiostar-vijay-seshadri",
    "source": "openai-news",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:eb78ede5e7",
@@ -2022,11 +2049,12 @@
    "title": "Gemini 4 Carbon (gemini-4-carbon) generally available (GA)",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-11-10T00:00:00Z",
+   "published_at": "2026-11-10T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:e01eb054af",
@@ -2034,11 +2062,12 @@
    "title": "MiniMax H3 Image",
    "summary": null,
    "provider": "minimax",
-   "published_at": "2026-11-10T00:00:00Z",
+   "published_at": "2026-11-10T15:59:59Z",
    "source_url": "https://platform.minimaxi.com/docs/release-notes/models",
    "source": "minimax-releases",
    "class": "official",
-   "seen_at": "2026-12-01T22:19:32Z"
+   "seen_at": "2026-12-01T22:19:32Z",
+   "date_only": true
   },
   {
    "id": "news:discussion:f735e1c17f",
@@ -2062,11 +2091,12 @@
    "title": "Gemini Embedding 2 Preview deprecation",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-11-06T00:00:00Z",
+   "published_at": "2026-11-06T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:986f521f0f",
@@ -2074,11 +2104,12 @@
    "title": "Gemini Omni 1.2 Flash generally available (GA)",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-11-05T00:00:00Z",
+   "published_at": "2026-11-05T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:ba0e1b9724",
@@ -2086,11 +2117,12 @@
    "title": "Gemini Omni 1.1 Flash automatic routing notice",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-11-05T00:00:00Z",
+   "published_at": "2026-11-05T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:c90c934b5b",
@@ -2098,11 +2130,12 @@
    "title": "Expanded Office and OpenDocument file support",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-11-05T00:00:00Z",
+   "published_at": "2026-11-05T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:594d1e3394",
@@ -2110,11 +2143,12 @@
    "title": "More file types and file URIs in function responses",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-11-05T00:00:00Z",
+   "published_at": "2026-11-05T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:bba0fef682",
@@ -2122,11 +2156,12 @@
    "title": "GenerateContent API",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-11-05T00:00:00Z",
+   "published_at": "2026-11-05T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:0efead792a",
@@ -2134,11 +2169,12 @@
    "title": "Interactions API",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-11-05T00:00:00Z",
+   "published_at": "2026-11-05T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:2ef7044f16",
@@ -2146,11 +2182,12 @@
    "title": "Voice remixing for Gemini 3.8 TTS",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-11-04T00:00:00Z",
+   "published_at": "2026-11-04T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:3361b04ef6",
@@ -2158,11 +2195,12 @@
    "title": "Gemini 2.5 Pro deprecation",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-11-02T00:00:00Z",
+   "published_at": "2026-11-02T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:f71d15e224",
@@ -2170,11 +2208,12 @@
    "title": "Gemini 2.5 Flash deprecation",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-11-02T00:00:00Z",
+   "published_at": "2026-11-02T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:09626e69b5",
@@ -2182,11 +2221,12 @@
    "title": "Computer Use generally available (GA)",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-10-30T00:00:00Z",
+   "published_at": "2026-10-30T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:discussion:b1febc9458",
@@ -2210,11 +2250,12 @@
    "title": "Gemini API CLI (gemini-api) beta",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-10-27T00:00:00Z",
+   "published_at": "2026-10-27T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:3a554d87eb",
@@ -2222,11 +2263,12 @@
    "title": "Generate Content API storage on by default",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-10-26T00:00:00Z",
+   "published_at": "2026-10-26T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:d6fa79b2e3",
@@ -2234,11 +2276,12 @@
    "title": "MiniMax M3.1 Flash",
    "summary": null,
    "provider": "minimax",
-   "published_at": "2026-10-19T00:00:00Z",
+   "published_at": "2026-10-19T15:59:59Z",
    "source_url": "https://platform.minimaxi.com/docs/release-notes/models",
    "source": "minimax-releases",
    "class": "official",
-   "seen_at": "2026-12-01T22:19:32Z"
+   "seen_at": "2026-12-01T22:19:32Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:1350fbfdf7",
@@ -2246,11 +2289,12 @@
    "title": "Gemini 4 Argon (gemini-4-argon) generally available (GA)",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-10-13T00:00:00Z",
+   "published_at": "2026-10-13T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:3cfbf1b575",
@@ -2258,11 +2302,12 @@
    "title": "Gemini 3.7 Flash deprecation",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-10-08T00:00:00Z",
+   "published_at": "2026-10-08T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:e3534f67f9",
@@ -2270,11 +2315,12 @@
    "title": "Gemini 3.5 Flash deprecation",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-10-08T00:00:00Z",
+   "published_at": "2026-10-08T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:7797eb2f01",
@@ -2282,11 +2328,12 @@
    "title": "Deep Research Agent deep-research-pro-preview-12-2025 deprecation",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-10-08T00:00:00Z",
+   "published_at": "2026-10-08T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:94305ad6fe",
@@ -2294,11 +2341,12 @@
    "title": "Gemini Nano Banana 2.1 generally available (GA)",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-10-06T00:00:00Z",
+   "published_at": "2026-10-06T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:4089a154c2",
@@ -2306,11 +2354,12 @@
    "title": "Deprecation announcement",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-10-06T00:00:00Z",
+   "published_at": "2026-10-06T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:817d859066",
@@ -2318,11 +2367,12 @@
    "title": "(GA): Released our next-generation text-to-speech (TTS) audio models and",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-09-22T00:00:00Z",
+   "published_at": "2026-09-22T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:6b7e376b5f",
@@ -2330,11 +2380,12 @@
    "title": "Gemini 2.5 models access update",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-09-18T00:00:00Z",
+   "published_at": "2026-09-18T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:728afa6150",
@@ -2342,11 +2393,12 @@
    "title": "Antigravity Agent 09-2026",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-09-17T00:00:00Z",
+   "published_at": "2026-09-17T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:465a564a47",
@@ -2354,11 +2406,12 @@
    "title": "(GA): Released our next-generation Live API models for real-time",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-09-15T00:00:00Z",
+   "published_at": "2026-09-15T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:95a53d1d44",
@@ -2366,11 +2419,12 @@
    "title": "Gemini 3.8 Live (gemini-3.8-live)",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-09-15T00:00:00Z",
+   "published_at": "2026-09-15T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:61b6cfd2b9",
@@ -2378,11 +2432,12 @@
    "title": "Lyria 3.5 generally available (GA)",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-09-03T00:00:00Z",
+   "published_at": "2026-09-03T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:90f84d8c27",
@@ -2390,11 +2445,12 @@
    "title": "Gemini 3.8 Flash generally available (GA)",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-09-02T00:00:00Z",
+   "published_at": "2026-09-02T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:b51900fa5c",
@@ -2402,11 +2458,12 @@
    "title": "Agentic video understanding",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-09-01T00:00:00Z",
+   "published_at": "2026-09-01T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:13e76a7204",
@@ -2414,11 +2471,12 @@
    "title": "Gemini Omni Flash generally available (GA)",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-08-27T00:00:00Z",
+   "published_at": "2026-08-27T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:f06a0a89c8",
@@ -2426,11 +2484,12 @@
    "title": "Video extension",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-08-27T00:00:00Z",
+   "published_at": "2026-08-27T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:2ef2f0693e",
@@ -2438,11 +2497,12 @@
    "title": "Interpolation (first + last frame)",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-08-27T00:00:00Z",
+   "published_at": "2026-08-27T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:5e42cdae02",
@@ -2450,11 +2510,12 @@
    "title": "Resolution control",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-08-27T00:00:00Z",
+   "published_at": "2026-08-27T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:d0abdb8dc0",
@@ -2462,11 +2523,12 @@
    "title": "GLM-5.3-Flash 原生多模态模型上线",
    "summary": null,
    "provider": "zhipu",
-   "published_at": "2026-08-26T00:00:00Z",
+   "published_at": "2026-08-26T15:59:59Z",
    "source_url": "https://docs.bigmodel.cn/cn/update/new-releases",
    "source": "zhipu-releases",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:17Z"
+   "seen_at": "2026-12-01T21:19:17Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:bf2c817448",
@@ -2474,11 +2536,12 @@
    "title": "Gemini 3.5 Transcribe generally available (GA)",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-08-26T00:00:00Z",
+   "published_at": "2026-08-26T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:db411eff19",
@@ -2486,11 +2549,12 @@
    "title": "Gemini 3.5 Transcribe",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-08-26T00:00:00Z",
+   "published_at": "2026-08-26T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:65151d16ce",
@@ -2498,11 +2562,12 @@
    "title": "Gemini 3.5 Transcribe Live",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-08-26T00:00:00Z",
+   "published_at": "2026-08-26T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:a74ed55e0f",
@@ -2510,11 +2575,12 @@
    "title": "GLM-5.3 新一代旗舰模型上线",
    "summary": null,
    "provider": "zhipu",
-   "published_at": "2026-08-19T00:00:00Z",
+   "published_at": "2026-08-19T15:59:59Z",
    "source_url": "https://docs.bigmodel.cn/cn/update/new-releases",
    "source": "zhipu-releases",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:17Z"
+   "seen_at": "2026-12-01T21:19:17Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:a09707d2b5",
@@ -2522,11 +2588,12 @@
    "title": "Imagen 4 and Gemini 3 Image models",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-08-17T00:00:00Z",
+   "published_at": "2026-08-17T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:d6bf857399",
@@ -2534,11 +2601,12 @@
    "title": "Gemini 3.7 Flash generally available (GA)",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-08-13T00:00:00Z",
+   "published_at": "2026-08-13T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:8299d17def",
@@ -2546,11 +2614,12 @@
    "title": "Gemini 3.7 Flash",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-08-13T00:00:00Z",
+   "published_at": "2026-08-13T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   }
  ],
  "updated_at": "2026-12-02T05:53:48Z"
