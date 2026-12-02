@@ -6,6 +6,20 @@
   },
   "incidents": [
     {
+      "id": "fm226sc92blq",
+      "title": "Degraded performance on claude.ai and platform.claude.com",
+      "url": "https://status.claude.com/incidents/fm226sc92blq",
+      "started_at": "2026-12-02T03:56:57Z",
+      "resolved_at": null,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "components": [
+        "claude.ai",
+        "Claude Console (platform.claude.com)"
+      ],
+      "updated_at": "2026-12-02T03:56:57Z"
+    },
+    {
       "id": "0x1yvzkfmmxj",
       "title": "Degraded performance for Claude Fable 5.2",
       "url": "https://status.claude.com/incidents/0x1yvzkfmmxj",
