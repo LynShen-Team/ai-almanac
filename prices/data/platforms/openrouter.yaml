@@ -650,9 +650,9 @@ models:
       output: [text]
     prices:
       - currency: USD
-        input: 0.75386
-        output: 1.5099
-        cache_read: 0.21
+        input: 0.888188
+        output: 1.5082
+        cache_read: 0.2
     sources:
       pricing: https://openrouter.ai/deepseek/deepseek-v4-pro
     verified: 2026-12-02
@@ -1174,25 +1174,6 @@ models:
         cache_read: 0.015
     sources:
       pricing: https://openrouter.ai/inclusionai/ling-3.1-flash
-    verified: 2026-12-02
-    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
-
-  - id: inclusionai/ling-3.2-flash
-    name: Ling 3.2 Flash
-    canonical: ant/Ling-3.2-flash
-    status: active
-    context_window: 1048576
-    max_output: 262144
-    modalities:
-      input: [text, image]
-      output: [text]
-    prices:
-      - currency: USD
-        input: 0.3
-        output: 0.9
-        cache_read: 0.06
-    sources:
-      pricing: https://openrouter.ai/inclusionai/ling-3.2-flash
     verified: 2026-12-02
     notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
 
