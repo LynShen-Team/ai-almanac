@@ -12,7 +12,7 @@ export const SECTIONS = [
     liveFx: true,
     en: { name: 'API prices', line: 'Official per-token prices of LLM APIs, with a source link for every price.' },
     zh: { name: 'API 价格', line: '各家大模型 API 的官方价格，每个价格都附官网来源。' },
-    data: [['v1/models.json', 'JSON'], ['v1/models.csv', 'CSV'], ['v1/models.schema.json', 'Schema']],
+    data: [['v1/models.json', 'JSON'], ['v1/models.csv', 'CSV'], ['v1/models.schema.json', 'Schema'], ['v1/offers.json', 'JSON · cloud and router prices'], ['v1/offers.csv', 'CSV · offers'], ['v1/offers.schema.json', 'Schema · offers'], ['v1/models-dev.json', 'JSON · models.dev format'], ['v1/history.json', 'JSON · price history'], ['v1/history.csv', 'CSV · price history'], ['v1/history.schema.json', 'Schema · history'], ['v1/media.json', 'JSON · image, video, audio'], ['v1/media.csv', 'CSV · media'], ['v1/media.schema.json', 'Schema · media'], ['v1/free.json', 'JSON · free tiers'], ['v1/free.schema.json', 'Schema · free'], ['v1/rankings.json', 'JSON · rankings'], ['v1/rankings.schema.json', 'Schema · rankings']],
   },
   {
     id: 'plans',
@@ -26,7 +26,7 @@ export const SECTIONS = [
     liveFx: false,
     en: { name: 'API status', line: 'Incidents and uptime of LLM APIs, from official status pages only.' },
     zh: { name: '服务状态', line: '各家大模型 API 的事故和可用率，只取官方状态页。' },
-    data: [['v1/incidents.json', 'JSON'], ['v1/incidents.csv', 'CSV'], ['v1/daily.csv', 'CSV · daily'], ['v1/incidents.schema.json', 'Schema']],
+    data: [['v1/incidents.json', 'JSON'], ['v1/incidents.csv', 'CSV'], ['v1/daily.csv', 'CSV · daily'], ['v1/monthly.csv', 'CSV · monthly'], ['v1/incidents.schema.json', 'Schema']],
   },
   {
     id: 'papers',
@@ -42,7 +42,7 @@ export const SECTIONS = [
     liveFx: false,
     en: { name: 'Deprecations', line: 'When each LLM API model shuts down and what to move to, from official deprecation pages.' },
     zh: { name: '停用日历', line: '各家大模型 API 的下线日期和替代模型，只取官方停用公告。' },
-    data: [['v1/deprecations.json', 'JSON'], ['v1/deprecations.csv', 'CSV'], ['v1/deprecations.ics', 'iCalendar'], ['v1/feed.xml', 'Atom'], ['v1/deprecations.schema.json', 'Schema']],
+    data: [['v1/deprecations.json', 'JSON'], ['v1/deprecations.csv', 'CSV'], ['v1/deprecations.ics', 'iCalendar'], ['v1/deprecations.zh.ics', 'iCalendar · 中文'], ['v1/feed.xml', 'Atom'], ['v1/feed.zh.xml', 'Atom · 中文'], ['v1/deprecations.schema.json', 'Schema']],
   },
   {
     id: 'filings',
@@ -95,7 +95,7 @@ export const SECTIONS = [
     late: 1,
     en: { name: 'Latest', short: 'Latest', line: 'New models, price changes, major incidents, official release notes and livestreams.' },
     zh: { name: '最新动态', short: '动态', line: '新模型、调价、重大故障、官方发布和直播。' },
-    data: [['v1/news.json', 'JSON'], ['v1/changes.json', 'JSON · changes'], ['v1/events.ics', 'iCalendar']],
+    data: [['v1/news.json', 'JSON'], ['v1/news.schema.json', 'Schema'], ['v1/changes.json', 'JSON · changes'], ['v1/events.json', 'JSON · dated events'], ['v1/events.schema.json', 'Schema · events'], ['v1/events.ics', 'iCalendar'], ['v1/sources.json', 'JSON · sources read'], ['v1/sources.schema.json', 'Schema · sources']],
   },
   {
     // API documentation and the re-exported static API under /api/v1/. Built last.
