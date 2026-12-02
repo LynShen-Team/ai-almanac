@@ -2,6 +2,40 @@
  "version": 1,
  "models": [
   {
+   "id": "news:new-model:google/gemini4models",
+   "canon": "gemini4models",
+   "name": "gemini-4-models",
+   "provider": "google",
+   "status": "confirmed",
+   "first_seen": "2026-12-02T19:19:21Z",
+   "confirmed_at": "2026-12-02T19:19:21Z",
+   "sources": [
+    {
+     "source": "google-gemini-changelog",
+     "class": "official",
+     "url": "https://aistudio.google.com/docs/changelog.md.txt",
+     "seen_at": "2026-12-02T19:19:21Z"
+    }
+   ]
+  },
+  {
+   "id": "news:new-model:google/gemini4",
+   "canon": "gemini4",
+   "name": "gemini-4",
+   "provider": "google",
+   "status": "confirmed",
+   "first_seen": "2026-12-02T19:19:21Z",
+   "confirmed_at": "2026-12-02T19:19:21Z",
+   "sources": [
+    {
+     "source": "google-gemini-changelog",
+     "class": "official",
+     "url": "https://aistudio.google.com/docs/changelog.md.txt",
+     "seen_at": "2026-12-02T19:19:21Z"
+    }
+   ]
+  },
+  {
    "id": "news:new-model:google/gemini4live",
    "canon": "gemini4live",
    "name": "gemini-4-live",
@@ -584,6 +618,19 @@
    "source": "together-changelog",
    "class": "official",
    "seen_at": "2026-12-02T05:53:41Z",
+   "date_only": true
+  },
+  {
+   "id": "news:release-note:f29fd4fd27",
+   "type": "release-note",
+   "title": "Gemini 4 Argon deprecation",
+   "summary": null,
+   "provider": "google",
+   "published_at": "2026-12-01T15:59:59Z",
+   "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
+   "source": "google-gemini-changelog",
+   "class": "official",
+   "seen_at": "2026-12-02T19:19:22Z",
    "date_only": true
   },
   {
@@ -2778,5 +2825,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-02T19:04:43Z"
+ "updated_at": "2026-12-02T19:19:45Z"
 }
