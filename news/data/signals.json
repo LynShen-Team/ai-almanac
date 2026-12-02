@@ -27,6 +27,19 @@
    "seen_at": "2026-12-02T05:53:37Z"
   },
   {
+   "id": "news:release-note:cd18d58759",
+   "type": "release-note",
+   "title": "GLM-5.4 模型 API 上线",
+   "summary": null,
+   "provider": "zhipu",
+   "published_at": "2026-12-02T04:04:15Z",
+   "source_url": "https://docs.bigmodel.cn/cn/update/new-releases",
+   "source": "zhipu-releases",
+   "class": "official",
+   "seen_at": "2026-12-02T04:04:15Z",
+   "date_only": true
+  },
+  {
    "id": "news:sdk-release:c4e3a2eee8",
    "type": "sdk-release",
    "title": "v0.40.20",
@@ -117,19 +130,6 @@
    "source": "llama-cpp-releases",
    "class": "official",
    "seen_at": "2026-12-02T05:53:42Z"
-  },
-  {
-   "id": "news:release-note:cd18d58759",
-   "type": "release-note",
-   "title": "GLM-5.4 模型 API 上线",
-   "summary": null,
-   "provider": "zhipu",
-   "published_at": "2026-12-02T04:04:15Z",
-   "source_url": "https://docs.bigmodel.cn/cn/update/new-releases",
-   "source": "zhipu-releases",
-   "class": "official",
-   "seen_at": "2026-12-02T04:04:15Z",
-   "date_only": true
   },
   {
    "id": "news:article:bd50c69fd7",
@@ -370,6 +370,84 @@
    "seen_at": "2026-12-02T05:53:40Z"
   },
   {
+   "id": "news:release-note:d69e0824e4",
+   "type": "release-note",
+   "title": "Gemini 2.5 Pro deprecation and automatic routing",
+   "summary": null,
+   "provider": "google",
+   "published_at": "2026-12-01T15:59:59Z",
+   "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
+   "source": "google-gemini-changelog",
+   "class": "official",
+   "seen_at": "2026-12-01T19:36:21Z",
+   "date_only": true
+  },
+  {
+   "id": "news:release-note:03944dcfb9",
+   "type": "release-note",
+   "title": "Gemini 2.5 Flash deprecation and automatic routing",
+   "summary": null,
+   "provider": "google",
+   "published_at": "2026-12-01T15:59:59Z",
+   "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
+   "source": "google-gemini-changelog",
+   "class": "official",
+   "seen_at": "2026-12-01T19:36:21Z",
+   "date_only": true
+  },
+  {
+   "id": "news:release-note:ccdd746fe9",
+   "type": "release-note",
+   "title": "Gemini 4 Carbon and Gemini 4 Argon standard pricing",
+   "summary": null,
+   "provider": "google",
+   "published_at": "2026-12-01T15:59:59Z",
+   "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
+   "source": "google-gemini-changelog",
+   "class": "official",
+   "seen_at": "2026-12-01T19:36:21Z",
+   "date_only": true
+  },
+  {
+   "id": "news:release-note:3fff39ecab",
+   "type": "release-note",
+   "title": "We’ve launched Claude Managed Agents in beta on Amazon Bedrock.",
+   "summary": null,
+   "provider": "anthropic",
+   "published_at": "2026-12-01T15:59:59Z",
+   "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+   "source": "anthropic-release-notes",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:36Z",
+   "date_only": true
+  },
+  {
+   "id": "news:release-note:440d3a8a79",
+   "type": "release-note",
+   "title": "Together Python SDK and CLI 3.6.0",
+   "summary": null,
+   "provider": "together",
+   "published_at": "2026-12-01T15:59:59Z",
+   "source_url": "https://docs.together.ai/docs/changelog",
+   "source": "together-changelog",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:41Z",
+   "date_only": true
+  },
+  {
+   "id": "news:release-note:e24c506074",
+   "type": "release-note",
+   "title": "Leave an A/B test or shadow experiment without a rollout",
+   "summary": null,
+   "provider": "together",
+   "published_at": "2026-12-01T15:59:59Z",
+   "source_url": "https://docs.together.ai/docs/changelog",
+   "source": "together-changelog",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:41Z",
+   "date_only": true
+  },
+  {
    "id": "news:discussion:1ed559b8b8",
    "type": "discussion",
    "title": "Anthropic suspended us in the most critical time of the year",
@@ -550,84 +628,6 @@
    }
   },
   {
-   "id": "news:release-note:d69e0824e4",
-   "type": "release-note",
-   "title": "Gemini 2.5 Pro deprecation and automatic routing",
-   "summary": null,
-   "provider": "google",
-   "published_at": "2026-12-01T15:59:59Z",
-   "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
-   "source": "google-gemini-changelog",
-   "class": "official",
-   "seen_at": "2026-12-01T19:36:21Z",
-   "date_only": true
-  },
-  {
-   "id": "news:release-note:03944dcfb9",
-   "type": "release-note",
-   "title": "Gemini 2.5 Flash deprecation and automatic routing",
-   "summary": null,
-   "provider": "google",
-   "published_at": "2026-12-01T15:59:59Z",
-   "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
-   "source": "google-gemini-changelog",
-   "class": "official",
-   "seen_at": "2026-12-01T19:36:21Z",
-   "date_only": true
-  },
-  {
-   "id": "news:release-note:ccdd746fe9",
-   "type": "release-note",
-   "title": "Gemini 4 Carbon and Gemini 4 Argon standard pricing",
-   "summary": null,
-   "provider": "google",
-   "published_at": "2026-12-01T15:59:59Z",
-   "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
-   "source": "google-gemini-changelog",
-   "class": "official",
-   "seen_at": "2026-12-01T19:36:21Z",
-   "date_only": true
-  },
-  {
-   "id": "news:release-note:3fff39ecab",
-   "type": "release-note",
-   "title": "We’ve launched Claude Managed Agents in beta on Amazon Bedrock.",
-   "summary": null,
-   "provider": "anthropic",
-   "published_at": "2026-12-01T15:59:59Z",
-   "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
-   "source": "anthropic-release-notes",
-   "class": "official",
-   "seen_at": "2026-12-02T05:53:36Z",
-   "date_only": true
-  },
-  {
-   "id": "news:release-note:440d3a8a79",
-   "type": "release-note",
-   "title": "Together Python SDK and CLI 3.6.0",
-   "summary": null,
-   "provider": "together",
-   "published_at": "2026-12-01T15:59:59Z",
-   "source_url": "https://docs.together.ai/docs/changelog",
-   "source": "together-changelog",
-   "class": "official",
-   "seen_at": "2026-12-02T05:53:41Z",
-   "date_only": true
-  },
-  {
-   "id": "news:release-note:e24c506074",
-   "type": "release-note",
-   "title": "Leave an A/B test or shadow experiment without a rollout",
-   "summary": null,
-   "provider": "together",
-   "published_at": "2026-12-01T15:59:59Z",
-   "source_url": "https://docs.together.ai/docs/changelog",
-   "source": "together-changelog",
-   "class": "official",
-   "seen_at": "2026-12-02T05:53:41Z",
-   "date_only": true
-  },
-  {
    "id": "news:article:bf53b6d945",
    "type": "article",
    "title": "Anthropic says its AI hasn’t broken current encryption standards",
@@ -751,6 +751,71 @@
    "seen_at": "2026-12-02T05:53:41Z"
   },
   {
+   "id": "news:release-note:80dbfa8771",
+   "type": "release-note",
+   "title": "People must remain in control of the future",
+   "summary": "OpenAI proposes a starting point for shared AI safety standards to help ensure people remain in control as AI becomes more capable.",
+   "provider": "openai",
+   "published_at": "2026-11-30T15:59:59Z",
+   "source_url": "https://openai.com/index/people-must-remain-in-control-of-the-future",
+   "source": "openai-news",
+   "class": "official",
+   "seen_at": "2026-12-01T19:36:23Z",
+   "date_only": true
+  },
+  {
+   "id": "news:release-note:9602d18b88",
+   "type": "release-note",
+   "title": "Smart Biz iT builds a cyber coach for small businesses with dots",
+   "summary": "Founder Shawn Thornton’s dot coordinates tasks and follow-ups and catches issues, helping his small team serve clients while developing SecuriNav.",
+   "provider": "openai",
+   "published_at": "2026-11-30T15:59:59Z",
+   "source_url": "https://openai.com/business/customer-stories/smart-biz-it-dots",
+   "source": "openai-news",
+   "class": "official",
+   "seen_at": "2026-12-01T19:36:23Z",
+   "date_only": true
+  },
+  {
+   "id": "news:release-note:3519f44e5e",
+   "type": "release-note",
+   "title": "The Claude Enterprise Analytics API now reports daily usage of the new projects experience, in beta for Claude Enterprise organizations, at…",
+   "summary": null,
+   "provider": "anthropic",
+   "published_at": "2026-11-30T15:59:59Z",
+   "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+   "source": "anthropic-release-notes",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:36Z",
+   "date_only": true
+  },
+  {
+   "id": "news:release-note:e41ba1f8ab",
+   "type": "release-note",
+   "title": "We’ve retired the Claude Sonnet 4.5 model (claude-sonnet-4-5-20250929 and claude-sonnet-4-5) on the Claude API.",
+   "summary": null,
+   "provider": "anthropic",
+   "published_at": "2026-11-30T15:59:59Z",
+   "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+   "source": "anthropic-release-notes",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:36Z",
+   "date_only": true
+  },
+  {
+   "id": "news:release-note:fe505175a7",
+   "type": "release-note",
+   "title": "The Compliance API now covers the new projects experience, in beta for Claude Enterprise organizations.",
+   "summary": null,
+   "provider": "anthropic",
+   "published_at": "2026-11-30T15:59:59Z",
+   "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+   "source": "anthropic-release-notes",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:36Z",
+   "date_only": true
+  },
+  {
    "id": "news:discussion:e607f45dad",
    "type": "discussion",
    "title": "Cryptanalytic result from Anthropic: paper title leaked",
@@ -836,71 +901,6 @@
    "source": "openai-news",
    "class": "official",
    "seen_at": "2026-12-01T19:36:23Z"
-  },
-  {
-   "id": "news:release-note:80dbfa8771",
-   "type": "release-note",
-   "title": "People must remain in control of the future",
-   "summary": "OpenAI proposes a starting point for shared AI safety standards to help ensure people remain in control as AI becomes more capable.",
-   "provider": "openai",
-   "published_at": "2026-11-30T15:59:59Z",
-   "source_url": "https://openai.com/index/people-must-remain-in-control-of-the-future",
-   "source": "openai-news",
-   "class": "official",
-   "seen_at": "2026-12-01T19:36:23Z",
-   "date_only": true
-  },
-  {
-   "id": "news:release-note:9602d18b88",
-   "type": "release-note",
-   "title": "Smart Biz iT builds a cyber coach for small businesses with dots",
-   "summary": "Founder Shawn Thornton’s dot coordinates tasks and follow-ups and catches issues, helping his small team serve clients while developing SecuriNav.",
-   "provider": "openai",
-   "published_at": "2026-11-30T15:59:59Z",
-   "source_url": "https://openai.com/business/customer-stories/smart-biz-it-dots",
-   "source": "openai-news",
-   "class": "official",
-   "seen_at": "2026-12-01T19:36:23Z",
-   "date_only": true
-  },
-  {
-   "id": "news:release-note:3519f44e5e",
-   "type": "release-note",
-   "title": "The Claude Enterprise Analytics API now reports daily usage of the new projects experience, in beta for Claude Enterprise organizations, at…",
-   "summary": null,
-   "provider": "anthropic",
-   "published_at": "2026-11-30T15:59:59Z",
-   "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
-   "source": "anthropic-release-notes",
-   "class": "official",
-   "seen_at": "2026-12-02T05:53:36Z",
-   "date_only": true
-  },
-  {
-   "id": "news:release-note:e41ba1f8ab",
-   "type": "release-note",
-   "title": "We’ve retired the Claude Sonnet 4.5 model (claude-sonnet-4-5-20250929 and claude-sonnet-4-5) on the Claude API.",
-   "summary": null,
-   "provider": "anthropic",
-   "published_at": "2026-11-30T15:59:59Z",
-   "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
-   "source": "anthropic-release-notes",
-   "class": "official",
-   "seen_at": "2026-12-02T05:53:36Z",
-   "date_only": true
-  },
-  {
-   "id": "news:release-note:fe505175a7",
-   "type": "release-note",
-   "title": "The Compliance API now covers the new projects experience, in beta for Claude Enterprise organizations.",
-   "summary": null,
-   "provider": "anthropic",
-   "published_at": "2026-11-30T15:59:59Z",
-   "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
-   "source": "anthropic-release-notes",
-   "class": "official",
-   "seen_at": "2026-12-02T05:53:36Z",
-   "date_only": true
   },
   {
    "id": "news:discussion:8e509acdf4",
@@ -1151,42 +1151,6 @@
    "seen_at": "2026-12-01T19:36:23Z"
   },
   {
-   "id": "news:release-note:a1ac49db04",
-   "type": "release-note",
-   "title": "From spectrum to structure: Identifying molecules with Mass Spec Skills for Google Antigravity",
-   "summary": "Mass Spec Skills empowers scientists using Google Antigravity to interpret tandem mass spectra.",
-   "provider": "google",
-   "published_at": "2026-11-24T13:07:53Z",
-   "source_url": "https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/",
-   "source": "deepmind-blog",
-   "class": "official",
-   "seen_at": "2026-12-02T05:53:38Z"
-  },
-  {
-   "id": "news:release-note:89819dcb83",
-   "type": "release-note",
-   "title": "GPT-6 models demonstrate intrinsic protein-design capabilities",
-   "summary": "GPT-6 models design protein structures and sequences using reasoning and code.",
-   "provider": "openai",
-   "published_at": "2026-11-24T13:00:00Z",
-   "source_url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
-   "source": "openai-news",
-   "class": "official",
-   "seen_at": "2026-12-01T19:36:23Z"
-  },
-  {
-   "id": "news:release-note:0f933ea24e",
-   "type": "release-note",
-   "title": "Searching for distant planets with Astra",
-   "summary": "See how two amateur astronomers used Codex and Astra to find potential exoplanets in public data from NASA’s Kepler and TESS space telescopes.",
-   "provider": "openai",
-   "published_at": "2026-11-24T11:00:00Z",
-   "source_url": "https://openai.com/index/searching-for-distant-planets-with-astra",
-   "source": "openai-news",
-   "class": "official",
-   "seen_at": "2026-12-01T19:36:23Z"
-  },
-  {
    "id": "news:release-note:3ba717bd8b",
    "type": "release-note",
    "title": "How Intentful uses dots to make more time for growth",
@@ -1226,6 +1190,42 @@
    "date_only": true
   },
   {
+   "id": "news:release-note:a1ac49db04",
+   "type": "release-note",
+   "title": "From spectrum to structure: Identifying molecules with Mass Spec Skills for Google Antigravity",
+   "summary": "Mass Spec Skills empowers scientists using Google Antigravity to interpret tandem mass spectra.",
+   "provider": "google",
+   "published_at": "2026-11-24T13:07:53Z",
+   "source_url": "https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/",
+   "source": "deepmind-blog",
+   "class": "official",
+   "seen_at": "2026-12-02T05:53:38Z"
+  },
+  {
+   "id": "news:release-note:89819dcb83",
+   "type": "release-note",
+   "title": "GPT-6 models demonstrate intrinsic protein-design capabilities",
+   "summary": "GPT-6 models design protein structures and sequences using reasoning and code.",
+   "provider": "openai",
+   "published_at": "2026-11-24T13:00:00Z",
+   "source_url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
+   "source": "openai-news",
+   "class": "official",
+   "seen_at": "2026-12-01T19:36:23Z"
+  },
+  {
+   "id": "news:release-note:0f933ea24e",
+   "type": "release-note",
+   "title": "Searching for distant planets with Astra",
+   "summary": "See how two amateur astronomers used Codex and Astra to find potential exoplanets in public data from NASA’s Kepler and TESS space telescopes.",
+   "provider": "openai",
+   "published_at": "2026-11-24T11:00:00Z",
+   "source_url": "https://openai.com/index/searching-for-distant-planets-with-astra",
+   "source": "openai-news",
+   "class": "official",
+   "seen_at": "2026-12-01T19:36:23Z"
+  },
+  {
    "id": "news:article:0c981235aa",
    "type": "article",
    "title": "GLM-5.4: Toward Generalized Coding with Our First Loop Transformer",
@@ -1262,6 +1262,19 @@
    "seen_at": "2026-12-01T19:36:23Z"
   },
   {
+   "id": "news:release-note:4f39e39ebe",
+   "type": "release-note",
+   "title": "GLM-5.4 新一代旗舰模型上线",
+   "summary": null,
+   "provider": "zhipu",
+   "published_at": "2026-11-23T15:59:59Z",
+   "source_url": "https://docs.bigmodel.cn/cn/update/new-releases",
+   "source": "zhipu-releases",
+   "class": "official",
+   "seen_at": "2026-12-01T19:36:19Z",
+   "date_only": true
+  },
+  {
    "id": "news:release-note:598981f57b",
    "type": "release-note",
    "title": "Connected intelligence for in-house legal",
@@ -1284,19 +1297,6 @@
    "source": "openai-news",
    "class": "official",
    "seen_at": "2026-12-01T19:36:23Z"
-  },
-  {
-   "id": "news:release-note:4f39e39ebe",
-   "type": "release-note",
-   "title": "GLM-5.4 新一代旗舰模型上线",
-   "summary": null,
-   "provider": "zhipu",
-   "published_at": "2026-11-23T15:59:59Z",
-   "source_url": "https://docs.bigmodel.cn/cn/update/new-releases",
-   "source": "zhipu-releases",
-   "class": "official",
-   "seen_at": "2026-12-01T19:36:19Z",
-   "date_only": true
   },
   {
    "id": "news:release-note:833f56061f",
@@ -1322,18 +1322,6 @@
    "source": "google-research-blog",
    "class": "media",
    "seen_at": "2026-12-02T05:53:45Z"
-  },
-  {
-   "id": "news:release-note:5cf05e415e",
-   "type": "release-note",
-   "title": "Combatting adversarial distillation",
-   "summary": "OpenAI’s layered approach to adversarial distillation combines model training, safeguards, detection, and enforcement to protect against capability extraction.",
-   "provider": "openai",
-   "published_at": "2026-11-20T10:00:00Z",
-   "source_url": "https://openai.com/index/combatting-adversarial-distillation",
-   "source": "openai-news",
-   "class": "official",
-   "seen_at": "2026-12-01T19:36:23Z"
   },
   {
    "id": "news:release-note:0c10ae93ae",
@@ -1362,6 +1350,18 @@
    "date_only": true
   },
   {
+   "id": "news:release-note:5cf05e415e",
+   "type": "release-note",
+   "title": "Combatting adversarial distillation",
+   "summary": "OpenAI’s layered approach to adversarial distillation combines model training, safeguards, detection, and enforcement to protect against capability extraction.",
+   "provider": "openai",
+   "published_at": "2026-11-20T10:00:00Z",
+   "source_url": "https://openai.com/index/combatting-adversarial-distillation",
+   "source": "openai-news",
+   "class": "official",
+   "seen_at": "2026-12-01T19:36:23Z"
+  },
+  {
    "id": "news:release-note:c804ff585e",
    "type": "release-note",
    "title": "Introducing Tool Retrieval in the Gemini API",
@@ -1382,18 +1382,6 @@
    "published_at": "2026-11-19T17:00:00Z",
    "source_url": "https://blog.google/innovation-and-ai/technology/ai/dialogues-walter-isaacson/",
    "source": "google-ai-blog",
-   "class": "official",
-   "seen_at": "2026-12-01T19:36:23Z"
-  },
-  {
-   "id": "news:release-note:476c5b2462",
-   "type": "release-note",
-   "title": "How OpenAI’s Performance Factory keeps ChatGPT fast",
-   "summary": "Learn how OpenAI built the Performance Factory, a system of Codex-powered workflows that finds and fixes performance issues to help keep ChatGPT fast.",
-   "provider": "openai",
-   "published_at": "2026-11-19T08:00:00Z",
-   "source_url": "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast",
-   "source": "openai-news",
    "class": "official",
    "seen_at": "2026-12-01T19:36:23Z"
   },
@@ -1476,6 +1464,18 @@
    "date_only": true
   },
   {
+   "id": "news:release-note:476c5b2462",
+   "type": "release-note",
+   "title": "How OpenAI’s Performance Factory keeps ChatGPT fast",
+   "summary": "Learn how OpenAI built the Performance Factory, a system of Codex-powered workflows that finds and fixes performance issues to help keep ChatGPT fast.",
+   "provider": "openai",
+   "published_at": "2026-11-19T08:00:00Z",
+   "source_url": "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast",
+   "source": "openai-news",
+   "class": "official",
+   "seen_at": "2026-12-01T19:36:23Z"
+  },
+  {
    "id": "news:sdk-release:ededcb9aaa",
    "type": "sdk-release",
    "title": "v0.34.0",
@@ -1498,6 +1498,58 @@
    "source": "google-ai-blog",
    "class": "official",
    "seen_at": "2026-12-01T19:36:23Z"
+  },
+  {
+   "id": "news:release-note:ea1a1d8823",
+   "type": "release-note",
+   "title": "Gemini 4 Neon (gemini-4-neon) generally available (GA)",
+   "summary": null,
+   "provider": "google",
+   "published_at": "2026-11-18T15:59:59Z",
+   "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
+   "source": "google-gemini-changelog",
+   "class": "official",
+   "seen_at": "2026-12-01T19:36:21Z",
+   "date_only": true
+  },
+  {
+   "id": "news:release-note:0fadb66474",
+   "type": "release-note",
+   "title": "Multimodal file processing and slicing",
+   "summary": null,
+   "provider": "google",
+   "published_at": "2026-11-18T15:59:59Z",
+   "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
+   "source": "google-gemini-changelog",
+   "class": "official",
+   "seen_at": "2026-12-01T19:36:21Z",
+   "date_only": true
+  },
+  {
+   "id": "news:release-note:0c0b4de741",
+   "type": "release-note",
+   "title": "Le Groupe Figaro and OpenAI partner to bring Le Figaro journalism to ChatGPT",
+   "summary": "Le Groupe Figaro and OpenAI partner to bring Le Figaro’s journalism to ChatGPT through summaries and excerpts, with links to original stories.",
+   "provider": "openai",
+   "published_at": "2026-11-18T15:59:59Z",
+   "source_url": "https://openai.com/index/le-groupe-figaro-and-openai-announce-partnership",
+   "source": "openai-news",
+   "class": "official",
+   "seen_at": "2026-12-01T19:36:23Z",
+   "date_only": true
+  },
+  {
+   "id": "news:release-note:67ac08b6af",
+   "type": "release-note",
+   "title": "Advancing chip design with OpenAI models",
+   "summary": "OpenAI models optimized circuits used in Jalapeño silicon and improved RISC‑V core designs, showing progress in AI-assisted chip design with GPT‑6 Astra.",
+   "provider": "openai",
+   "published_at": "2026-11-18T15:59:59Z",
+   "source_url": "https://openai.com/index/advancing-chip-design-with-our-models",
+   "source": "openai-news",
+   "class": "official",
+   "seen_at": "2026-12-01T19:36:23Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:3d233a1742",
@@ -1560,58 +1612,6 @@
    "seen_at": "2026-12-01T19:36:23Z"
   },
   {
-   "id": "news:release-note:ea1a1d8823",
-   "type": "release-note",
-   "title": "Gemini 4 Neon (gemini-4-neon) generally available (GA)",
-   "summary": null,
-   "provider": "google",
-   "published_at": "2026-11-18T15:59:59Z",
-   "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
-   "source": "google-gemini-changelog",
-   "class": "official",
-   "seen_at": "2026-12-01T19:36:21Z",
-   "date_only": true
-  },
-  {
-   "id": "news:release-note:0fadb66474",
-   "type": "release-note",
-   "title": "Multimodal file processing and slicing",
-   "summary": null,
-   "provider": "google",
-   "published_at": "2026-11-18T15:59:59Z",
-   "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
-   "source": "google-gemini-changelog",
-   "class": "official",
-   "seen_at": "2026-12-01T19:36:21Z",
-   "date_only": true
-  },
-  {
-   "id": "news:release-note:0c0b4de741",
-   "type": "release-note",
-   "title": "Le Groupe Figaro and OpenAI partner to bring Le Figaro journalism to ChatGPT",
-   "summary": "Le Groupe Figaro and OpenAI partner to bring Le Figaro’s journalism to ChatGPT through summaries and excerpts, with links to original stories.",
-   "provider": "openai",
-   "published_at": "2026-11-18T15:59:59Z",
-   "source_url": "https://openai.com/index/le-groupe-figaro-and-openai-announce-partnership",
-   "source": "openai-news",
-   "class": "official",
-   "seen_at": "2026-12-01T19:36:23Z",
-   "date_only": true
-  },
-  {
-   "id": "news:release-note:67ac08b6af",
-   "type": "release-note",
-   "title": "Advancing chip design with OpenAI models",
-   "summary": "OpenAI models optimized circuits used in Jalapeño silicon and improved RISC‑V core designs, showing progress in AI-assisted chip design with GPT‑6 Astra.",
-   "provider": "openai",
-   "published_at": "2026-11-18T15:59:59Z",
-   "source_url": "https://openai.com/index/advancing-chip-design-with-our-models",
-   "source": "openai-news",
-   "class": "official",
-   "seen_at": "2026-12-01T19:36:23Z",
-   "date_only": true
-  },
-  {
    "id": "news:release-note:bffe6a2fa5",
    "type": "release-note",
    "title": "Introducing GPT-6.2 Astra and Sol",
@@ -1619,18 +1619,6 @@
    "provider": "openai",
    "published_at": "2026-11-17T17:45:00Z",
    "source_url": "https://openai.com/index/introducing-gpt-6-2-astra-sol",
-   "source": "openai-news",
-   "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
-  },
-  {
-   "id": "news:release-note:0979e4b9fa",
-   "type": "release-note",
-   "title": "Introducing ChatGPT for Sales",
-   "summary": "Explore the new Sales plugin and 30+ new and expanded partner plugins in ChatGPT to research prospects, prepare pitches, update your CRM, and move deals forward.",
-   "provider": "openai",
-   "published_at": "2026-11-17T08:00:00Z",
-   "source_url": "https://openai.com/index/introducing-chatgpt-for-sales",
    "source": "openai-news",
    "class": "official",
    "seen_at": "2026-12-01T21:19:19Z"
@@ -1688,6 +1676,18 @@
    "date_only": true
   },
   {
+   "id": "news:release-note:0979e4b9fa",
+   "type": "release-note",
+   "title": "Introducing ChatGPT for Sales",
+   "summary": "Explore the new Sales plugin and 30+ new and expanded partner plugins in ChatGPT to research prospects, prepare pitches, update your CRM, and move deals forward.",
+   "provider": "openai",
+   "published_at": "2026-11-17T08:00:00Z",
+   "source_url": "https://openai.com/index/introducing-chatgpt-for-sales",
+   "source": "openai-news",
+   "class": "official",
+   "seen_at": "2026-12-01T21:19:19Z"
+  },
+  {
    "id": "news:release-note:b22ce6eb40",
    "type": "release-note",
    "title": "Broadening access to AI for scientists",
@@ -1710,6 +1710,32 @@
    "source": "openai-news",
    "class": "official",
    "seen_at": "2026-12-01T21:19:19Z"
+  },
+  {
+   "id": "news:release-note:d5d8462bf3",
+   "type": "release-note",
+   "title": "The King’s Trust and OpenAI launch £1m partnership",
+   "summary": "The King’s Trust and OpenAI launch a £1m partnership to help up to 25,000 young people across the UK build practical AI skills for work.",
+   "provider": "openai",
+   "published_at": "2026-11-16T15:59:59Z",
+   "source_url": "https://openai.com/index/the-kings-trust-and-openai",
+   "source": "openai-news",
+   "class": "official",
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
+  },
+  {
+   "id": "news:release-note:365b398d1a",
+   "type": "release-note",
+   "title": "At Holiday Extras, dots get to work before anyone asks",
+   "summary": "Dots deliver launch reports unprompted, flag issues people might miss, and talk through upcoming meetings on the commute to work.",
+   "provider": "openai",
+   "published_at": "2026-11-16T15:59:59Z",
+   "source_url": "https://openai.com/business/customer-stories/holiday-extras-dots",
+   "source": "openai-news",
+   "class": "official",
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
   },
   {
    "id": "news:release-note:4e03a92edb",
@@ -1784,32 +1810,6 @@
    "seen_at": "2026-12-01T21:19:19Z"
   },
   {
-   "id": "news:release-note:d5d8462bf3",
-   "type": "release-note",
-   "title": "The King’s Trust and OpenAI launch £1m partnership",
-   "summary": "The King’s Trust and OpenAI launch a £1m partnership to help up to 25,000 young people across the UK build practical AI skills for work.",
-   "provider": "openai",
-   "published_at": "2026-11-16T15:59:59Z",
-   "source_url": "https://openai.com/index/the-kings-trust-and-openai",
-   "source": "openai-news",
-   "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z",
-   "date_only": true
-  },
-  {
-   "id": "news:release-note:365b398d1a",
-   "type": "release-note",
-   "title": "At Holiday Extras, dots get to work before anyone asks",
-   "summary": "Dots deliver launch reports unprompted, flag issues people might miss, and talk through upcoming meetings on the commute to work.",
-   "provider": "openai",
-   "published_at": "2026-11-16T15:59:59Z",
-   "source_url": "https://openai.com/business/customer-stories/holiday-extras-dots",
-   "source": "openai-news",
-   "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z",
-   "date_only": true
-  },
-  {
    "id": "news:release-note:a97b6ece7a",
    "type": "release-note",
    "title": "A step toward defining the Standard Model on a lattice",
@@ -1870,30 +1870,6 @@
    "seen_at": "2026-12-01T21:19:19Z"
   },
   {
-   "id": "news:release-note:6a2e292d3a",
-   "type": "release-note",
-   "title": "Gondola doubles revenue as its team builds more with Codex",
-   "summary": "Gondola helps creatives get credit and get hired, with Codex raising its lead engineer’s output by 50% and ChatGPT simplifying daily work.",
-   "provider": "openai",
-   "published_at": "2026-11-12T12:00:00Z",
-   "source_url": "https://openai.com/business/customer-stories/gondola",
-   "source": "openai-news",
-   "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
-  },
-  {
-   "id": "news:release-note:96f402b8db",
-   "type": "release-note",
-   "title": "Holiday Extras is rethinking what it can build with Codex",
-   "summary": "With Codex, Holiday Extras is turning customer expertise into better apps, higher booking conversion and new possibilities for growth.",
-   "provider": "openai",
-   "published_at": "2026-11-12T09:30:00Z",
-   "source_url": "https://openai.com/business/customer-stories/holidays-extras-codex",
-   "source": "openai-news",
-   "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z"
-  },
-  {
    "id": "news:release-note:ca8835db72",
    "type": "release-note",
    "title": "Gemini 4 Hydrogen (gemini-4-hydrogen) generally available (GA)",
@@ -1946,13 +1922,25 @@
    "date_only": true
   },
   {
-   "id": "news:release-note:5885c8acf9",
+   "id": "news:release-note:6a2e292d3a",
    "type": "release-note",
-   "title": "ChatGPT Plus for veterans and servicemembers",
-   "summary": "More than 20,000 veterans and transitioning service members have claimed a free year of ChatGPT Plus.",
+   "title": "Gondola doubles revenue as its team builds more with Codex",
+   "summary": "Gondola helps creatives get credit and get hired, with Codex raising its lead engineer’s output by 50% and ChatGPT simplifying daily work.",
    "provider": "openai",
-   "published_at": "2026-11-11T08:00:00Z",
-   "source_url": "https://openai.com/index/chatgpt-plus-for-veterans",
+   "published_at": "2026-11-12T12:00:00Z",
+   "source_url": "https://openai.com/business/customer-stories/gondola",
+   "source": "openai-news",
+   "class": "official",
+   "seen_at": "2026-12-01T21:19:19Z"
+  },
+  {
+   "id": "news:release-note:96f402b8db",
+   "type": "release-note",
+   "title": "Holiday Extras is rethinking what it can build with Codex",
+   "summary": "With Codex, Holiday Extras is turning customer expertise into better apps, higher booking conversion and new possibilities for growth.",
+   "provider": "openai",
+   "published_at": "2026-11-12T09:30:00Z",
+   "source_url": "https://openai.com/business/customer-stories/holidays-extras-codex",
    "source": "openai-news",
    "class": "official",
    "seen_at": "2026-12-01T21:19:19Z"
@@ -1981,6 +1969,44 @@
    "source": "openai-news",
    "class": "official",
    "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
+  },
+  {
+   "id": "news:release-note:5885c8acf9",
+   "type": "release-note",
+   "title": "ChatGPT Plus for veterans and servicemembers",
+   "summary": "More than 20,000 veterans and transitioning service members have claimed a free year of ChatGPT Plus.",
+   "provider": "openai",
+   "published_at": "2026-11-11T08:00:00Z",
+   "source_url": "https://openai.com/index/chatgpt-plus-for-veterans",
+   "source": "openai-news",
+   "class": "official",
+   "seen_at": "2026-12-01T21:19:19Z"
+  },
+  {
+   "id": "news:release-note:5bec7fcf06",
+   "type": "release-note",
+   "title": "Gemini 4 Carbon (gemini-4-carbon) generally available (GA)",
+   "summary": null,
+   "provider": "google",
+   "published_at": "2026-11-10T15:59:59Z",
+   "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
+   "source": "google-gemini-changelog",
+   "class": "official",
+   "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
+  },
+  {
+   "id": "news:release-note:e01eb054af",
+   "type": "release-note",
+   "title": "MiniMax H3 Image",
+   "summary": null,
+   "provider": "minimax",
+   "published_at": "2026-11-10T15:59:59Z",
+   "source_url": "https://platform.minimaxi.com/docs/release-notes/models",
+   "source": "minimax-releases",
+   "class": "official",
+   "seen_at": "2026-12-01T22:19:32Z",
    "date_only": true
   },
   {
@@ -2044,29 +2070,16 @@
    "seen_at": "2026-12-01T21:19:19Z"
   },
   {
-   "id": "news:release-note:5bec7fcf06",
+   "id": "news:release-note:9d64951e70",
    "type": "release-note",
-   "title": "Gemini 4 Carbon (gemini-4-carbon) generally available (GA)",
+   "title": "Gemini Embedding 2 Preview deprecation",
    "summary": null,
    "provider": "google",
-   "published_at": "2026-11-10T15:59:59Z",
+   "published_at": "2026-11-06T15:59:59Z",
    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
    "source": "google-gemini-changelog",
    "class": "official",
    "seen_at": "2026-12-01T21:19:19Z",
-   "date_only": true
-  },
-  {
-   "id": "news:release-note:e01eb054af",
-   "type": "release-note",
-   "title": "MiniMax H3 Image",
-   "summary": null,
-   "provider": "minimax",
-   "published_at": "2026-11-10T15:59:59Z",
-   "source_url": "https://platform.minimaxi.com/docs/release-notes/models",
-   "source": "minimax-releases",
-   "class": "official",
-   "seen_at": "2026-12-01T22:19:32Z",
    "date_only": true
   },
   {
@@ -2084,19 +2097,6 @@
     "replies": 32,
     "node": "localllm"
    }
-  },
-  {
-   "id": "news:release-note:9d64951e70",
-   "type": "release-note",
-   "title": "Gemini Embedding 2 Preview deprecation",
-   "summary": null,
-   "provider": "google",
-   "published_at": "2026-11-06T15:59:59Z",
-   "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
-   "source": "google-gemini-changelog",
-   "class": "official",
-   "seen_at": "2026-12-01T21:19:19Z",
-   "date_only": true
   },
   {
    "id": "news:release-note:986f521f0f",
@@ -2622,5 +2622,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-02T05:53:48Z"
+ "updated_at": "2026-12-02T06:04:47Z"
 }
