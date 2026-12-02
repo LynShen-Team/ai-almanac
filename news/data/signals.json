@@ -3,6 +3,18 @@
  "models": [],
  "posts": [
   {
+   "id": "news:release-note:388bd0afca",
+   "type": "release-note",
+   "title": "Post-Training NVIDIA Nemotron to Increase Accuracy in Your Scientific Domain",
+   "summary": "Agentic AI is reshaping scientific research and innovation.",
+   "provider": "nvidia",
+   "published_at": "2026-12-02T17:00:00Z",
+   "source_url": "https://developer.nvidia.com/blog/post-training-nvidia-nemotron-to-increase-accuracy-in-your-scientific-domain/",
+   "source": "nvidia-dev-blog",
+   "class": "official",
+   "seen_at": "2026-12-02T17:04:28Z"
+  },
+  {
    "id": "news:release-note:831cfbb104",
    "type": "release-note",
    "title": "Bringing dots to more people in ChatGPT",
@@ -2676,5 +2688,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-02T16:49:43Z"
+ "updated_at": "2026-12-02T17:04:40Z"
 }
