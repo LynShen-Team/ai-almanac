@@ -299,6 +299,56 @@ function heat(m) {
   return c ? [`${main[0]}, ${c[0]}`, `${main[1]}，${c[1]}`] : main;
 }
 
+// New models by official release date, so a model shows on the date its maker released it, not the day this site
+// first saw it. From the price dataset (release_date of every maker model) and news/data/releases.yaml (models not
+// in the dataset yet, and the announcement link for those that are). Released within `days` of now.
+// A release date has no clock time: the item sits at the end of that day in Beijing time and shows no time.
+export function releaseItems(models, extra, now, days = 90) {
+  const out = [];
+  const names = new Map((models?.providers || []).map((p) => [p.id, p.name]));
+  const namesZh = new Map((models?.providers || []).map((p) => [p.id, p.name_zh || p.name]));
+  const APPROX = ['The official page gives no exact release date; this is the earliest date it shows.', '官方没写确切发布日期，这里是能查到的最早日期。'];
+  const byKey = new Map((extra || []).map((r) => [`${r.provider}/${r.id}`, r]));
+  const at = (d) => new Date(Math.min(Date.parse(`${d}T15:59:59Z`), now)).toISOString().replace(/\.\d{3}Z$/, 'Z');
+  const fresh = (d) => d && now - Date.parse(`${d}T00:00:00Z`) < days * 864e5 && Date.parse(`${d}T00:00:00Z`) <= now;
+  const done = new Set();
+  for (const m of models?.models || []) {
+    const r = byKey.get(m.key);
+    const date = r?.release_date || m.release_date;
+    if (!fresh(date)) continue;
+    done.add(m.key);
+    const who = names.get(m.provider) || m.provider;
+    const whoZh = namesZh.get(m.provider) || who;
+    const pl = priceLine(m.prices?.[0]);
+    const approx = r?.date_exact === false;
+    out.push(item({
+      id: `prices:new-model:${m.key}`, type: 'new-model', status: 'confirmed', provider: m.provider, published_at: at(date),
+      title: `${who} releases ${m.name}`, title_zh: `${whoZh} 发布 ${m.name}`,
+      summary: [pl ? `Official price: ${pl.en}.` : 'Official release.', approx ? APPROX[0] : ''].join(' ').trim(),
+      summary_zh: [pl ? `官方价格：${pl.zh}。` : '官方发布。', approx ? APPROX[1] : ''].join(''),
+      source_url: r?.source_url || m.sources?.specs || m.sources?.pricing || null,
+      links: [{ label: 'API', url: `${SITE}api/v1/models/${m.provider}/${fileId(m.id)}.json` }, ...(m.sources?.pricing ? [{ label: 'pricing', url: m.sources.pricing }] : [])],
+      metrics: { scope: 'maker', model: m.key, release_date: date, date_only: true, ...(approx ? { date_exact: false } : {}), price: m.prices?.[0] ?? null },
+    }));
+  }
+  for (const r of extra || []) {
+    const key = `${r.provider}/${r.id}`;
+    if (done.has(key) || !fresh(r.release_date)) continue;
+    const who = names.get(r.provider) || r.provider;
+    const whoZh = namesZh.get(r.provider) || who;
+    const approx = r.date_exact === false;
+    out.push(item({
+      id: `prices:new-model:${key}`, type: 'new-model', status: 'confirmed', provider: r.provider, published_at: at(r.release_date),
+      title: `${who} releases ${r.name}`, title_zh: `${whoZh} 发布 ${r.name}`,
+      summary: [approx ? APPROX[0] : 'Official release.', 'No official per-token price published.'].join(' '),
+      summary_zh: [approx ? APPROX[1] : '官方发布。', '官方没有公布按 token 计的价格。'].join(''),
+      source_url: r.source_url, links: [],
+      metrics: { scope: 'maker', model: key, release_date: r.release_date, date_only: true, ...(approx ? { date_exact: false } : {}), price: null },
+    }));
+  }
+  return out;
+}
+
 const CLASS = { official: ['official', '官方'], aggregator: ['catalogue', '聚合站'], forum: ['forum', '论坛'], media: ['media', '媒体'] };
 
 // Model signals and posts found by deploy/server/almanac-live.py (durable copy in data/signals.json).

@@ -16,6 +16,7 @@ provider:
 models:
   - id: kimi-k3.1-pro
     name: Kimi K3.1 Pro
+    release_date: 2026-10-24
     status: active
     family: kimi-k3
     context_window: 1048576
@@ -76,7 +77,7 @@ models:
       pricing: https://platform.kimi.com/docs/pricing/chat
       specs: https://platform.kimi.com/docs/guide/kimi-k3-1-pro-quickstart
     verified: 2026-11-30
-    unverified: [release_date, knowledge]
+    unverified: [knowledge]
     notes: >-
       Open weights: https://huggingface.co/moonshotai/Kimi-K3.1-Pro (custom licence). Text, image and video input and strict JSON Schema output per https://platform.kimi.com/docs/guide/use-kimi-vision-model and https://platform.kimi.com/docs/guide/response_format. No exact launch date is published (the changelog lists it under October 2026).
       Always thinks; reasoning_effort low/high/max. Context caching is automatic; default cache TTL 5 min, 1 h
@@ -85,6 +86,7 @@ models:
 
   - id: kimi-k3.1-pro-highspeed
     name: Kimi K3.1 Pro Highspeed
+    release_date: 2026-10-24
     status: active
     family: kimi-k3
     context_window: 1048576
@@ -117,7 +119,7 @@ models:
       pricing: https://platform.kimi.com/docs/pricing/chat
       specs: https://platform.kimi.com/docs/api/models-overview
     verified: 2026-11-30
-    unverified: [max_output, release_date, knowledge, modalities, open_weights, structured_output]
+    unverified: [max_output, knowledge, modalities, open_weights, structured_output]
     notes: >-
       The vision and response_format guides name only kimi-k3.1-pro and kimi-k3, so modalities and structured output are not confirmed for this variant.
       High-speed variant of Kimi K3.1 Pro (about 2-3x output speed). Not offered in the Batch API. The models list

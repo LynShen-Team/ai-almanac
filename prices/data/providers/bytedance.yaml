@@ -45,6 +45,7 @@ models:
 
   - id: doubao-seed-2-1-pro-260915
     name: Doubao Seed 2.1 Pro
+    release_date: 2026-09-15
     aliases:
       - doubao-seed-2-1-pro-260628
     status: active
@@ -82,11 +83,12 @@ models:
       pricing: https://www.volcengine.com/docs/82379/1544106
       specs: https://www.volcengine.com/docs/82379/1330310
     verified: 2026-11-30
-    unverified: [release_date, knowledge, open_weights]
+    unverified: [knowledge, open_weights]
     notes: Modalities are listed under 视觉理解能力 (image, video and PDF document understanding) in the model list; structured output listed under 结构化输出能力. Pricing page name doubao-seed-2.1-pro; single tier for input up to 1024K. doubao-seed-2-1-pro-260628 is priced the same but has a 256K context window. No low-latency tier. cache_read = 缓存命中 price. Cache storage 0.017 CNY per 1M tokens per hour applies to explicit cache (Responses API) only; implicit cache has no storage fee. No separate cache-write price. Ark writes token limits and price tiers in K tokens; converted with K = 1,024 (the text-generation doc writes 131072 as 128K).
 
   - id: doubao-seed-2-1-lite-260915
     name: Doubao Seed 2.1 Lite
+    release_date: 2026-09-15
     status: active
     family: doubao-seed-2.1
     context_window: 1048576
@@ -128,7 +130,7 @@ models:
       pricing: https://www.volcengine.com/docs/82379/1544106
       specs: https://www.volcengine.com/docs/82379/1330310
     verified: 2026-11-30
-    unverified: [release_date, knowledge, open_weights]
+    unverified: [knowledge, open_weights]
     notes: Modalities are listed under 视觉理解能力 (image, video and PDF document understanding) and 音频理解能力 (audio) in the model list; structured output listed under 结构化输出能力. Pricing page name doubao-seed-2.1-lite; single tier for input up to 1024K. Audio input 12.00 CNY/1M (cache hit 2.40) on standard; low-latency 24.00 (4.80); low-priority and batch 6.00 (2.40). cache_read = 缓存命中 price. Cache storage 0.017 CNY per 1M tokens per hour applies to explicit cache (Responses API) only; implicit cache has no storage fee. No separate cache-write price. Ark writes token limits and price tiers in K tokens; converted with K = 1,024 (the text-generation doc writes 131072 as 128K).
 
   - id: doubao-seed-2-1-turbo-260628

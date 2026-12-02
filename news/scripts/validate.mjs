@@ -30,6 +30,14 @@ for (const e of events) {
   seen.add(e.id);
   if (e.ends_at && e.ends_at < e.starts_at) (errors++, console.error(`✗ events.yaml: ${e.id} ends before it starts`));
 }
+const releases = YAML.parse(readFileSync(join(DATA, 'releases.yaml'), 'utf8'), { schema: 'core' }) || [];
+check('releases.yaml', 'releases-source.schema.json', releases);
+const rk = new Set();
+for (const r of releases) {
+  const k = `${r.provider}/${r.id}`;
+  if (rk.has(k)) (errors++, console.error(`✗ releases.yaml: duplicate ${k}`));
+  rk.add(k);
+}
 const cfg = JSON.parse(readFileSync(join(DATA, 'sources.json'), 'utf8'));
 const { $comment, ...rest } = cfg;
 check('sources.json', 'sources.schema.json', { schema: 'https://x/', version: 1, generated_at: '2026-01-01T00:00:00Z', license: 'CC-BY-4.0', status: [], ...rest });

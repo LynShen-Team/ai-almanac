@@ -2094,6 +2094,7 @@ models:
     notes: "Trusted access only (Rosalind, life sciences). Pricing page lists only a short-context (up to 272K input) price. No model page; specs not published. Regional processing (data residency) endpoints +10% for models released on or after 2026-03-05."
   - id: gpt-6.2-astra-law
     name: "GPT-6.2 Astra for Law"
+    release_date: 2026-11-17
     status: active
     open_weights: false
     capabilities:
@@ -2126,10 +2127,11 @@ models:
     sources:
       pricing: https://developers.openai.com/api/docs/pricing
     verified: 2026-11-30
-    unverified: [context_window, max_output, tools, vision, reasoning, structured_output, release_date, knowledge, modalities]
+    unverified: [context_window, max_output, tools, vision, reasoning, structured_output, knowledge, modalities]
     notes: "Legal model configuration. Promotional pricing available at least through 2026-12-31; regular price not stated. Regional processing (data residency) endpoints +10% for models released on or after 2026-03-05. No model page; specs not published."
   - id: gpt-6-astra-law
     name: "GPT-6 Astra for Law"
+    release_date: 2026-09-17
     status: active
     open_weights: false
     capabilities:
@@ -2154,7 +2156,7 @@ models:
     sources:
       pricing: https://developers.openai.com/api/docs/pricing
     verified: 2026-11-30
-    unverified: [context_window, max_output, tools, vision, reasoning, structured_output, release_date, knowledge, modalities]
+    unverified: [context_window, max_output, tools, vision, reasoning, structured_output, knowledge, modalities]
     notes: "Legal model configuration. Promotional pricing available at least through 2026-12-31; regular price not stated. Regional processing (data residency) endpoints +10% for models released on or after 2026-03-05. No model page; specs not published."
   - id: gpt-6.2-astra-healthcare
     name: "GPT-6.2 Astra Healthcare"

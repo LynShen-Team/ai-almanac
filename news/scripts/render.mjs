@@ -168,8 +168,9 @@ export function renderNews({ items, events, generated_at, now, providers = {} },
     .slice(0, 4);
   const soonHtml = soon.length ? `<div class="evs">${soon.map((e) => eventCard(e, L, lang, now)).join('')}</div>` : `<p class="none">${L.soonNone}</p>`;
 
-  // The page keeps to the last 30 days (and at most MAX_ITEMS); news.json has everything.
-  const list = items.filter((i) => now - Date.parse(i.published_at) < 30 * 864e5).slice(0, MAX_ITEMS);
+  // The page keeps to the last 30 days (and at most MAX_ITEMS), new models to the last 90; news.json has everything.
+  const age = (i) => now - Date.parse(i.published_at);
+  const list = items.filter((i) => age(i) < (i.type === 'new-model' ? 90 : 30) * 864e5).filter((i, n, a) => i.type === 'new-model' || a.slice(0, n).filter((x) => x.type !== 'new-model').length < MAX_ITEMS);
   const counts = {};
   for (const i of list) counts[groupOf(i.type)] = (counts[groupOf(i.type)] || 0) + 1;
   const chips = GROUPS.filter(([id]) => id === 'all' || counts[id])

@@ -27,6 +27,44 @@ provider:
 # - structured_output: true where the model page lists 结构化输出 / Structured Output under 能力支持; null otherwise.
 # - open_weights: true only where an official huggingface.co/zai-org card exists for that model; otherwise unverified.
 models:
+  - id: glm-5.4
+    name: GLM-5.4
+    status: active
+    context_window: 1000000
+    max_output: 128000
+    family: glm-5.4
+    release_date: 2026-11-23
+    modalities:
+      input: [text, image, video, file]
+      output: [text]
+    capabilities:
+      tools: true
+      vision: true
+      reasoning: true
+      prompt_caching: true
+      structured_output: null
+    prices:
+      - currency: CNY
+        input: 8
+        output: 28
+        cache_read: 2
+        cache_storage_per_hour: 0
+        note: Cache storage limited-time free.
+      - region: intl
+        currency: USD
+        input: 1.4
+        output: 4.4
+        cache_read: 0.26
+        cache_storage_per_hour: 0
+        note: Cache storage limited-time free.
+        source: https://docs.z.ai/guides/overview/pricing
+    sources:
+      pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
+      specs: https://docs.bigmodel.cn/cn/guide/models/glm-5.4
+    verified: 2026-12-02
+    unverified: [knowledge, open_weights, structured_output]
+    notes: Announced 2026-11-23 (release notes "GLM-5.4 新一代旗舰模型上线"); the API opened 2026-12-02 ("GLM-5.4 模型 API 上线"). Image, video and file input, 1M context, max output 128K.
+
   - id: glm-5.3
     name: GLM-5.3
     status: active
@@ -112,6 +150,7 @@ models:
 
   - id: glm-5.3-flashx
     name: GLM-5.3-FlashX
+    release_date: 2026-09-18
     status: active
     context_window: 1000000
     max_output: 128000
@@ -144,11 +183,12 @@ models:
       pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
       specs: https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5.3-flash
     verified: 2026-11-30
-    unverified: [release_date, knowledge, open_weights]
+    unverified: [knowledge, open_weights]
     notes: Faster GLM-5.3-Flash (about 200 tokens/s). Image, video, file and text input; thinking only.
 
   - id: glm-5.3-flashx-legal
     name: GLM-5.3-FlashX-Legal
+    release_date: 2026-10-12
     status: active
     context_window: 1000000
     max_output: 128000
@@ -181,7 +221,7 @@ models:
       pricing: https://docs.bigmodel.cn/cn/guide/start/pricing
       specs: https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5.3-flash
     verified: 2026-11-30
-    unverified: [release_date, knowledge, open_weights]
+    unverified: [knowledge, open_weights]
     notes: >-
       Legal-domain model. The model page documents it together with glm-5.3-flash / glm-5.3-flashx (same usage,
       image input, thinking only); context and max output from the model overview.
