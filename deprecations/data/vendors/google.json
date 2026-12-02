@@ -9,7 +9,7 @@
     "etag": null,
     "last_modified": null
   },
-  "checked_at": "2026-12-01",
+  "checked_at": "2026-12-02",
   "records": [
     {
       "key": "gemini-3.1-flash-lite",
@@ -98,7 +98,7 @@
       "state": "deprecated",
       "announced": null,
       "shutdown": "2026-12-01",
-      "precision": "earliest",
+      "precision": "exact",
       "replacement": [
         "gemini-3.8-flash"
       ],
@@ -193,7 +193,7 @@
       "state": "deprecated",
       "announced": null,
       "shutdown": "2026-12-01",
-      "precision": "earliest",
+      "precision": "exact",
       "replacement": [
         "gemini-3.5-flash-lite"
       ],
@@ -385,7 +385,7 @@
       "shutdown": "2027-03-31",
       "precision": "earliest",
       "replacement": [
-        "gemini-3.8-live"
+        "gemini-4-live"
       ],
       "replacement_text": null,
       "note": null,
@@ -404,7 +404,7 @@
       "shutdown": "2025-12-09",
       "precision": "exact",
       "replacement": [
-        "gemini-3.8-live"
+        "gemini-4-live"
       ],
       "replacement_text": null,
       "note": null,
@@ -423,7 +423,7 @@
       "shutdown": "2025-12-09",
       "precision": "exact",
       "replacement": [
-        "gemini-3.8-live"
+        "gemini-4-live"
       ],
       "replacement_text": null,
       "note": null,
