@@ -106,6 +106,18 @@
  ],
  "posts": [
   {
+   "id": "news:release-note:a1f9a57058",
+   "type": "release-note",
+   "title": "xhigh and ultra now use Code Mode",
+   "summary": null,
+   "provider": "perplexity",
+   "published_at": "2026-12-02T23:19:27Z",
+   "source_url": "https://docs.perplexity.ai/changelog/changelog",
+   "source": "perplexity-changelog",
+   "class": "official",
+   "seen_at": "2026-12-02T23:19:29Z"
+  },
+  {
    "id": "news:discussion:6772664893",
    "type": "discussion",
    "title": "Anthropic and OpenAI should release their secret internal models",
@@ -2900,5 +2912,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-02T23:04:47Z"
+ "updated_at": "2026-12-02T23:19:42Z"
 }
