@@ -76,6 +76,15 @@ A new model seen only on catalogues or forums is marked `unconfirmed` until the 
   AI category (read 800+ times, through the public list API its own pages use) and DEV Community (api/articles, 30+
   reactions). Not read: Reddit and Lobsters (robots.txt disallows them), LINUX DO (no access without a browser
   check).
+- More official notes, releases and media, each filtered so one busy source cannot flood the page (keywords and a daily
+  cap): Claude Platform, xAI, Perplexity, Groq, Together, Fireworks and Cerebras change logs (Markdown docs), Vertex AI,
+  Mistral, Cohere, DeepMind, Azure updates, AWS What's New (Bedrock), NVIDIA and Meta engineering feeds; GitHub release
+  feeds of the official SDKs and of vLLM, SGLang, llama.cpp, Ollama, Transformers, LangChain, Vercel AI SDK, Codex and
+  Gemini CLI (pre-releases skipped); Hugging Face, Google Research, Microsoft Research and BAIR blogs, The Verge,
+  TechCrunch, Ars Technica, Simon Willison, 量子位 and 少数派 (only posts that name a model or maker). The full list with
+  intervals is `news/v1/sources.json`. Pages that only render in a browser (Volcengine Ark, Baidu Qianfan, Tencent
+  Hunyuan, iFlytek, SenseTime, 01.AI, SiliconFlow, OpenAI's changelog) and sites without a feed (Anthropic and xAI news,
+  Meta AI blog, 机器之心, 36氪) are not read.
 - Livestreams and keynotes: the organiser's own event page, copied by hand with the date it was checked (for example
   aws.amazon.com/events/reinvent, nvidia.com/gtc). YouTube feeds are not read: robots.txt disallows them. Streams play
   only through the platform's official embed player, after a click.

@@ -30,12 +30,12 @@
         "properties": {
           "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
           "kind": { "enum": ["page", "feed", "openrouter", "modelsdev", "hf", "hn", "v2ex", "juejin", "devto"] },
-          "class": { "enum": ["official", "aggregator", "forum"] },
+          "class": { "enum": ["official", "aggregator", "forum", "media"] },
           "provider": { "type": "string" },
           "url": { "type": "string", "format": "uri" },
           "page": { "type": "string", "format": "uri" },
           "every": { "type": "integer", "minimum": 60, "description": "Seconds between reads" },
-          "posts": { "type": "boolean" },
+          "posts": { "enum": [true, false, "diff"], "description": "true: dated entries become posts; diff: new headings since the last read, dated when first seen" },
           "server": { "type": "boolean", "description": "false: read only by the GitHub workflow, not on the web server" },
           "note": { "type": "string" },
           "map": { "type": "object", "additionalProperties": { "type": "string" } },
@@ -45,7 +45,13 @@
           "name_zh": { "type": "string" },
           "nodes": { "type": "array", "items": { "type": "string" } },
           "tags": { "type": "array", "items": { "type": "string" } },
-          "category": { "type": "string" }
+          "category": { "type": "string" },
+          "type": { "type": "string", "description": "Item type of the posts (default release-note)" },
+          "match": { "type": "string", "description": "Keep only posts whose title or text matches this regex; \"makers\": that name a tracked model or maker" },
+          "exclude": { "type": "string", "description": "Skip posts whose title matches this regex" },
+          "max_per_day": { "type": "integer", "minimum": 1 },
+          "models": { "type": "boolean", "description": "false: do not look for new model names in this source" },
+          "bullets": { "type": "boolean", "description": "Dated change log that lists each change as a plain bullet" }
         }
       }
     },

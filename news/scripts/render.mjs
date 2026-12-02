@@ -13,6 +13,8 @@ export const GROUPS = [
   ['plans', 'Plans', '套餐', ['plan-change']],
   ['posts', 'Official posts', '官方发布', ['release-note']],
   ['community', 'Community', '社区', ['discussion']],
+  ['releases', 'Open-source releases', '开源发布', ['sdk-release']],
+  ['media', 'Media & research', '媒体 / 研究', ['article']],
   ['events', 'Livestreams & events', '直播 / 发布会', ['event']],
   ['policy', 'Policy & filings', '政策 / 备案', ['policy', 'filing']],
 ];
@@ -30,6 +32,8 @@ export const TYPE_LABEL = {
   'incident-resolved': ['Resolved', '恢复'],
   'release-note': ['Official', '官方'],
   discussion: ['Community', '社区'],
+  'sdk-release': ['Release', '版本发布'],
+  article: ['Media', '媒体'],
   event: ['Event', '活动'],
   policy: ['Policy', '政策法规'],
   filing: ['Filing', '备案'],
@@ -42,7 +46,9 @@ const S = {
     h1: 'Latest',
     lede: 'New models, price changes, major incidents, official release notes, livestreams and the most discussed community posts, newest first. Items marked unconfirmed were seen only on catalogues or forums.',
     srcAll: 'All sources',
-    srcLabel: 'Community source',
+    srcLabel: 'Source',
+    pvAll: 'All makers',
+    pvLabel: 'Maker',
     updated: 'Updated',
     soon: 'Coming up',
     soonNone: 'No livestream or event scheduled in the coming weeks.',
@@ -78,7 +84,9 @@ const S = {
     h1: '最新动态',
     lede: '新模型、调价、重大故障、官方发布、直播和社区热帖，按时间倒序。标“待确认”的新模型只出现在聚合站或论坛，官方尚未列出。',
     srcAll: '全部来源',
-    srcLabel: '社区来源',
+    srcLabel: '来源',
+    pvAll: '全部厂商',
+    pvLabel: '厂商',
     updated: '更新于',
     soon: '即将开始',
     soonNone: '近期没有已公布的直播或发布会。',
@@ -147,7 +155,7 @@ export function eventCard(e, L, lang, now, { compact = false } = {}) {
   return `<article class="ev ${st}${e.date_only ? ' dated' : ''}" id="ev-${esc(e.id)}"${embed} data-start="${esc(e.starts_at)}" data-stop="${esc(new Date(end).toISOString())}">${tag}<h3>${esc(title)}</h3><p class="who">${esc(who)}${e.location ? ` · ${esc(lang === 'zh' ? e.location_zh : e.location)}` : ''}</p><p class="when">${when}</p><div class="btns">${btns}</div></article>`;
 }
 
-export function renderNews({ items, events, generated_at, now }, lang) {
+export function renderNews({ items, events, generated_at, now, providers = {} }, lang) {
   const L = S[lang];
   const url = `${SITE}news/${lang === 'zh' ? 'zh/' : ''}`;
   const api = lang === 'zh' ? '../../api/' : '../api/';
@@ -168,20 +176,33 @@ export function renderNews({ items, events, generated_at, now }, lang) {
     .map(([id, en, zh]) => `<button type="button" role="tab" aria-selected="${id === 'all'}" data-f="${id}">${esc(lang === 'zh' ? zh : en)}<span>${id === 'all' ? list.length : counts[id]}</span></button>`)
     .join('');
 
-  // Community items can be narrowed by the site they come from (shown under the chips when Community is picked).
-  const srcCount = new Map();
+  // Each kind can be narrowed by the source it comes from (a row under the chips for the picked kind), and the whole
+  // list by maker.
+  const srcName = (i) => (lang === 'zh' && i.metrics?.source_name_zh) || i.metrics?.source_name;
+  const bySrc = {};
   for (const i of list) {
-    if (groupOf(i.type) !== 'community') continue;
-    const k = i.metrics?.source || 'other';
-    const c = srcCount.get(k) || { n: 0, name: (lang === 'zh' && i.metrics?.source_name_zh) || i.metrics?.source_name || k };
+    if (!i.metrics?.source || !i.metrics?.source_name) continue;
+    const g = groupOf(i.type);
+    const m = (bySrc[g] ||= new Map());
+    const c = m.get(i.metrics.source) || { n: 0, name: srcName(i) };
     c.n++;
-    srcCount.set(k, c);
+    m.set(i.metrics.source, c);
   }
-  const srcChips = srcCount.size > 1
-    ? `<div class="srcs" role="group" aria-label="${esc(L.srcLabel)}" hidden><button type="button" aria-pressed="true" data-src="">${esc(L.srcAll)}</button>${[...srcCount]
+  const srcChips = Object.entries(bySrc)
+    .filter(([, m]) => m.size > 1)
+    .map(([g, m]) => `<div class="srcs" role="group" data-for="${g}" aria-label="${esc(L.srcLabel)}" hidden><button type="button" aria-pressed="true" data-src="">${esc(L.srcAll)}</button>${[...m]
       .sort((a, b) => b[1].n - a[1].n)
       .map(([k, c]) => `<button type="button" aria-pressed="false" data-src="${esc(k)}">${esc(c.name)}<span>${c.n}</span></button>`)
-      .join('')}</div>`
+      .join('')}</div>`)
+    .join('');
+  const pvCount = new Map();
+  for (const i of list) if (i.provider) pvCount.set(i.provider, (pvCount.get(i.provider) || 0) + 1);
+  const pvName = (id) => (lang === 'zh' && providers[id]?.name_zh) || providers[id]?.name || id;
+  const pvSel = pvCount.size > 1
+    ? `<label class="pvsel"><span>${esc(L.pvLabel)}</span><select aria-label="${esc(L.pvLabel)}"><option value="">${esc(L.pvAll)}</option>${[...pvCount]
+      .sort((a, b) => b[1] - a[1])
+      .map(([k, n]) => `<option value="${esc(k)}">${esc(pvName(k))} (${n})</option>`)
+      .join('')}</select></label>`
     : '';
 
   let lastDay = '';
@@ -195,6 +216,7 @@ export function renderNews({ items, events, generated_at, now }, lang) {
     const title = (lang === 'zh' && i.title_zh) || i.title;
     const sum = (lang === 'zh' && i.summary_zh) || i.summary;
     const [te, tz] = i.type === 'discussion' && i.metrics?.source_name ? [i.metrics.source_name, i.metrics.source_name_zh || i.metrics.source_name] : TYPE_LABEL[i.type] || [i.type, i.type];
+    const sn = i.type !== 'discussion' && i.metrics?.source_name ? `<span class="sn">${esc(srcName(i))}</span>` : '';
     const badge = i.status === 'unconfirmed' ? `<span class="st un">${L.unconfirmed}</span>` : i.type === 'new-model' && i.metrics?.scope === 'signal' ? `<span class="st ok">${L.confirmed}</span>` : '';
     const links = (i.links || [])
       .filter((l) => l.url !== i.source_url && l.label !== 'API')
@@ -204,7 +226,7 @@ export function renderNews({ items, events, generated_at, now }, lang) {
     const g = groupOf(i.type);
     const sev = i.metrics?.severity ? ` sev-${esc(i.metrics.severity)}` : '';
     rows.push(
-      `<li class="it g-${g}${sev}" id="${esc(i.id.replace(/[^A-Za-z0-9_-]/g, '_'))}" data-g="${g}"${g === 'community' && i.metrics?.source ? ` data-src="${esc(i.metrics.source)}"` : ''}><time datetime="${esc(i.published_at)}">${esc(hm(i.published_at, L.tz))}</time><div class="bd"><p class="mt"><span class="ty">${esc(lang === 'zh' ? tz : te)}</span>${i.provider ? `<span class="pv">${esc(i.provider)}</span>` : ''}${badge}</p><h4>${i.source_url ? `<a href="${esc(i.source_url)}" rel="noopener nofollow">${esc(title)}</a>` : esc(title)}</h4>${sum ? `<p class="sm">${esc(sum)}</p>` : ''}${links ? `<p class="ln">${links}</p>` : ''}</div></li>`,
+      `<li class="it g-${g}${sev}" id="${esc(i.id.replace(/[^A-Za-z0-9_-]/g, '_'))}" data-g="${g}"${i.metrics?.source ? ` data-src="${esc(i.metrics.source)}"` : ''}${i.provider ? ` data-pv="${esc(i.provider)}"` : ''}><time datetime="${esc(i.published_at)}">${esc(hm(i.published_at, L.tz))}</time><div class="bd"><p class="mt"><span class="ty">${esc(lang === 'zh' ? tz : te)}</span>${sn}${i.provider ? `<span class="pv">${esc(pvName(i.provider))}</span>` : ''}${badge}</p><h4>${i.source_url ? `<a href="${esc(i.source_url)}" rel="noopener nofollow">${esc(title)}</a>` : esc(title)}</h4>${sum ? `<p class="sm">${esc(sum)}</p>` : ''}${links ? `<p class="ln">${links}</p>` : ''}</div></li>`,
     );
   }
 
@@ -244,7 +266,7 @@ export function renderNews({ items, events, generated_at, now }, lang) {
 <div class="phead rise"><div><h1>${L.h1}</h1><p class="lede">${L.lede}</p></div><p class="meta">${L.updated} ${esc(generated_at.slice(0, 16).replace('T', ' '))} UTC</p></div>
 <section class="soon rise" style="--i:1" aria-labelledby="soon-h"><h2 id="soon-h">${L.soon}</h2>${soonHtml}</section>
 <div class="nlay"><div class="nmain">
-<div class="chips rise" style="--i:2" role="tablist" aria-label="${esc(L.h1)}">${chips}</div>${srcChips}
+<div class="chips rise" style="--i:2" role="tablist" aria-label="${esc(L.h1)}">${chips}</div><div class="subf">${srcChips}${pvSel}</div>
 <ol class="feed rise" style="--i:3">${rows.join('\n')}</ol>
 <p class="none" id="empty" hidden>${L.empty}</p>
 </div>
@@ -282,7 +304,11 @@ h2{font:600 22px/1.2 var(--aa-serif);margin:0 0 12px}
 .chips button{flex:none;display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--aa-rule);background:var(--aa-card);color:var(--aa-ink-2);font:inherit;font-size:13.5px;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
 .chips button span{font-size:12px;color:var(--aa-ink-3);font-variant-numeric:tabular-nums}
 .chips button[aria-selected=true]{background:var(--aa-ink);border-color:var(--aa-ink);color:var(--aa-bg)}.chips button[aria-selected=true] span{color:inherit;opacity:.7}
-.srcs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.srcs[hidden]{display:none}
+.subf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:0 0 8px}
+.srcs{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 auto;min-width:0}.srcs[hidden]{display:none}
+.pvsel{display:inline-flex;align-items:center;gap:8px;margin-left:auto;font-size:12.5px;color:var(--aa-ink-3)}
+.pvsel select{height:28px;max-width:200px;padding:0 8px;border-radius:999px;border:1px solid var(--aa-rule);background:var(--aa-card);color:var(--aa-ink);font:inherit;font-size:12.5px}
+.sn{color:var(--aa-ink-3)}
 .srcs button{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--aa-rule);background:transparent;color:var(--aa-ink-2);font:inherit;font-size:12.5px;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
 .srcs button span{font-size:11.5px;color:var(--aa-ink-3);font-variant-numeric:tabular-nums}.srcs button:hover{background:var(--aa-hover)}
 .srcs button[aria-pressed=true]{border-color:var(--aa-ink);color:var(--aa-ink);font-weight:600}
@@ -327,14 +353,17 @@ document.querySelectorAll('[data-local]').forEach(function(el){var a=new Date(el
 function left(ms){var m=Math.max(0,Math.round(ms/60000)),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mm=m%60;return lang==='zh'?(d?d+' 天 ':'')+(d||h?h+' 小时 ':'')+mm+' 分':(d?d+'d ':'')+(d||h?h+'h ':'')+mm+'m'}
 function tick(){var now=Date.now();document.querySelectorAll('[data-cd]').forEach(function(el){var s=Date.parse(el.dataset.cd),e=Date.parse(el.dataset.end),card=el.closest('.ev');if(now>=s&&now<=e){el.textContent=el.dataset.lLive;card&&card.classList.add('live')}else if(now<s){el.textContent=el.dataset.lSoon+' '+left(s-now);card&&card.classList.remove('live')}else{el.textContent=lang==='zh'?'已结束':'Ended';card&&card.classList.remove('live')}})}
 tick();setInterval(tick,30000);
-var chips=document.querySelectorAll('.chips button'),items=document.querySelectorAll('.feed li'),empty=document.getElementById('empty'),srcs=document.querySelector('.srcs'),cur='all',src='';
-function show(g,s){cur=g;src=g==='community'?(s||''):'';var any=0;chips.forEach(function(c){c.setAttribute('aria-selected',c.dataset.f===g?'true':'false')});
-if(srcs){srcs.hidden=g!=='community';srcs.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.src===src?'true':'false')})}
+var chips=document.querySelectorAll('.chips button'),items=document.querySelectorAll('.feed li'),empty=document.getElementById('empty'),rows=document.querySelectorAll('.srcs'),sel=document.querySelector('.pvsel select'),cur='all',src='',pv='';
+function show(g,s,p){cur=g;src=s||'';if(p!==undefined)pv=p||'';var any=0;chips.forEach(function(c){c.setAttribute('aria-selected',c.dataset.f===g?'true':'false')});
+rows.forEach(function(r){var on=r.dataset.for===g;r.hidden=!on;if(!on)return;r.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.src===src?'true':'false')})});
+if(sel)sel.value=pv;
 var day=null,dayHas=0;
-items.forEach(function(li){if(li.classList.contains('day')){if(day)day.classList.toggle('hide',!dayHas);day=li;dayHas=0;return}var on=(g==='all'||li.dataset.g===g)&&(!src||li.dataset.src===src);li.classList.toggle('hide',!on);if(on){dayHas=1;any=1}});if(day)day.classList.toggle('hide',!dayHas);empty.hidden=!!any}
-function keep(){try{history.replaceState(null,'',cur==='all'?location.pathname:'#'+cur+(src?'/'+src:''))}catch(e){}}
-chips.forEach(function(c){c.addEventListener('click',function(){show(c.dataset.f);keep()})});
-if(srcs)srcs.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){show('community',b.dataset.src);keep()})});
+items.forEach(function(li){if(li.classList.contains('day')){if(day)day.classList.toggle('hide',!dayHas);day=li;dayHas=0;return}var on=(g==='all'||li.dataset.g===g)&&(!src||li.dataset.src===src)&&(!pv||li.dataset.pv===pv);li.classList.toggle('hide',!on);if(on){dayHas=1;any=1}});if(day)day.classList.toggle('hide',!dayHas);empty.hidden=!!any}
+function keep(){var p=[cur];if(src)p.push(src);if(pv)p.push('@'+pv);var h=p.join('/');try{history.replaceState(null,'',h==='all'?location.pathname:'#'+h)}catch(e){}}
+chips.forEach(function(c){c.addEventListener('click',function(){show(c.dataset.f,'');keep()})});
+rows.forEach(function(r){r.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){show(r.dataset.for,b.dataset.src);keep()})})});
+if(sel)sel.addEventListener('change',function(){show(cur,src,sel.value);keep()});
 document.querySelectorAll('[data-side-f]').forEach(function(b){b.addEventListener('click',function(){var c=document.querySelector('.chips [data-f="'+b.dataset.sideF+'"]');if(!c)return;var on=c.getAttribute('aria-selected')==='true';(on?document.querySelector('.chips [data-f="all"]'):c).click();document.querySelectorAll('[data-side-f]').forEach(function(x){x.classList.toggle('on',!on&&x===b)})})});
-var h=location.hash.slice(1).split('/');if(h[0]&&document.querySelector('.chips [data-f="'+h[0]+'"]'))show(h[0],h[1]);
+var h=decodeURIComponent(location.hash.slice(1)).split('/'),hp=(h.filter(function(x){return x.charAt(0)==='@'})[0]||'').slice(1),hs=h.filter(function(x,i){return i>0&&x.charAt(0)!=='@'})[0]||'';
+if(h[0]&&document.querySelector('.chips [data-f="'+h[0]+'"]'))show(h[0],hs,hp);else if(hp)show('all','',hp);
 })();`;
