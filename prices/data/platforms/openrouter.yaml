@@ -650,8 +650,8 @@ models:
       output: [text]
     prices:
       - currency: USD
-        input: 0.83669
-        output: 1.544
+        input: 0.81641
+        output: 1.5581
         cache_read: 0.2
     sources:
       pricing: https://openrouter.ai/deepseek/deepseek-v4-pro
@@ -689,7 +689,7 @@ models:
     prices:
       - currency: USD
         input: 0.051
-        output: 0.567
+        output: 0.48
         cache_read: 0.018
       - tier: batch
         currency: USD
