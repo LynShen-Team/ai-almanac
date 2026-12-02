@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://loop.firmiana.si/news/v1/releases-source.schema.json",
+  "title": "news/data/releases.yaml: official release dates of new models",
+  "description": "Models not in the price dataset yet, and the announcement link for those that are. Only the maker's own sources.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["provider", "id", "name", "release_date", "source_url"],
+    "properties": {
+      "provider": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+      "id": { "type": "string", "minLength": 1, "description": "The maker's API model id" },
+      "name": { "type": "string", "minLength": 1 },
+      "release_date": { "type": "string", "format": "date" },
+      "date_exact": { "type": "boolean", "description": "false: the official page gives no exact date; release_date is the earliest date it shows" },
+      "source_url": { "type": "string", "format": "uri", "description": "The maker's own announcement, changelog or model page" },
+      "note": { "type": "string" }
+    }
+  }
+}

@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import YAML from 'yaml';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
-import { ROOT, DATA, SITE, readJson, isoSec, stateText, stateFromBuild, diffStates, incidentItems, signalItems, eventItems, eventState, mergeItems, normalizeForeign, canon } from './lib.mjs';
+import { ROOT, DATA, SITE, readJson, isoSec, stateText, stateFromBuild, diffStates, incidentItems, signalItems, releaseItems, eventItems, eventState, mergeItems, normalizeForeign, canon } from './lib.mjs';
 import { renderNews } from './render.mjs';
 import { toIcs } from './ics.mjs';
 
@@ -47,6 +47,8 @@ const built = {
 const cfg = JSON.parse(readFileSync(join(DATA, 'sources.json'), 'utf8'));
 const events = YAML.parse(readFileSync(join(DATA, 'events.yaml'), 'utf8'), { schema: 'core' }) || [];
 check('events-source.schema.json', events);
+const releases = YAML.parse(readFileSync(join(DATA, 'releases.yaml'), 'utf8'), { schema: 'core' }) || [];
+check('releases-source.schema.json', releases);
 const signals = readJson(join(DATA, 'signals.json'), { version: 1, models: [], posts: [] });
 check('signals.schema.json', signals);
 const store = readJson(join(DATA, 'changes.json'), { schema: `${SCHEMA_BASE}news.schema.json`, version: 1, generated_at: at, license: 'CC-BY-4.0', description: 'Recorded change log (prices and plans), newest first.', items: [] });
@@ -88,7 +90,8 @@ const pageProviders = { ...providers };
 for (const x of [...(built.models?.providers || []), ...(built.offers?.platforms || [])]) pageProviders[x.id] = { name: x.name, name_zh: x.name_zh };
 let sig = signalItems(signals, cfg.signals, providers, datasetIndex);
 // A spotted model that is now in the dataset is shown once: the dataset item gets the signal's sources.
-const changeItems = mergeItems(pending, store.items);
+// New models by official release date come first, so they replace the dated-at-build 'added' item of the same id.
+const changeItems = mergeItems(releaseItems(built.models, releases, NOW), pending, store.items);
 const byModel = new Map(changeItems.filter((i) => i.type === 'new-model' && i.metrics?.model).map((i) => [i.metrics.model, i]));
 sig = sig.filter((s) => {
   const k = s.metrics?.in_dataset;

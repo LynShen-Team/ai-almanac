@@ -47,6 +47,7 @@ BROWSER_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Ge
 MAX_BYTES = 12 * 1024 * 1024
 HOST_GAP = 1.0  # seconds between two requests to the same host
 POST_DAYS = 14  # on a source's first read, keep posts from the last two weeks
+FRESH_DAYS = 7  # a model a source dates within this many days counts as new even on the source's first read
 KEEP_POST_DAYS = 120
 STATUS_EVERY = {"statuspage": 60, "incidentio": 60, "gcp": 120, "xai": 120, "volcengine": 180, "aliyun": 300, "flashduty": 180}
 
@@ -951,8 +952,11 @@ def read_signal_source(f, src, cfg, sig, sstate, baseline):
         c = canon(name)
         is_new = c not in seen
         new_seen.add(c)
+        # The first read of a source only records what is there, except models the source itself dates within the
+        # last week (catalogue 'created', feed dates): those are new whenever this source was first read.
+        fresh = baseline and when and when != t and 0 <= t - when < FRESH_DAYS * 86400
         if is_new or c in sig.by_canon:
-            sig.model(src, name, pid, url, when if not baseline else t, baseline or not is_new, seen_before)
+            sig.model(src, name, pid, url, when if (fresh or not baseline) else t, (baseline and not fresh) or not is_new, seen_before)
     if new_seen != seen:
         sstate["seen"] = sorted(new_seen)
         sig.changed = True
