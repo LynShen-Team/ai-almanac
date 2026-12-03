@@ -169,6 +169,30 @@
  ],
  "posts": [
   {
+   "id": "news:sdk-release:33f1fe0960",
+   "type": "sdk-release",
+   "title": "@ai-sdk/zai@3.0.63",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-03T19:47:33Z",
+   "source_url": "https://github.com/vercel/ai/releases/tag/%40ai-sdk%2Fzai%403.0.63",
+   "source": "vercel-ai-releases",
+   "class": "official",
+   "seen_at": "2026-12-03T19:49:39Z"
+  },
+  {
+   "id": "news:sdk-release:4ac0ec76f6",
+   "type": "sdk-release",
+   "title": "@ai-sdk/xai@5.0.56",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-03T19:47:31Z",
+   "source_url": "https://github.com/vercel/ai/releases/tag/%40ai-sdk%2Fxai%405.0.56",
+   "source": "vercel-ai-releases",
+   "class": "official",
+   "seen_at": "2026-12-03T19:49:39Z"
+  },
+  {
    "id": "news:sdk-release:c4d81ba822",
    "type": "sdk-release",
    "title": "vertex-sdk-v1.1.5",
@@ -3706,5 +3730,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-03T19:34:38Z"
+ "updated_at": "2026-12-03T19:49:47Z"
 }
