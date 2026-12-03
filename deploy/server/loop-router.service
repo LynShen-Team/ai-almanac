@@ -4,6 +4,9 @@
 # Secret in /etc/loop-firmiana/router.env (root:loopdeploy 0640): LOOP_ROUTER_SECRET=<64 hex>.
 # Shared pool keys (optional) in /etc/loop-firmiana/router-pool.json (root:loopdeploy 0640):
 #   {"keys": {"openrouter": ["sk-or-..."], "zai": ["..."]}}  Only providers marked pool: true are used.
+# Console sign-in (Google, LINUX DO) in /etc/loop-firmiana/oauth.env (root:loopdeploy 0640):
+#   LOOP_GOOGLE_CLIENT_ID / _SECRET, LOOP_LINUXDO_CLIENT_ID / _SECRET (the LynShen OAuth apps; their callbacks on
+#   www.lynshen.org are forwarded here, see lynshen-oauth-broker.caddy).
 [Unit]
 Description=Loop router: one key over free LLM APIs
 Wants=network-online.target
@@ -13,6 +16,8 @@ After=network-online.target
 User=loopdeploy
 Group=loopdeploy
 EnvironmentFile=/etc/loop-firmiana/router.env
+EnvironmentFile=-/etc/loop-firmiana/oauth.env
+Environment=LOOP_PUBLIC_ORIGIN=https://loop.firmiana.si
 Environment=LOOP_ROUTER_LISTEN=127.0.0.1:8797
 Environment=LOOP_ROUTER_DATA=/var/lib/loop-router
 Environment=LOOP_ROUTER_CATALOGUE=/srv/loop-firmiana/current/prices/v1/free-router.json

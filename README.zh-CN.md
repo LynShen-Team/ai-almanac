@@ -50,7 +50,7 @@ curl -s https://loop.firmiana.si/api/v1/changes.json | jq '.items[:5][] | [.publ
 ## 一个 key 用全部免费大模型
 
 [`router/`](router/) 把你手上的免费 API（Gemini、Groq、OpenRouter、魔搭、硅基流动、智谱等）合到一个 OpenAI 兼容的 key 和 base URL 后面：
-自己运行 `npx loop-free-router`，或者在 https://loop.firmiana.si/prices/zh/free.html 用托管版。服务商列表在 `prices/v1/free-router.json`。
+自己运行 `npx loop-free-router`，或者登录控制台 https://loop.firmiana.si/console/zh/ 用托管版。服务商列表在 `prices/v1/free-router.json`。
 
 ## 数据从哪来
 

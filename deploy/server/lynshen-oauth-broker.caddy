@@ -1,0 +1,12 @@
+# On lynshen-fr, /opt/migration-ingress/Caddyfile, inside the https://www.lynshen.org { … } block before the final
+# `handle { reverse_proxy 127.0.0.1:8080 … }`. The Loop console signs in with the LynShen Google and LINUX DO OAuth
+# apps, whose redirect URIs are registered on www.lynshen.org. Loop's sign-ins carry a state starting with "loop."
+# (the gateway's own states are base64url and never contain a dot), and only those go on to Loop, with the same query.
+@loop_oauth {
+    path /auth/google/callback /auth/linuxdo/callback
+    expression `{query.state}.startsWith("loop.")`
+}
+handle @loop_oauth {
+    header Cache-Control "no-store"
+    redir https://loop.firmiana.si/router{uri} 302
+}

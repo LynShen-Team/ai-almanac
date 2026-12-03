@@ -25,23 +25,9 @@ const STR = {
     skipped: 'Checked with no free API offer on 2026-12-03: Anthropic, Mistral, Together, DeepInfra, xAI, DeepSeek, MiniMax, StepFun, SambaNova, Chutes, Novita, Hugging Face (free accounts). GitHub Models is retired.',
     getKey: 'Get a key',
     agg: 'One key for all of them',
-    aggLede: 'Put the free keys you have behind one OpenAI-compatible key and base URL. model "auto" tries the strongest free model first and moves on when one runs out.',
-    tabs: ['Your keys, hosted', 'Shared key', 'Run it yourself'],
-    hostLede: 'Paste the keys you have. They are encrypted with your Loop key, which we do not keep, so they can only be read while a request with it is served.',
-    make: 'Create my Loop key',
-    making: 'Creating…',
-    shown: 'Shown once. Keep it somewhere safe.',
-    copy: 'Copy',
-    copied: 'Copied',
-    poolLede: (n) => `Keys the site keeps for providers whose terms allow an app to serve its users. ${n} requests a day per key, one key per address a day.`,
-    poolBtn: 'Get a shared key',
-    poolAgree: 'I will not use it to resell access, and accept that it may stop at any time.',
-    poolClosed: 'The shared pool is not open yet.',
-    poolIn: 'In the pool',
-    localLede: 'Your keys never leave your computer. Needs Node.js 20 or later.',
-    localSteps: ['Write the config and see where to get each key:', 'Paste your keys into the config file, then start it:', 'Point any OpenAI-compatible client at it:'],
-    terms: { allows_proxy_own_app: 'Terms allow apps to serve users', forbids_sharing: 'Your own use only', unclear: 'Terms unclear: own use' },
-    err: 'Something went wrong: ',
+    aggLede: (n) => `Sign in, add the free keys you have from ${n} providers, and use them all through one OpenAI-compatible key and base URL.`,
+    toConsole: 'Open the console',
+    orLocal: 'or run it yourself:',
   },
   zh: {
     title: '大模型 API 免费额度 · Loop',
@@ -64,23 +50,9 @@ const STR = {
     skipped: '2026-12-03 查过、暂无免费 API 额度的：Anthropic、Mistral、Together、DeepInfra、xAI、DeepSeek、MiniMax、阶跃星辰、SambaNova、Chutes、Novita、Hugging Face（免费账号）。GitHub Models 已下线。',
     getKey: '申请 key',
     agg: '一个 key 用全部',
-    aggLede: '把你有的免费 key 合到一个 OpenAI 兼容的 key 和 base URL 后面。模型填 auto 时先用最强的免费模型，额度用完自动换下一家。',
-    tabs: ['托管你的 key', '公用 key', '自己运行'],
-    hostLede: '填上你申请到的 key。它们用你的 Loop key 加密保存，我们不存 Loop key，只有带着它的请求才能解开。',
-    make: '生成我的 Loop key',
-    making: '生成中…',
-    shown: '只显示这一次，请保存好。',
-    copy: '复制',
-    copied: '已复制',
-    poolLede: (n) => `本站为条款允许「应用给用户用」的服务商准备的 key。每个 key 每天 ${n} 次，每个地址每天领一个。`,
-    poolBtn: '领取公用 key',
-    poolAgree: '不拿去转卖，也接受它随时可能停用。',
-    poolClosed: '公用池还没开放。',
-    poolIn: '池里有',
-    localLede: 'key 不离开你的电脑。需要 Node.js 20 以上。',
-    localSteps: ['生成配置，并列出每家 key 的申请地址：', '把 key 填进配置文件，然后启动：', '任何 OpenAI 兼容的客户端都能接：'],
-    terms: { allows_proxy_own_app: '条款允许应用给用户用', forbids_sharing: '仅限自己用', unclear: '条款未写明：自己用' },
-    err: '出错了：',
+    aggLede: (n) => `登录后填上你在这 ${n} 家申请的免费 key，合成一个 OpenAI 兼容的 key 和 base URL。`,
+    toConsole: '进入控制台',
+    orLocal: '或在自己电脑上运行：',
   },
 };
 
@@ -111,50 +83,22 @@ ${lines ? `<ul class="fl">${lines}</ul>` : ''}
 <p class="mut fs"><a href="${esc(o.source)}" rel="noopener" target="_blank">${esc(hostOf(o.source))}</a> · ${S.checked(o.verified)}</p></li>`;
 }
 
-const POOL_DAILY = 50;
-
 function aggregate(router, lang, S, siteUrl) {
   if (!router.providers.length) return '';
-  const name = (p) => (lang === 'zh' && p.name_zh ? p.name_zh : p.name);
-  const api = new URL(siteUrl).origin + '/router';
-  const rows = router.providers
-    .map((p) => `<label class="kr"><span class="kn">${esc(name(p))}<small>${esc(S.terms[p.terms.verdict])}</small></span><input type="password" autocomplete="off" spellcheck="false" name="${esc(p.id)}" placeholder="${esc(p.env[0])}"><a href="${esc(p.key_url)}" rel="noopener" target="_blank">${S.getKey} ↗</a></label>`)
-    .join('');
-  const pool = router.providers.filter((p) => p.pool).map(name).join(lang === 'zh' ? '、' : ', ');
-  const code = (t) => `<div class="cb"><code>${esc(t)}</code><button type="button" class="cp">${S.copy}</button></div>`;
-  return `<section class="agg box" data-api="${esc(api)}" data-copied="${esc(S.copied)}" data-making="${esc(S.making)}" data-err="${esc(S.err)}" data-closed="${esc(S.poolClosed)}">
-<h2>${S.agg}</h2><p class="mut">${esc(S.aggLede)}</p>
-<div class="seg atabs" role="tablist">${S.tabs.map((t, i) => `<button type="button" role="tab" data-v="${i}" aria-pressed="${i === 0}">${esc(t)}</button>`).join('')}</div>
-<div class="ap" data-p="0"><p class="mut">${esc(S.hostLede)}</p><form class="kform">${rows}<button type="submit" class="go" data-shown="${esc(S.shown)}">${S.make}</button></form><div class="out" hidden></div></div>
-<div class="ap" data-p="1" hidden><p class="mut">${esc(S.poolLede(POOL_DAILY))}</p><p class="mut">${S.poolIn}: ${esc(pool || '—')}</p><label class="agree"><input type="checkbox"> ${esc(S.poolAgree)}</label><button type="button" class="go pool" disabled>${S.poolBtn}</button><div class="out" hidden></div></div>
-<div class="ap" data-p="2" hidden><p class="mut">${esc(S.localLede)}</p><ol class="steps"><li>${esc(S.localSteps[0])}${code('npx loop-free-router init')}</li><li>${esc(S.localSteps[1])}${code('npx loop-free-router')}</li><li>${esc(S.localSteps[2])}${code('base URL http://127.0.0.1:4141/v1 · model auto')}</li></ol></div>
-<template class="res"><p class="mut ok"></p><div class="cb"><code class="ku"></code><button type="button" class="cp">${S.copy}</button></div><div class="cb"><code class="kk"></code><button type="button" class="cp">${S.copy}</button></div><pre class="ex"></pre></template>
-</section>`;
+  const con = new URL(siteUrl).origin + '/console/' + (lang === 'zh' ? 'zh/' : '');
+  return `<section class="agg box"><div><h2>${S.agg}</h2><p class="mut">${esc(S.aggLede(router.providers.length))}</p></div><div class="agg-go"><a class="btn ink" href="${esc(con)}">${S.toConsole} →</a><p class="mut">${esc(S.orLocal)} <code>npx loop-free-router</code></p></div></section>`;
 }
 
-const CSS = `.agg{margin:0 0 18px;padding:18px 20px}
-.agg h2{margin:0 0 4px;font:600 20px/1.3 var(--aa-serif)}
-.agg>.mut{margin:0 0 12px;max-width:68ch}
-.atabs{margin:0 0 12px}
-.ap .mut{margin:0 0 10px;font-size:13.5px}
-.kform{display:grid;gap:6px;max-width:760px}
-.kr{display:grid;grid-template-columns:minmax(120px,190px) 1fr auto;gap:10px;align-items:center}
-.kn{font-weight:600;font-size:14px;display:flex;flex-direction:column}
-.kn small{font-weight:400;font-size:11.5px;color:var(--aa-ink-3)}
-.kr input{min-width:0;padding:7px 10px;border:1px solid var(--aa-rule);border-radius:8px;background:var(--aa-bg);color:inherit;font:13px/1.2 var(--aa-mono,ui-monospace,monospace)}
-.kr a,.fapi a{font-size:13px;white-space:nowrap}
-.go{justify-self:start;margin-top:8px;padding:8px 16px;border:0;border-radius:999px;background:var(--aa-ink);color:var(--aa-bg);font:600 14px/1 inherit;cursor:pointer}
-.go[disabled]{opacity:.4;cursor:default}
-.agree{display:block;margin:0 0 4px;font-size:13.5px}
-.out{margin-top:12px}
-.cb{display:flex;gap:8px;align-items:center;margin:6px 0;max-width:760px}
-.cb code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;padding:7px 10px;border-radius:8px;background:var(--aa-bg-2);font-size:13px}
-.cp{padding:6px 10px;border:1px solid var(--aa-rule);border-radius:8px;background:none;color:inherit;font-size:12.5px;cursor:pointer}
-.ex{max-width:760px;overflow-x:auto;margin:8px 0 0;padding:10px 12px;border-radius:8px;background:var(--aa-bg-2);font-size:12.5px}
-.steps{margin:0;padding-left:20px;font-size:13.5px}.steps li{margin:0 0 8px}
+const CSS = `.agg{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;margin:0 0 18px;padding:18px 22px}
+.agg h2{margin:0 0 2px;font:600 19px/1.3 var(--aa-serif)}
+.agg .mut{margin:0;font-size:13.5px;max-width:60ch}
+.agg-go{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.agg-go .mut{font-size:12.5px}
+.agg .btn.ink{display:inline-flex;align-items:center;height:38px;padding:0 18px;border-radius:999px;background:var(--aa-ink);color:var(--aa-card);font-weight:600;font-size:14px;text-decoration:none}
+@media(max-width:640px){.agg-go{align-items:flex-start}}
+.fapi a{font-size:13px;white-space:nowrap}
 .fapi{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:2px 0 6px;font-size:12px}
 .fapi code{padding:1px 6px;border-radius:4px;background:var(--aa-bg-2);overflow-wrap:anywhere}
-@media(max-width:560px){.kr{grid-template-columns:1fr auto}.kr input{grid-column:1/-1;grid-row:2}}
 .grid{columns:3 300px;column-gap:14px}
 .fc{break-inside:avoid;margin-bottom:14px;padding:16px 18px 6px}
 .fc h2{display:flex;align-items:center;gap:8px;margin:0 0 4px;font:600 18px/1.3 var(--aa-serif)}
@@ -179,16 +123,6 @@ const JS = `(function(){var d=document,kind='all',reg='all',cards=[].slice.call(
 function run(){var n=0;cards.forEach(function(c){var k=0;[].forEach.call(c.querySelectorAll('.fq'),function(o){var ok=kind==='all'||o.dataset.kind===kind;o.hidden=!ok;if(ok)k++});var ok=k>0&&(reg==='all'||c.dataset.region===reg);c.hidden=!ok;if(ok)n++});d.querySelector('.empty').hidden=n>0}
 function seg(sel,set){d.querySelector(sel).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b)});set(b.dataset.v);run()})}
 seg('.kinds',function(v){kind=v});seg('.regs',function(v){reg=v});
-var a=d.querySelector('.agg');if(!a)return;var API=a.dataset.api;
-d.querySelector('.atabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b)});[].forEach.call(a.querySelectorAll('.ap'),function(p){p.hidden=p.dataset.p!==b.dataset.v})});
-a.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.previousElementSibling.textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){var o=b.textContent;b.textContent=a.dataset.copied;setTimeout(function(){b.textContent=o},1500)},function(){})});
-function show(box,j,ok){var t=a.querySelector('template.res').content.cloneNode(true);t.querySelector('.ok').textContent=ok;t.querySelector('.ku').textContent=j.base_url;t.querySelector('.kk').textContent=j.api_key;t.querySelector('.ex').textContent=['curl '+j.base_url+'/chat/completions','-H \\'Authorization: Bearer '+j.api_key+'\\'','-H \\'Content-Type: application/json\\'','-d \\''+JSON.stringify({model:'auto',messages:[{role:'user',content:'hi'}]})+'\\''].join(' ');box.textContent='';box.appendChild(t);box.hidden=false}
-function fail(box,m){box.textContent=a.dataset.err+m;box.hidden=false}
-function post(path,body){return fetch(API+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error&&j.error.message||r.status);return j})})}
-var f=a.querySelector('.kform');f.addEventListener('submit',function(e){e.preventDefault();var keys={};[].forEach.call(f.querySelectorAll('input'),function(i){if(i.value.trim())keys[i.name]=i.value.trim()});var g=f.querySelector('.go'),o=g.textContent,box=f.nextElementSibling;g.disabled=true;g.textContent=a.dataset.making;post('/api/keys',{keys:keys}).then(function(j){[].forEach.call(f.querySelectorAll('input'),function(i){i.value=''});show(box,j,g.dataset.shown||'')},function(x){fail(box,x.message)}).then(function(){g.disabled=false;g.textContent=o})});
-var pp=a.querySelector('[data-p="1"]'),cb=pp.querySelector('.agree input'),pb=pp.querySelector('.pool');cb.addEventListener('change',function(){pb.disabled=!cb.checked});
-fetch(API+'/api/pool').then(function(r){return r.json()}).then(function(j){if(!j.open){pb.disabled=true;cb.disabled=true;var b=pp.querySelector('.out');b.textContent=a.dataset.closed;b.hidden=false}},function(){});
-pb.addEventListener('click',function(){pb.disabled=true;post('/api/pool-key',{agree:true}).then(function(j){show(pp.querySelector('.out'),j,'')},function(x){fail(pp.querySelector('.out'),x.message)})});
 })();`;
 
 export function renderFreePages({ free, router = { providers: [] }, dist, siteUrl }) {

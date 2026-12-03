@@ -28,10 +28,10 @@ curl http://127.0.0.1:4141/v1/chat/completions -H "Authorization: Bearer $LOCAL_
 
 ## Hosted
 
-On https://loop.firmiana.si/prices/free.html you can paste your keys and get one Loop key (`lr-…`) for
-`https://loop.firmiana.si/router/v1`. Your provider keys are encrypted with a key derived from your Loop key; we keep
-only a hash of the Loop key, so the stored files alone cannot be read. There is also a small shared pool (`lrp-…`
-keys, a few requests a day) for providers whose terms let an app serve its users with its own key.
+Sign in to the console at https://loop.firmiana.si/console/ with Google or LINUX DO, add the free keys you have, and
+use your Loop key (`lr-…`) with `https://loop.firmiana.si/router/v1`. Accounts are stored encrypted with a server key;
+Loop keys and sessions only as hashes. An account with no keys of its own uses a small shared pool (a few requests a
+day), only of providers whose terms let an app serve its users with its own key.
 
 Respect each provider's terms: some free tiers are for development only, and none allow selling access.
 
