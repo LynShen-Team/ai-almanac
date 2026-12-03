@@ -159,6 +159,18 @@
    "seen_at": "2026-12-02T20:19:23Z"
   },
   {
+   "id": "news:release-note:7cf8b91d7c",
+   "type": "release-note",
+   "title": "How Leave a Nest’s CIO caught an outdated slide with his dot",
+   "summary": "The day before a seminar, George Yoshida’s dot spotted an outdated slide.",
+   "provider": "openai",
+   "published_at": "2026-12-02T20:00:00Z",
+   "source_url": "https://openai.com/business/customer-stories/leave-a-nest",
+   "source": "openai-news",
+   "class": "official",
+   "seen_at": "2026-12-03T00:34:17Z"
+  },
+  {
    "id": "news:release-note:e9da65c7bf",
    "type": "release-note",
    "title": "Amazon Ergo 1.0 on the Orchestrator API",
@@ -2924,5 +2936,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-03T00:19:55Z"
+ "updated_at": "2026-12-03T00:34:39Z"
 }
