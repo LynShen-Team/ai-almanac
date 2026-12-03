@@ -223,6 +223,18 @@
    "seen_at": "2026-12-03T07:04:36Z"
   },
   {
+   "id": "news:sdk-release:2070fa5a1d",
+   "type": "sdk-release",
+   "title": "b12949: jinja: use bitmask for input marking (#33553)",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-02T17:46:17Z",
+   "source_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12949",
+   "source": "llama-cpp-releases",
+   "class": "official",
+   "seen_at": "2026-12-03T09:04:40Z"
+  },
+  {
    "id": "news:sdk-release:949a7b8638",
    "type": "sdk-release",
    "title": "Patch release v5.25.1",
@@ -3298,5 +3310,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-03T08:49:37Z"
+ "updated_at": "2026-12-03T09:04:47Z"
 }
