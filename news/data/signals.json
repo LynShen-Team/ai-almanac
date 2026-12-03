@@ -106,6 +106,18 @@
  ],
  "posts": [
   {
+   "id": "news:release-note:7fd7529d2a",
+   "type": "release-note",
+   "title": "AI Content Marking & Detection documentation",
+   "summary": null,
+   "provider": "perplexity",
+   "published_at": "2026-12-03T00:04:29Z",
+   "source_url": "https://docs.perplexity.ai/changelog/changelog",
+   "source": "perplexity-changelog",
+   "class": "official",
+   "seen_at": "2026-12-03T00:04:30Z"
+  },
+  {
    "id": "news:release-note:a1f9a57058",
    "type": "release-note",
    "title": "xhigh and ultra now use Code Mode",
@@ -2912,5 +2924,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-02T23:49:35Z"
+ "updated_at": "2026-12-03T00:04:42Z"
 }
