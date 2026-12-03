@@ -21,6 +21,12 @@
      "class": "aggregator",
      "url": "https://openrouter.ai/minimax/minimax-m4",
      "seen_at": "2026-12-03T15:24:49Z"
+    },
+    {
+     "source": "hacker-news",
+     "class": "forum",
+     "url": "https://news.ycombinator.com/item?id=50747624",
+     "seen_at": "2026-12-03T15:52:34Z"
     }
    ]
   },
@@ -151,6 +157,23 @@
    "source": "nvidia-blog",
    "class": "media",
    "seen_at": "2026-12-03T16:19:47Z"
+  },
+  {
+   "id": "news:discussion:eb25c43a0f",
+   "type": "discussion",
+   "title": "Introducing MiniMax M4",
+   "summary": null,
+   "provider": "minimax",
+   "published_at": "2026-12-03T15:52:34Z",
+   "source_url": "https://news.ycombinator.com/item?id=50747624",
+   "source": "hacker-news",
+   "class": "forum",
+   "seen_at": "2026-12-03T17:19:23Z",
+   "metrics": {
+    "points": 87,
+    "comments": 22,
+    "link": "https://github.com/MiniMax-AI/MiniMax-M4"
+   }
   },
   {
    "id": "news:release-note:4ce05c24f7",
@@ -3506,5 +3529,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-03T17:04:55Z"
+ "updated_at": "2026-12-03T17:19:44Z"
 }
