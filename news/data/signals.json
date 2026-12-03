@@ -106,6 +106,18 @@
  ],
  "posts": [
   {
+   "id": "news:article:39150fc4f1",
+   "type": "article",
+   "title": "Anthropic, OpenAI, and others push for urgent upgrade to advanced encryption",
+   "summary": "An alliance of major US tech giants is calling for organizations to swiftly adopt advanced encryption standards across their systems, backing US government ‌guidance for bolsterin…",
+   "provider": null,
+   "published_at": "2026-12-03T10:28:30Z",
+   "source_url": "https://www.theverge.com/ai-artificial-intelligence/1049263/cisa-anthropic-openai-cryptographic-security-statement",
+   "source": "the-verge-ai",
+   "class": "media",
+   "seen_at": "2026-12-03T10:34:28Z"
+  },
+  {
    "id": "news:discussion:2f3b55fefc",
    "type": "discussion",
    "title": "真是对 GPT 额度太失望了，用了 6.2 Astra Ultra，一分钟左右五小时的额度立马耗尽",
@@ -3310,5 +3322,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-03T10:19:56Z"
+ "updated_at": "2026-12-03T10:34:37Z"
 }
