@@ -371,6 +371,23 @@
    }
   },
   {
+   "id": "news:discussion:611aca2fe0",
+   "type": "discussion",
+   "title": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model",
+   "summary": null,
+   "provider": "minimax",
+   "published_at": "2026-12-03T15:52:34Z",
+   "source_url": "https://news.ycombinator.com/item?id=50747624",
+   "source": "hacker-news",
+   "class": "forum",
+   "seen_at": "2026-12-03T23:04:19Z",
+   "metrics": {
+    "points": 369,
+    "comments": 131,
+    "link": "https://github.com/MiniMax-AI/MiniMax-M4"
+   }
+  },
+  {
    "id": "news:discussion:421c4a44e9",
    "type": "discussion",
    "title": "Mistral Crash Dynamics, aka Crashtral",
@@ -3811,5 +3828,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-03T22:49:54Z"
+ "updated_at": "2026-12-03T23:04:37Z"
 }
