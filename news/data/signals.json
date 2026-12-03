@@ -61,6 +61,12 @@
      "class": "forum",
      "url": "https://news.ycombinator.com/item?id=50747624",
      "seen_at": "2026-12-03T15:52:34Z"
+    },
+    {
+     "source": "models-dev",
+     "class": "aggregator",
+     "url": "https://models.dev/",
+     "seen_at": "2026-12-03T21:04:22Z"
     }
    ]
   },
@@ -303,6 +309,23 @@
    "metrics": {
     "points": 87,
     "comments": 22,
+    "link": "https://github.com/MiniMax-AI/MiniMax-M4"
+   }
+  },
+  {
+   "id": "news:discussion:d77caa4bc7",
+   "type": "discussion",
+   "title": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts (MoE) model",
+   "summary": null,
+   "provider": "minimax",
+   "published_at": "2026-12-03T15:52:34Z",
+   "source_url": "https://news.ycombinator.com/item?id=50747624",
+   "source": "hacker-news",
+   "class": "forum",
+   "seen_at": "2026-12-03T21:04:23Z",
+   "metrics": {
+    "points": 322,
+    "comments": 108,
     "link": "https://github.com/MiniMax-AI/MiniMax-M4"
    }
   },
@@ -3747,5 +3770,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-03T20:49:37Z"
+ "updated_at": "2026-12-03T21:04:43Z"
 }
