@@ -1,10 +1,27 @@
 {
  "schema": "https://loop.firmiana.si/news/v1/news.schema.json",
  "version": 1,
- "generated_at": "2026-12-03T03:12:45Z",
+ "generated_at": "2026-12-03T04:12:46Z",
  "license": "CC-BY-4.0",
  "description": "Recorded change log (prices and plans), newest first. Seeded from git history after cc6bbb4.",
  "items": [
+  {
+   "id": "prices:removed:openrouter/stepfun/step-5-preview:2026-12-03",
+   "type": "removed",
+   "title": "OpenRouter no longer lists Step 5 Preview",
+   "title_zh": "OpenRouter 下架 Step 5 Preview",
+   "summary": "No longer in the platform's price list.",
+   "summary_zh": "已不在该平台的价格表里。",
+   "provider": "openrouter",
+   "published_at": "2026-12-03T04:12:46Z",
+   "source_url": "https://openrouter.ai/stepfun/step-5-preview",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "platform",
+    "model": "openrouter/stepfun/step-5-preview"
+   }
+  },
   {
    "id": "prices:price-change:openrouter/deepseek/deepseek-v4-pro-0813:2026-12-03T03:12:45Z",
    "type": "price-change",
