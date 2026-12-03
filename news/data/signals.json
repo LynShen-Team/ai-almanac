@@ -15,6 +15,12 @@
      "class": "official",
      "url": "https://platform.minimaxi.com/docs/llms.txt",
      "seen_at": "2026-12-03T12:34:19Z"
+    },
+    {
+     "source": "openrouter-models",
+     "class": "aggregator",
+     "url": "https://openrouter.ai/minimax/minimax-m4",
+     "seen_at": "2026-12-03T15:24:49Z"
     }
    ]
   },
@@ -3411,5 +3417,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-03T15:19:44Z"
+ "updated_at": "2026-12-03T15:34:40Z"
 }
