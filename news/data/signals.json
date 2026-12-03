@@ -169,6 +169,18 @@
  ],
  "posts": [
   {
+   "id": "news:release-note:55ff709643",
+   "type": "release-note",
+   "title": "Gemini 4 Carbon on the Orchestrator API",
+   "summary": null,
+   "provider": "perplexity",
+   "published_at": "2026-12-03T17:49:25Z",
+   "source_url": "https://docs.perplexity.ai/changelog/changelog",
+   "source": "perplexity-changelog",
+   "class": "official",
+   "seen_at": "2026-12-03T17:49:26Z"
+  },
+  {
    "id": "news:sdk-release:798e65759a",
    "type": "sdk-release",
    "title": "langchain-core==1.9.0",
@@ -191,6 +203,19 @@
    "source": "nvidia-blog",
    "class": "media",
    "seen_at": "2026-12-03T16:19:47Z"
+  },
+  {
+   "id": "news:release-note:7082308e3b",
+   "type": "release-note",
+   "title": "Mid-conversation system instructions (Public Preview)",
+   "summary": null,
+   "provider": "google",
+   "published_at": "2026-12-03T15:59:59Z",
+   "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
+   "source": "google-gemini-changelog",
+   "class": "official",
+   "seen_at": "2026-12-03T17:49:16Z",
+   "date_only": true
   },
   {
    "id": "news:discussion:eb25c43a0f",
@@ -3563,5 +3588,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-03T17:34:38Z"
+ "updated_at": "2026-12-03T17:49:36Z"
 }
