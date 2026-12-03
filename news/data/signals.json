@@ -305,6 +305,18 @@
    "seen_at": "2026-12-02T14:19:52Z"
   },
   {
+   "id": "news:release-note:dd92fef379",
+   "type": "release-note",
+   "title": "Joint statement on transition to post-quantum cryptography",
+   "summary": "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle back the U.S.",
+   "provider": "openai",
+   "published_at": "2026-12-02T08:00:00Z",
+   "source_url": "https://openai.com/index/joint-statement-post-quantum-cryptography",
+   "source": "openai-news",
+   "class": "official",
+   "seen_at": "2026-12-03T04:34:21Z"
+  },
+  {
    "id": "news:discussion:62b207f550",
    "type": "discussion",
    "title": "在国内，怎么稳定地使用 Claude code 且不被封号，有解决方案吗 ？",
@@ -3010,5 +3022,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-03T04:19:37Z"
+ "updated_at": "2026-12-03T04:34:44Z"
 }
