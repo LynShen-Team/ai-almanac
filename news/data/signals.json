@@ -106,6 +106,22 @@
  ],
  "posts": [
   {
+   "id": "news:discussion:2f3b55fefc",
+   "type": "discussion",
+   "title": "真是对 GPT 额度太失望了，用了 6.2 Astra Ultra，一分钟左右五小时的额度立马耗尽",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-03T06:10:48Z",
+   "source_url": "https://www.v2ex.com/t/1261888",
+   "source": "v2ex",
+   "class": "forum",
+   "seen_at": "2026-12-03T08:19:25Z",
+   "metrics": {
+    "replies": 21,
+    "node": "openai"
+   }
+  },
+  {
    "id": "news:release-note:7fd7529d2a",
    "type": "release-note",
    "title": "AI Content Marking & Detection documentation",
@@ -3282,5 +3298,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-03T08:04:40Z"
+ "updated_at": "2026-12-03T08:19:42Z"
 }
