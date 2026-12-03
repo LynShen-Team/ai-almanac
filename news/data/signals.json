@@ -263,6 +263,22 @@
    "seen_at": "2026-12-02T14:19:52Z"
   },
   {
+   "id": "news:discussion:799fb9e97a",
+   "type": "discussion",
+   "title": "Gemini 的 Pro 用量情况怎么样？",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-02T07:04:10Z",
+   "source_url": "https://www.v2ex.com/t/1261595",
+   "source": "v2ex",
+   "class": "forum",
+   "seen_at": "2026-12-03T01:04:20Z",
+   "metrics": {
+    "replies": 48,
+    "node": "programmer"
+   }
+  },
+  {
    "id": "news:article:a129cee459",
    "type": "article",
    "title": "刚刚，「云计算一哥」首个开源大模型发布！有美版DeepSeek那味儿了",
@@ -2936,5 +2952,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-03T00:49:42Z"
+ "updated_at": "2026-12-03T01:04:37Z"
 }
