@@ -21,9 +21,9 @@ key 也可以放在环境变量里（`GROQ_API_KEY`、`GEMINI_API_KEY`、`OPENRO
 
 ## 托管版
 
-在 https://loop.firmiana.si/prices/zh/free.html 填上你的 key，拿到一个 Loop key（`lr-…`），base URL 是
-`https://loop.firmiana.si/router/v1`。你的 key 用 Loop key 派生的密钥加密保存，我们只存 Loop key 的哈希，光拿到存储文件解不开。
-另有一个小的公用池（`lrp-…`，每天几次），只放条款允许「应用用自己的 key 服务用户」的服务商。
+用 Google 或 LINUX DO 登录控制台 https://loop.firmiana.si/console/zh/ ，填上你的免费 key，拿 Loop key（`lr-…`）配
+`https://loop.firmiana.si/router/v1` 用。账号数据用服务器密钥加密保存，Loop key 和登录会话只存哈希。
+还没填 key 的账号用一个小的公用池（每天几次），只放条款允许「应用用自己的 key 服务用户」的服务商。
 
 请遵守各家条款：有的免费档只能用于开发测试，所有服务商都不允许转卖。
 

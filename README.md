@@ -55,8 +55,8 @@ A new model seen only on catalogues or forums is marked `unconfirmed` until the 
 ## One key for the free LLM APIs
 
 [`router/`](router/) puts the free APIs you have keys for (Gemini, Groq, OpenRouter, ModelScope, SiliconFlow, Zhipu,
-…) behind one OpenAI-compatible key and base URL: run `npx loop-free-router` yourself, or use the hosted one on
-https://loop.firmiana.si/prices/free.html. The provider list is `prices/v1/free-router.json`.
+…) behind one OpenAI-compatible key and base URL: run `npx loop-free-router` yourself, or sign in to the console at
+https://loop.firmiana.si/console/. The provider list is `prices/v1/free-router.json`.
 
 ## Where the numbers come from
 

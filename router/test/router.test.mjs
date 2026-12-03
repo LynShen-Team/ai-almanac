@@ -99,45 +99,102 @@ test('streams pass through', async () => {
   up.srv.close();
 });
 
-test('hosted: own keys are encrypted at rest; pool keys have a daily cap', async () => {
+// A fake LINUX DO: the token endpoint wants the code "good"; the user endpoint answers for its token.
+function fakeOauth() {
+  const srv = createServer((req, res) => {
+    if (req.url === '/oauth2/token') {
+      let b = '';
+      req.on('data', (c) => (b += c));
+      return req.on('end', () => {
+        const ok = new URLSearchParams(b).get('code') === 'good';
+        res.writeHead(ok ? 200 : 400, { 'content-type': 'application/json' });
+        res.end(JSON.stringify(ok ? { access_token: 'tok' } : { error: 'invalid_grant' }));
+      });
+    }
+    res.writeHead(200, { 'content-type': 'application/json' });
+    res.end(JSON.stringify({ id: 99, username: 'tester', name: 'Tester', trust_level: 2 }));
+  });
+  return new Promise((r) => srv.listen(0, '127.0.0.1', () => r({ srv, url: `http://127.0.0.1:${srv.address().port}` })));
+}
+
+test('hosted: sign in, one Loop key, own keys encrypted at rest, shared pool with a daily cap', async () => {
   const up = await upstream();
+  const oa = await fakeOauth();
   const dir = mkdtempSync(join(tmpdir(), 'lr-'));
   writeFileSync(join(dir, 'cat.json'), JSON.stringify(catOf(up.url)));
   writeFileSync(join(dir, 'pool.json'), JSON.stringify({ keys: { pb: ['pool-key-b'], pq: ['not-allowed'] } }));
   const port = 18000 + Math.floor(Math.random() * 2000);
+  const ORIGIN = 'https://loop.test';
   const p = spawn(process.execPath, [new URL('../server/hosted.mjs', import.meta.url).pathname], {
-    env: { ...process.env, LOOP_ROUTER_SECRET: 'ab'.repeat(32), LOOP_ROUTER_DATA: join(dir, 'data'), LOOP_ROUTER_CATALOGUE: join(dir, 'cat.json'), LOOP_ROUTER_POOL: join(dir, 'pool.json'), LOOP_ROUTER_LISTEN: `127.0.0.1:${port}`, POOL_DAILY: '2' },
+    env: {
+      ...process.env,
+      LOOP_ROUTER_SECRET: 'ab'.repeat(32),
+      LOOP_ROUTER_DATA: join(dir, 'data'),
+      LOOP_ROUTER_CATALOGUE: join(dir, 'cat.json'),
+      LOOP_ROUTER_POOL: join(dir, 'pool.json'),
+      LOOP_ROUTER_LISTEN: `127.0.0.1:${port}`,
+      LOOP_PUBLIC_ORIGIN: ORIGIN,
+      LOOP_LINUXDO_CLIENT_ID: 'lid',
+      LOOP_LINUXDO_CLIENT_SECRET: 'lsecret',
+      LOOP_OAUTH_TEST_ORIGIN: oa.url,
+      POOL_DAILY: '2',
+    },
     stdio: ['ignore', 'pipe', 'inherit'],
   });
   await new Promise((r) => p.stdout.once('data', r));
   const base = `http://127.0.0.1:${port}/router`;
-  const j = (path, opt = {}) => fetch(base + path, { ...opt, headers: { 'content-type': 'application/json', ...(opt.headers || {}) } });
+  const j = (path, opt = {}) => fetch(base + path, { redirect: 'manual', ...opt, headers: { 'content-type': 'application/json', ...(opt.headers || {}) } });
+  const cookieOf = (r, name) => (r.headers.getSetCookie().find((c) => c.startsWith(name + '=')) || '').split(';')[0];
   try {
-    const made = await (await j('/api/keys', { method: 'POST', body: JSON.stringify({ keys: { pb: 'user-key-b-123', unknown: 'x-123456789' } }) })).json();
-    assert.match(made.api_key, /^lr-/);
-    assert.deepEqual(made.providers, ['pb']);
-    const { readdirSync, readFileSync } = await import('node:fs');
-    const f = readdirSync(join(dir, 'data', 'byok'))[0];
-    assert.ok(!readFileSync(join(dir, 'data', 'byok', f), 'utf8').includes('user-key-b-123'));
-    const chat = await j('/v1/chat/completions', { method: 'POST', headers: { authorization: 'Bearer ' + made.api_key }, body: JSON.stringify({ model: 'auto', messages: [] }) });
-    assert.equal(chat.status, 200);
-    assert.equal(up.seen.at(-1).auth, 'Bearer user-key-b-123');
-    assert.equal((await j('/v1/chat/completions', { method: 'POST', headers: { authorization: 'Bearer lr-wrong' }, body: '{}' })).status, 401);
+    const start = await j('/auth/linuxdo/start?lang=zh');
+    const state = new URL(start.headers.get('location')).searchParams.get('state');
+    const nonce = cookieOf(start, 'loop_o');
+    const back = await j(`/auth/linuxdo/callback?code=good&state=${encodeURIComponent(state)}`, { headers: { cookie: nonce } });
+    assert.equal(back.headers.get('location'), ORIGIN + '/console/zh/');
+    const session = cookieOf(back, 'loop_s');
+    assert.ok(session.length > 20);
+    const S = { cookie: session };
+    const W = { cookie: session, origin: ORIGIN };
 
-    const pk = await (await j('/api/pool-key', { method: 'POST', body: JSON.stringify({ agree: true }) })).json();
-    assert.match(pk.api_key, /^lrp-/);
-    assert.deepEqual(pk.providers, ['pb']); // pq is not marked pool: true
-    assert.equal((await j('/api/pool-key', { method: 'POST', body: JSON.stringify({ agree: true }) })).status, 429);
-    const call = () => j('/v1/chat/completions', { method: 'POST', headers: { authorization: 'Bearer ' + pk.api_key }, body: JSON.stringify({ messages: [] }) });
-    assert.equal((await call()).status, 200);
+    let me = await (await j('/api/me', { headers: S })).json();
+    assert.equal(me.user.name, 'Tester');
+    assert.match(me.api_key, /^lr-/);
+    assert.deepEqual(me.pool.providers, ['pb']); // pq is not marked pool: true
+    const call = (key) => j('/v1/chat/completions', { method: 'POST', headers: { authorization: 'Bearer ' + key }, body: JSON.stringify({ model: 'auto', messages: [] }) });
+
+    // No keys of its own: the shared pool, two a day.
+    assert.equal((await call(me.api_key)).status, 200);
     assert.equal(up.seen.at(-1).auth, 'Bearer pool-key-b');
-    assert.equal((await call()).status, 200);
-    assert.equal((await call()).status, 429);
+    assert.equal((await call(me.api_key)).status, 200);
+    assert.equal((await call(me.api_key)).status, 429);
 
-    assert.equal((await j('/api/keys', { method: 'DELETE', headers: { authorization: 'Bearer ' + made.api_key } })).status, 200);
-    assert.equal((await j('/api/keys', { headers: { authorization: 'Bearer ' + made.api_key } })).status, 401);
+    // Writes need the console's origin.
+    assert.equal((await j('/api/me/keys', { method: 'PUT', headers: S, body: JSON.stringify({ provider: 'pb', key: 'user-key-b-123' }) })).status, 403);
+    me = await (await j('/api/me/keys', { method: 'PUT', headers: W, body: JSON.stringify({ provider: 'pb', key: 'user-key-b-123' }) })).json();
+    assert.deepEqual(me.keys.pb.hint, ['…-123']);
+    const { readdirSync, readFileSync } = await import('node:fs');
+    for (const d of ['accounts', 'akeys', 'sessions']) for (const f of readdirSync(join(dir, 'data', d))) {
+      const raw = readFileSync(join(dir, 'data', d, f), 'utf8');
+      assert.ok(!raw.includes('user-key-b-123') && !raw.includes(me.api_key) && !raw.includes('Tester'), d);
+    }
+    assert.equal((await call(me.api_key)).status, 200);
+    assert.equal(up.seen.at(-1).auth, 'Bearer user-key-b-123');
+    assert.equal((await call('lr-wrong')).status, 401);
+
+    const old = me.api_key;
+    me = await (await j('/api/me/rotate', { method: 'POST', headers: W })).json();
+    assert.notEqual(me.api_key, old);
+    assert.equal((await call(old)).status, 401);
+    assert.equal((await call(me.api_key)).status, 200);
+
+    me = await (await j('/api/me/keys/pb', { method: 'DELETE', headers: W })).json();
+    assert.deepEqual(me.keys, {});
+    assert.equal((await j('/api/me', { method: 'DELETE', headers: W })).status, 200);
+    assert.equal((await (await j('/api/me', { headers: S })).json()).signed_in, false);
+    assert.equal((await call(me.api_key)).status, 401);
   } finally {
     p.kill();
     up.srv.close();
+    oa.srv.close();
   }
 });

@@ -260,6 +260,9 @@ html{scrollbar-color:var(--aa-rule-2) transparent;accent-color:var(--aa-ink);car
 .aa-sp{flex:1}
 .aa-side{display:flex;align-items:center;gap:2px}
 .aa-side a:hover,.aa-side button:hover{background:var(--aa-hover)}
+.aa-bar a.aa-con{height:32px;margin-right:6px;padding:0 13px;border:1px solid var(--aa-rule-2);border-radius:999px;color:var(--aa-ink);font-weight:500}
+@media (max-width:430px){.aa-bar a.aa-con{padding:0 9px;margin-right:2px;height:30px}}
+.aa-bar a.aa-con[aria-current]{background:var(--aa-ink);border-color:var(--aa-ink);color:var(--aa-card)}
 .aa-ico{width:16px;height:16px;flex:none}
 .aa-theme .aa-sun{display:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .aa-theme .aa-sun{display:block}:root:not([data-theme=light]) .aa-theme .aa-moon{display:none}}
@@ -347,7 +350,7 @@ export function topBar(lang, current) {
   const inMore = SECTIONS.some((s) => s.more && s.id === current) || extra.some(([id]) => id === current);
   const links = SECTIONS.filter((s) => !s.more).map(link).join('') +
     `<details class="aa-more"><summary${inMore ? ' aria-current="page"' : ''}>${lang === 'zh' ? '更多' : 'More'}</summary><div class="aa-more__menu">${moreItems}</div></details>`;
-  return `<div class="aa-mist" aria-hidden="true"></div><header class="aa-bar"><div class="aa-bar__in"><a class="aa-brand" href="${rel(lang, current, lang, null)}">${MARK}<span>${esc(t.brand)}</span></a><nav class="aa-nav" aria-label="${esc(t.brand)}">${links}<span class="aa-ind" aria-hidden="true"></span></nav><span class="aa-sp"></span><div class="aa-side"><button type="button" class="aa-theme" aria-label="${esc(t.theme)}" title="${esc(t.theme)}">${THEME_ICONS}</button><a class="lang" href="${rel(lang, current, other, current)}" hreflang="${other === 'zh' ? 'zh-CN' : 'en'}" data-lang="${other}"><span class="aa-long">${t.other}</span><span class="aa-short">${t.otherShort}</span></a><a class="aa-gh" href="${REPO_URL}">${GH}<span>GitHub</span></a></div></div></header><script>${BAR_JS}</script>${tickerHtml(lang, current)}`;
+  return `<div class="aa-mist" aria-hidden="true"></div><header class="aa-bar"><div class="aa-bar__in"><a class="aa-brand" href="${rel(lang, current, lang, null)}">${MARK}<span>${esc(t.brand)}</span></a><nav class="aa-nav" aria-label="${esc(t.brand)}">${links}<span class="aa-ind" aria-hidden="true"></span></nav><span class="aa-sp"></span><div class="aa-side"><a class="aa-con" href="${rel(lang, current, lang, 'console')}"${current === 'console' ? ' aria-current="page"' : ''}>${lang === 'zh' ? '控制台' : 'Console'}</a><button type="button" class="aa-theme" aria-label="${esc(t.theme)}" title="${esc(t.theme)}">${THEME_ICONS}</button><a class="lang" href="${rel(lang, current, other, current)}" hreflang="${other === 'zh' ? 'zh-CN' : 'en'}" data-lang="${other}"><span class="aa-long">${t.other}</span><span class="aa-short">${t.otherShort}</span></a><a class="aa-gh" href="${REPO_URL}">${GH}<span>GitHub</span></a></div></div></header><script>${BAR_JS}</script>${tickerHtml(lang, current)}`;
 }
 
 // ---------------------------------------------------------------- ticker
