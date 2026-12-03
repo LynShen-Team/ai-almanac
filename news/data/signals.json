@@ -212,6 +212,22 @@
    "seen_at": "2026-12-02T17:04:28Z"
   },
   {
+   "id": "news:discussion:6228ff8c15",
+   "type": "discussion",
+   "title": "开了 Claude pro，真的比 ChatGPT 强",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-02T16:03:02Z",
+   "source_url": "https://www.v2ex.com/t/1261732",
+   "source": "v2ex",
+   "class": "forum",
+   "seen_at": "2026-12-03T01:19:29Z",
+   "metrics": {
+    "replies": 20,
+    "node": "claude"
+   }
+  },
+  {
    "id": "news:release-note:633a5ff805",
    "type": "release-note",
    "title": "Gemini 4 Live (gemini-4-live)",
@@ -2952,5 +2968,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-03T01:04:37Z"
+ "updated_at": "2026-12-03T01:19:44Z"
 }
