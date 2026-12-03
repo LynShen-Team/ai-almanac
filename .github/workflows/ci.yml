@@ -50,7 +50,7 @@ jobs:
         run: node --test status/scripts/*.test.mjs
       - name: Free-API router (local CLI and hosted service) passes its tests
         run: |
-          node --test router/test/
+          node --test router/test/*.test.mjs
           test -s dist/prices/v1/free-router.json && node -e "const c=require('./dist/prices/v1/free-router.json'); if(!c.providers.length) process.exit(1); console.log(c.providers.length+' router providers')"
       - name: Data packages (npm and PyPI) build and pass their tests
         run: |

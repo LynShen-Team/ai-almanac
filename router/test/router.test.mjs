@@ -1,4 +1,4 @@
-// node --test router/test
+// node --test router/test/*.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';

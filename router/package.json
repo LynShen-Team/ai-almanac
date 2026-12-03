@@ -8,7 +8,7 @@
   "exports": { ".": "./lib/core.mjs" },
   "files": ["bin/", "lib/", "catalogue.json", "README.md", "README.zh-CN.md"],
   "engines": { "node": ">=20" },
-  "scripts": { "test": "node --test test/" },
+  "scripts": { "test": "node --test test/*.test.mjs" },
   "repository": { "type": "git", "url": "git+https://github.com/LynShen-Team/loop.git", "directory": "router" },
   "homepage": "https://loop.firmiana.si/prices/free.html",
   "keywords": ["llm", "free", "openai-compatible", "router", "gemini", "groq", "openrouter", "siliconflow"]
