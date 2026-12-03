@@ -35,6 +35,7 @@ OpenRouter、硅基流动等）的参考价，开放数据，每个价格都附�
 | `media.json` 的 JSON Schema | `https://loop.firmiana.si/prices/v1/media.schema.json` |
 | 免费额度（JSON） | `https://loop.firmiana.si/prices/v1/free.json` |
 | `free.json` 的 JSON Schema | `https://loop.firmiana.si/prices/v1/free.schema.json` |
+| 可合成一个 key 的免费 API | `https://loop.firmiana.si/prices/v1/free-router.json` |
 
 - `models.json` 只放厂商自己的官方价。
 - `offers.json` 放云平台和路由平台为别家模型公布的价格，每条用 `canonical`（厂商/模型 id）对应到 `models.json` 里的模型。
@@ -45,6 +46,8 @@ OpenRouter、硅基流动等）的参考价，开放数据，每个价格都附�
 - `media.json` 放非文本模型。每行价格自带计费单位 `unit`（`image` 张、`second` 秒、`video` 条、`minute` 分钟、`hour` 小时、
   `1m_chars` 百万字符、`1m_tokens` 百万 token、`1k_requests` 千次），并写明适用的规格（分辨率、质量档、时长、是否带音频、模式、计量项）。
   单位统一过：按万字符标价的乘 100 记成百万字符，原价写在 `note`。源文件在 `data/media/`。页面：`/prices/zh/media.html`。
+- `free-router.json` 列出有长期免费 API 的服务商：申请 key 的网址、OpenAI 兼容的 base URL、免费模型（强的在前）、官方写明的限速，
+  以及条款对「给别人用」的规定。[Loop 路由](../router/) 读它，把这些合到一个 key 和 base URL 后面。
 - `free.json` 收各家 API 的免费额度：新用户赠额、免费档、免费模型和限时活动，连同限制和条件（手机号或实名、数据是否用于训练、地区）。
   每条链接到官方页面，各有核对日期；过了 `until` 的活动下次构建时自动下线。源文件在 `data/free/`，页面 `/prices/zh/free.html`。
 - `models-dev.json` 和 `https://models.dev/api.json` 结构相同（价格为美元，非美元价按 `fx` 汇率换算），用那个格式的工具可以直接读。

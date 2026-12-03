@@ -1,0 +1,15 @@
+{
+  "name": "loop-free-router",
+  "version": "0.1.0",
+  "description": "One OpenAI-compatible key and base URL over the free LLM APIs you have keys for (Gemini, Groq, OpenRouter, SiliconFlow, Zhipu, ...). Fails over when one runs out.",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "loop-router": "bin/loop-router.mjs" },
+  "exports": { ".": "./lib/core.mjs" },
+  "files": ["bin/", "lib/", "catalogue.json", "README.md", "README.zh-CN.md"],
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "repository": { "type": "git", "url": "git+https://github.com/LynShen-Team/loop.git", "directory": "router" },
+  "homepage": "https://loop.firmiana.si/prices/free.html",
+  "keywords": ["llm", "free", "openai-compatible", "router", "gemini", "groq", "openrouter", "siliconflow"]
+}

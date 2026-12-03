@@ -1,0 +1,37 @@
+# Cerebras Inference free trial credit. Source: Cerebras pricing and rate-limit docs.
+provider:
+  id: cerebras
+  name: Cerebras
+  region: intl
+  website: https://www.cerebras.ai
+  domains: [cerebras.ai]
+offers:
+  - id: cerebras-trial-credit
+    kind: trial_credit
+    title: { en: "Free Trial: one-time $5 credit", zh: "免费试用：一次性 5 美元额度" }
+    amount: 5
+    amount_unit: USD
+    per: once
+    validity_days: 30
+    models: [gpt-oss-120b, qwen-3.8-27b]
+    limits:
+      - { en: "gpt-oss-120b: 5 requests a minute, 1M tokens a day", zh: "gpt-oss-120b：每分钟 5 次，每天 100 万 token" }
+    conditions:
+      - { en: "Needs a payment method; access pauses when the credit runs out", zh: "需绑定付款方式；额度用完即暂停" }
+    until: null
+    source: https://www.cerebras.ai/pricing
+    verified: 2026-12-03
+api:
+  key_url: https://cloud.cerebras.ai
+  base_url: https://api.cerebras.ai/v1
+  env: [CEREBRAS_API_KEY]
+  models:
+    - { id: "gpt-oss-120b", rank: 16 }
+    - { id: "qwen-3.8-27b", rank: 21 }
+  summary: { en: "One-time $5 credit for 30 days (card needed), very fast", zh: "一次性 5 美元、30 天（需绑卡），速度很快" }
+  terms:
+    verdict: allows_proxy_own_app
+    pool: false
+    quote: { en: "You may allow access to your integration of the APIs within your applications to end users; Developer tier is not for production", zh: "可让终端用户通过你的应用使用；开发者档不用于生产" }
+    url: https://www.cerebras.ai/terms-of-service
+  verified: 2026-12-03

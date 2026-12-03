@@ -34,6 +34,7 @@ source link for every price.
 | JSON Schema for `media.json` | `https://loop.firmiana.si/prices/v1/media.schema.json` |
 | Free quotas (JSON) | `https://loop.firmiana.si/prices/v1/free.json` |
 | JSON Schema for `free.json` | `https://loop.firmiana.si/prices/v1/free.schema.json` |
+| Free APIs for one-key routing | `https://loop.firmiana.si/prices/v1/free-router.json` |
 
 - `models.json` holds only the makers' own official prices.
 - `offers.json` holds prices that cloud platforms and API routers publish for other companies' models. Each offer
@@ -53,6 +54,9 @@ source link for every price.
   `hour`, `1m_chars`, `1m_tokens`, `1k_requests`) and the option it applies to (`resolution`, `quality`, `duration`,
   `audio`, `mode`, `meter`). Units are normalised: a price per 10K characters is stored per 1M, with the original in
   `note`. Source files are in `data/media/`. Page: `/prices/media.html` (Chinese `/prices/zh/media.html`).
+- `free-router.json` lists, for each provider with a standing free API: where to get a key, the OpenAI-compatible
+  base URL, the free models (strongest first), stated rate limits and what its terms say about serving others. The
+  [Loop router](../router/) reads it to put all of them behind one key and base URL.
 - `free.json` lists free API quotas: sign-up credits, free tiers, free models and time-limited offers, with their
   limits and conditions (phone or ID checks, data used for training, regions). Each offer links to the provider's page
   and has its own check date. Offers past their `until` date drop out at the next build. Source files: `data/free/`.

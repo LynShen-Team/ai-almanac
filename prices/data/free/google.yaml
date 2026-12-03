@@ -5,7 +5,7 @@ provider:
   name_zh: 谷歌
   region: intl
   website: https://ai.google.dev
-  domains: [ai.google.dev, deepmind.google, aistudio.google.com]
+  domains: [ai.google.dev, deepmind.google, aistudio.google.com, googleapis.com]
 offers:
   - id: gemini-api-free-tier
     kind: free_tier
@@ -52,3 +52,20 @@ offers:
     until: null
     source: https://aistudio.google.com/docs/rate-limits
     verified: 2026-12-02
+api:
+  key_url: https://aistudio.google.com/apikey
+  base_url: https://generativelanguage.googleapis.com/v1beta/openai
+  env: [GEMINI_API_KEY, GOOGLE_API_KEY]
+  models:
+    - { id: "gemini-3.8-flash", rank: 12 }
+    - { id: "gemini-4-hydrogen", rank: 14 }
+    - { id: "gemini-3.6-flash", rank: 22 }
+    - { id: "gemini-3.5-flash-lite", rank: 40 }
+    - { id: "gemini-3.1-flash-lite", rank: 45 }
+  summary: { en: "Flash and Flash-Lite models free, per-project daily limits; content used to improve Google products", zh: "Flash、Flash-Lite 免费，按项目每日限额；内容会被谷歌用于改进产品" }
+  terms:
+    verdict: allows_proxy_own_app
+    pool: false
+    quote: { en: "You may use only Paid Services when making API Clients available to users in the European Economic Area", zh: "向欧洲经济区用户提供应用时只能用付费服务" }
+    url: https://aistudio.google.com/docs/terms
+  verified: 2026-12-03

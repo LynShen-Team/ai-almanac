@@ -1,0 +1,36 @@
+# iFlytek Spark free API access. Source: the provider's own docs.
+provider:
+  id: iflytek
+  name: iFlytek Spark
+  name_zh: 讯飞星火
+  region: cn
+  website: https://xinghuo.xfyun.cn
+  domains: [xfyun.cn, xf-yun.com]
+offers:
+  - id: spark-lite-free
+    kind: free_model
+    title: { en: "Spark Lite, free to use", zh: "星火 Lite 免费使用" }
+    amount: null
+    amount_unit: null
+    per: null
+    validity_days: null
+    models: [lite]
+    limits:
+      - { en: "Max input 8K, max output 4K; concurrency not published", zh: "最大输入 8K、输出 4K；并发未公布" }
+    conditions:
+      - { en: "Claim the free quota on the product page; each model version has its own APIPassword", zh: "需在产品页领取；每个模型版本的 APIPassword 不同" }
+    until: null
+    source: https://www.xfyun.cn/doc/spark/HTTP%E8%B0%83%E7%94%A8%E6%96%87%E6%A1%A3.html
+    verified: 2026-12-03
+api:
+  key_url: https://console.xfyun.cn/services/cbm
+  base_url: https://spark-api-open.xf-yun.com/v1
+  env: [SPARK_API_PASSWORD]
+  models:
+    - { id: "lite", rank: 70 }
+  summary: { en: "Spark Lite free; the key is the APIPassword of the Lite version", zh: "星火 Lite 免费；key 填 Lite 版本的 APIPassword" }
+  terms:
+    verdict: allows_proxy_own_app
+    quote: { en: "Integrating into your product for end users is allowed; no bulk sign-ups, no resale", zh: "允许集成到产品服务终端用户；不得批量注册、不得转售" }
+    url: https://www.xfyun.cn/doc/policy/SparkInterfacePolicy.html
+  verified: 2026-12-03

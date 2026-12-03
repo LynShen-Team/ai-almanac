@@ -33,3 +33,24 @@ offers:
     until: null
     source: https://openrouter.ai/docs/api/reference/limits
     verified: 2026-12-02
+api:
+  key_url: https://openrouter.ai/settings/keys
+  base_url: https://openrouter.ai/api/v1
+  env: [OPENROUTER_API_KEY]
+  headers:
+    HTTP-Referer: "https://loop.firmiana.si/"
+    X-Title: "Loop router"
+  models:
+    - { id: "nvidia/nemotron-3-ultra-550b-a55b:free", rank: 10 }
+    - { id: "google/gemma-4-31b-it:free", rank: 24 }
+    - { id: "baidu/ernie-5.5-flash-preview:free", rank: 18 }
+    - { id: "nvidia/nemotron-3.5-super-vl:free", rank: 26 }
+    - { id: "google/gemma-4-26b-a4b-it:free", rank: 33 }
+    - { id: "openrouter/free", rank: 60 }
+  limits: { rpm: 20, rpd: 50 }
+  summary: { en: ":free models: 20 a minute, 50 a day (1,000 a day after buying $10 of credit)", zh: ":free 模型：每分钟 20 次，每天 50 次（累计充值 10 美元后每天 1000 次）" }
+  terms:
+    verdict: allows_proxy_own_app
+    quote: { en: "You may incorporate the Service into your own products and services; no reselling API access, no multiple accounts", zh: "可以把服务接入自己的产品；不得转售 API、不得多开账号绕限额" }
+    url: https://openrouter.ai/terms
+  verified: 2026-12-03

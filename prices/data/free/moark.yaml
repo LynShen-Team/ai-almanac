@@ -1,0 +1,38 @@
+# MoArk free API access. Source: the provider's own docs.
+provider:
+  id: moark
+  name: MoArk
+  name_zh: 模力方舟
+  region: cn
+  website: https://moark.com
+  domains: [moark.com]
+offers:
+  - id: moark-free-trial-token
+    kind: free_tier
+    title: { en: "Free trial token: 100 calls a day", zh: "免费体验令牌：每天 100 次" }
+    amount: 100
+    amount_unit: requests
+    per: day
+    validity_days: null
+    models: [Qwen3-8B, Qwen3-4B]
+    limits:
+      - { en: "100 free calls a day in total, shared public pool", zh: "每天共 100 次，公共资源池" }
+    conditions:
+      - { en: "Gitee account; for trying the service", zh: "需 Gitee 账号；仅供体验" }
+    until: null
+    source: https://moark.com/docs/getting-started
+    verified: 2026-12-03
+api:
+  key_url: https://moark.com/dashboard/tokens
+  base_url: https://api.moark.com/v1
+  env: [MOARK_API_KEY]
+  models:
+    - { id: "Qwen3-8B", rank: 51 }
+    - { id: "Qwen3-4B", rank: 58 }
+  limits: { rpd: 100 }
+  summary: { en: "100 calls a day with the free trial token", zh: "免费体验令牌每天 100 次" }
+  terms:
+    verdict: forbids_sharing
+    quote: { en: "The account is for your use only; do not let others use it", zh: "账号仅限本人使用，不得提供给他人" }
+    url: https://moark.com/docs/appendix/terms
+  verified: 2026-12-03

@@ -1,0 +1,38 @@
+# Z.ai (Zhipu international) free Flash models. Source: Z.ai pricing docs.
+provider:
+  id: zai
+  name: Z.ai
+  name_zh: 智谱国际站
+  region: intl
+  website: https://z.ai
+  domains: [z.ai]
+offers:
+  - id: zai-free-flash-models
+    kind: free_model
+    title: { en: "Free GLM Flash models", zh: "免费 GLM Flash 模型" }
+    amount: null
+    amount_unit: null
+    per: null
+    validity_days: null
+    models: [glm-4.7-flash, glm-4.5-flash, glm-4.6v-flash]
+    limits:
+      - { en: "Input and output are free; rate limits are not stated", zh: "输入输出都免费；限速未写明" }
+    conditions:
+      - { en: "Z.ai account", zh: "需 Z.ai 账号" }
+    until: null
+    source: https://docs.z.ai/guides/overview/pricing
+    verified: 2026-12-03
+api:
+  key_url: https://z.ai/manage-apikey/apikey-list
+  base_url: https://api.z.ai/api/paas/v4
+  env: [ZAI_API_KEY]
+  models:
+    - { id: "glm-4.7-flash", rank: 34 }
+    - { id: "glm-4.6v-flash", rank: 42 }
+    - { id: "glm-4.5-flash", rank: 48 }
+  summary: { en: "GLM Flash models free to call", zh: "GLM Flash 系列免费调用" }
+  terms:
+    verdict: allows_proxy_own_app
+    quote: { en: "Use allowed to develop downstream systems, applications or functions to your end users; do not share your keys", zh: "可用于为终端用户开发下游应用；不得把 key 分享给他人" }
+    url: https://docs.z.ai/legal-agreement/terms-of-use
+  verified: 2026-12-03

@@ -1,0 +1,36 @@
+# SenseNova Token Plan free API access. Source: the provider's own docs.
+provider:
+  id: sensenova
+  name: SenseNova Token Plan
+  name_zh: 商汤日日新
+  region: cn
+  website: https://www.sensenova.cn
+  domains: [sensenova.cn, sensetime.com]
+offers:
+  - id: token-plan-free-beta
+    kind: free_tier
+    title: { en: "Token Plan Free (public beta)", zh: "Token Plan 免费档（公测）" }
+    amount: null
+    amount_unit: null
+    per: null
+    validity_days: null
+    models: [sensenova-6.8-flash, sensenova-6.8-flash-lite]
+    limits:
+      - { en: "1,500 calls per model every 5 hours", zh: "每个模型每 5 小时 1500 次" }
+    conditions:
+      - { en: "Public beta; may change", zh: "公测期，可能调整" }
+    until: null
+    source: https://www.sensetime.com/cn/faq
+    verified: 2026-12-03
+api:
+  key_url: https://platform.sensenova.cn/console
+  base_url: https://token.sensenova.cn/v1
+  env: [SENSENOVA_API_KEY]
+  models:
+    - { id: "sensenova-6.8-flash", rank: 23 }
+    - { id: "sensenova-6.8-flash-lite", rank: 41 }
+  summary: { en: "Free in public beta, 1,500 calls per model every 5 hours", zh: "公测免费，每个模型每 5 小时 1500 次" }
+  terms:
+    verdict: unclear
+    url: https://www.sensetime.com/cn/faq
+  verified: 2026-12-03

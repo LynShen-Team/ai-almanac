@@ -1,0 +1,35 @@
+# Hosted Loop router (router/server/hosted.mjs), served at https://loop.firmiana.si/router/ through Caddy:
+#   handle /router/* { reverse_proxy 127.0.0.1:8797 { flush_interval -1 } }
+# Code in /srv/loop-firmiana/router (copied from the repository's router/ directory).
+# Secret in /etc/loop-firmiana/router.env (root:loopdeploy 0640): LOOP_ROUTER_SECRET=<64 hex>.
+# Shared pool keys (optional) in /etc/loop-firmiana/router-pool.json (root:loopdeploy 0640):
+#   {"keys": {"openrouter": ["sk-or-..."], "zai": ["..."]}}  Only providers marked pool: true are used.
+[Unit]
+Description=Loop router: one key over free LLM APIs
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=loopdeploy
+Group=loopdeploy
+EnvironmentFile=/etc/loop-firmiana/router.env
+Environment=LOOP_ROUTER_LISTEN=127.0.0.1:8797
+Environment=LOOP_ROUTER_DATA=/var/lib/loop-router
+Environment=LOOP_ROUTER_CATALOGUE=/srv/loop-firmiana/current/prices/v1/free-router.json
+Environment=LOOP_ROUTER_POOL=/etc/loop-firmiana/router-pool.json
+ExecStart=/usr/bin/node /srv/loop-firmiana/router/server/hosted.mjs
+Restart=on-failure
+RestartSec=5
+StateDirectory=loop-router
+StateDirectoryMode=0700
+UMask=0077
+CPUQuota=50%
+MemoryMax=256M
+TasksMax=64
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -21,3 +21,19 @@ offers:
     until: null
     source: https://console.groq.com/docs/billing-faqs
     verified: 2026-12-02
+api:
+  key_url: https://console.groq.com/keys
+  base_url: https://api.groq.com/openai/v1
+  env: [GROQ_API_KEY]
+  models:
+    - { id: "openai/gpt-oss-120b", rank: 11 }
+    - { id: "qwen/qwen3.8-27b", rank: 20 }
+    - { id: "openai/gpt-oss-20b", rank: 35 }
+  limits: { rpm: 30, rpd: 1000 }
+  summary: { en: "Free plan: 30 requests a minute and 1,000 a day per model, no card", zh: "免费套餐：每个模型每分钟 30 次、每天 1000 次，不用绑卡" }
+  terms:
+    verdict: allows_proxy_own_app
+    pool: false
+    quote: { en: "Use in a manner intended to avoid incurring Fees is prohibited (s6.3(d))", zh: "禁止以规避费用为目的使用（6.3(d)）" }
+    url: https://console.groq.com/docs/legal/services-agreement
+  verified: 2026-12-03

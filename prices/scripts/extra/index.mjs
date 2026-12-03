@@ -6,7 +6,7 @@ import { ROOT } from '../lib.mjs';
 import { loadMedia, buildMedia, mediaCsv } from './media.mjs';
 import { renderMediaPages } from './media-page.mjs';
 import { renderHostingPages } from './hosting-page.mjs';
-import { loadFree, buildFree } from './free.mjs';
+import { loadFree, buildFree, buildRouter } from './free.mjs';
 import { renderFreePages } from './free-page.mjs';
 
 export function validateExtras() {
@@ -46,7 +46,11 @@ export function buildExtras({ ajv, fx, models, offersSet, openWeights, dist, sit
   check(ajv, 'free.schema.json', free, 'free.json');
   writeFileSync(join(dist, 'v1', 'free.json'), JSON.stringify(free, null, 1) + '\n');
   cpSync(join(ROOT, 'schema', 'free.schema.json'), join(dist, 'v1', 'free.schema.json'));
+  const router = buildRouter(freeSrc.docs, { generatedAt });
+  check(ajv, 'free-router.schema.json', router, 'free-router.json');
+  writeFileSync(join(dist, 'v1', 'free-router.json'), JSON.stringify(router, null, 1) + '\n');
+  cpSync(join(ROOT, 'schema', 'free-router.schema.json'), join(dist, 'v1', 'free-router.schema.json'));
   cpSync(join(ROOT, 'schema', 'free-source.schema.json'), join(dist, 'v1', 'free-source.schema.json'));
-  renderFreePages({ free, dist, siteUrl });
+  renderFreePages({ free, router, dist, siteUrl });
   return `${media.models.length} media models; ${open} open models on the hosting page; ${free.offers.length} free offers`;
 }

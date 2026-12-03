@@ -46,3 +46,19 @@ offers:
     until: null
     source: https://docs.bigmodel.cn/cn/update/promotion
     verified: 2026-12-02
+api:
+  key_url: https://bigmodel.cn/usercenter/proj-mgmt/apikeys
+  base_url: https://open.bigmodel.cn/api/paas/v4
+  env: [ZHIPU_API_KEY, ZHIPUAI_API_KEY]
+  models:
+    - { id: "glm-4.7-flash", rank: 33 }
+    - { id: "glm-z1-flash", rank: 44 }
+    - { id: "glm-4-flash-250414", rank: 47 }
+    - { id: "glm-4.6v-flash", rank: 49 }
+  summary: { en: "GLM Flash models free; free features for non-commercial personal use", zh: "GLM Flash 系列免费；免费功能仅限非商业的个人研究学习" }
+  terms:
+    verdict: allows_proxy_own_app
+    pool: false
+    quote: { en: "Integrating the service into your own product is allowed; service relaying and aggregation relays are not", zh: "允许集成到自有产品；禁止服务中转、聚合中转" }
+    url: https://docs.bigmodel.cn/cn/terms/user-agreement
+  verified: 2026-12-03

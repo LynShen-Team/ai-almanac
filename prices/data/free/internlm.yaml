@@ -1,0 +1,36 @@
+# InternLM API free API access. Source: the provider's own docs.
+provider:
+  id: internlm
+  name: InternLM API
+  name_zh: 书生大模型
+  region: cn
+  website: https://internlm.intern-ai.org.cn
+  domains: [intern-ai.org.cn]
+offers:
+  - id: internlm-free-api
+    kind: free_tier
+    title: { en: "InternLM API, no charge", zh: "书生 API 免费调用" }
+    amount: null
+    amount_unit: null
+    per: null
+    validity_days: null
+    models: [intern-s2, intern-latest]
+    limits:
+      - { en: "30 requests a minute per user by default", zh: "默认每用户每分钟 30 次" }
+    conditions:
+      - { en: "OpenXLab account; tokens valid 6 months; this endpoint closes 2027-01-26", zh: "需 OpenXLab 账号；token 有效 6 个月；该接口 2027-01-26 停用" }
+    until: null
+    source: https://internlm.intern-ai.org.cn/doc/docs/Chat/
+    verified: 2026-12-03
+api:
+  key_url: https://internlm.intern-ai.org.cn/api/tokens
+  base_url: https://chat.intern-ai.org.cn/api/v1
+  env: [INTERNLM_API_KEY]
+  models:
+    - { id: "intern-s2", rank: 25 }
+  limits: { rpm: 30 }
+  summary: { en: "intern-s2 free, 30 a minute; endpoint closes 2027-01-26", zh: "intern-s2 免费，每分钟 30 次；2027-01-26 停用" }
+  terms:
+    verdict: unclear
+    url: https://internlm.intern-ai.org.cn/doc/docs/Chat/
+  verified: 2026-12-03

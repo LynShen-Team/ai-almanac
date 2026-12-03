@@ -47,7 +47,36 @@ export function checkFree(doc, file, today = new Date(Date.now() + 864e5).toISOS
     if ((o.amount ?? null) !== null && !o.amount_unit) errors.push(`${at}: amount needs amount_unit`);
     if (o.from && o.until && o.from > o.until) errors.push(`${at}: from is after until`);
   }
+  if (doc.api) {
+    for (const k of ['key_url', 'base_url']) if (!hostAllowed(doc.api[k], p.domains)) errors.push(`${where}: api.${k} is not on an official domain`);
+    if (!hostAllowed(doc.api.terms.url, p.domains)) errors.push(`${where}: api.terms.url is not on an official domain`);
+    if (doc.api.verified && doc.api.verified > today) errors.push(`${where}: api.verified is in the future`);
+  }
   return errors;
+}
+
+// v1/free-router.json: what the Loop router needs to call each provider's free models with one key.
+// pool: true only where the provider's terms let an app serve its users with its own key.
+export function buildRouter(docs, { generatedAt }) {
+  const providers = docs
+    .filter((d) => d.api)
+    .map(({ provider: p, api: a }) => ({
+      id: p.id,
+      name: p.name,
+      name_zh: p.name_zh ?? null,
+      region: p.region,
+      key_url: a.key_url,
+      base_url: a.base_url.replace(/\/$/, ''),
+      env: a.env ?? [p.id.toUpperCase().replace(/[^A-Z0-9]/g, '_') + '_API_KEY'],
+      ...(a.headers ? { headers: a.headers } : {}),
+      models: a.models.map((m, i) => ({ id: m.id, rank: m.rank ?? 100 + i })),
+      limits: a.limits ?? null,
+      free_summary: a.summary ?? null,
+      terms: a.terms,
+      pool: a.terms.verdict === 'allows_proxy_own_app' && a.terms.pool !== false,
+    }))
+    .sort((a, b) => Math.min(...a.models.map((m) => m.rank)) - Math.min(...b.models.map((m) => m.rank)) || a.id.localeCompare(b.id));
+  return { schema: 'https://loop.firmiana.si/prices/v1/free-router.schema.json', version: 1, generated_at: generatedAt, license: 'CC-BY-4.0', providers };
 }
 
 export function loadFree() {

@@ -47,6 +47,11 @@ curl -s https://loop.firmiana.si/api/v1/changes.json | jq '.items[:5][] | [.publ
 
 只在模型目录或论坛上出现的新模型标为 `unconfirmed`（待确认），等厂商官网列出后才算确认。
 
+## 一个 key 用全部免费大模型
+
+[`router/`](router/) 把你手上的免费 API（Gemini、Groq、OpenRouter、魔搭、硅基流动、智谱等）合到一个 OpenAI 兼容的 key 和 base URL 后面：
+自己运行 `npx loop-free-router`，或者在 https://loop.firmiana.si/prices/zh/free.html 用托管版。服务商列表在 `prices/v1/free-router.json`。
+
 ## 数据从哪来
 
 - API 价格只取厂商自己的价格页和文档，每条都带来源网址和核对日期。云平台和路由平台的价格单独放在 `offers.json`，只作参考。
