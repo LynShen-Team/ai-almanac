@@ -101,7 +101,7 @@ test('hosted: start redirects to the provider; console API needs a session; old 
     // A callback without the browser cookie goes back to the console with an error and no session.
     const cb = await fetch(`${base}/auth/google/callback?code=x&state=${encodeURIComponent(loc.searchParams.get('state'))}`, { redirect: 'manual' });
     assert.equal(cb.status, 302);
-    assert.equal(cb.headers.get('location'), 'https://loop.firmiana.si/console/#error=expired');
+    assert.equal(cb.headers.get('location'), 'https://loop.firmiana.si/console/zh/#error=expired');
     assert.doesNotMatch(cb.headers.get('set-cookie') || '', /loop_s=[^;]/);
     assert.deepEqual(await (await fetch(base + '/api/me')).json(), { signed_in: false });
     assert.equal((await fetch(base + '/api/me/rotate', { method: 'POST' })).status, 401);
