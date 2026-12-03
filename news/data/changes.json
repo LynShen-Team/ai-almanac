@@ -1,10 +1,185 @@
 {
  "schema": "https://loop.firmiana.si/news/v1/news.schema.json",
  "version": 1,
- "generated_at": "2026-12-03T07:12:36Z",
+ "generated_at": "2026-12-03T08:42:50Z",
  "license": "CC-BY-4.0",
  "description": "Recorded change log (prices and plans), newest first. Seeded from git history after cc6bbb4.",
  "items": [
+  {
+   "id": "prices:price-change:openrouter/deepseek/deepseek-v4-pro-0813:2026-12-03T08:42:50Z",
+   "type": "price-change",
+   "title": "OpenRouter: DeepSeek V4 Pro 0813 price changed",
+   "title_zh": "OpenRouter：DeepSeek V4 Pro 0813 调价",
+   "summary": "input $0.2475 → $0.3, cache read – → $0.3 (per 1M tokens).",
+   "summary_zh": "输入 $0.2475 → $0.3，缓存读取 – → $0.3（每百万 token）。",
+   "provider": "openrouter",
+   "published_at": "2026-12-03T08:42:50Z",
+   "source_url": "https://openrouter.ai/deepseek/deepseek-v4-pro-0813",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "platform",
+    "model": "openrouter/deepseek/deepseek-v4-pro-0813",
+    "old": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.2475,
+     "output": 4.4,
+     "cache_read": null,
+     "cache_write": null
+    },
+    "new": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.3,
+     "output": 4.4,
+     "cache_read": 0.3,
+     "cache_write": null
+    }
+   }
+  },
+  {
+   "id": "prices:price-change:openrouter/moonshotai/kimi-k3.1-pro:2026-12-03T08:42:50Z",
+   "type": "price-change",
+   "title": "OpenRouter: Kimi K3.1 Pro price changed",
+   "title_zh": "OpenRouter：Kimi K3.1 Pro 调价",
+   "summary": "input $0.253 → $0.4, output $8.8 → $7.6333, cache read $0.18 → $0.2 (per 1M tokens).",
+   "summary_zh": "输入 $0.253 → $0.4，输出 $8.8 → $7.6333，缓存读取 $0.18 → $0.2（每百万 token）。",
+   "provider": "openrouter",
+   "published_at": "2026-12-03T08:42:50Z",
+   "source_url": "https://openrouter.ai/moonshotai/kimi-k3.1-pro",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "platform",
+    "model": "openrouter/moonshotai/kimi-k3.1-pro",
+    "old": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.253,
+     "output": 8.8,
+     "cache_read": 0.18,
+     "cache_write": null
+    },
+    "new": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.4,
+     "output": 7.6333,
+     "cache_read": 0.2,
+     "cache_write": null
+    }
+   }
+  },
+  {
+   "id": "prices:price-change:openrouter/moonshotai/kimi-k3:2026-12-03T08:42:50Z",
+   "type": "price-change",
+   "title": "OpenRouter: Kimi K3 price changed",
+   "title_zh": "OpenRouter：Kimi K3 调价",
+   "summary": "input $0.192 → $0.276, output $16 → $9.6, cache read $0.182 → $0.13 (per 1M tokens).",
+   "summary_zh": "输入 $0.192 → $0.276，输出 $16 → $9.6，缓存读取 $0.182 → $0.13（每百万 token）。",
+   "provider": "openrouter",
+   "published_at": "2026-12-03T08:42:50Z",
+   "source_url": "https://openrouter.ai/moonshotai/kimi-k3",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "platform",
+    "model": "openrouter/moonshotai/kimi-k3",
+    "old": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.192,
+     "output": 16,
+     "cache_read": 0.182,
+     "cache_write": null
+    },
+    "new": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.276,
+     "output": 9.6,
+     "cache_read": 0.13,
+     "cache_write": null
+    }
+   }
+  },
+  {
+   "id": "prices:price-change:openrouter/qwen/qwen3.8-27b:2026-12-03T08:42:50Z",
+   "type": "price-change",
+   "title": "OpenRouter: Qwen3.8 27B price changed",
+   "title_zh": "OpenRouter：Qwen3.8 27B 调价",
+   "summary": "input $0.06 → $0.035, output $1.96 → $1.5, cache read $0.059 → $0.0175 (per 1M tokens).",
+   "summary_zh": "输入 $0.06 → $0.035，输出 $1.96 → $1.5，缓存读取 $0.059 → $0.0175（每百万 token）。",
+   "provider": "openrouter",
+   "published_at": "2026-12-03T08:42:50Z",
+   "source_url": "https://openrouter.ai/qwen/qwen3.8-27b",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "platform",
+    "model": "openrouter/qwen/qwen3.8-27b",
+    "old": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.06,
+     "output": 1.96,
+     "cache_read": 0.059,
+     "cache_write": null
+    },
+    "new": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.035,
+     "output": 1.5,
+     "cache_read": 0.0175,
+     "cache_write": null
+    }
+   }
+  },
+  {
+   "id": "prices:price-change:openrouter/z-ai/glm-5.2:2026-12-03T08:42:50Z",
+   "type": "price-change",
+   "title": "OpenRouter: GLM 5.2 price changed",
+   "title_zh": "OpenRouter：GLM 5.2 调价",
+   "summary": "input $0.007 → $0.0069, output $5.8 → $2.61, cache read $0.006 → – (per 1M tokens).",
+   "summary_zh": "输入 $0.007 → $0.0069，输出 $5.8 → $2.61，缓存读取 $0.006 → –（每百万 token）。",
+   "provider": "openrouter",
+   "published_at": "2026-12-03T08:42:50Z",
+   "source_url": "https://openrouter.ai/z-ai/glm-5.2",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "platform",
+    "model": "openrouter/z-ai/glm-5.2",
+    "old": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.007,
+     "output": 5.8,
+     "cache_read": 0.006,
+     "cache_write": null
+    },
+    "new": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.0069,
+     "output": 2.61,
+     "cache_read": null,
+     "cache_write": null
+    }
+   }
+  },
   {
    "id": "prices:price-change:openrouter/qwen/qwen3.6-35b-a3b:2026-12-03T07:12:36Z",
    "type": "price-change",
