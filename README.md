@@ -52,6 +52,12 @@ curl -s https://loop.firmiana.si/api/v1/changes.json | jq '.items[:5][] | [.publ
 
 A new model seen only on catalogues or forums is marked `unconfirmed` until the maker's own site lists it.
 
+## One key for the free LLM APIs
+
+[`router/`](router/) puts the free APIs you have keys for (Gemini, Groq, OpenRouter, ModelScope, SiliconFlow, Zhipu,
+…) behind one OpenAI-compatible key and base URL: run `npx loop-free-router` yourself, or use the hosted one on
+https://loop.firmiana.si/prices/free.html. The provider list is `prices/v1/free-router.json`.
+
 ## Where the numbers come from
 
 - API prices: the provider's own pricing page or docs. Every price has its source URL and the date it was checked.

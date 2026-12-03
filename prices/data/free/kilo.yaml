@@ -1,0 +1,37 @@
+# Kilo AI Gateway free models. Source: Kilo gateway docs and models API.
+provider:
+  id: kilo
+  name: Kilo AI Gateway
+  region: intl
+  website: https://kilo.ai
+  domains: [kilo.ai]
+offers:
+  - id: kilo-free-models
+    kind: free_model
+    title: { en: "Free models on the Kilo AI Gateway", zh: "Kilo AI Gateway 免费模型" }
+    amount: null
+    amount_unit: null
+    per: null
+    validity_days: null
+    models: [nvidia/nemotron-3-ultra-550b-a55b:free, nvidia/nemotron-3.5-super-vl:free, baidu/ernie-5.5-flash-preview:free, nvidia/nemotron-3.5-lightning:free, kilo-auto/free]
+    limits:
+      - { en: "Without an account: 200 requests an hour per IP; no limits published for signed-in users", zh: "不登录：每个 IP 每小时 200 次；登录后的限额未公布" }
+    conditions:
+      - { en: "Auto Free may route to providers that log prompts", zh: "Auto Free 可能路由到会记录提示词的服务商" }
+    until: null
+    source: https://kilo.ai/docs/gateway/models-and-providers
+    verified: 2026-12-03
+api:
+  key_url: https://app.kilo.ai
+  base_url: https://ai-gateway.kilo.ai/api/v1
+  env: [KILO_API_KEY]
+  models:
+    - { id: "nvidia/nemotron-3-ultra-550b-a55b:free", rank: 13 }
+    - { id: "baidu/ernie-5.5-flash-preview:free", rank: 19 }
+    - { id: "nvidia/nemotron-3.5-super-vl:free", rank: 27 }
+    - { id: "kilo-auto/free", rank: 61 }
+  summary: { en: "Free models; 200 requests an hour per IP without an account", zh: "免费模型；不登录每 IP 每小时 200 次" }
+  terms:
+    verdict: unclear
+    url: https://kilo.ai/docs/gateway/models-and-providers
+  verified: 2026-12-03

@@ -1,0 +1,41 @@
+# NVIDIA API catalog (build.nvidia.com) free NIM endpoints. Source: NIM API docs.
+provider:
+  id: nvidia
+  name: NVIDIA
+  name_zh: 英伟达
+  region: intl
+  website: https://build.nvidia.com
+  domains: [nvidia.com]
+offers:
+  - id: nim-developer-free-endpoints
+    kind: free_tier
+    title: { en: "Free NIM API endpoints for NVIDIA Developer Program members", zh: "NVIDIA 开发者计划免费 NIM 接口" }
+    amount: null
+    amount_unit: null
+    per: null
+    validity_days: null
+    models: [nvidia/nemotron-3-ultra-550b-a55b, moonshotai/kimi-k3.1-pro, mistralai/mistral-large-4-1t-a52b, z-ai/glm-5.3-flash, minimaxai/minimax-m3.1-flash, nvidia/nemotron-3.5-super-vl-120b-a12b]
+    limits:
+      - { en: "Rate limits are not published and vary by model", zh: "限速未公布，按模型不同" }
+    conditions:
+      - { en: "For prototyping, research, development and testing; serving real users needs NVIDIA AI Enterprise", zh: "只用于原型、研究、开发和测试；给真实用户用需 NVIDIA AI Enterprise" }
+      - { en: "Inputs and outputs may be recorded and used to improve NVIDIA models", zh: "输入输出可能被记录并用于改进 NVIDIA 模型" }
+    until: null
+    source: https://docs.api.nvidia.com/nim/docs/product
+    verified: 2026-12-03
+api:
+  key_url: https://build.nvidia.com/settings/api-keys
+  base_url: https://integrate.api.nvidia.com/v1
+  env: [NVIDIA_API_KEY]
+  models:
+    - { id: "moonshotai/kimi-k3.1-pro", rank: 5 }
+    - { id: "nvidia/nemotron-3-ultra-550b-a55b", rank: 9 }
+    - { id: "mistralai/mistral-large-4-1t-a52b", rank: 15 }
+    - { id: "z-ai/glm-5.3-flash", rank: 30 }
+    - { id: "minimaxai/minimax-m3.1-flash", rank: 31 }
+  summary: { en: "Free endpoints for development and testing, including Kimi K3.1 Pro", zh: "开发测试用免费接口，含 Kimi K3.1 Pro" }
+  terms:
+    verdict: forbids_sharing
+    quote: { en: "Developer Program access is for prototyping, research, development and testing; production needs NVIDIA AI Enterprise", zh: "开发者计划只用于原型、研究、开发测试；生产使用需 AI Enterprise" }
+    url: https://docs.api.nvidia.com/nim/docs/product
+  verified: 2026-12-03

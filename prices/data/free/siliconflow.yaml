@@ -48,3 +48,19 @@ offers:
     until: null
     source: https://siliconflow.cn/pricing
     verified: 2026-12-02
+api:
+  key_url: https://cloud.siliconflow.cn/account/ak
+  base_url: https://api.siliconflow.cn/v1
+  env: [SILICONFLOW_API_KEY]
+  models:
+    - { id: "zai-org/GLM-5.3-Flash", rank: 29 }
+    - { id: "XingChenAGI/Xing4.0-29B", rank: 38 }
+    - { id: "Qwen/Qwen3-8B", rank: 50 }
+    - { id: "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B", rank: 52 }
+    - { id: "THUDM/GLM-4-9B-0414", rank: 55 }
+  summary: { en: "Free models at price 0, fixed per-account limits; needs real-name verification", zh: "价格为 0 的免费模型，按账号固定限速；需实名认证" }
+  terms:
+    verdict: unclear
+    quote: { en: "One personal account per phone number; for your own or your organisation's internal use; no resale", zh: "每个手机号一个个人账户；仅限个人或企业内部使用；不得转售" }
+    url: https://docs.siliconflow.cn/cn/legals/terms-of-service
+  verified: 2026-12-03

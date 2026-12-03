@@ -48,6 +48,10 @@ jobs:
             console.log(m.models.length+' models, '+p.plans.length+' plans, '+s.incidents.length+' incidents');"
       - name: Status page readers parse saved feeds
         run: node --test status/scripts/*.test.mjs
+      - name: Free-API router (local CLI and hosted service) passes its tests
+        run: |
+          node --test router/test/
+          test -s dist/prices/v1/free-router.json && node -e "const c=require('./dist/prices/v1/free-router.json'); if(!c.providers.length) process.exit(1); console.log(c.providers.length+' router providers')"
       - name: Data packages (npm and PyPI) build and pass their tests
         run: |
           node packages/build.mjs

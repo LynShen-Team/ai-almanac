@@ -1,0 +1,42 @@
+# ModelScope free API access. Source: the provider's own docs.
+provider:
+  id: modelscope
+  name: ModelScope
+  name_zh: 魔搭社区
+  region: cn
+  website: https://modelscope.cn
+  domains: [modelscope.cn]
+offers:
+  - id: api-inference-daily-points
+    kind: free_tier
+    title: { en: "API-Inference: free points every day", zh: "API-Inference 每日免费魔粒" }
+    amount: 250
+    amount_unit: requests
+    per: day
+    validity_days: null
+    models: [deepseek-ai/DeepSeek-V4-Pro, moonshotai/Kimi-K3.1-Pro, ZhipuAI/GLM-5.2, MiniMax/MiniMax-M3, Qwen/Qwen3.5-397B-A17B]
+    limits:
+      - { en: "200 points a day for logging in plus 50 after binding Aliyun; a call costs 0.5 to 2 points (about 125 to 500 calls)", zh: "登录每天 200 魔粒，绑定阿里云再加 50；每次调用 0.5 到 2 魔粒（约 125 到 500 次）" }
+    conditions:
+      - { en: "Bind an Aliyun account with real-name verification; non-commercial, not for production", zh: "需绑定实名阿里云账号；非商业、不用于生产" }
+    until: null
+    source: https://www.modelscope.cn/docs/model-service/API-Inference/limits
+    verified: 2026-12-03
+api:
+  key_url: https://modelscope.cn/my/myaccesstoken
+  base_url: https://api-inference.modelscope.cn/v1
+  env: [MODELSCOPE_API_KEY]
+  models:
+    - { id: "deepseek-ai/DeepSeek-V4-Pro", rank: 3 }
+    - { id: "moonshotai/Kimi-K3.1-Pro", rank: 4 }
+    - { id: "Qwen/Qwen3.5-397B-A17B", rank: 8 }
+    - { id: "ZhipuAI/GLM-5.2", rank: 10 }
+    - { id: "MiniMax/MiniMax-M3", rank: 11 }
+    - { id: "deepseek-ai/DeepSeek-V4.1-Flash", rank: 17 }
+    - { id: "stepfun-ai/Step-5-Preview", rank: 18 }
+  summary: { en: "Flagship open models free, about 125 to 500 calls a day; non-commercial", zh: "旗舰开源模型免费，每天约 125 到 500 次；非商业" }
+  terms:
+    verdict: unclear
+    quote: { en: "API-Inference is non-commercial and non-profit; use commercial platforms for commercial needs", zh: "API-Inference 为非商业化、非盈利产品，商用请用商业平台" }
+    url: https://www.modelscope.cn/docs/model-service/API-Inference/limits
+  verified: 2026-12-03
