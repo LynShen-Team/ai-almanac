@@ -1998,6 +1998,18 @@
    "seen_at": "2026-12-01T19:36:23Z"
   },
   {
+   "id": "news:sdk-release:e0c376fa2b",
+   "type": "sdk-release",
+   "title": "v0.40.18",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-11-24T08:27:44Z",
+   "source_url": "https://github.com/ollama/ollama/releases/tag/v0.40.18",
+   "source": "ollama-releases",
+   "class": "official",
+   "seen_at": "2026-12-03T16:49:35Z"
+  },
+  {
    "id": "news:article:0c981235aa",
    "type": "article",
    "title": "GLM-5.4: Toward Generalized Coding with Our First Loop Transformer",
@@ -2157,6 +2169,18 @@
    "source": "transformers-releases",
    "class": "official",
    "seen_at": "2026-12-03T06:04:48Z"
+  },
+  {
+   "id": "news:sdk-release:404dc79863",
+   "type": "sdk-release",
+   "title": "v0.40.17",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-11-21T04:05:14Z",
+   "source_url": "https://github.com/ollama/ollama/releases/tag/v0.40.17",
+   "source": "ollama-releases",
+   "class": "official",
+   "seen_at": "2026-12-03T16:49:35Z"
   },
   {
    "id": "news:article:ab8baf8724",
@@ -3482,5 +3506,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-03T16:34:42Z"
+ "updated_at": "2026-12-03T16:49:41Z"
 }
