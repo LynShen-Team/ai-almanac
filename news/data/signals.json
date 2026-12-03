@@ -169,6 +169,30 @@
  ],
  "posts": [
   {
+   "id": "news:sdk-release:c4d81ba822",
+   "type": "sdk-release",
+   "title": "vertex-sdk-v1.1.5",
+   "summary": null,
+   "provider": "anthropic",
+   "published_at": "2026-12-03T18:30:59Z",
+   "source_url": "https://github.com/anthropics/anthropic-sdk-typescript/releases/tag/vertex-sdk-v1.1.5",
+   "source": "anthropic-sdk-typescript-releases",
+   "class": "official",
+   "seen_at": "2026-12-03T18:34:24Z"
+  },
+  {
+   "id": "news:sdk-release:19e15e9b18",
+   "type": "sdk-release",
+   "title": "sdk-v1.17.0",
+   "summary": null,
+   "provider": "anthropic",
+   "published_at": "2026-12-03T18:30:56Z",
+   "source_url": "https://github.com/anthropics/anthropic-sdk-typescript/releases/tag/sdk-v1.17.0",
+   "source": "anthropic-sdk-typescript-releases",
+   "class": "official",
+   "seen_at": "2026-12-03T18:34:24Z"
+  },
+  {
    "id": "news:release-note:0c56389f6d",
    "type": "release-note",
    "title": "Introducing mid-conversation instructions in the Gemini API",
@@ -179,6 +203,18 @@
    "source": "google-ai-blog",
    "class": "official",
    "seen_at": "2026-12-03T18:15:33Z"
+  },
+  {
+   "id": "news:release-note:03467cec20",
+   "type": "release-note",
+   "title": "Introducing mid-conversation instructions in the Gemini API",
+   "summary": "Update system instructions and tools mid-conversation while preserving your prompt cache.",
+   "provider": "google",
+   "published_at": "2026-12-03T18:00:00Z",
+   "source_url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+   "source": "google-ai-blog",
+   "class": "official",
+   "seen_at": "2026-12-03T18:34:19Z"
   },
   {
    "id": "news:release-note:55ff709643",
@@ -504,6 +540,23 @@
    "source": "nvidia-dev-blog",
    "class": "official",
    "seen_at": "2026-12-02T17:04:28Z"
+  },
+  {
+   "id": "news:discussion:5a5bdbeb44",
+   "type": "discussion",
+   "title": "SubQSavant: 4M Context Window LLM",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-02T16:21:27Z",
+   "source_url": "https://news.ycombinator.com/item?id=50731233",
+   "source": "hacker-news",
+   "class": "forum",
+   "seen_at": "2026-12-03T18:34:21Z",
+   "metrics": {
+    "points": 60,
+    "comments": 15,
+    "link": "https://subq.ai/"
+   }
   },
   {
    "id": "news:discussion:6228ff8c15",
@@ -3612,5 +3665,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-03T18:19:38Z"
+ "updated_at": "2026-12-03T18:34:40Z"
 }
