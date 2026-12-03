@@ -254,6 +254,32 @@
    "date_only": true
   },
   {
+   "id": "news:release-note:adc32449f6",
+   "type": "release-note",
+   "title": "How GoDaddy brings OpenAI Daybreak into everyday security work",
+   "summary": "GoDaddy uses OpenAI Daybreak to accelerate code review and vulnerability triage, strengthen red teaming, and integrate security testing into product development.",
+   "provider": "openai",
+   "published_at": "2026-12-02T15:59:59Z",
+   "source_url": "https://openai.com/business/customer-stories/godaddy",
+   "source": "openai-news",
+   "class": "official",
+   "seen_at": "2026-12-03T01:34:15Z",
+   "date_only": true
+  },
+  {
+   "id": "news:release-note:5fcef70903",
+   "type": "release-note",
+   "title": "Momentic builds software tests that adapt as products change",
+   "summary": "Using GPT-6.2 Sol and GPT-6 Luna, Momentic’s agents test workflows, bug-bash apps, diagnose failures, and more, freeing engineers to build.",
+   "provider": "openai",
+   "published_at": "2026-12-02T15:59:59Z",
+   "source_url": "https://openai.com/business/customer-stories/momentic",
+   "source": "openai-news",
+   "class": "official",
+   "seen_at": "2026-12-03T01:34:15Z",
+   "date_only": true
+  },
+  {
    "id": "news:release-note:831cfbb104",
    "type": "release-note",
    "title": "Bringing dots to more people in ChatGPT",
@@ -2968,5 +2994,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-03T01:19:44Z"
+ "updated_at": "2026-12-03T01:34:35Z"
 }
