@@ -3372,25 +3372,6 @@ models:
     verified: 2026-12-03
     notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
 
-  - id: stepfun/step-5-preview
-    name: Step 5 Preview
-    canonical: stepfun/step-5-preview
-    status: preview
-    context_window: 262144
-    max_output: 32768
-    modalities:
-      input: [text, image, video]
-      output: [text]
-    prices:
-      - currency: USD
-        input: 1
-        output: 2.7
-        cache_read: 0.1
-    sources:
-      pricing: https://openrouter.ai/stepfun/step-5-preview
-    verified: 2026-12-03
-    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
-
   - id: tencent/hy3
     name: Hy3
     canonical: tencent/hy3
