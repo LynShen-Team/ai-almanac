@@ -123,6 +123,18 @@
  ],
  "posts": [
   {
+   "id": "news:release-note:9d3eeb9c7a",
+   "type": "release-note",
+   "title": "Introducing Mistral Crash Dynamics.",
+   "summary": "Mistral Crash Dynamics, aka Crashtral, predicts full-vehicle crash trajectories in seconds with millimeter-scale accuracy.",
+   "provider": "mistral",
+   "published_at": "2026-12-03T12:00:09Z",
+   "source_url": "https://mistral.ai/news/mistral-crash-dynamics/",
+   "source": "mistral-news",
+   "class": "official",
+   "seen_at": "2026-12-03T14:04:29Z"
+  },
+  {
    "id": "news:article:39150fc4f1",
    "type": "article",
    "title": "Anthropic, OpenAI, and others push for urgent upgrade to advanced encryption",
@@ -457,6 +469,18 @@
    "source": "mistral-news",
    "class": "official",
    "seen_at": "2026-12-02T14:19:52Z"
+  },
+  {
+   "id": "news:release-note:4b0c82ded8",
+   "type": "release-note",
+   "title": "Content authenticity and detection tools for generative AI transparency",
+   "summary": null,
+   "provider": "mistral",
+   "published_at": "2026-12-02T10:43:32Z",
+   "source_url": "https://mistral.ai/news/content-authenticity/",
+   "source": "mistral-news",
+   "class": "official",
+   "seen_at": "2026-12-03T14:04:29Z"
   },
   {
    "id": "news:release-note:dd92fef379",
@@ -3375,5 +3399,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-03T13:49:39Z"
+ "updated_at": "2026-12-03T14:04:40Z"
 }
