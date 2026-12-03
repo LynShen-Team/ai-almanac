@@ -477,6 +477,23 @@
    "seen_at": "2026-12-03T16:19:47Z"
   },
   {
+   "id": "news:discussion:10c426240a",
+   "type": "discussion",
+   "title": "Man Hooks Up His 1994 Jeep Cherokee to ChatGPT",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-02T21:04:24Z",
+   "source_url": "https://news.ycombinator.com/item?id=50736151",
+   "source": "hacker-news",
+   "class": "forum",
+   "seen_at": "2026-12-03T20:19:38Z",
+   "metrics": {
+    "points": 61,
+    "comments": 42,
+    "link": "https://www.thedrive.com/news/man-hooks-up-his-1994-jeep-cherokee-to-chatgpt-and-the-results-are-astounding"
+   }
+  },
+  {
    "id": "news:discussion:6772664893",
    "type": "discussion",
    "title": "Anthropic and OpenAI should release their secret internal models",
@@ -3730,5 +3747,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-03T20:04:57Z"
+ "updated_at": "2026-12-03T20:19:57Z"
 }
