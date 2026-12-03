@@ -1822,6 +1822,18 @@
    "seen_at": "2026-12-01T19:36:23Z"
   },
   {
+   "id": "news:release-note:3841ff4b1e",
+   "type": "release-note",
+   "title": "Finding faster quantum algorithms with agents and formal verification",
+   "summary": "Using agent teams and formal verification to improve quantum algorithms for fusion and chemistry.",
+   "provider": "google",
+   "published_at": "2026-11-23T16:59:40Z",
+   "source_url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
+   "source": "deepmind-blog",
+   "class": "official",
+   "seen_at": "2026-12-03T06:19:34Z"
+  },
+  {
    "id": "news:release-note:4f39e39ebe",
    "type": "release-note",
    "title": "GLM-5.4 新一代旗舰模型上线",
@@ -3246,5 +3258,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-03T06:04:59Z"
+ "updated_at": "2026-12-03T06:19:46Z"
 }
