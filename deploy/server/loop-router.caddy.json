@@ -1,0 +1,9 @@
+{
+  "//": "Route for the loop.firmiana.si subroute in the web server's Caddy JSON config, placed before the file_server route. flush_interval -1 passes streamed answers through at once.",
+  "match": [{ "path": ["/router/*"] }],
+  "handle": [
+    { "handler": "request_body", "max_size": 8388608 },
+    { "handler": "reverse_proxy", "upstreams": [{ "dial": "127.0.0.1:8797" }], "flush_interval": -1, "headers": { "request": { "set": { "X-Real-IP": ["{http.vars.client_ip}"] } } } }
+  ],
+  "terminal": true
+}

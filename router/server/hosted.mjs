@@ -142,7 +142,8 @@ function cleanKeys(input) {
 }
 
 const bearer = (req) => String(req.headers.authorization || '').replace(/^Bearer\s+/i, '').trim();
-const clientIp = (req) => String(req.headers['x-forwarded-for'] || '').split(',').pop().trim() || req.socket.remoteAddress || '';
+// Caddy sets X-Real-IP to the client address (it trusts only the HAProxy in front of it).
+const clientIp = (req) => String(req.headers['x-real-ip'] || '').trim() || String(req.headers['x-forwarded-for'] || '').split(',').pop().trim() || req.socket.remoteAddress || '';
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'authorization, content-type', 'access-control-allow-methods': 'GET, POST, PUT, DELETE, OPTIONS' };
 const bad = (res, status, message, type = 'invalid_request_error') => send(res, status, { error: { message, type } }, CORS);
 
