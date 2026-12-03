@@ -17,7 +17,7 @@ Environment=LOOP_ROUTER_LISTEN=127.0.0.1:8797
 Environment=LOOP_ROUTER_DATA=/var/lib/loop-router
 Environment=LOOP_ROUTER_CATALOGUE=/srv/loop-firmiana/current/prices/v1/free-router.json
 Environment=LOOP_ROUTER_POOL=/etc/loop-firmiana/router-pool.json
-ExecStart=/usr/bin/node /srv/loop-firmiana/router/server/hosted.mjs
+ExecStart=/usr/local/bin/node /srv/loop-firmiana/router/server/hosted.mjs
 Restart=on-failure
 RestartSec=5
 StateDirectory=loop-router
