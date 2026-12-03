@@ -2,6 +2,40 @@
  "version": 1,
  "models": [
   {
+   "id": "news:new-model:google/gemini4livemd",
+   "canon": "gemini4livemd",
+   "name": "gemini-4-live.md",
+   "provider": "google",
+   "status": "confirmed",
+   "first_seen": "2026-12-03T17:34:15Z",
+   "confirmed_at": "2026-12-03T17:34:15Z",
+   "sources": [
+    {
+     "source": "google-models-index",
+     "class": "official",
+     "url": "https://aistudio.google.com/llms.txt",
+     "seen_at": "2026-12-03T17:34:15Z"
+    }
+   ]
+  },
+  {
+   "id": "news:new-model:google/gemini4livetranslatemd",
+   "canon": "gemini4livetranslatemd",
+   "name": "gemini-4-live-translate.md",
+   "provider": "google",
+   "status": "confirmed",
+   "first_seen": "2026-12-03T17:34:15Z",
+   "confirmed_at": "2026-12-03T17:34:15Z",
+   "sources": [
+    {
+     "source": "google-models-index",
+     "class": "official",
+     "url": "https://aistudio.google.com/llms.txt",
+     "seen_at": "2026-12-03T17:34:15Z"
+    }
+   ]
+  },
+  {
    "id": "news:new-model:minimax/minimaxm4",
    "canon": "minimaxm4",
    "name": "MiniMax-M4",
@@ -3529,5 +3563,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-03T17:19:44Z"
+ "updated_at": "2026-12-03T17:34:38Z"
 }
