@@ -175,6 +175,18 @@
  ],
  "posts": [
   {
+   "id": "news:release-note:4626215fe0",
+   "type": "release-note",
+   "title": "high now uses Code Mode",
+   "summary": null,
+   "provider": "perplexity",
+   "published_at": "2026-12-03T21:34:27Z",
+   "source_url": "https://docs.perplexity.ai/changelog/changelog",
+   "source": "perplexity-changelog",
+   "class": "official",
+   "seen_at": "2026-12-03T21:34:28Z"
+  },
+  {
    "id": "news:sdk-release:33f1fe0960",
    "type": "sdk-release",
    "title": "@ai-sdk/zai@3.0.63",
@@ -3770,5 +3782,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-03T21:19:38Z"
+ "updated_at": "2026-12-03T21:34:42Z"
 }
