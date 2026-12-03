@@ -966,7 +966,7 @@ models:
     sources:
       pricing: https://deepinfra.com/tencent/Hy4
     verified: 2026-12-03
-    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp4."
+    notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
 
   - id: tencent/Hy4-flash
     name: Hy4-flash
