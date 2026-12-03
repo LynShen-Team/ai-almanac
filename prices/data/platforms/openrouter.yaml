@@ -650,7 +650,7 @@ models:
       output: [text]
     prices:
       - currency: USD
-        input: 0.86711
+        input: 0.84683
         output: 1.5228
         cache_read: 0.2
     sources:
@@ -669,7 +669,7 @@ models:
       output: [text]
     prices:
       - currency: USD
-        input: 0.2066
+        input: 0.1663
         output: 4.4
     sources:
       pricing: https://openrouter.ai/deepseek/deepseek-v4-pro-0813
@@ -1645,15 +1645,15 @@ models:
     canonical: nvidia/nemotron-3.5-lightning
     status: active
     context_window: 1048576
-    max_output: 943718
+    max_output: 32768
     modalities:
       input: [text]
       output: [text]
     prices:
       - currency: USD
-        input: 0.05
+        input: 0.06
         output: 0.16
-        cache_read: 0.01
+        cache_read: 0.03
     sources:
       pricing: https://openrouter.ai/nvidia/nemotron-3.5-lightning
     verified: 2026-12-03
