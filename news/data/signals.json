@@ -171,6 +171,18 @@
    "seen_at": "2026-12-03T00:34:17Z"
   },
   {
+   "id": "news:article:8f94c58d13",
+   "type": "article",
+   "title": "Google reveals Gemini 4 Live and Gemini 4 Live Translate with a major speed boost",
+   "summary": "Google's voice models are finally getting the Gemini 4 treatment.",
+   "provider": null,
+   "published_at": "2026-12-02T19:21:36Z",
+   "source_url": "https://arstechnica.com/ai/2026/12/google-reveals-gemini-4-live-and-gemini-4-live-translate-with-a-major-speed-boost/",
+   "source": "ars-technica-ai",
+   "class": "media",
+   "seen_at": "2026-12-03T06:04:49Z"
+  },
+  {
    "id": "news:release-note:e9da65c7bf",
    "type": "release-note",
    "title": "Amazon Ergo 1.0 on the Orchestrator API",
@@ -181,6 +193,18 @@
    "source": "perplexity-changelog",
    "class": "official",
    "seen_at": "2026-12-02T19:04:31Z"
+  },
+  {
+   "id": "news:sdk-release:949a7b8638",
+   "type": "sdk-release",
+   "title": "Patch release v5.25.1",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-02T17:30:34Z",
+   "source_url": "https://github.com/huggingface/transformers/releases/tag/v5.25.1",
+   "source": "transformers-releases",
+   "class": "official",
+   "seen_at": "2026-12-03T06:04:48Z"
   },
   {
    "id": "news:discussion:cf6f871f2f",
@@ -280,6 +304,19 @@
    "date_only": true
   },
   {
+   "id": "news:release-note:111ef87cce",
+   "type": "release-note",
+   "title": "Vision fine-tuning for Nemotron 3.5 Super VL",
+   "summary": null,
+   "provider": "together",
+   "published_at": "2026-12-02T15:59:59Z",
+   "source_url": "https://docs.together.ai/docs/changelog",
+   "source": "together-changelog",
+   "class": "official",
+   "seen_at": "2026-12-03T06:04:46Z",
+   "date_only": true
+  },
+  {
    "id": "news:release-note:831cfbb104",
    "type": "release-note",
    "title": "Bringing dots to more people in ChatGPT",
@@ -315,6 +352,30 @@
    "source": "openai-news",
    "class": "official",
    "seen_at": "2026-12-03T04:34:21Z"
+  },
+  {
+   "id": "news:release-note:1b306d9785",
+   "type": "release-note",
+   "title": "AWS Ops Agent adds expertise for networking, AI, FinOps, and architecture",
+   "summary": "AWS Ops Agent (formerly AWS DevOps Agent) now goes deeper into networking, AI workload operations, FinOps, and Well-Architected optimization.",
+   "provider": "amazon-bedrock",
+   "published_at": "2026-12-02T08:00:00Z",
+   "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-adds-domain-expertise/",
+   "source": "aws-whats-new",
+   "class": "official",
+   "seen_at": "2026-12-03T06:04:43Z"
+  },
+  {
+   "id": "news:release-note:95dd78b017",
+   "type": "release-note",
+   "title": "AWS AI Factories now bring Anthropic and OpenAI models to customers’ own data centers",
+   "summary": "AWS AI Factories now offer Claude models from Anthropic and models from OpenAI through Amazon Bedrock, with inference running in customers’ own data centers.",
+   "provider": "amazon-bedrock",
+   "published_at": "2026-12-02T08:00:00Z",
+   "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/",
+   "source": "aws-whats-new",
+   "class": "official",
+   "seen_at": "2026-12-03T06:04:43Z"
   },
   {
    "id": "news:discussion:62b207f550",
@@ -740,6 +801,18 @@
    "seen_at": "2026-12-02T05:53:40Z"
   },
   {
+   "id": "news:release-note:af6fb20fb1",
+   "type": "release-note",
+   "title": "Claude Managed Agents for Amazon Bedrock is now available in preview",
+   "summary": "Claude Managed Agents for Amazon Bedrock is a fully managed service that AWS operates, so you run Claude agents inside the AWS environment you already trust.",
+   "provider": "amazon-bedrock",
+   "published_at": "2026-12-01T16:00:00Z",
+   "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/",
+   "source": "aws-whats-new",
+   "class": "official",
+   "seen_at": "2026-12-03T06:04:43Z"
+  },
+  {
    "id": "news:release-note:d69e0824e4",
    "type": "release-note",
    "title": "Gemini 2.5 Pro deprecation and automatic routing",
@@ -828,6 +901,19 @@
    "source": "google-gemini-changelog",
    "class": "official",
    "seen_at": "2026-12-02T19:19:22Z",
+   "date_only": true
+  },
+  {
+   "id": "news:release-note:9a6b94fb50",
+   "type": "release-note",
+   "title": "Model deprecations",
+   "summary": null,
+   "provider": "together",
+   "published_at": "2026-12-01T15:59:59Z",
+   "source_url": "https://docs.together.ai/docs/changelog",
+   "source": "together-changelog",
+   "class": "official",
+   "seen_at": "2026-12-03T06:04:46Z",
    "date_only": true
   },
   {
@@ -1245,6 +1331,18 @@
    "seen_at": "2026-12-01T19:36:23Z"
   },
   {
+   "id": "news:article:2e2e5dc545",
+   "type": "article",
+   "title": "OpenAI says Apple is trying to crush its hardware ambitions",
+   "summary": "The former AI partners are trading accusations as they prepare to compete in hardware.",
+   "provider": null,
+   "published_at": "2026-11-30T14:40:03Z",
+   "source_url": "https://arstechnica.com/tech-policy/2026/11/openai-says-apple-is-trying-to-crush-its-hardware-ambitions/",
+   "source": "ars-technica-ai",
+   "class": "media",
+   "seen_at": "2026-12-03T06:04:49Z"
+  },
+  {
    "id": "news:discussion:6dbaa85347",
    "type": "discussion",
    "title": "I built an LLM where Gemini 4 wrote the initial weights as code",
@@ -1527,6 +1625,42 @@
    "seen_at": "2026-12-02T05:53:40Z"
   },
   {
+   "id": "news:release-note:d09268d13e",
+   "type": "release-note",
+   "title": "[In preview] Public Preview: Azure Developer CLI extension for Azure Document Intelligence and Content Understanding in Foundry Tools",
+   "summary": "Within Microsoft Foundry, use azd ai cu commands to analyze documents with Azure Document Intelligence and Content Understanding in Foundry Tools.",
+   "provider": "azure",
+   "published_at": "2026-11-24T16:45:59Z",
+   "source_url": "https://azure.microsoft.com/updates?id=581318",
+   "source": "azure-updates",
+   "class": "official",
+   "seen_at": "2026-12-03T06:04:43Z"
+  },
+  {
+   "id": "news:release-note:cddc48be78",
+   "type": "release-note",
+   "title": "[In preview] Public Preview: Cost controls for model and agent spending in Microsoft Foundry",
+   "summary": "Within Microsoft Foundry, cost controls set a spending or token budget for a Foundry resource or project.",
+   "provider": "azure",
+   "published_at": "2026-11-24T16:43:40Z",
+   "source_url": "https://azure.microsoft.com/updates?id=581323",
+   "source": "azure-updates",
+   "class": "official",
+   "seen_at": "2026-12-03T06:04:43Z"
+  },
+  {
+   "id": "news:release-note:7701e67892",
+   "type": "release-note",
+   "title": "[In preview] Public Preview: Central governance of hosted-agent outbound domains in Foundry Agent Service",
+   "summary": "Administrators can use Azure Policy to govern outbound destinations for hosted agents in Foundry Agent Service.",
+   "provider": "azure",
+   "published_at": "2026-11-24T16:42:20Z",
+   "source_url": "https://azure.microsoft.com/updates?id=581328",
+   "source": "azure-updates",
+   "class": "official",
+   "seen_at": "2026-12-03T06:04:43Z"
+  },
+  {
    "id": "news:sdk-release:dd8fb3c398",
    "type": "sdk-release",
    "title": "Patch release v5.24.1",
@@ -1587,6 +1721,32 @@
    "source": "openai-news",
    "class": "official",
    "seen_at": "2026-12-01T19:36:23Z",
+   "date_only": true
+  },
+  {
+   "id": "news:release-note:a807a63076",
+   "type": "release-note",
+   "title": "Preemptible compute is generally available",
+   "summary": null,
+   "provider": "together",
+   "published_at": "2026-11-24T15:59:59Z",
+   "source_url": "https://docs.together.ai/docs/changelog",
+   "source": "together-changelog",
+   "class": "official",
+   "seen_at": "2026-12-03T06:04:46Z",
+   "date_only": true
+  },
+  {
+   "id": "news:release-note:0035682eff",
+   "type": "release-note",
+   "title": "Together Python SDK and CLI 3.4.0",
+   "summary": null,
+   "provider": "together",
+   "published_at": "2026-11-24T15:59:59Z",
+   "source_url": "https://docs.together.ai/docs/changelog",
+   "source": "together-changelog",
+   "class": "official",
+   "seen_at": "2026-12-03T06:04:46Z",
    "date_only": true
   },
   {
@@ -1675,6 +1835,45 @@
    "date_only": true
   },
   {
+   "id": "news:release-note:ecc232020b",
+   "type": "release-note",
+   "title": "A fix is live for an undercount of web searches in the List User Activity endpoint of the Claude Enterprise Analytics API.",
+   "summary": null,
+   "provider": "anthropic",
+   "published_at": "2026-11-23T15:59:59Z",
+   "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+   "source": "anthropic-release-notes",
+   "class": "official",
+   "seen_at": "2026-12-03T06:04:38Z",
+   "date_only": true
+  },
+  {
+   "id": "news:release-note:ab8e3a070b",
+   "type": "release-note",
+   "title": "The web search fix applies to data for November 17, 2026 (UTC), and later, so counts that you already pulled for those days can change.",
+   "summary": null,
+   "provider": "anthropic",
+   "published_at": "2026-11-23T15:59:59Z",
+   "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+   "source": "anthropic-release-notes",
+   "class": "official",
+   "seen_at": "2026-12-03T06:04:38Z",
+   "date_only": true
+  },
+  {
+   "id": "news:release-note:033cb98d4b",
+   "type": "release-note",
+   "title": "A fix is live for an undercount in the Get Connector Usage endpoint of the Claude Enterprise Analytics API.",
+   "summary": null,
+   "provider": "anthropic",
+   "published_at": "2026-11-23T15:59:59Z",
+   "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+   "source": "anthropic-release-notes",
+   "class": "official",
+   "seen_at": "2026-12-03T06:04:38Z",
+   "date_only": true
+  },
+  {
    "id": "news:release-note:598981f57b",
    "type": "release-note",
    "title": "Connected intelligence for in-house legal",
@@ -1712,6 +1911,18 @@
    "date_only": true
   },
   {
+   "id": "news:sdk-release:19e8059c34",
+   "type": "sdk-release",
+   "title": "Release v5.24.0",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-11-21T12:43:39Z",
+   "source_url": "https://github.com/huggingface/transformers/releases/tag/v5.24.0",
+   "source": "transformers-releases",
+   "class": "official",
+   "seen_at": "2026-12-03T06:04:48Z"
+  },
+  {
    "id": "news:article:ab8baf8724",
    "type": "article",
    "title": "How Google Duplex evolved to also call businesses for you in Gemini",
@@ -1747,6 +1958,19 @@
    "source": "openai-news",
    "class": "official",
    "seen_at": "2026-12-01T19:36:23Z",
+   "date_only": true
+  },
+  {
+   "id": "news:release-note:33137ab1be",
+   "type": "release-note",
+   "title": "The Claude Enterprise Analytics API has a new rule for when a chat in Chat and Cowork unified counts as a session.",
+   "summary": null,
+   "provider": "anthropic",
+   "published_at": "2026-11-20T15:59:59Z",
+   "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+   "source": "anthropic-release-notes",
+   "class": "official",
+   "seen_at": "2026-12-03T06:04:38Z",
    "date_only": true
   },
   {
@@ -3022,5 +3246,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-03T05:49:50Z"
+ "updated_at": "2026-12-03T06:04:59Z"
 }
