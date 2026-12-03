@@ -129,6 +129,18 @@
  ],
  "posts": [
   {
+   "id": "news:sdk-release:798e65759a",
+   "type": "sdk-release",
+   "title": "langchain-core==1.9.0",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-03T16:25:41Z",
+   "source_url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.0",
+   "source": "langchain-releases",
+   "class": "official",
+   "seen_at": "2026-12-03T16:34:35Z"
+  },
+  {
    "id": "news:article:5c95552e5b",
    "type": "article",
    "title": "NVIDIA’s Rory Kelleher: In Healthcare, AI Agents Head to the Bedside and the Bench",
@@ -2034,6 +2046,18 @@
    "seen_at": "2026-12-03T06:19:34Z"
   },
   {
+   "id": "news:sdk-release:85d5bc05af",
+   "type": "sdk-release",
+   "title": "langchain-text-splitters==1.2.0",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-11-23T16:11:46Z",
+   "source_url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-text-splitters%3D%3D1.2.0",
+   "source": "langchain-releases",
+   "class": "official",
+   "seen_at": "2026-12-03T16:34:35Z"
+  },
+  {
    "id": "news:release-note:4f39e39ebe",
    "type": "release-note",
    "title": "GLM-5.4 新一代旗舰模型上线",
@@ -3458,5 +3482,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-03T16:19:52Z"
+ "updated_at": "2026-12-03T16:34:42Z"
 }
