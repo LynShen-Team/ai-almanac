@@ -195,6 +195,18 @@
    "seen_at": "2026-12-02T19:04:31Z"
   },
   {
+   "id": "news:article:2fabb54ccf",
+   "type": "article",
+   "title": "Google says its new Gemini 4 voice model is faster — and can speak before you do",
+   "summary": "Google is launching Gemini 4 Live, the latest version of its voice AI model that the company says can respond three times faster than the previous generation.",
+   "provider": null,
+   "published_at": "2026-12-02T19:01:43Z",
+   "source_url": "https://www.theverge.com/tech/1048977/google-gemini-4-live-launch",
+   "source": "the-verge-ai",
+   "class": "media",
+   "seen_at": "2026-12-03T07:04:36Z"
+  },
+  {
    "id": "news:sdk-release:949a7b8638",
    "type": "sdk-release",
    "title": "Patch release v5.25.1",
@@ -328,6 +340,18 @@
    "class": "official",
    "seen_at": "2026-12-02T15:04:21Z",
    "date_only": true
+  },
+  {
+   "id": "news:article:d8748d5f9c",
+   "type": "article",
+   "title": "OpenAI just dropped the cost of Dots by $80 a month",
+   "summary": "OpenAI's Dots AI agents will be available on ChatGPT's $20-per-month Plus tier beginning today, the company announced.",
+   "provider": null,
+   "published_at": "2026-12-02T14:30:00Z",
+   "source_url": "https://www.theverge.com/ai-artificial-intelligence/1048500/openai-chatgpt-dots-plus-mobile-redesign",
+   "source": "the-verge-ai",
+   "class": "media",
+   "seen_at": "2026-12-03T07:04:36Z"
   },
   {
    "id": "news:release-note:ad598644ba",
@@ -3258,5 +3282,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-03T06:49:57Z"
+ "updated_at": "2026-12-03T07:04:43Z"
 }
