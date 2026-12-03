@@ -650,7 +650,7 @@ models:
       output: [text]
     prices:
       - currency: USD
-        input: 0.75557
+        input: 0.74543
         output: 1.5087
         cache_read: 0.21
     sources:
@@ -669,9 +669,8 @@ models:
       output: [text]
     prices:
       - currency: USD
-        input: 0.133
+        input: 0.1188
         output: 4.4
-        cache_read: 0.13
     sources:
       pricing: https://openrouter.ai/deepseek/deepseek-v4-pro-0813
     verified: 2026-12-03
@@ -3056,9 +3055,9 @@ models:
       output: [text]
     prices:
       - currency: USD
-        input: 0.114
-        output: 0.856
-        cache_read: 0.103
+        input: 0.12
+        output: 0.9
+        cache_read: 0.108
     sources:
       pricing: https://openrouter.ai/qwen/qwen3.6-35b-a3b
     verified: 2026-12-03
@@ -3358,7 +3357,7 @@ models:
     name: Step 5
     canonical: stepfun/step-5
     status: active
-    context_window: 1000000
+    context_window: 1048576
     max_output: 64000
     modalities:
       input: [text, image, video]
