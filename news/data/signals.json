@@ -283,6 +283,23 @@
    }
   },
   {
+   "id": "news:discussion:421c4a44e9",
+   "type": "discussion",
+   "title": "Mistral Crash Dynamics, aka Crashtral",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-03T14:02:25Z",
+   "source_url": "https://news.ycombinator.com/item?id=50745806",
+   "source": "hacker-news",
+   "class": "forum",
+   "seen_at": "2026-12-03T19:19:21Z",
+   "metrics": {
+    "points": 62,
+    "comments": 1,
+    "link": "https://mistral.ai/news/mistral-crash-dynamics/"
+   }
+  },
+  {
    "id": "news:release-note:4ce05c24f7",
    "type": "release-note",
    "title": "Intuit and OpenAI build NightFalcon to secure complex workflows",
@@ -358,6 +375,18 @@
    "source": "the-verge-ai",
    "class": "media",
    "seen_at": "2026-12-03T10:34:28Z"
+  },
+  {
+   "id": "news:release-note:3314351284",
+   "type": "release-note",
+   "title": "Pillsbury is rethinking access to its collective legal knowledge",
+   "summary": "Chief AI Officer Oz Benamram explains how AI could help lawyers draw on the firm’s prior work while keeping legal judgment in their hands.",
+   "provider": "openai",
+   "published_at": "2026-12-03T08:00:00Z",
+   "source_url": "https://openai.com/business/customer-stories/pillsbury",
+   "source": "openai-news",
+   "class": "official",
+   "seen_at": "2026-12-03T19:19:19Z"
   },
   {
    "id": "news:discussion:2f3b55fefc",
@@ -3677,5 +3706,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-03T19:04:45Z"
+ "updated_at": "2026-12-03T19:19:46Z"
 }
