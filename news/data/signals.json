@@ -129,6 +129,18 @@
  ],
  "posts": [
   {
+   "id": "news:article:5c95552e5b",
+   "type": "article",
+   "title": "NVIDIA’s Rory Kelleher: In Healthcare, AI Agents Head to the Bedside and the Bench",
+   "summary": "At a time when the world is expected to face a shortage of 11 million healthcare workers by 2030, super intelligence can help deliver more care and more breakthroughs for every pa…",
+   "provider": null,
+   "published_at": "2026-12-03T16:00:33Z",
+   "source_url": "https://blogs.nvidia.com/blog/gtc-washington-dc-2026-rory-kelleher-healthcare/",
+   "source": "nvidia-blog",
+   "class": "media",
+   "seen_at": "2026-12-03T16:19:47Z"
+  },
+  {
    "id": "news:release-note:4ce05c24f7",
    "type": "release-note",
    "title": "Intuit and OpenAI build NightFalcon to secure complex workflows",
@@ -232,6 +244,18 @@
    "source": "perplexity-changelog",
    "class": "official",
    "seen_at": "2026-12-02T23:19:29Z"
+  },
+  {
+   "id": "news:article:8fde84aa78",
+   "type": "article",
+   "title": "‘What Matters Is Doing It’: US Department of Energy’s Darío Gil and NVIDIA’s Ian Buck on Genesis Mission’s First Year",
+   "summary": "In just one year, the U.S.",
+   "provider": null,
+   "published_at": "2026-12-02T21:58:18Z",
+   "source_url": "https://blogs.nvidia.com/blog/doe-genesis-mission-gtc-dc-26/",
+   "source": "nvidia-blog",
+   "class": "media",
+   "seen_at": "2026-12-03T16:19:47Z"
   },
   {
    "id": "news:discussion:6772664893",
@@ -3434,5 +3458,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-03T16:04:49Z"
+ "updated_at": "2026-12-03T16:19:52Z"
 }
