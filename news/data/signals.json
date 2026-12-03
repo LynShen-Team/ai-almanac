@@ -134,6 +134,18 @@
    }
   },
   {
+   "id": "news:article:1bbcf3e643",
+   "type": "article",
+   "title": "OpenAI reverses Cursor cutoff after new deal with SpaceX",
+   "summary": "Despite the long and rocky history of the leaders of these two companies, OpenAI has decided not to ditch Cursor after all.",
+   "provider": null,
+   "published_at": "2026-12-03T02:10:36Z",
+   "source_url": "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/",
+   "source": "techcrunch-ai",
+   "class": "media",
+   "seen_at": "2026-12-03T11:19:30Z"
+  },
+  {
    "id": "news:release-note:7fd7529d2a",
    "type": "release-note",
    "title": "AI Content Marking & Detection documentation",
@@ -382,6 +394,18 @@
    "date_only": true
   },
   {
+   "id": "news:article:eded1090dc",
+   "type": "article",
+   "title": "OpenAI rolls out Dots agent to ChatGPT Plus",
+   "summary": "OpenAI is also updating ChatGPT mobile app's design with a tab for dots.",
+   "provider": null,
+   "published_at": "2026-12-02T14:35:00Z",
+   "source_url": "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/",
+   "source": "techcrunch-ai",
+   "class": "media",
+   "seen_at": "2026-12-03T11:19:30Z"
+  },
+  {
    "id": "news:article:d8748d5f9c",
    "type": "article",
    "title": "OpenAI just dropped the cost of Dots by $80 a month",
@@ -392,6 +416,18 @@
    "source": "the-verge-ai",
    "class": "media",
    "seen_at": "2026-12-03T07:04:36Z"
+  },
+  {
+   "id": "news:article:d22d1ea119",
+   "type": "article",
+   "title": "AWS is making Anthropic Claude available on-premises for the first time",
+   "summary": "By becoming an option in AWS's fully managed AI Factories infrastructure, Anthropic is putting Claude into its customers' data centers for the first time.",
+   "provider": null,
+   "published_at": "2026-12-02T14:00:00Z",
+   "source_url": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/",
+   "source": "techcrunch-ai",
+   "class": "media",
+   "seen_at": "2026-12-03T11:19:30Z"
   },
   {
    "id": "news:release-note:ad598644ba",
@@ -3322,5 +3358,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-03T11:04:42Z"
+ "updated_at": "2026-12-03T11:19:39Z"
 }
