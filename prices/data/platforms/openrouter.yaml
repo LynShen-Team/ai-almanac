@@ -669,8 +669,9 @@ models:
       output: [text]
     prices:
       - currency: USD
-        input: 0.2475
+        input: 0.3
         output: 4.4
+        cache_read: 0.3
     sources:
       pricing: https://openrouter.ai/deepseek/deepseek-v4-pro-0813
     verified: 2026-12-03
@@ -1545,9 +1546,9 @@ models:
       output: [text]
     prices:
       - currency: USD
-        input: 0.192
-        output: 16
-        cache_read: 0.182
+        input: 0.276
+        output: 9.6
+        cache_read: 0.13
       - tier: batch
         currency: USD
         input: 2.28
@@ -1570,9 +1571,9 @@ models:
       output: [text]
     prices:
       - currency: USD
-        input: 0.253
-        output: 8.8
-        cache_read: 0.18
+        input: 0.4
+        output: 7.6333
+        cache_read: 0.2
       - tier: batch
         currency: USD
         input: 0.372
@@ -3232,15 +3233,15 @@ models:
     canonical: alibaba/qwen3.8-27b
     status: active
     context_window: 1024000
-    max_output: 235929
+    max_output: 131072
     modalities:
       input: [text, image, video]
       output: [text]
     prices:
       - currency: USD
-        input: 0.06
-        output: 1.96
-        cache_read: 0.059
+        input: 0.035
+        output: 1.5
+        cache_read: 0.0175
       - tier: batch
         currency: USD
         input: 0.16
@@ -3925,15 +3926,14 @@ models:
     canonical: zhipu/glm-5.2
     status: active
     context_window: 1048576
-    max_output: 943718
+    max_output: 131072
     modalities:
       input: [text]
       output: [text]
     prices:
       - currency: USD
-        input: 0.007
-        output: 5.8
-        cache_read: 0.006
+        input: 0.0069
+        output: 2.61
     sources:
       pricing: https://openrouter.ai/z-ai/glm-5.2
     verified: 2026-12-03
