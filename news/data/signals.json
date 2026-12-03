@@ -169,6 +169,18 @@
  ],
  "posts": [
   {
+   "id": "news:release-note:0c56389f6d",
+   "type": "release-note",
+   "title": "Introducing mid-conversation instructions in the Gemini API",
+   "summary": "Update system instructions and tools mid-conversation while preserving your prompt cache.",
+   "provider": "google",
+   "published_at": "2026-12-03T18:00:00Z",
+   "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-api-mid-conversation-updates/",
+   "source": "google-ai-blog",
+   "class": "official",
+   "seen_at": "2026-12-03T18:15:33Z"
+  },
+  {
    "id": "news:release-note:55ff709643",
    "type": "release-note",
    "title": "Gemini 4 Carbon on the Orchestrator API",
@@ -274,6 +286,18 @@
    "source": "mistral-news",
    "class": "official",
    "seen_at": "2026-12-03T14:04:29Z"
+  },
+  {
+   "id": "news:release-note:fa19595d52",
+   "type": "release-note",
+   "title": "How we measure alignment",
+   "summary": "We measure alignment through static evals, monitoring during training and deployment, and adversarial auditing.",
+   "provider": "openai",
+   "published_at": "2026-12-03T12:00:00Z",
+   "source_url": "https://openai.com/index/how-we-measure-alignment",
+   "source": "openai-news",
+   "class": "official",
+   "seen_at": "2026-12-03T18:15:33Z"
   },
   {
    "id": "news:article:39150fc4f1",
@@ -3588,5 +3612,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-03T18:04:49Z"
+ "updated_at": "2026-12-03T18:15:52Z"
 }
