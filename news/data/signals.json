@@ -305,6 +305,22 @@
    "seen_at": "2026-12-02T14:19:52Z"
   },
   {
+   "id": "news:discussion:62b207f550",
+   "type": "discussion",
+   "title": "在国内，怎么稳定地使用 Claude code 且不被封号，有解决方案吗 ？",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-02T07:16:39Z",
+   "source_url": "https://www.v2ex.com/t/1261598",
+   "source": "v2ex",
+   "class": "forum",
+   "seen_at": "2026-12-03T03:04:36Z",
+   "metrics": {
+    "replies": 21,
+    "node": "claude"
+   }
+  },
+  {
    "id": "news:discussion:799fb9e97a",
    "type": "discussion",
    "title": "Gemini 的 Pro 用量情况怎么样？",
@@ -2994,5 +3010,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-03T02:49:41Z"
+ "updated_at": "2026-12-03T03:04:52Z"
 }
