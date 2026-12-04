@@ -221,6 +221,19 @@
  ],
  "posts": [
   {
+   "id": "news:release-note:a7691e6bda",
+   "type": "release-note",
+   "title": "Durable implicit caching (SSD) for Gemini 4 models",
+   "summary": null,
+   "provider": "google",
+   "published_at": "2026-12-04T14:34:18Z",
+   "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
+   "source": "google-gemini-changelog",
+   "class": "official",
+   "seen_at": "2026-12-04T14:34:18Z",
+   "date_only": true
+  },
+  {
    "id": "news:sdk-release:886cc5cb3c",
    "type": "sdk-release",
    "title": "v1.1.1",
@@ -4291,5 +4304,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-04T14:19:56Z"
+ "updated_at": "2026-12-04T14:34:40Z"
 }
