@@ -262,6 +262,18 @@
    }
   },
   {
+   "id": "news:sdk-release:3bef4c3220",
+   "type": "sdk-release",
+   "title": "Release v5.26.0",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-04T02:09:29Z",
+   "source_url": "https://github.com/huggingface/transformers/releases/tag/v5.26.0",
+   "source": "transformers-releases",
+   "class": "official",
+   "seen_at": "2026-12-04T06:19:34Z"
+  },
+  {
    "id": "news:discussion:9f3b29626f",
    "type": "discussion",
    "title": "Personal Finance in Claude",
@@ -450,6 +462,19 @@
    "source": "google-gemini-changelog",
    "class": "official",
    "seen_at": "2026-12-03T17:49:16Z",
+   "date_only": true
+  },
+  {
+   "id": "news:release-note:e9f2f7f8e5",
+   "type": "release-note",
+   "title": "We’ve launched the Terraform provider in beta, so you can manage Claude Platform resources as code.",
+   "summary": null,
+   "provider": "anthropic",
+   "published_at": "2026-12-03T15:59:59Z",
+   "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+   "source": "anthropic-release-notes",
+   "class": "official",
+   "seen_at": "2026-12-04T06:19:22Z",
    "date_only": true
   },
   {
@@ -2521,6 +2546,18 @@
    "seen_at": "2026-12-02T05:53:43Z"
   },
   {
+   "id": "news:article:f5f297fb47",
+   "type": "article",
+   "title": "States sue SpaceX to stop Grok from generating child sex images, revenge porn",
+   "summary": "X says every Grok output is screened, but state AGs say Grok is still making CSAM.",
+   "provider": null,
+   "published_at": "2026-11-23T21:30:44Z",
+   "source_url": "https://arstechnica.com/tech-policy/2026/11/states-sue-spacex-to-stop-grok-from-generating-child-sex-images-revenge-porn/",
+   "source": "ars-technica-ai",
+   "class": "media",
+   "seen_at": "2026-12-04T06:19:29Z"
+  },
+  {
    "id": "news:release-note:c2daf2ad8c",
    "type": "release-note",
    "title": "OpenAI and Cisco introduce Shirudo",
@@ -2531,6 +2568,42 @@
    "source": "openai-news",
    "class": "official",
    "seen_at": "2026-12-01T19:36:23Z"
+  },
+  {
+   "id": "news:release-note:18d03d64ce",
+   "type": "release-note",
+   "title": "[In preview] Public Preview: Enterprise Knowledge Graph in Foundry IQ",
+   "summary": "Foundry IQ adds Enterprise Knowledge Graph as a knowledge source for questions that depend on relationships across your content.During indexing, it extracts entities and relations…",
+   "provider": "azure",
+   "published_at": "2026-11-23T21:16:32Z",
+   "source_url": "https://azure.microsoft.com/updates?id=581333",
+   "source": "azure-updates",
+   "class": "official",
+   "seen_at": "2026-12-04T06:19:27Z"
+  },
+  {
+   "id": "news:release-note:74642de529",
+   "type": "release-note",
+   "title": "[In preview] Public Preview: Updated Guardrails experience in Microsoft Foundry",
+   "summary": "In Microsoft Foundry, Guardrails helps developers configure runtime safety controls for agents, including classifiers, deterministic rules, and LLM-based judges.When an administra…",
+   "provider": "azure",
+   "published_at": "2026-11-23T21:15:04Z",
+   "source_url": "https://azure.microsoft.com/updates?id=581338",
+   "source": "azure-updates",
+   "class": "official",
+   "seen_at": "2026-12-04T06:19:27Z"
+  },
+  {
+   "id": "news:release-note:c1817d2817",
+   "type": "release-note",
+   "title": "[In preview] Public Preview: IQ Retriever Zero in Foundry IQ",
+   "summary": "Foundry IQ can use an iterative retrieval model to break complex questions into focused searches.",
+   "provider": "azure",
+   "published_at": "2026-11-23T21:13:44Z",
+   "source_url": "https://azure.microsoft.com/updates?id=581343",
+   "source": "azure-updates",
+   "class": "official",
+   "seen_at": "2026-12-04T06:19:27Z"
   },
   {
    "id": "news:release-note:ff8ef139e7",
@@ -2730,6 +2803,32 @@
    "source": "anthropic-release-notes",
    "class": "official",
    "seen_at": "2026-12-03T06:04:38Z",
+   "date_only": true
+  },
+  {
+   "id": "news:release-note:eb83561cdb",
+   "type": "release-note",
+   "title": "New rule: A session starts the first time on a UTC day that Claude successfully runs a Bash command, creates a file, or edits a file in…",
+   "summary": null,
+   "provider": "anthropic",
+   "published_at": "2026-11-20T15:59:59Z",
+   "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+   "source": "anthropic-release-notes",
+   "class": "official",
+   "seen_at": "2026-12-04T06:19:22Z",
+   "date_only": true
+  },
+  {
+   "id": "news:release-note:0ca3927e9e",
+   "type": "release-note",
+   "title": "Previous rule: A chat counted as a session after it moved into a Cowork cloud session (a sandbox where Claude runs code), including on…",
+   "summary": null,
+   "provider": "anthropic",
+   "published_at": "2026-11-20T15:59:59Z",
+   "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+   "source": "anthropic-release-notes",
+   "class": "official",
+   "seen_at": "2026-12-04T06:19:22Z",
    "date_only": true
   },
   {
@@ -3056,6 +3155,19 @@
    "source": "openai-news",
    "class": "official",
    "seen_at": "2026-12-01T21:19:19Z",
+   "date_only": true
+  },
+  {
+   "id": "news:release-note:c0f6273e5e",
+   "type": "release-note",
+   "title": "We’ve launched Linked billing in beta with the user-profiles-billing-2026-10-01 beta header.",
+   "summary": null,
+   "provider": "anthropic",
+   "published_at": "2026-11-17T15:59:59Z",
+   "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+   "source": "anthropic-release-notes",
+   "class": "official",
+   "seen_at": "2026-12-04T06:19:22Z",
    "date_only": true
   },
   {
@@ -4005,5 +4117,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-04T06:04:36Z"
+ "updated_at": "2026-12-04T06:19:36Z"
 }
