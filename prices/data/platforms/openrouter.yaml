@@ -669,9 +669,8 @@ models:
       output: [text]
     prices:
       - currency: USD
-        input: 0.2919
+        input: 0.2991
         output: 4.4
-        cache_read: 0.29
     sources:
       pricing: https://openrouter.ai/deepseek/deepseek-v4-pro-0813
     verified: 2026-12-04
@@ -1645,7 +1644,7 @@ models:
     name: Nemotron 3.5 Lightning
     canonical: nvidia/nemotron-3.5-lightning
     status: active
-    context_window: 1048576
+    context_window: 262144
     max_output: 32768
     modalities:
       input: [text]
