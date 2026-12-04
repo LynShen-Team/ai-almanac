@@ -879,6 +879,23 @@
    }
   },
   {
+   "id": "news:discussion:968a6d53f5",
+   "type": "discussion",
+   "title": "Transferring human thoughts into Qwen",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-03T13:20:42Z",
+   "source_url": "https://news.ycombinator.com/item?id=50745210",
+   "source": "hacker-news",
+   "class": "forum",
+   "seen_at": "2026-12-04T21:34:20Z",
+   "metrics": {
+    "points": 235,
+    "comments": 127,
+    "link": "https://ruxytrace.com/research/thought-transfer/"
+   }
+  },
+  {
    "id": "news:release-note:9d3eeb9c7a",
    "type": "release-note",
    "title": "Introducing Mistral Crash Dynamics.",
@@ -4481,5 +4498,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-04T21:19:55Z"
+ "updated_at": "2026-12-04T21:34:37Z"
 }
