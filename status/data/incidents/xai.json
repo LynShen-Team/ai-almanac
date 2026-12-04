@@ -6,6 +6,19 @@
   },
   "incidents": [
     {
+      "id": "ps_bb3214ac7cb07b60",
+      "title": "Degraded image generation in Grok Bot",
+      "url": "https://status.x.ai/grok-bot-imagine/ps_bb3214ac7cb07b60",
+      "started_at": "2026-12-04T06:21:51Z",
+      "resolved_at": null,
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Bot: Imagine"
+      ],
+      "updated_at": null
+    },
+    {
       "id": "ps_5cb862f6c27e93ae",
       "title": "Origin Webhooks and PR Page Impacted",
       "url": "https://status.x.ai/origin/ps_5cb862f6c27e93ae",
