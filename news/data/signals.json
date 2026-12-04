@@ -215,6 +215,23 @@
  ],
  "posts": [
   {
+   "id": "news:discussion:164fef319f",
+   "type": "discussion",
+   "title": "OpenAI Is Struggling to Raise Capital: \"Air has come out of the bubble\"",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-04T04:14:12Z",
+   "source_url": "https://news.ycombinator.com/item?id=50756365",
+   "source": "hacker-news",
+   "class": "forum",
+   "seen_at": "2026-12-04T06:04:19Z",
+   "metrics": {
+    "points": 60,
+    "comments": 46,
+    "link": "https://futurism.com/artificial-intelligence/openai-financial-trouble"
+   }
+  },
+  {
    "id": "news:article:7a9c95c112",
    "type": "article",
    "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
@@ -3988,5 +4005,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-04T05:49:43Z"
+ "updated_at": "2026-12-04T06:04:36Z"
 }
