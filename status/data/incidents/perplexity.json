@@ -6,6 +6,17 @@
   },
   "incidents": [
     {
+      "id": "01M915PACNW98P5015NZ4NTQHE",
+      "title": "Third-party Computer connectors unavailable",
+      "url": "https://status.perplexity.com/incidents/01M915PACNW98P5015NZ4NTQHE",
+      "started_at": "2026-12-04T18:40:00Z",
+      "resolved_at": null,
+      "severity": "none",
+      "severity_raw": "none",
+      "components": [],
+      "updated_at": "2026-12-04T18:40:00Z"
+    },
+    {
       "id": "01M910J9KVFNZVQ1SESSS2VFZF",
       "title": "Slack integrations unavailable",
       "url": "https://status.perplexity.com/incidents/01M910J9KVFNZVQ1SESSS2VFZF",
