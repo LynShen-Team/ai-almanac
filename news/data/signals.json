@@ -640,6 +640,18 @@
    "seen_at": "2026-12-03T17:49:26Z"
   },
   {
+   "id": "news:sdk-release:9db69b117b",
+   "type": "sdk-release",
+   "title": "langchain-anthropic==1.8.0",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-03T17:02:19Z",
+   "source_url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-anthropic%3D%3D1.8.0",
+   "source": "langchain-releases",
+   "class": "official",
+   "seen_at": "2026-12-04T20:34:31Z"
+  },
+  {
    "id": "news:release-note:06a0f20649",
    "type": "release-note",
    "title": "The latest AI news we announced in November 2026",
@@ -650,6 +662,18 @@
    "source": "google-ai-blog",
    "class": "official",
    "seen_at": "2026-12-03T22:04:18Z"
+  },
+  {
+   "id": "news:sdk-release:d962872bbf",
+   "type": "sdk-release",
+   "title": "langchain-openai==1.8.6",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-03T16:59:41Z",
+   "source_url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-openai%3D%3D1.8.6",
+   "source": "langchain-releases",
+   "class": "official",
+   "seen_at": "2026-12-04T20:34:31Z"
   },
   {
    "id": "news:sdk-release:798e65759a",
@@ -4445,5 +4469,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-04T20:19:57Z"
+ "updated_at": "2026-12-04T20:34:40Z"
 }
