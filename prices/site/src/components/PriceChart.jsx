@@ -92,7 +92,7 @@ export default function PriceChart({ lang, data, base, play, onReveal }) {
       // Entrance: bars grow from zero in order, then their labels appear.
       if (play && !reduced()) {
         gsap.fromTo(bars, { width: '0%' }, { width: (i, el) => `${el.dataset.w}%`, duration: 1.1, ease: 'expo.out', stagger: 0.035, delay: 0.35 });
-        gsap.fromTo(els.map((el) => el.querySelector('.pc__val')), { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.035, delay: 0.75 });
+        gsap.fromTo(els.map((el) => el.querySelector('.pc__val')), { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.02, delay: 0.35 });
       }
       return;
     }
