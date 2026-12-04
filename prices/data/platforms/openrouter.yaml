@@ -650,7 +650,7 @@ models:
       output: [text]
     prices:
       - currency: USD
-        input: 0.74712
+        input: 0.73698
         output: 1.5005
         cache_read: 0.21
     sources:
@@ -1094,9 +1094,9 @@ models:
       output: [text]
     prices:
       - currency: USD
-        input: 0.09
-        output: 0.3
-        cache_read: 0.05
+        input: 0.0675
+        output: 0.225
+        cache_read: 0.0375
     sources:
       pricing: https://openrouter.ai/google/gemma-4-26b-a4b-it
     verified: 2026-12-04
