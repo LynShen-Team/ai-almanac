@@ -441,6 +441,22 @@
    "seen_at": "2026-12-03T19:04:18Z"
   },
   {
+   "id": "news:discussion:6ac1ca85e1",
+   "type": "discussion",
+   "title": "下个月不会续订 Codex 了",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-03T13:41:02Z",
+   "source_url": "https://www.v2ex.com/t/1262003",
+   "source": "v2ex",
+   "class": "forum",
+   "seen_at": "2026-12-04T01:19:26Z",
+   "metrics": {
+    "replies": 20,
+    "node": "openai"
+   }
+  },
+  {
    "id": "news:discussion:cb11f047ad",
    "type": "discussion",
    "title": "Transferring Human Thoughts into Qwen",
@@ -3840,5 +3856,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-04T01:04:51Z"
+ "updated_at": "2026-12-04T01:19:44Z"
 }
