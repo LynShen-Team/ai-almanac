@@ -234,6 +234,23 @@
    "date_only": true
   },
   {
+   "id": "news:discussion:e346507695",
+   "type": "discussion",
+   "title": "Fears over OpenAI missing revenue targets prompt tech sell-off",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-04T13:52:04Z",
+   "source_url": "https://news.ycombinator.com/item?id=50760716",
+   "source": "hacker-news",
+   "class": "forum",
+   "seen_at": "2026-12-04T15:49:22Z",
+   "metrics": {
+    "points": 63,
+    "comments": 43,
+    "link": "https://www.theguardian.com/technology/2026/dec/04/openai-missing-revenue-targets-tech-sell-off"
+   }
+  },
+  {
    "id": "news:sdk-release:886cc5cb3c",
    "type": "sdk-release",
    "title": "v1.1.1",
@@ -4304,5 +4321,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-04T15:34:41Z"
+ "updated_at": "2026-12-04T15:49:41Z"
 }
