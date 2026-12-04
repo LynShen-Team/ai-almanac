@@ -1,10 +1,45 @@
 {
  "schema": "https://loop.firmiana.si/news/v1/news.schema.json",
  "version": 1,
- "generated_at": "2026-12-04T18:42:39Z",
+ "generated_at": "2026-12-04T18:59:25Z",
  "license": "CC-BY-4.0",
  "description": "Recorded change log (prices and plans), newest first. Seeded from git history after cc6bbb4.",
  "items": [
+  {
+   "id": "prices:price-change:openrouter/moonshotai/kimi-k3:2026-12-04T18:59:25Z",
+   "type": "price-change",
+   "title": "OpenRouter: Kimi K3 price changed",
+   "title_zh": "OpenRouter：Kimi K3 调价",
+   "summary": "output $16 → $15.9 (per 1M tokens).",
+   "summary_zh": "输出 $16 → $15.9（每百万 token）。",
+   "provider": "openrouter",
+   "published_at": "2026-12-04T18:59:25Z",
+   "source_url": "https://openrouter.ai/moonshotai/kimi-k3",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "platform",
+    "model": "openrouter/moonshotai/kimi-k3",
+    "old": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.192,
+     "output": 16,
+     "cache_read": 0.182,
+     "cache_write": null
+    },
+    "new": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.192,
+     "output": 15.9,
+     "cache_read": 0.182,
+     "cache_write": null
+    }
+   }
+  },
   {
    "id": "prices:price-change:openrouter/deepseek/deepseek-v4-pro:2026-12-04T18:42:39Z",
    "type": "price-change",
