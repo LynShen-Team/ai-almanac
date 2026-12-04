@@ -1589,6 +1589,42 @@
    "seen_at": "2026-12-03T06:04:43Z"
   },
   {
+   "id": "news:release-note:66e0c3c768",
+   "type": "release-note",
+   "title": "Amazon Bedrock AgentCore runtime now supports Strands Box",
+   "summary": "Today, Amazon Bedrock AgentCore runtime announces support for Strands Box, the open source sandbox that confines AI agents and governs their actions with policies written in Dogwo…",
+   "provider": "amazon-bedrock",
+   "published_at": "2026-12-01T16:00:00Z",
+   "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-runtime-strands-box/",
+   "source": "aws-whats-new",
+   "class": "official",
+   "seen_at": "2026-12-04T07:04:27Z"
+  },
+  {
+   "id": "news:release-note:472412557b",
+   "type": "release-note",
+   "title": "Amazon Bedrock AgentCore adds cost visibility for every agent and fleet, plus lower-cost evaluations",
+   "summary": "Today at AWS re:Invent, AWS announced new cost visibility capabilities for Amazon Bedrock AgentCore, helping organizations monitor, allocate, and optimize AI agent spending at sca…",
+   "provider": "amazon-bedrock",
+   "published_at": "2026-12-01T16:00:00Z",
+   "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/",
+   "source": "aws-whats-new",
+   "class": "official",
+   "seen_at": "2026-12-04T07:04:27Z"
+  },
+  {
+   "id": "news:release-note:5cf31999cd",
+   "type": "release-note",
+   "title": "Daybreak Red: GPT-6 Cyber and Daybreak Blue: GPT-6 Sol & GPT-6 Luna from OpenAI are now available on Amazon Bedrock",
+   "summary": "Starting today, eligible customers can access Daybreak Red: GPT-6 Cyber and Daybreak Blue: GPT-6 Sol and Daybreak Blue: GPT-6 Luna from OpenAI on Amazon Bedrock.",
+   "provider": "amazon-bedrock",
+   "published_at": "2026-12-01T16:00:00Z",
+   "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-6-cyber-blue-6-sol-luna-on-amazon-bedrock/",
+   "source": "aws-whats-new",
+   "class": "official",
+   "seen_at": "2026-12-04T07:04:27Z"
+  },
+  {
    "id": "news:release-note:d69e0824e4",
    "type": "release-note",
    "title": "Gemini 2.5 Pro deprecation and automatic routing",
@@ -4169,5 +4205,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-04T06:49:36Z"
+ "updated_at": "2026-12-04T07:04:40Z"
 }
