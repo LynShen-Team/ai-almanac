@@ -491,6 +491,30 @@
    "seen_at": "2026-12-04T00:34:36Z"
   },
   {
+   "id": "news:article:cfe0aac62b",
+   "type": "article",
+   "title": "NVIDIA’s Gilad Shainer: The Network Connects Racks of Servers Into ‘One Computer’",
+   "summary": "When Gilad Shainer, senior vice president of networking at NVIDIA, looks at all the components of a super intelligence (SI) factory — from servers, CPUs, GPUs and LPUs to DPUs, NI…",
+   "provider": null,
+   "published_at": "2026-12-03T23:53:06Z",
+   "source_url": "https://blogs.nvidia.com/blog/gtc-washington-dc-gilad-shainer/",
+   "source": "nvidia-blog",
+   "class": "media",
+   "seen_at": "2026-12-04T20:04:35Z"
+  },
+  {
+   "id": "news:article:841e0ae929",
+   "type": "article",
+   "title": "Light Switch to Dimmer: NVIDIA’s Vladimir Troy and Warren Barkley on Data Centers That Work With the Grid",
+   "summary": "The grid is built for rush hour.",
+   "provider": null,
+   "published_at": "2026-12-03T23:41:53Z",
+   "source_url": "https://blogs.nvidia.com/blog/grid-data-centers/",
+   "source": "nvidia-blog",
+   "class": "media",
+   "seen_at": "2026-12-04T20:04:35Z"
+  },
+  {
    "id": "news:release-note:4626215fe0",
    "type": "release-note",
    "title": "high now uses Code Mode",
@@ -4421,5 +4445,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-04T19:49:36Z"
+ "updated_at": "2026-12-04T20:04:47Z"
 }
