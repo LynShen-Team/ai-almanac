@@ -327,6 +327,18 @@
    "seen_at": "2026-12-04T09:34:34Z"
   },
   {
+   "id": "news:sdk-release:18ab2d7b90",
+   "type": "sdk-release",
+   "title": "v0.40.21",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-04T05:22:25Z",
+   "source_url": "https://github.com/ollama/ollama/releases/tag/v0.40.21",
+   "source": "ollama-releases",
+   "class": "official",
+   "seen_at": "2026-12-04T16:49:42Z"
+  },
+  {
    "id": "news:discussion:164fef319f",
    "type": "discussion",
    "title": "OpenAI Is Struggling to Raise Capital: \"Air has come out of the bubble\"",
@@ -384,6 +396,18 @@
    "source": "transformers-releases",
    "class": "official",
    "seen_at": "2026-12-04T06:19:34Z"
+  },
+  {
+   "id": "news:sdk-release:a80a0a2222",
+   "type": "sdk-release",
+   "title": "v0.40.20",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-04T01:22:45Z",
+   "source_url": "https://github.com/ollama/ollama/releases/tag/v0.40.20",
+   "source": "ollama-releases",
+   "class": "official",
+   "seen_at": "2026-12-04T16:49:42Z"
   },
   {
    "id": "news:discussion:9f3b29626f",
@@ -4345,5 +4369,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-04T16:34:42Z"
+ "updated_at": "2026-12-04T16:49:47Z"
 }
