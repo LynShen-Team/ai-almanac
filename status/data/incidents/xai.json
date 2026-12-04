@@ -6,6 +6,19 @@
   },
   "incidents": [
     {
+      "id": "ps_2e4f00f2688d228a",
+      "title": "Google connectors failing in Grok Bot",
+      "url": "https://status.x.ai/grok-bot/ps_2e4f00f2688d228a",
+      "started_at": "2026-12-04T07:15:33Z",
+      "resolved_at": null,
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Bot"
+      ],
+      "updated_at": null
+    },
+    {
       "id": "ps_bb3214ac7cb07b60",
       "title": "Degraded image generation in Grok Bot",
       "url": "https://status.x.ai/grok-bot-imagine/ps_bb3214ac7cb07b60",
