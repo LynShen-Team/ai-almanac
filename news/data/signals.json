@@ -221,6 +221,18 @@
  ],
  "posts": [
   {
+   "id": "news:release-note:1734fc7195",
+   "type": "release-note",
+   "title": "Measure GPU Compute Efficiency at Scale with NVIDIA Tensor Flop Utilization",
+   "summary": "In LLM training, Model FLOPs Utilization (MFU) and Hardware FLOPs Utilization (HFU) are key measures of ML training efficiency.",
+   "provider": "nvidia",
+   "published_at": "2026-12-04T16:00:00Z",
+   "source_url": "https://developer.nvidia.com/blog/measure-gpu-compute-efficiency-at-scale-with-nvidia-tensor-flop-utilization/",
+   "source": "nvidia-dev-blog",
+   "class": "official",
+   "seen_at": "2026-12-04T16:04:28Z"
+  },
+  {
    "id": "news:release-note:a7691e6bda",
    "type": "release-note",
    "title": "Durable implicit caching (SSD) for Gemini 4 models",
@@ -4321,5 +4333,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-04T15:49:41Z"
+ "updated_at": "2026-12-04T16:04:50Z"
 }
