@@ -227,6 +227,23 @@
  ],
  "posts": [
   {
+   "id": "news:discussion:b9b0a9b373",
+   "type": "discussion",
+   "title": "Anthropic's Claude Still Falls for Old Jailbreak Exploits",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-04T18:03:19Z",
+   "source_url": "https://news.ycombinator.com/item?id=50764475",
+   "source": "hacker-news",
+   "class": "forum",
+   "seen_at": "2026-12-04T18:49:19Z",
+   "metrics": {
+    "points": 60,
+    "comments": 20,
+    "link": "https://spectrum.ieee.org/anthropic-ipo-security"
+   }
+  },
+  {
    "id": "news:release-note:d7360afc0a",
    "type": "release-note",
    "title": "How NVIDIA NIM Tuning Delivers 2x Throughput for Open Models",
@@ -4387,5 +4404,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-04T18:34:55Z"
+ "updated_at": "2026-12-04T18:49:38Z"
 }
