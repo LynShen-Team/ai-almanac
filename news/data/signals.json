@@ -244,6 +244,23 @@
    }
   },
   {
+   "id": "news:discussion:e72b201741",
+   "type": "discussion",
+   "title": "Claude still falls for old jailbreak exploits",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-04T18:03:19Z",
+   "source_url": "https://news.ycombinator.com/item?id=50764475",
+   "source": "hacker-news",
+   "class": "forum",
+   "seen_at": "2026-12-04T19:04:19Z",
+   "metrics": {
+    "points": 74,
+    "comments": 26,
+    "link": "https://spectrum.ieee.org/anthropic-ipo-security"
+   }
+  },
+  {
    "id": "news:release-note:d7360afc0a",
    "type": "release-note",
    "title": "How NVIDIA NIM Tuning Delivers 2x Throughput for Open Models",
@@ -4404,5 +4421,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-04T18:49:38Z"
+ "updated_at": "2026-12-04T19:04:37Z"
 }
