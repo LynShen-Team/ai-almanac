@@ -539,6 +539,12 @@ models:
         input: 0.2
         output: 0.6
         cache_read: 0.006
+      - tier: flex
+        currency: USD
+        input: 0.16
+        output: 0.48
+        cache_read: 0.0048
+        note: "flex service tier: API rate multiplier 0.8 x standard."
     sources:
       pricing: https://deepinfra.com/deepseek-ai/DeepSeek-V4.1-Flash-1017
     verified: 2026-12-04
