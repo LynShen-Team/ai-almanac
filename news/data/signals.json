@@ -993,6 +993,58 @@
    "date_only": true
   },
   {
+   "id": "news:release-note:ddb0e0e718",
+   "type": "release-note",
+   "title": "Spend alerts for organizations and projects",
+   "summary": null,
+   "provider": "together",
+   "published_at": "2026-12-02T15:59:59Z",
+   "source_url": "https://docs.together.ai/docs/changelog",
+   "source": "together-changelog",
+   "class": "official",
+   "seen_at": "2026-12-04T06:34:37Z",
+   "date_only": true
+  },
+  {
+   "id": "news:release-note:dabb58facc",
+   "type": "release-note",
+   "title": "Thresholds",
+   "summary": null,
+   "provider": "together",
+   "published_at": "2026-12-02T15:59:59Z",
+   "source_url": "https://docs.together.ai/docs/changelog",
+   "source": "together-changelog",
+   "class": "official",
+   "seen_at": "2026-12-04T06:34:37Z",
+   "date_only": true
+  },
+  {
+   "id": "news:release-note:162763d980",
+   "type": "release-note",
+   "title": "Organization and project scope",
+   "summary": null,
+   "provider": "together",
+   "published_at": "2026-12-02T15:59:59Z",
+   "source_url": "https://docs.together.ai/docs/changelog",
+   "source": "together-changelog",
+   "class": "official",
+   "seen_at": "2026-12-04T06:34:37Z",
+   "date_only": true
+  },
+  {
+   "id": "news:release-note:d38f2c15d3",
+   "type": "release-note",
+   "title": "Role-based management",
+   "summary": null,
+   "provider": "together",
+   "published_at": "2026-12-02T15:59:59Z",
+   "source_url": "https://docs.together.ai/docs/changelog",
+   "source": "together-changelog",
+   "class": "official",
+   "seen_at": "2026-12-04T06:34:37Z",
+   "date_only": true
+  },
+  {
    "id": "news:release-note:831cfbb104",
    "type": "release-note",
    "title": "Bringing dots to more people in ChatGPT",
@@ -4117,5 +4169,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-04T06:19:36Z"
+ "updated_at": "2026-12-04T06:34:48Z"
 }
