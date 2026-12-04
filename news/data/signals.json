@@ -113,6 +113,12 @@
      "class": "aggregator",
      "url": "https://openrouter.ai/qwen/qwen4-35b-a3b",
      "seen_at": "2026-12-04T02:21:08Z"
+    },
+    {
+     "source": "models-dev",
+     "class": "aggregator",
+     "url": "https://models.dev/",
+     "seen_at": "2026-12-04T17:34:17Z"
     }
    ]
   },
@@ -4369,5 +4375,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-04T17:19:38Z"
+ "updated_at": "2026-12-04T17:34:36Z"
 }
