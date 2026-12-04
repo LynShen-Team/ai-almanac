@@ -192,6 +192,19 @@
  ],
  "posts": [
   {
+   "id": "news:article:7a9c95c112",
+   "type": "article",
+   "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-04T02:19:40Z",
+   "source_url": "https://huggingface.co/blog/qwen4",
+   "source": "huggingface-blog",
+   "class": "media",
+   "seen_at": "2026-12-04T02:19:40Z",
+   "date_only": true
+  },
+  {
    "id": "news:sdk-release:9cb0ce4ed5",
    "type": "sdk-release",
    "title": "rust-v0.174.0",
@@ -3918,5 +3931,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-04T02:04:40Z"
+ "updated_at": "2026-12-04T02:19:43Z"
 }
