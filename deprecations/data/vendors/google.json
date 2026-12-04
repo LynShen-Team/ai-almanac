@@ -9,7 +9,7 @@
     "etag": null,
     "last_modified": null
   },
-  "checked_at": "2026-12-03",
+  "checked_at": "2026-12-04",
   "records": [
     {
       "key": "gemini-4-argon",
@@ -993,7 +993,7 @@
       "state": "deprecated",
       "announced": null,
       "shutdown": "2026-12-03",
-      "precision": "earliest",
+      "precision": "exact",
       "replacement": [
         "gemini-omni-1.2-flash"
       ],
