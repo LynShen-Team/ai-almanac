@@ -279,7 +279,8 @@ pre {
   background: var(--s-a);
 }
 .sw--b {
-  background: var(--s-b);
+  background: repeating-linear-gradient(135deg, var(--s-b) 0 1.4px, transparent 1.4px 3px), color-mix(in srgb, var(--s-b) 18%, transparent);
+  box-shadow: inset 0 0 0 1px var(--s-b);
 }
 .sw--off {
   background: var(--s-off);
@@ -631,7 +632,9 @@ html.m-enter-late [data-enter-item] {
   background: var(--s-a);
 }
 .pc__b {
-  background: var(--s-b);
+  /* engraved hatching for the output share (the plate style); the solid colour stays underneath at low strength */
+  background: repeating-linear-gradient(135deg, var(--s-b) 0 1.6px, transparent 1.6px 3.6px), color-mix(in srgb, var(--s-b) 18%, transparent);
+  box-shadow: inset 0 0 0 1px var(--s-b);
   box-sizing: border-box;
 }
 .pc__fill .pc__a + .pc__b {

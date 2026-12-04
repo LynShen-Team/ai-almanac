@@ -44,7 +44,7 @@ for (const s of ORDER) {
 
 // Shared assets (the display serif) at the site root.
 mkdirSync(join(DIST, '_shared'), { recursive: true });
-for (const f of readdirSync(join(ROOT, 'scripts', 'assets'))) cpSync(join(ROOT, 'scripts', 'assets', f), join(DIST, '_shared', f));
+for (const f of readdirSync(join(ROOT, 'scripts', 'assets'))) cpSync(join(ROOT, 'scripts', 'assets', f), join(DIST, '_shared', f), { recursive: true });
 
 // Same theme and the same bar on every section page, placed outside each app's own root so hydration is untouched.
 function walk(dir) {
