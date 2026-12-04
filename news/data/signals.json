@@ -2360,6 +2360,18 @@
    "seen_at": "2026-12-03T16:49:35Z"
   },
   {
+   "id": "news:sdk-release:98bc83aa2d",
+   "type": "sdk-release",
+   "title": "Release v0.71.1",
+   "summary": null,
+   "provider": "google",
+   "published_at": "2026-11-24T03:50:24Z",
+   "source_url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.71.1",
+   "source": "gemini-cli-releases",
+   "class": "official",
+   "seen_at": "2026-12-04T01:34:24Z"
+  },
+  {
    "id": "news:article:0c981235aa",
    "type": "article",
    "title": "GLM-5.4: Toward Generalized Coding with Our First Loop Transformer",
@@ -3856,5 +3868,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-04T01:19:44Z"
+ "updated_at": "2026-12-04T01:38:30Z"
 }
