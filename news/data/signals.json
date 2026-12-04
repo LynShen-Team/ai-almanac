@@ -2,6 +2,23 @@
  "version": 1,
  "models": [
   {
+   "id": "news:new-model:alibaba/qwen435b",
+   "canon": "qwen435b",
+   "name": "Qwen4-35B",
+   "provider": "alibaba",
+   "status": "unconfirmed",
+   "first_seen": "2026-12-04T02:12:12Z",
+   "confirmed_at": null,
+   "sources": [
+    {
+     "source": "hacker-news",
+     "class": "forum",
+     "url": "https://news.ycombinator.com/item?id=50755448",
+     "seen_at": "2026-12-04T02:12:12Z"
+    }
+   ]
+  },
+  {
    "id": "news:new-model:google/gemini4livemd",
    "canon": "gemini4livemd",
    "name": "gemini-4-live.md",
@@ -75,15 +92,21 @@
    "canon": "qwen435ba3b",
    "name": "Qwen4-35B-A3B-FP8",
    "provider": "alibaba",
-   "status": "unconfirmed",
+   "status": "confirmed",
    "first_seen": "2026-12-03T02:46:44Z",
-   "confirmed_at": null,
+   "confirmed_at": "2026-12-04T02:49:18Z",
    "sources": [
     {
      "source": "huggingface-orgs",
      "class": "aggregator",
      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
      "seen_at": "2026-12-03T02:46:44Z"
+    },
+    {
+     "source": "alibaba-new-models",
+     "class": "official",
+     "url": "https://help.aliyun.com/zh/model-studio/newly-released-models.md",
+     "seen_at": "2026-12-04T02:49:18Z"
     }
    ]
   },
@@ -203,6 +226,23 @@
    "class": "media",
    "seen_at": "2026-12-04T02:19:40Z",
    "date_only": true
+  },
+  {
+   "id": "news:discussion:32be408f01",
+   "type": "discussion",
+   "title": "Qwen4-35B-A3B",
+   "summary": null,
+   "provider": "alibaba",
+   "published_at": "2026-12-04T02:12:12Z",
+   "source_url": "https://news.ycombinator.com/item?id=50755448",
+   "source": "hacker-news",
+   "class": "forum",
+   "seen_at": "2026-12-04T02:49:23Z",
+   "metrics": {
+    "points": 68,
+    "comments": 6,
+    "link": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+   }
   },
   {
    "id": "news:discussion:9f3b29626f",
@@ -3948,5 +3988,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-04T02:34:37Z"
+ "updated_at": "2026-12-04T02:49:41Z"
 }
