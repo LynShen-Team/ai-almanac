@@ -175,6 +175,18 @@
  ],
  "posts": [
   {
+   "id": "news:sdk-release:9cb0ce4ed5",
+   "type": "sdk-release",
+   "title": "rust-v0.174.0",
+   "summary": null,
+   "provider": "openai",
+   "published_at": "2026-12-04T00:20:14Z",
+   "source_url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0",
+   "source": "openai-codex-releases",
+   "class": "official",
+   "seen_at": "2026-12-04T00:34:36Z"
+  },
+  {
    "id": "news:release-note:4626215fe0",
    "type": "release-note",
    "title": "high now uses Code Mode",
@@ -3828,5 +3840,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-04T00:19:37Z"
+ "updated_at": "2026-12-04T00:34:50Z"
 }
