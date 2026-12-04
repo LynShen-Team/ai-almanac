@@ -6,6 +6,17 @@
   },
   "incidents": [
     {
+      "id": "01M910J9KVFNZVQ1SESSS2VFZF",
+      "title": "Slack integrations unavailable",
+      "url": "https://status.perplexity.com/incidents/01M910J9KVFNZVQ1SESSS2VFZF",
+      "started_at": "2026-12-04T17:10:25Z",
+      "resolved_at": null,
+      "severity": "none",
+      "severity_raw": "none",
+      "components": [],
+      "updated_at": "2026-12-04T17:10:25Z"
+    },
+    {
       "id": "01M4HD3DNF1K94CR5D51C37RRN",
       "title": "Elevated API errors and timeouts",
       "url": "https://status.perplexity.com/incidents/01M4HD3DNF1K94CR5D51C37RRN",
