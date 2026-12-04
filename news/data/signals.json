@@ -71,6 +71,23 @@
    ]
   },
   {
+   "id": "news:new-model:alibaba/qwen435ba3b",
+   "canon": "qwen435ba3b",
+   "name": "Qwen4-35B-A3B-FP8",
+   "provider": "alibaba",
+   "status": "unconfirmed",
+   "first_seen": "2026-12-03T02:46:44Z",
+   "confirmed_at": null,
+   "sources": [
+    {
+     "source": "huggingface-orgs",
+     "class": "aggregator",
+     "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
+     "seen_at": "2026-12-03T02:46:44Z"
+    }
+   ]
+  },
+  {
    "id": "news:new-model:google/gemini4models",
    "canon": "gemini4models",
    "name": "gemini-4-models",
@@ -522,6 +539,22 @@
    "seen_at": "2026-12-03T19:19:19Z"
   },
   {
+   "id": "news:discussion:2654309bdb",
+   "type": "discussion",
+   "title": "OpenAI 又重置了",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-03T07:30:10Z",
+   "source_url": "https://www.v2ex.com/t/1261912",
+   "source": "v2ex",
+   "class": "forum",
+   "seen_at": "2026-12-04T02:04:25Z",
+   "metrics": {
+    "replies": 21,
+    "node": "openai"
+   }
+  },
+  {
    "id": "news:discussion:2f3b55fefc",
    "type": "discussion",
    "title": "真是对 GPT 额度太失望了，用了 6.2 Astra Ultra，一分钟左右五小时的额度立马耗尽",
@@ -599,6 +632,23 @@
    "metrics": {
     "points": 61,
     "comments": 42,
+    "link": "https://www.thedrive.com/news/man-hooks-up-his-1994-jeep-cherokee-to-chatgpt-and-the-results-are-astounding"
+   }
+  },
+  {
+   "id": "news:discussion:570e163514",
+   "type": "discussion",
+   "title": "Man hooks up his 1994 Jeep Cherokee to ChatGPT",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-02T21:04:24Z",
+   "source_url": "https://news.ycombinator.com/item?id=50736151",
+   "source": "hacker-news",
+   "class": "forum",
+   "seen_at": "2026-12-04T02:04:24Z",
+   "metrics": {
+    "points": 170,
+    "comments": 99,
     "link": "https://www.thedrive.com/news/man-hooks-up-his-1994-jeep-cherokee-to-chatgpt-and-the-results-are-astounding"
    }
   },
@@ -3868,5 +3918,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-04T01:49:43Z"
+ "updated_at": "2026-12-04T02:04:40Z"
 }
