@@ -6,6 +6,21 @@
   },
   "incidents": [
     {
+      "id": "ps_28040341f6ffcd7c",
+      "title": "API model outage",
+      "url": "https://status.x.ai/api-chat/ps_28040341f6ffcd7c",
+      "started_at": "2026-12-04T21:52:22Z",
+      "resolved_at": null,
+      "severity": "critical",
+      "severity_raw": "outage",
+      "components": [
+        "Grok API: Chat",
+        "Grok API: Chat (Global, api.x.ai)",
+        "Grok API: Chat (US, us.api.x.ai)"
+      ],
+      "updated_at": null
+    },
+    {
       "id": "ps_2e4f00f2688d228a",
       "title": "Google connectors failing in Grok Bot",
       "url": "https://status.x.ai/grok-bot/ps_2e4f00f2688d228a",
