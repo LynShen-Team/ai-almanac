@@ -205,6 +205,23 @@
    "date_only": true
   },
   {
+   "id": "news:discussion:9f3b29626f",
+   "type": "discussion",
+   "title": "Personal Finance in Claude",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-04T00:23:05Z",
+   "source_url": "https://news.ycombinator.com/item?id=50754549",
+   "source": "hacker-news",
+   "class": "forum",
+   "seen_at": "2026-12-04T02:34:22Z",
+   "metrics": {
+    "points": 64,
+    "comments": 85,
+    "link": "https://claude.com/resources/articles/introducing-personal-finance-in-claude"
+   }
+  },
+  {
    "id": "news:sdk-release:9cb0ce4ed5",
    "type": "sdk-release",
    "title": "rust-v0.174.0",
@@ -3931,5 +3948,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-04T02:19:43Z"
+ "updated_at": "2026-12-04T02:34:37Z"
 }
