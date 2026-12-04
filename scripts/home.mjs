@@ -161,6 +161,10 @@ const T = {
     updated: 'Updated',
     license: 'Code MIT · Data CC BY 4.0',
     desc: 'Official LLM API prices, consumer AI subscription plans, and LLM API incidents and uptime from official status pages. Free JSON and CSV.',
+    say: 'Stay in the loop.',
+    plate: 'Plate I',
+    plateCap: 'The observatory. One turn of the dome, and it is morning.',
+    plateAlt: 'Copperplate engraving of a domed observatory on a hill at dawn',
   },
   zh: {
     lang: 'zh-CN',
@@ -207,6 +211,10 @@ const T = {
     updated: '更新于',
     license: '代码 MIT · 数据 CC BY 4.0',
     desc: '大模型 API 官方价格、AI 会员套餐价格和用量、各家 API 的官方故障记录与可用率。可下载 JSON 和 CSV。',
+    say: 'Stay in the loop.',
+    plate: '图版 I',
+    plateCap: '观象台。穹顶转一圈，天就亮了。',
+    plateAlt: '铜版画：黎明时山上的圆顶观象台',
   },
 };
 
@@ -221,6 +229,9 @@ export function rel(fromLang, fromSection, toLang, toSection) {
 // Prefix from a page to the site root (for shared assets).
 export const rootOf = (lang, section) => '../'.repeat((section ? 1 : 0) + (lang === 'zh' ? 1 : 0));
 
+// Engraved plates (scripts/assets/plates/*.webp, alpha masks tinted with the ink colour) for sections that have one.
+export const PLATES = { prices: 'scale', calc: 'scale', plans: 'keys', status: 'light', papers: 'books' };
+
 // ---------------------------------------------------------------- theme
 // One palette for the whole site: warm paper and ink, after the owner's own site; a soft charcoal night theme.
 // Light is the default; the reader's system setting is followed and can be overridden by the switch in the bar.
@@ -230,12 +241,14 @@ const DARK = paletteCss('dark');
 
 const GRAIN = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
 
-export const THEME_CSS = (root) => `@font-face{font-family:"Source Serif 4";src:url("${root}_shared/source-serif-4.woff2") format("woff2-variations");font-weight:200 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+export const THEME_CSS = (root) => `@font-face{font-family:"EB Garamond";src:url("${root}_shared/eb-garamond.woff2") format("woff2-variations");font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"EB Garamond";font-style:italic;src:url("${root}_shared/eb-garamond-italic.woff2") format("woff2-variations");font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Source Serif 4";src:url("${root}_shared/source-serif-4.woff2") format("woff2-variations");font-weight:200 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:"Instrument Serif";src:url("${root}_shared/instrument-serif-regular.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:"Instrument Serif";font-style:italic;src:url("${root}_shared/instrument-serif-italic.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:"Geist";src:url("${root}_shared/geist.woff2") format("woff2-variations");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:"Geist Mono";src:url("${root}_shared/geist-mono.woff2") format("woff2-variations");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
-:root{${LIGHT};--aa-serif:"Source Serif 4","Songti SC","STSong","Noto Serif SC","Source Han Serif SC","Noto Serif CJK SC","SimSun",Georgia,serif;--aa-disp:"Instrument Serif","Songti SC","STSong","Noto Serif SC","Source Han Serif SC","Noto Serif CJK SC","SimSun",Georgia,serif;--aa-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",Roboto,sans-serif;--aa-mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--aa-ease:cubic-bezier(.22,1,.36,1);--aa-ease-io:cubic-bezier(.65,0,.35,1);--aa-maxw:1200px;--aa-gutter:clamp(16px,4vw,40px);--aa-bar-h:56px;scroll-padding-top:calc(var(--aa-bar-h) + 12px)}
+:root{${LIGHT};--aa-serif:"EB Garamond","Source Serif 4","Songti SC","STSong","Noto Serif SC","Source Han Serif SC","Noto Serif CJK SC","SimSun",Georgia,serif;--aa-disp:"Instrument Serif","Songti SC","STSong","Noto Serif SC","Source Han Serif SC","Noto Serif CJK SC","SimSun",Georgia,serif;--aa-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",Roboto,sans-serif;--aa-mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--aa-ease:cubic-bezier(.22,1,.36,1);--aa-ease-io:cubic-bezier(.65,0,.35,1);--aa-maxw:1200px;--aa-gutter:clamp(16px,4vw,40px);--aa-bar-h:56px;scroll-padding-top:calc(var(--aa-bar-h) + 12px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){${DARK}}}
 :root[data-theme=dark]{${DARK}}
 html{background:var(--aa-bg)}
@@ -243,6 +256,9 @@ body{background:transparent!important}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:${GRAIN};opacity:var(--aa-grain-o)}
 .aa-mist{position:fixed;z-index:-2;inset:-20vh 0 auto;height:90vh;pointer-events:none;background:radial-gradient(40% 45% at 22% 40%,var(--aa-mist),transparent 70%),radial-gradient(35% 40% at 78% 30%,var(--aa-mist-2),transparent 70%),radial-gradient(30% 35% at 55% 70%,var(--aa-mist),transparent 70%);animation:aa-drift 38s var(--aa-ease-io) infinite alternate;will-change:transform}
 @keyframes aa-drift{from{transform:translate3d(-4vw,0,0) scale(1)}to{transform:translate3d(5vw,3vh,0) scale(1.08)}}
+h1{text-shadow:1.5px 1px 0 color-mix(in srgb,var(--aa-s-b) 38%,transparent)}
+.aa-vig{position:absolute;z-index:-1;pointer-events:none;top:calc(var(--aa-bar-h) + 58px);right:max(var(--aa-gutter),calc((100% - var(--aa-maxw)) / 2));width:140px;height:100px;background:var(--aa-ink);-webkit-mask:var(--v) right center/contain no-repeat;mask:var(--v) right center/contain no-repeat;opacity:.38}
+@media (max-width:900px){.aa-vig{display:none}}
 ::selection{background:color-mix(in srgb,var(--aa-s-a) 22%,transparent);color:var(--aa-ink)}
 html{scrollbar-color:var(--aa-rule-2) transparent;accent-color:var(--aa-ink);caret-color:var(--aa-ink)}
 .aa-bar{position:sticky;top:0;z-index:60;background:var(--aa-bg);font:14px/1 var(--aa-sans);view-transition-name:aa-bar;transition:box-shadow .3s var(--aa-ease)}
@@ -536,7 +552,27 @@ a.pane:hover .go,.row:hover .go{transform:translateX(4px);color:var(--aa-ink)}
 .row .n{color:var(--aa-ink-3);font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums}.row .go svg{width:16px;height:16px}
 @media (max-width:900px){.t1,.t2{grid-template-columns:minmax(0,1fr)}.idx{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:520px){.pane{padding:18px 16px 16px}.bars li{grid-template-columns:minmax(0,1fr) 64px;row-gap:4px}.bars i{grid-column:1/-1;grid-row:2}.row{grid-template-columns:80px minmax(0,1fr) 18px}.row .n{display:none}.big b{font-size:44px}}
-@media (prefers-reduced-motion:reduce){.bars i::after{animation:none}.pane,.row,.ph .go{transition:none}}`;
+@media (prefers-reduced-motion:reduce){.bars i::after{animation:none}.pane,.row,.ph .go{transition:none}}
+/* plate style (B 「版」): the hero is a framed copperplate; panes are plates with a double rule and an engraving */
+.plate{position:relative;margin:clamp(14px,3vh,28px) 0 0;padding:14px;background:var(--aa-card);border:1px solid var(--aa-rule-2)}
+.plate::after{content:"";position:absolute;inset:6px;border:1px solid var(--aa-rule);pointer-events:none}
+.plate-img{aspect-ratio:1536/1024;max-height:min(62vh,560px);width:100%;background:var(--aa-ink);-webkit-mask:var(--pl-obs) center 72%/cover no-repeat;mask:var(--pl-obs) center 72%/cover no-repeat}
+.plate-t{position:absolute;left:3%;top:5%;max-width:640px;padding:30px 70px 46px 36px;background:radial-gradient(farthest-side at 42% 50%,var(--aa-card) 70%,color-mix(in srgb,var(--aa-card) 80%,transparent) 86%,transparent)}
+.plate-t h1{font:500 clamp(64px,9.5vw,132px)/.9 var(--aa-serif);letter-spacing:-.01em;margin:0 0 12px}
+.plate-t .say{font:italic 400 clamp(20px,2vw,26px)/1.3 var(--aa-serif);color:var(--aa-ink-2);margin:0 0 16px}
+.plate-t .lede{font-size:15.5px;max-width:30em}
+.cap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:10px 2px 26px;font:italic 15px/1.4 var(--aa-serif);color:var(--aa-ink-3)}
+.cap b{font:600 12px var(--aa-sans);letter-spacing:.16em;color:var(--aa-s-b);font-style:normal;margin-right:10px}
+.pane{border-radius:var(--k-r-lg,4px)}
+.pane::after{content:"";position:absolute;inset:5px;border:1px solid var(--aa-rule);pointer-events:none;border-radius:inherit}
+a.pane:hover{box-shadow:var(--aa-shadow),0 18px 34px -24px rgb(60 40 20 / 35%)}
+.ph h2{font:600 24px/1.2 var(--aa-serif)}
+.p-prices,.p-status,.p-plans{padding-top:104px}
+.p-prices::before,.p-status::before,.p-plans::before{content:"";position:absolute;top:16px;left:22px;width:130px;height:80px;background:var(--aa-ink);-webkit-mask:var(--pl) left center/contain no-repeat;mask:var(--pl) left center/contain no-repeat;opacity:.9}
+.p-prices{--pl:var(--pl-scale)}.p-status{--pl:var(--pl-light)}.p-plans{--pl:var(--pl-keys)}
+.bars i{border-radius:0}.bars i::after{border-radius:0;background:repeating-linear-gradient(135deg,var(--aa-s-b) 0 1.6px,transparent 1.6px 3.6px),color-mix(in srgb,var(--aa-s-b) 16%,transparent);box-shadow:inset 0 0 0 1px var(--aa-s-b)}
+.big b{font:500 clamp(46px,5vw,66px)/1 var(--aa-serif)}
+@media (max-width:820px){.plate{padding:8px}.plate-img{-webkit-mask-image:var(--pl-obs-s);mask-image:var(--pl-obs-s);aspect-ratio:3/2}.plate-t{position:static;background:none;padding:18px 8px 6px}.plate-t h1{font-size:64px}.p-prices,.p-status,.p-plans{padding-top:92px}}`;
 
 const ARROW = `<svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
@@ -733,18 +769,19 @@ ${latestBlock(data.news, lang)}
 <meta property="og:description" content="${esc(t.desc)}">
 <meta property="og:url" content="${url}">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#211f1c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#efe7d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1e1b17" media="(prefers-color-scheme: dark)">
 ${HEAD_ICONS(root)}
 <link rel="preload" href="${root}_shared/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <script>${THEME_HEAD_JS}</script>
 <script type="application/ld+json">${ld}</script>
 <style>${THEME_CSS(root)}\n${CSS}</style>
 </head>
-<body>
+<body style="--pl-obs:url(${root}_shared/plates/observatory.webp);--pl-obs-s:url(${root}_shared/plates/observatory-900.webp);--pl-scale:url(${root}_shared/plates/scale.webp);--pl-light:url(${root}_shared/plates/light.webp);--pl-keys:url(${root}_shared/plates/keys.webp);--pl-books:url(${root}_shared/plates/books.webp)">
 ${topBar(lang, null)}
 <main class="wrap">
-<div class="hero"><div class="enter"><h1>${esc(t.h1)}</h1><p class="lede">${esc(t.lede)}</p></div><p class="upd enter">${t.updated} ${esc(updated.slice(0, 16).replace('T', ' '))} UTC</p></div>
+<figure class="plate enter"><div class="plate-img" role="img" aria-label="${esc(t.plateAlt)}"></div><div class="plate-t"><h1>${esc(t.h1)}</h1><p class="say">${esc(t.say)}</p><p class="lede">${esc(t.lede)}</p></div></figure>
+<p class="cap enter"><span><b>${esc(t.plate)}</b>${esc(t.plateCap)}</span><span>${t.updated} ${esc(updated.slice(0, 16).replace('T', ' '))} UTC</span></p>
 ${t1}
 ${t2}
 ${more}

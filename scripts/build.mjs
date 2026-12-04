@@ -9,7 +9,7 @@ import { execFileSync } from 'node:child_process';
 import { cpSync, rmSync, mkdirSync, readdirSync, readFileSync, writeFileSync, statSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { SECTIONS, BASE_URL, renderHome, renderLlmsTxt, topBar, setTicker, THEME_CSS, THEME_HEAD_JS, HEAD_ICONS, DETAILS_JS, PLAYER_JS, LIVE_STATUS_JS, rootOf } from './home.mjs';
+import { PLATES, SECTIONS, BASE_URL, renderHome, renderLlmsTxt, topBar, setTicker, THEME_CSS, THEME_HEAD_JS, HEAD_ICONS, DETAILS_JS, PLAYER_JS, LIVE_STATUS_JS, rootOf } from './home.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -44,7 +44,7 @@ for (const s of ORDER) {
 
 // Shared assets (the display serif) at the site root.
 mkdirSync(join(DIST, '_shared'), { recursive: true });
-for (const f of readdirSync(join(ROOT, 'scripts', 'assets'))) cpSync(join(ROOT, 'scripts', 'assets', f), join(DIST, '_shared', f));
+for (const f of readdirSync(join(ROOT, 'scripts', 'assets'))) cpSync(join(ROOT, 'scripts', 'assets', f), join(DIST, '_shared', f), { recursive: true });
 
 // Same theme and the same bar on every section page, placed outside each app's own root so hydration is untouched.
 function walk(dir) {
@@ -74,7 +74,7 @@ for (const s of SECTIONS) {
     // One icon set and share card for every page.
     html = html.replace(/<link rel="icon"[^>]*>\n?/g, '').replace(/<meta name="twitter:card"[^>]*>\n?/g, '').replace(/<meta property="og:image[^>]*>\n?/g, '');
     html = html.replace('</head>', `${HEAD_ICONS(root)}\n</head>`);
-    html = html.replace(/<body([^>]*)>/i, (m) => `${m}\n${topBar(lang, s.id)}`);
+    html = html.replace(/<body([^>]*)>/i, (m) => `${m}\n${topBar(lang, s.id)}${PLATES[s.id] ? `<div class="aa-vig" aria-hidden="true" style="--v:url(${root}_shared/plates/${PLATES[s.id]}.webp)"></div>` : ''}`);
     html = html.replace('</body>', `<script>${DETAILS_JS}</script>\n<script>${PLAYER_JS}</script>\n${s.id === 'status' ? `<script>${LIVE_STATUS_JS(root)}</script>\n` : ''}</body>`);
     writeFileSync(file, html);
     pages++;
