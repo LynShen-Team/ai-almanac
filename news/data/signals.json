@@ -227,6 +227,18 @@
  ],
  "posts": [
   {
+   "id": "news:release-note:d7360afc0a",
+   "type": "release-note",
+   "title": "How NVIDIA NIM Tuning Delivers 2x Throughput for Open Models",
+   "summary": "When a new open model is released, inference teams need to get it into production quickly and efficiently.",
+   "provider": "nvidia",
+   "published_at": "2026-12-04T17:49:23Z",
+   "source_url": "https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/",
+   "source": "nvidia-dev-blog",
+   "class": "official",
+   "seen_at": "2026-12-04T18:04:31Z"
+  },
+  {
    "id": "news:release-note:1734fc7195",
    "type": "release-note",
    "title": "Measure GPU Compute Efficiency at Scale with NVIDIA Tensor Flop Utilization",
@@ -4375,5 +4387,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-04T17:49:39Z"
+ "updated_at": "2026-12-04T18:04:40Z"
 }
