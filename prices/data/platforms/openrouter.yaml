@@ -650,8 +650,8 @@ models:
       output: [text]
     prices:
       - currency: USD
-        input: 0.73698
-        output: 1.5005
+        input: 0.72684
+        output: 1.5216
         cache_read: 0.21
     sources:
       pricing: https://openrouter.ai/deepseek/deepseek-v4-pro
@@ -2237,6 +2237,35 @@ models:
         note: Batch variant openai/gpt-5.5-pro:batch.
     sources:
       pricing: https://openrouter.ai/openai/gpt-5.5-pro
+    verified: 2026-12-04
+    notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
+
+  - id: openai/gpt-5.6-cyber
+    name: GPT-5.6 Cyber
+    canonical: openai/gpt-5.6-cyber
+    status: active
+    context_window: 400000
+    max_output: 128000
+    modalities:
+      input: [text, image]
+      output: [text]
+    prices:
+      - currency: USD
+        input: 12.5
+        output: 75
+        cache_write: 15.625
+        cache_read: 1.25
+        when:
+          input_tokens_lte: 272000
+      - currency: USD
+        input: 25
+        output: 112.5
+        cache_write: 31.25
+        cache_read: 2.5
+        when:
+          input_tokens_gt: 272000
+    sources:
+      pricing: https://openrouter.ai/openai/gpt-5.6-cyber
     verified: 2026-12-04
     notes: Prices from the OpenRouter models API (per-token, converted to per 1M tokens).
 
