@@ -716,7 +716,7 @@ models:
       output: [text]
     prices:
       - currency: USD
-        input: 0.67614
+        input: 0.666
         output: 1.5569
         cache_read: 0.21
     sources:
@@ -1574,9 +1574,9 @@ models:
       output: [text]
     prices:
       - currency: USD
-        input: 0.65
-        output: 3.41
-        cache_read: 0.15
+        input: 0.95
+        output: 4
+        cache_read: 0.16
     sources:
       pricing: https://openrouter.ai/moonshotai/kimi-k2.6
     verified: 2026-12-04
