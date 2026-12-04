@@ -279,6 +279,10 @@ html{scrollbar-color:var(--aa-rule-2) transparent;accent-color:var(--aa-ink);car
 .aa-side a:hover,.aa-side button:hover{background:var(--aa-hover)}
 .aa-bar a.aa-con{height:32px;margin-right:6px;padding:0 13px;border:1px solid var(--aa-rule-2);border-radius:999px;color:var(--aa-ink);font-weight:500}
 @media (max-width:430px){.aa-bar a.aa-con{padding:0 7px;margin-right:0;height:28px;font-size:12.5px}.aa-bar a.lang,.aa-bar .aa-theme{padding:0 5px}.aa-nav a{padding:0 5px!important}.aa-more>summary{padding:0 5px}}
+/* Narrow screens: the console link moves to the top of "More" so the bar fits. */
+.aa-more__menu a.aa-con-m{display:none!important}
+@media (max-width:520px){.aa-bar a.aa-con{display:none}.aa-more__menu a.aa-con-m{display:flex!important}}
+@media (max-width:380px){.aa-nav a,.aa-more>summary{padding:0 4px!important;font-size:12.5px}.aa-bar a.lang,.aa-bar .aa-theme{padding:0 4px}.aa-bar__in{gap:0}}
 .aa-bar a.aa-con[aria-current]{background:var(--aa-ink);border-color:var(--aa-ink);color:var(--aa-card)}
 .aa-ico{width:16px;height:16px;flex:none}
 .aa-theme .aa-sun{display:none}
@@ -363,7 +367,8 @@ export function topBar(lang, current) {
   const link = (s) => `<a href="${rel(lang, current, lang, s.id)}"${s.id === current ? ' aria-current="page"' : ''}><span class="aa-long">${esc(s[lang].name)}</span><span class="aa-short">${esc(s[lang].short || s[lang].name)}</span></a>`;
   // Main sections in the bar; the rest, plus the calculator and the embed guide, under "More".
   const extra = [['calc', { en: 'Cost calculator', zh: '成本计算器' }], ['embed', { en: 'Badges and embeds', zh: '徽章与嵌入' }]];
-  const moreItems = SECTIONS.filter((s) => s.more).map(link).join('') + extra.map(([id, n]) => `<a href="${rel(lang, current, lang, id)}"${id === current ? ' aria-current="page"' : ''}>${esc(n[lang])}</a>`).join('');
+  const conItem = `<a class="aa-con-m" href="${rel(lang, current, lang, 'console')}"${current === 'console' ? ' aria-current="page"' : ''}>${lang === 'zh' ? '控制台' : 'Console'}</a>`;
+  const moreItems = conItem + SECTIONS.filter((s) => s.more).map(link).join('') + extra.map(([id, n]) => `<a href="${rel(lang, current, lang, id)}"${id === current ? ' aria-current="page"' : ''}>${esc(n[lang])}</a>`).join('');
   const inMore = SECTIONS.some((s) => s.more && s.id === current) || extra.some(([id]) => id === current);
   const links = SECTIONS.filter((s) => !s.more).map(link).join('') +
     `<details class="aa-more"><summary${inMore ? ' aria-current="page"' : ''}>${lang === 'zh' ? '更多' : 'More'}</summary><div class="aa-more__menu">${moreItems}</div></details>`;
