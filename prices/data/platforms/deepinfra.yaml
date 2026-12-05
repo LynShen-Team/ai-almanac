@@ -24,7 +24,7 @@ models:
         cache_read: 0.1
     sources:
       pricing: https://deepinfra.com/ByteDance/Seed-2.0-pro
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate.
 
   - id: MiniMaxAI/MiniMax-M3
@@ -45,7 +45,7 @@ models:
         note: "flex service tier: API rate multiplier 0.8 x standard."
     sources:
       pricing: https://deepinfra.com/MiniMaxAI/MiniMax-M3
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
 
   - id: Qwen/Qwen3.5-27B
@@ -69,7 +69,7 @@ models:
         note: "priority service tier: API rate multiplier 1.5 x standard."
     sources:
       pricing: https://deepinfra.com/Qwen/Qwen3.5-27B
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
 
   - id: Qwen/Qwen3.5-35B-A3B
@@ -96,7 +96,7 @@ models:
         note: "priority service tier: API rate multiplier 1.5 x standard."
     sources:
       pricing: https://deepinfra.com/Qwen/Qwen3.5-35B-A3B
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
 
   - id: Qwen/Qwen3.5-397B-A17B
@@ -123,7 +123,7 @@ models:
         note: "priority service tier: API rate multiplier 1.5 x standard."
     sources:
       pricing: https://deepinfra.com/Qwen/Qwen3.5-397B-A17B
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
 
   - id: Qwen/Qwen3.6-27B
@@ -147,7 +147,7 @@ models:
         note: "priority service tier: API rate multiplier 1.5 x standard."
     sources:
       pricing: https://deepinfra.com/Qwen/Qwen3.6-27B
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
 
   - id: Qwen/Qwen3.6-35B-A3B
@@ -174,7 +174,7 @@ models:
         note: "priority service tier: API rate multiplier 1.5 x standard."
     sources:
       pricing: https://deepinfra.com/Qwen/Qwen3.6-35B-A3B
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
 
   - id: Qwen/Qwen3.7-Max
@@ -189,7 +189,7 @@ models:
         cache_read: 0.5
     sources:
       pricing: https://deepinfra.com/Qwen/Qwen3.7-Max
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate.
 
   - id: Qwen/Qwen3.8-27B
@@ -216,7 +216,7 @@ models:
         note: "priority service tier: API rate multiplier 1.5 x standard."
     sources:
       pricing: https://deepinfra.com/Qwen/Qwen3.8-27B
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
 
   - id: Qwen/Qwen3.8-Flash
@@ -231,7 +231,7 @@ models:
         cache_read: 0.0141
     sources:
       pricing: https://deepinfra.com/Qwen/Qwen3.8-Flash
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate.
 
   - id: Qwen/Qwen3.8-Max
@@ -246,7 +246,7 @@ models:
         cache_read: 0.206
     sources:
       pricing: https://deepinfra.com/Qwen/Qwen3.8-Max
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate.
 
   - id: Qwen/Qwen4-Max
@@ -261,7 +261,7 @@ models:
         cache_read: 0.071
     sources:
       pricing: https://deepinfra.com/Qwen/Qwen4-Max
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate.
 
   - id: XiaomiMiMo/MiMo-V2.6-Flash
@@ -276,7 +276,7 @@ models:
         cache_read: 0.0028
     sources:
       pricing: https://deepinfra.com/XiaomiMiMo/MiMo-V2.6-Flash
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
 
   - id: XiaomiMiMo/MiMo-V2.6-Pro
@@ -291,7 +291,7 @@ models:
         cache_read: 0.0036
     sources:
       pricing: https://deepinfra.com/XiaomiMiMo/MiMo-V2.6-Pro
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
 
   - id: anthropic/claude-fable-5
@@ -305,7 +305,7 @@ models:
         output: 50
     sources:
       pricing: https://deepinfra.com/anthropic/claude-fable-5
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate.
 
   - id: anthropic/claude-haiku-4-5
@@ -319,7 +319,7 @@ models:
         output: 5
     sources:
       pricing: https://deepinfra.com/anthropic/claude-haiku-4-5
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate.
 
   - id: anthropic/claude-opus-4-7
@@ -333,7 +333,7 @@ models:
         output: 25
     sources:
       pricing: https://deepinfra.com/anthropic/claude-opus-4-7
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate.
 
   - id: anthropic/claude-opus-4-8
@@ -347,7 +347,7 @@ models:
         output: 25
     sources:
       pricing: https://deepinfra.com/anthropic/claude-opus-4-8
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate.
 
   - id: anthropic/claude-opus-5
@@ -361,7 +361,7 @@ models:
         output: 25
     sources:
       pricing: https://deepinfra.com/anthropic/claude-opus-5
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate.
 
   - id: anthropic/claude-opus-5-5
@@ -376,7 +376,7 @@ models:
         cache_read: 0.2
     sources:
       pricing: https://deepinfra.com/anthropic/claude-opus-5-5
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate.
 
   - id: anthropic/claude-sonnet-4-6
@@ -390,7 +390,7 @@ models:
         output: 15
     sources:
       pricing: https://deepinfra.com/anthropic/claude-sonnet-4-6
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate.
 
   - id: anthropic/claude-sonnet-5
@@ -404,7 +404,7 @@ models:
         output: 15
     sources:
       pricing: https://deepinfra.com/anthropic/claude-sonnet-5
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate.
 
   - id: anthropic/claude-sonnet-5-5
@@ -418,7 +418,7 @@ models:
         output: 10
     sources:
       pricing: https://deepinfra.com/anthropic/claude-sonnet-5-5
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate.
 
   - id: deepseek-ai/DeepSeek-V4-Flash-Vision-Exp
@@ -445,7 +445,7 @@ models:
         note: "priority service tier: API rate multiplier 1.5 x standard."
     sources:
       pricing: https://deepinfra.com/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
 
   - id: deepseek-ai/DeepSeek-V4-Pro
@@ -472,7 +472,7 @@ models:
         note: "priority service tier: API rate multiplier 1.5 x standard."
     sources:
       pricing: https://deepinfra.com/deepseek-ai/DeepSeek-V4-Pro
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
 
   - id: deepseek-ai/DeepSeek-V4-Pro-0813
@@ -499,7 +499,7 @@ models:
         note: "priority service tier: API rate multiplier 1.5 x standard."
     sources:
       pricing: https://deepinfra.com/deepseek-ai/DeepSeek-V4-Pro-0813
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
 
   - id: deepseek-ai/DeepSeek-V4.1-Flash
@@ -526,7 +526,7 @@ models:
         note: "priority service tier: API rate multiplier 1.5 x standard."
     sources:
       pricing: https://deepinfra.com/deepseek-ai/DeepSeek-V4.1-Flash
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
 
   - id: deepseek-ai/DeepSeek-V4.1-Flash-1017
@@ -547,7 +547,7 @@ models:
         note: "flex service tier: API rate multiplier 0.8 x standard."
     sources:
       pricing: https://deepinfra.com/deepseek-ai/DeepSeek-V4.1-Flash-1017
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
 
   - id: google/gemini-2.5-flash
@@ -561,7 +561,7 @@ models:
         output: 2.5
     sources:
       pricing: https://deepinfra.com/google/gemini-2.5-flash
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate.
 
   - id: google/gemini-2.5-pro
@@ -575,7 +575,7 @@ models:
         output: 10
     sources:
       pricing: https://deepinfra.com/google/gemini-2.5-pro
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate.
 
   - id: google/gemini-3.1-flash-lite
@@ -589,7 +589,7 @@ models:
         output: 1.5
     sources:
       pricing: https://deepinfra.com/google/gemini-3.1-flash-lite
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate.
 
   - id: google/gemma-3-12b-it
@@ -613,7 +613,7 @@ models:
         note: "priority service tier: API rate multiplier 1.5 x standard."
     sources:
       pricing: https://deepinfra.com/google/gemma-3-12b-it
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: bfloat16."
 
   - id: google/gemma-3-27b-it
@@ -637,7 +637,7 @@ models:
         note: "priority service tier: API rate multiplier 1.5 x standard."
     sources:
       pricing: https://deepinfra.com/google/gemma-3-27b-it
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
 
   - id: google/gemma-3-4b-it
@@ -661,7 +661,7 @@ models:
         note: "priority service tier: API rate multiplier 1.5 x standard."
     sources:
       pricing: https://deepinfra.com/google/gemma-3-4b-it
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: bfloat16."
 
   - id: google/gemma-4-26B-A4B-it
@@ -685,7 +685,7 @@ models:
         note: "priority service tier: API rate multiplier 1.5 x standard."
     sources:
       pricing: https://deepinfra.com/google/gemma-4-26B-A4B-it
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
 
   - id: google/gemma-4-31B-it
@@ -709,7 +709,7 @@ models:
         note: "priority service tier: API rate multiplier 1.5 x standard."
     sources:
       pricing: https://deepinfra.com/google/gemma-4-31B-it
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
 
   - id: inclusionAI/Ling-3.0-flash
@@ -724,7 +724,7 @@ models:
         cache_read: 0.012
     sources:
       pricing: https://deepinfra.com/inclusionAI/Ling-3.0-flash
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp4."
 
   - id: inclusionAI/Ling-3.0-flash-VL
@@ -739,7 +739,7 @@ models:
         cache_read: 0.012
     sources:
       pricing: https://deepinfra.com/inclusionAI/Ling-3.0-flash-VL
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp4."
 
   - id: microsoft/phi-4
@@ -758,7 +758,7 @@ models:
         note: "flex service tier: API rate multiplier 0.8 x standard."
     sources:
       pricing: https://deepinfra.com/microsoft/phi-4
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: bfloat16. DeepInfra marks it deprecated on 2026-12-31, replaced by google/gemma-4-26B-A4B-it."
 
   - id: moonshotai/Kimi-K2.6
@@ -785,7 +785,7 @@ models:
         note: "priority service tier: API rate multiplier 1.5 x standard."
     sources:
       pricing: https://deepinfra.com/moonshotai/Kimi-K2.6
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp4."
 
   - id: moonshotai/Kimi-K3
@@ -800,7 +800,7 @@ models:
         cache_read: 0.285
     sources:
       pricing: https://deepinfra.com/moonshotai/Kimi-K3
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: mxfp4."
 
   - id: moonshotai/Kimi-K3.1-Pro
@@ -827,7 +827,7 @@ models:
         note: "priority service tier: API rate multiplier 1.5 x standard."
     sources:
       pricing: https://deepinfra.com/moonshotai/Kimi-K3.1-Pro
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate.
 
   - id: nvidia/NVIDIA-Nemotron-3-Super-120B-A12B
@@ -851,7 +851,7 @@ models:
         note: "priority service tier: API rate multiplier 1.5 x standard."
     sources:
       pricing: https://deepinfra.com/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: bfloat16."
 
   - id: nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B
@@ -878,7 +878,7 @@ models:
         note: "priority service tier: API rate multiplier 1.5 x standard."
     sources:
       pricing: https://deepinfra.com/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp4."
 
   - id: nvidia/NVIDIA-Nemotron-3.5-Lightning
@@ -893,7 +893,7 @@ models:
         cache_read: 0.03
     sources:
       pricing: https://deepinfra.com/nvidia/NVIDIA-Nemotron-3.5-Lightning
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate.
 
   - id: nvidia/NVIDIA-Nemotron-3.5-Super-VL
@@ -908,7 +908,7 @@ models:
         cache_read: 0.02
     sources:
       pricing: https://deepinfra.com/nvidia/NVIDIA-Nemotron-3.5-Super-VL
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp4."
 
   - id: openai/gpt-oss-120b
@@ -923,7 +923,7 @@ models:
         cache_read: 0.0185
     sources:
       pricing: https://deepinfra.com/openai/gpt-oss-120b
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: bfloat16."
 
   - id: openai/gpt-oss-20b
@@ -950,7 +950,7 @@ models:
         note: "priority service tier: API rate multiplier 1.5 x standard."
     sources:
       pricing: https://deepinfra.com/openai/gpt-oss-20b
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: bfloat16."
 
   - id: tencent/Hy4
@@ -965,7 +965,7 @@ models:
         cache_read: 0.042
     sources:
       pricing: https://deepinfra.com/tencent/Hy4
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
 
   - id: tencent/Hy4-flash
@@ -980,7 +980,7 @@ models:
         cache_read: 0.003
     sources:
       pricing: https://deepinfra.com/tencent/Hy4-flash
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp8."
 
   - id: zai-org/GLM-4.6
@@ -1001,7 +1001,7 @@ models:
         note: "flex service tier: API rate multiplier 0.8 x standard."
     sources:
       pricing: https://deepinfra.com/zai-org/GLM-4.6
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp4."
 
   - id: zai-org/GLM-4.7
@@ -1022,7 +1022,7 @@ models:
         note: "flex service tier: API rate multiplier 0.8 x standard."
     sources:
       pricing: https://deepinfra.com/zai-org/GLM-4.7
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp4."
 
   - id: zai-org/GLM-5.2
@@ -1049,7 +1049,7 @@ models:
         note: "priority service tier: API rate multiplier 1.5 x standard."
     sources:
       pricing: https://deepinfra.com/zai-org/GLM-5.2
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp4."
 
   - id: zai-org/GLM-5.3
@@ -1070,7 +1070,7 @@ models:
         note: "flex service tier: API rate multiplier 0.8 x standard."
     sources:
       pricing: https://deepinfra.com/zai-org/GLM-5.3
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp4."
 
   - id: zai-org/GLM-5.3-Flash
@@ -1085,5 +1085,5 @@ models:
         cache_read: 0.03
     sources:
       pricing: https://deepinfra.com/zai-org/GLM-5.3-Flash
-    verified: 2026-12-04
+    verified: 2026-12-05
     notes: "Prices from the DeepInfra model list API (cents per token, converted to USD per 1M tokens); cache_read = input price x the API cached-input rate. Quantization: fp4."
