@@ -93,8 +93,8 @@
       "severity": "major",
       "severity_raw": "partial_outage",
       "components": [
-        "DeepSeek V4.1 Flash API服务(API Service)",
         "对话服务(Chat Service) · 对话服务(Chatservice)",
+        "DeepSeek V4.1 Flash API服务(API Service)",
         "DeepSeek V4 Pro API服务(API Service)"
       ],
       "updated_at": null
@@ -206,8 +206,8 @@
       "severity_raw": "partial_outage",
       "components": [
         "DeepSeek V4.1 Flash API服务(API Service)",
-        "DeepSeek V4 Pro API服务(API Service)",
-        "对话服务(Chat Service) · 对话服务(Chatservice)"
+        "对话服务(Chat Service) · 对话服务(Chatservice)",
+        "DeepSeek V4 Pro API服务(API Service)"
       ],
       "updated_at": null
     },
@@ -235,8 +235,8 @@
       "severity": "minor",
       "severity_raw": "degraded",
       "components": [
-        "DeepSeek V4.1 Flash API服务(API Service)",
-        "对话服务(Chat Service) · 对话服务(Chatservice)"
+        "对话服务(Chat Service) · 对话服务(Chatservice)",
+        "DeepSeek V4.1 Flash API服务(API Service)"
       ],
       "updated_at": null
     },
