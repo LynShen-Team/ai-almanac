@@ -497,6 +497,22 @@
    "seen_at": "2026-12-04T10:19:33Z"
   },
   {
+   "id": "news:discussion:c5c5e67174",
+   "type": "discussion",
+   "title": "Gemini Jio Pro 突然被终止了",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-04T08:03:21Z",
+   "source_url": "https://www.v2ex.com/t/1262211",
+   "source": "v2ex",
+   "class": "forum",
+   "seen_at": "2026-12-05T05:04:21Z",
+   "metrics": {
+    "replies": 23,
+    "node": "programmer"
+   }
+  },
+  {
    "id": "news:discussion:dd74f239e4",
    "type": "discussion",
    "title": "Make Claude Code Lean: Spend Less, Move Faster, Get More Done",
@@ -4688,5 +4704,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-05T04:49:48Z"
+ "updated_at": "2026-12-05T05:04:40Z"
 }
