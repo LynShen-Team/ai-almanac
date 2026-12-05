@@ -280,6 +280,23 @@
    "seen_at": "2026-12-04T22:04:31Z"
   },
   {
+   "id": "news:discussion:f44b036566",
+   "type": "discussion",
+   "title": "OpenAI's matrix multiplication paper solved a harder problem in computer science",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-04T22:01:24Z",
+   "source_url": "https://news.ycombinator.com/item?id=50767519",
+   "source": "hacker-news",
+   "class": "forum",
+   "seen_at": "2026-12-05T02:04:22Z",
+   "metrics": {
+    "points": 61,
+    "comments": 11,
+    "link": "https://www.newscientist.com/article/2602472-openai-solved-a-huge-problem-in-computer-science-and-didnt-even-notice/"
+   }
+  },
+  {
    "id": "news:article:54b676983a",
    "type": "article",
    "title": "OpenAI is restricting its independent evaluators, Apollo Research exec says",
@@ -571,6 +588,22 @@
    "source": "ollama-releases",
    "class": "official",
    "seen_at": "2026-12-04T16:49:42Z"
+  },
+  {
+   "id": "news:discussion:c524a5a1f4",
+   "type": "discussion",
+   "title": "碳和氖编程哪个强？",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-04T01:17:45Z",
+   "source_url": "https://www.v2ex.com/t/1262049",
+   "source": "v2ex",
+   "class": "forum",
+   "seen_at": "2026-12-05T02:04:25Z",
+   "metrics": {
+    "replies": 47,
+    "node": "gemini"
+   }
   },
   {
    "id": "news:discussion:9f3b29626f",
@@ -4597,5 +4630,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-05T01:49:45Z"
+ "updated_at": "2026-12-05T02:04:39Z"
 }
