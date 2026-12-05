@@ -1,0 +1,496 @@
+provider,model_id,model_name,modality,status,tier,currency,unit,price,resolution,size,quality,duration,audio,mode,meter,note,from,until,source,verified
+openai,gpt-image-2.6-sunburst,GPT Image 2.6 Sunburst,image,active,standard,USD,1m_tokens,5,,,,,,,input_text,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,gpt-image-2.6-sunburst,GPT Image 2.6 Sunburst,image,active,standard,USD,1m_tokens,8,,,,,,,input_image,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,gpt-image-2.6-sunburst,GPT Image 2.6 Sunburst,image,active,standard,USD,1m_tokens,30,,,,,,,output_image,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,gpt-image-2.6-sunburst,GPT Image 2.6 Sunburst,image,active,batch,USD,1m_tokens,2.5,,,,,,,input_text,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,gpt-image-2.6-sunburst,GPT Image 2.6 Sunburst,image,active,batch,USD,1m_tokens,4,,,,,,,input_image,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,gpt-image-2.6-sunburst,GPT Image 2.6 Sunburst,image,active,batch,USD,1m_tokens,15,,,,,,,output_image,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,gpt-image-2.6-flare,GPT Image 2.6 Flare,image,active,standard,USD,1m_tokens,5,,,,,,,input_text,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,gpt-image-2.6-flare,GPT Image 2.6 Flare,image,active,standard,USD,1m_tokens,8,,,,,,,input_image,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,gpt-image-2.6-flare,GPT Image 2.6 Flare,image,active,standard,USD,1m_tokens,30,,,,,,,output_image,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,gpt-image-2.6-flare,GPT Image 2.6 Flare,image,active,batch,USD,1m_tokens,2.5,,,,,,,input_text,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,gpt-image-2.6-flare,GPT Image 2.6 Flare,image,active,batch,USD,1m_tokens,4,,,,,,,input_image,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,gpt-image-2.6-flare,GPT Image 2.6 Flare,image,active,batch,USD,1m_tokens,15,,,,,,,output_image,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,gpt-image-2.5-sunburst,GPT Image 2.5 Sunburst,image,active,standard,USD,1m_tokens,5,,,,,,,input_text,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,gpt-image-2.5-sunburst,GPT Image 2.5 Sunburst,image,active,standard,USD,1m_tokens,8,,,,,,,input_image,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,gpt-image-2.5-sunburst,GPT Image 2.5 Sunburst,image,active,standard,USD,1m_tokens,30,,,,,,,output_image,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,gpt-image-2.5-sunburst,GPT Image 2.5 Sunburst,image,active,batch,USD,1m_tokens,2.5,,,,,,,input_text,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,gpt-image-2.5-sunburst,GPT Image 2.5 Sunburst,image,active,batch,USD,1m_tokens,4,,,,,,,input_image,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,gpt-image-2.5-sunburst,GPT Image 2.5 Sunburst,image,active,batch,USD,1m_tokens,15,,,,,,,output_image,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,gpt-image-2.5-flare,GPT Image 2.5 Flare,image,active,standard,USD,1m_tokens,5,,,,,,,input_text,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,gpt-image-2.5-flare,GPT Image 2.5 Flare,image,active,standard,USD,1m_tokens,8,,,,,,,input_image,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,gpt-image-2.5-flare,GPT Image 2.5 Flare,image,active,standard,USD,1m_tokens,30,,,,,,,output_image,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,gpt-image-2.5-flare,GPT Image 2.5 Flare,image,active,batch,USD,1m_tokens,2.5,,,,,,,input_text,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,gpt-image-2.5-flare,GPT Image 2.5 Flare,image,active,batch,USD,1m_tokens,4,,,,,,,input_image,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,gpt-image-2.5-flare,GPT Image 2.5 Flare,image,active,batch,USD,1m_tokens,15,,,,,,,output_image,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,gpt-image-2,GPT Image 2,image,active,standard,USD,1m_tokens,5,,,,,,,input_text,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,gpt-image-2,GPT Image 2,image,active,standard,USD,1m_tokens,8,,,,,,,input_image,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,gpt-image-2,GPT Image 2,image,active,standard,USD,1m_tokens,30,,,,,,,output_image,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,gpt-image-2,GPT Image 2,image,active,batch,USD,1m_tokens,2.5,,,,,,,input_text,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,gpt-image-2,GPT Image 2,image,active,batch,USD,1m_tokens,4,,,,,,,input_image,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,gpt-image-2,GPT Image 2,image,active,batch,USD,1m_tokens,15,,,,,,,output_image,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,gpt-image-2,GPT Image 2,image,active,standard,USD,image,0.006,,1024x1024,low,,,,,output cost only,,,https://developers.openai.com/api/docs/guides/image-generation,2026-12-02
+openai,gpt-image-2,GPT Image 2,image,active,standard,USD,image,0.005,,1024x1536,low,,,,,output cost only,,,https://developers.openai.com/api/docs/guides/image-generation,2026-12-02
+openai,gpt-image-2,GPT Image 2,image,active,standard,USD,image,0.005,,1536x1024,low,,,,,output cost only,,,https://developers.openai.com/api/docs/guides/image-generation,2026-12-02
+openai,gpt-image-2,GPT Image 2,image,active,standard,USD,image,0.053,,1024x1024,medium,,,,,output cost only,,,https://developers.openai.com/api/docs/guides/image-generation,2026-12-02
+openai,gpt-image-2,GPT Image 2,image,active,standard,USD,image,0.041,,1024x1536,medium,,,,,output cost only,,,https://developers.openai.com/api/docs/guides/image-generation,2026-12-02
+openai,gpt-image-2,GPT Image 2,image,active,standard,USD,image,0.041,,1536x1024,medium,,,,,output cost only,,,https://developers.openai.com/api/docs/guides/image-generation,2026-12-02
+openai,gpt-image-2,GPT Image 2,image,active,standard,USD,image,0.211,,1024x1024,high,,,,,output cost only,,,https://developers.openai.com/api/docs/guides/image-generation,2026-12-02
+openai,gpt-image-2,GPT Image 2,image,active,standard,USD,image,0.165,,1024x1536,high,,,,,output cost only,,,https://developers.openai.com/api/docs/guides/image-generation,2026-12-02
+openai,gpt-image-2,GPT Image 2,image,active,standard,USD,image,0.165,,1536x1024,high,,,,,output cost only,,,https://developers.openai.com/api/docs/guides/image-generation,2026-12-02
+openai,gpt-4o-mini-tts,GPT-4o mini TTS,tts,active,standard,USD,1m_tokens,0.6,,,,,,,input_text,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,gpt-4o-mini-tts,GPT-4o mini TTS,tts,active,standard,USD,1m_tokens,12,,,,,,,output_audio,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,tts-1,TTS-1,tts,active,standard,USD,1m_chars,15,,,,,,,,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,tts-1-hd,TTS-1 HD,tts,active,standard,USD,1m_chars,30,,,,,,,,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,gpt-transcribe,GPT Transcribe,asr,active,standard,USD,minute,0.0045,,,,,,,,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,gpt-4o-transcribe,GPT-4o Transcribe,asr,active,standard,USD,minute,0.006,,,,,,,,estimated cost as published,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,gpt-4o-transcribe,GPT-4o Transcribe,asr,active,standard,USD,1m_tokens,2.5,,,,,,,input_audio,token rate column 'Input',,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,gpt-4o-mini-transcribe,GPT-4o mini Transcribe,asr,active,standard,USD,minute,0.003,,,,,,,,estimated cost as published,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,gpt-4o-mini-transcribe,GPT-4o mini Transcribe,asr,active,standard,USD,1m_tokens,1.25,,,,,,,input_audio,token rate column 'Input',,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,gpt-4o-transcribe-diarize,GPT-4o Transcribe Diarize,asr,active,standard,USD,minute,0.006,,,,,,diarization,,estimated cost as published,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,gpt-live-transcribe,GPT Live Transcribe,asr,active,standard,USD,minute,0.017,,,,,,realtime,,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,gpt-realtime-whisper,GPT Realtime Whisper,asr,active,standard,USD,minute,0.017,,,,,,realtime,,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,whisper-1,Whisper,asr,active,standard,USD,minute,0.006,,,,,,,,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,text-embedding-3-small,text-embedding-3-small,embedding,active,standard,USD,1m_tokens,0.02,,,,,,,,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,text-embedding-3-large,text-embedding-3-large,embedding,active,standard,USD,1m_tokens,0.13,,,,,,,,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+openai,text-embedding-ada-002,text-embedding-ada-002,embedding,legacy,standard,USD,1m_tokens,0.1,,,,,,,,,,,https://developers.openai.com/api/docs/pricing,2026-12-02
+google,gemini-nano-banana-2.1,Nano Banana 2.1,image,active,standard,USD,1m_tokens,1.5,,,,,,,input_text,text/image/video input,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-nano-banana-2.1,2026-12-02
+google,gemini-nano-banana-2.1,Nano Banana 2.1,image,active,standard,USD,1m_tokens,30,,,,,,,output_image,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-nano-banana-2.1,2026-12-02
+google,gemini-nano-banana-2.1,Nano Banana 2.1,image,active,standard,USD,image,0.0336,1K,1024x1024,,,,,,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-nano-banana-2.1,2026-12-02
+google,gemini-nano-banana-2.1,Nano Banana 2.1,image,active,standard,USD,image,0.0504,2K,2048x2048,,,,,,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-nano-banana-2.1,2026-12-02
+google,gemini-nano-banana-2.1,Nano Banana 2.1,image,active,standard,USD,image,0.113,4K,4096x4096,,,,,,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-nano-banana-2.1,2026-12-02
+google,gemini-nano-banana-2.1,Nano Banana 2.1,image,active,batch,USD,1m_tokens,0.75,,,,,,,input_text,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-nano-banana-2.1,2026-12-02
+google,gemini-nano-banana-2.1,Nano Banana 2.1,image,active,batch,USD,1m_tokens,15,,,,,,,output_image,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-nano-banana-2.1,2026-12-02
+google,gemini-nano-banana-2.1,Nano Banana 2.1,image,active,batch,USD,image,0.0168,1K,,,,,,,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-nano-banana-2.1,2026-12-02
+google,gemini-nano-banana-2.1,Nano Banana 2.1,image,active,batch,USD,image,0.0252,2K,,,,,,,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-nano-banana-2.1,2026-12-02
+google,gemini-nano-banana-2.1,Nano Banana 2.1,image,active,batch,USD,image,0.0567,4K,,,,,,,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-nano-banana-2.1,2026-12-02
+google,gemini-3.1-flash-image,Gemini 3.1 Flash Image (Nano Banana 2),image,active,standard,USD,1m_tokens,0.5,,,,,,,input_text,text/image input,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-flash-image,2026-12-02
+google,gemini-3.1-flash-image,Gemini 3.1 Flash Image (Nano Banana 2),image,active,standard,USD,1m_tokens,60,,,,,,,output_image,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-flash-image,2026-12-02
+google,gemini-3.1-flash-image,Gemini 3.1 Flash Image (Nano Banana 2),image,active,standard,USD,image,0.045,0.5K,512x512,,,,,,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-flash-image,2026-12-02
+google,gemini-3.1-flash-image,Gemini 3.1 Flash Image (Nano Banana 2),image,active,standard,USD,image,0.067,1K,1024x1024,,,,,,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-flash-image,2026-12-02
+google,gemini-3.1-flash-image,Gemini 3.1 Flash Image (Nano Banana 2),image,active,standard,USD,image,0.101,2K,2048x2048,,,,,,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-flash-image,2026-12-02
+google,gemini-3.1-flash-image,Gemini 3.1 Flash Image (Nano Banana 2),image,active,standard,USD,image,0.151,4K,4096x4096,,,,,,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-flash-image,2026-12-02
+google,gemini-3.1-flash-lite-image,Gemini 3.1 Flash Lite Image (Nano Banana 2 Lite),image,active,standard,USD,1m_tokens,0.25,,,,,,,input_text,text/image/video input,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-flash-lite-image,2026-12-02
+google,gemini-3.1-flash-lite-image,Gemini 3.1 Flash Lite Image (Nano Banana 2 Lite),image,active,standard,USD,1m_tokens,30,,,,,,,output_image,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-flash-lite-image,2026-12-02
+google,gemini-3.1-flash-lite-image,Gemini 3.1 Flash Lite Image (Nano Banana 2 Lite),image,active,standard,USD,image,0.0336,1K,1024x1024,,,,,,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-flash-lite-image,2026-12-02
+google,gemini-3.1-flash-lite-image,Gemini 3.1 Flash Lite Image (Nano Banana 2 Lite),image,active,batch,USD,1m_tokens,0.125,,,,,,,input_text,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-flash-lite-image,2026-12-02
+google,gemini-3.1-flash-lite-image,Gemini 3.1 Flash Lite Image (Nano Banana 2 Lite),image,active,batch,USD,1m_tokens,15,,,,,,,output_image,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-flash-lite-image,2026-12-02
+google,gemini-3.1-flash-lite-image,Gemini 3.1 Flash Lite Image (Nano Banana 2 Lite),image,active,batch,USD,image,0.0168,1K,,,,,,,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-flash-lite-image,2026-12-02
+google,gemini-3-pro-image,Gemini 3 Pro Image (Nano Banana Pro),image,active,standard,USD,1m_tokens,2,,,,,,,input_text,text/image input; an input image is 560 tokens ($0.0011),,,https://ai.google.dev/gemini-api/docs/pricing#gemini-3-pro-image,2026-12-02
+google,gemini-3-pro-image,Gemini 3 Pro Image (Nano Banana Pro),image,active,standard,USD,1m_tokens,120,,,,,,,output_image,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-3-pro-image,2026-12-02
+google,gemini-3-pro-image,Gemini 3 Pro Image (Nano Banana Pro),image,active,standard,USD,image,0.134,1K,,,,,,,1K and 2K same price,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-3-pro-image,2026-12-02
+google,gemini-3-pro-image,Gemini 3 Pro Image (Nano Banana Pro),image,active,standard,USD,image,0.134,2K,,,,,,,1K and 2K same price,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-3-pro-image,2026-12-02
+google,gemini-3-pro-image,Gemini 3 Pro Image (Nano Banana Pro),image,active,standard,USD,image,0.24,4K,,,,,,,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-3-pro-image,2026-12-02
+google,gemini-2.5-flash-image,Gemini 2.5 Flash Image (Nano Banana),image,deprecated,standard,USD,1m_tokens,0.3,,,,,,,input_text,text/image input,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-2.5-flash-image,2026-12-02
+google,gemini-2.5-flash-image,Gemini 2.5 Flash Image (Nano Banana),image,deprecated,standard,USD,1m_tokens,30,,,,,,,output_image,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-2.5-flash-image,2026-12-02
+google,gemini-2.5-flash-image,Gemini 2.5 Flash Image (Nano Banana),image,deprecated,standard,USD,image,0.039,,1024x1024,,,,,,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-2.5-flash-image,2026-12-02
+google,gemini-2.5-flash-image,Gemini 2.5 Flash Image (Nano Banana),image,deprecated,batch,USD,image,0.0195,,1024x1024,,,,,,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-2.5-flash-image,2026-12-02
+google,gemini-2.5-flash-image,Gemini 2.5 Flash Image (Nano Banana),image,deprecated,flex,USD,image,0.0195,,1024x1024,,,,,,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-2.5-flash-image,2026-12-02
+google,gemini-2.5-flash-image,Gemini 2.5 Flash Image (Nano Banana),image,deprecated,priority,USD,image,0.0702,,1024x1024,,,,,,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-2.5-flash-image,2026-12-02
+google,gemini-omni-1.2-flash,Gemini Omni 1.2 Flash,video,active,standard,USD,1m_tokens,1.5,,,,,,,input_text,text/image/video input,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-omni-1.2-flash,2026-12-02
+google,gemini-omni-1.2-flash,Gemini Omni 1.2 Flash,video,active,standard,USD,1m_tokens,12,,,,,,,output_video,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-omni-1.2-flash,2026-12-02
+google,gemini-omni-1.2-flash,Gemini Omni 1.2 Flash,video,active,standard,USD,second,0.023,360p,,,,true,,,"approx., 1,931 tokens/s",,,https://ai.google.dev/gemini-api/docs/pricing#gemini-omni-1.2-flash,2026-12-02
+google,gemini-omni-1.2-flash,Gemini Omni 1.2 Flash,video,active,standard,USD,second,0.07,720p,,,,true,,,"approx., 5,792 tokens/s",,,https://ai.google.dev/gemini-api/docs/pricing#gemini-omni-1.2-flash,2026-12-02
+google,gemini-omni-1.2-flash,Gemini Omni 1.2 Flash,video,active,standard,USD,second,0.104,1080p,,,,true,,,"approx., with upsampling, 8,688 tokens/s",,,https://ai.google.dev/gemini-api/docs/pricing#gemini-omni-1.2-flash,2026-12-02
+google,gemini-omni-1.2-flash,Gemini Omni 1.2 Flash,video,active,standard,USD,second,0.209,4K-video,,,,true,,,"approx., with upsampling, 17,376 tokens/s",,,https://ai.google.dev/gemini-api/docs/pricing#gemini-omni-1.2-flash,2026-12-02
+google,gemini-omni-1.1-flash,Gemini Omni 1.1 Flash,video,legacy,standard,USD,1m_tokens,1.5,,,,,,,input_text,text/image/video input,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-omni-1.1-flash,2026-12-02
+google,gemini-omni-1.1-flash,Gemini Omni 1.1 Flash,video,legacy,standard,USD,1m_tokens,17.5,,,,,,,output_video,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-omni-1.1-flash,2026-12-02
+google,gemini-omni-1.1-flash,Gemini Omni 1.1 Flash,video,legacy,standard,USD,second,0.1,720p,,,,,,,approx.,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-omni-1.1-flash,2026-12-02
+google,genie-4,Genie 4,video,active,standard,USD,1m_tokens,1.5,,,,,,,input_text,text / reference image input,,,https://ai.google.dev/gemini-api/docs/pricing#genie-4,2026-12-02
+google,genie-4,Genie 4,video,active,standard,USD,1m_tokens,17.5,,,,,,,output_video,audio included,,,https://ai.google.dev/gemini-api/docs/pricing#genie-4,2026-12-02
+google,genie-4,Genie 4,video,active,standard,USD,second,0.1,,,,,true,realtime,,"approx., 5,760 tokens/s at 24 fps",,,https://ai.google.dev/gemini-api/docs/pricing#genie-4,2026-12-02
+google,gemini-3.8-flash-tts,Gemini 3.8 Flash TTS,tts,active,standard,USD,1m_tokens,0.5,,,,,,,input_text,through 2026-12-31; $1.00 from 2027-01-01,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-3.8-flash-tts,2026-12-02
+google,gemini-3.8-flash-tts,Gemini 3.8 Flash TTS,tts,active,standard,USD,1m_tokens,9,,,,,,,output_audio,through 2026-12-31; $18 from 2027-01-01; 25 tokens per second,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-3.8-flash-tts,2026-12-02
+google,gemini-3.8-flash-tts,Gemini 3.8 Flash TTS,tts,active,batch,USD,1m_tokens,0.25,,,,,,,input_text,through 2026-12-31; $0.50 from 2027-01-01,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-3.8-flash-tts,2026-12-02
+google,gemini-3.8-flash-tts,Gemini 3.8 Flash TTS,tts,active,batch,USD,1m_tokens,4.5,,,,,,,output_audio,through 2026-12-31; $9 from 2027-01-01,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-3.8-flash-tts,2026-12-02
+google,gemini-3.8-flash-lite-tts,Gemini 3.8 Flash-Lite TTS,tts,active,standard,USD,1m_tokens,0.5,,,,,,,input_text,through 2026-12-31; $1.00 from 2027-01-01,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-3.8-flash-lite-tts,2026-12-02
+google,gemini-3.8-flash-lite-tts,Gemini 3.8 Flash-Lite TTS,tts,active,standard,USD,1m_tokens,6,,,,,,,output_audio,through 2026-12-31; $12 from 2027-01-01; 25 tokens per second,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-3.8-flash-lite-tts,2026-12-02
+google,gemini-3.8-flash-lite-tts,Gemini 3.8 Flash-Lite TTS,tts,active,batch,USD,1m_tokens,0.25,,,,,,,input_text,through 2026-12-31; $0.50 from 2027-01-01,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-3.8-flash-lite-tts,2026-12-02
+google,gemini-3.8-flash-lite-tts,Gemini 3.8 Flash-Lite TTS,tts,active,batch,USD,1m_tokens,3,,,,,,,output_audio,through 2026-12-31; $6 from 2027-01-01,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-3.8-flash-lite-tts,2026-12-02
+google,gemini-3.1-flash-tts-preview,Gemini 3.1 Flash TTS Preview,tts,preview,standard,USD,1m_tokens,1,,,,,,,input_text,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-flash-tts-preview,2026-12-02
+google,gemini-3.1-flash-tts-preview,Gemini 3.1 Flash TTS Preview,tts,preview,standard,USD,1m_tokens,20,,,,,,,output_audio,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-flash-tts-preview,2026-12-02
+google,gemini-3.1-flash-tts-preview,Gemini 3.1 Flash TTS Preview,tts,preview,batch,USD,1m_tokens,0.5,,,,,,,input_text,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-flash-tts-preview,2026-12-02
+google,gemini-3.1-flash-tts-preview,Gemini 3.1 Flash TTS Preview,tts,preview,batch,USD,1m_tokens,10,,,,,,,output_audio,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-flash-tts-preview,2026-12-02
+google,gemini-2.5-flash-preview-tts,Gemini 2.5 Flash Preview TTS,tts,preview,standard,USD,1m_tokens,0.5,,,,,,,input_text,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-2.5-flash-preview-tts,2026-12-02
+google,gemini-2.5-flash-preview-tts,Gemini 2.5 Flash Preview TTS,tts,preview,standard,USD,1m_tokens,10,,,,,,,output_audio,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-2.5-flash-preview-tts,2026-12-02
+google,gemini-2.5-flash-preview-tts,Gemini 2.5 Flash Preview TTS,tts,preview,batch,USD,1m_tokens,0.25,,,,,,,input_text,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-2.5-flash-preview-tts,2026-12-02
+google,gemini-2.5-flash-preview-tts,Gemini 2.5 Flash Preview TTS,tts,preview,batch,USD,1m_tokens,5,,,,,,,output_audio,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-2.5-flash-preview-tts,2026-12-02
+google,gemini-2.5-pro-preview-tts,Gemini 2.5 Pro Preview TTS,tts,preview,standard,USD,1m_tokens,1,,,,,,,input_text,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-2.5-pro-preview-tts,2026-12-02
+google,gemini-2.5-pro-preview-tts,Gemini 2.5 Pro Preview TTS,tts,preview,standard,USD,1m_tokens,20,,,,,,,output_audio,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-2.5-pro-preview-tts,2026-12-02
+google,gemini-2.5-pro-preview-tts,Gemini 2.5 Pro Preview TTS,tts,preview,batch,USD,1m_tokens,0.5,,,,,,,input_text,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-2.5-pro-preview-tts,2026-12-02
+google,gemini-2.5-pro-preview-tts,Gemini 2.5 Pro Preview TTS,tts,preview,batch,USD,1m_tokens,10,,,,,,,output_audio,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-2.5-pro-preview-tts,2026-12-02
+google,gemini-3.5-transcribe,Gemini 3.5 Transcribe,asr,active,standard,USD,1m_tokens,2,,,,,,,input_audio,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-3.5-transcribe,2026-12-02
+google,gemini-3.5-transcribe,Gemini 3.5 Transcribe,asr,active,standard,USD,minute,0.005,,,,,,,,"blended estimate: $0.003/min audio input + $0.002/min text output (25 audio tokens/s, 175 text tokens/min)",,,https://ai.google.dev/gemini-api/docs/pricing#gemini-3.5-transcribe,2026-12-02
+google,gemini-3.5-transcribe-live,Gemini 3.5 Transcribe Live,asr,active,standard,USD,1m_tokens,3.5,,,,,,realtime,input_audio,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-3.5-transcribe-live,2026-12-02
+google,gemini-3.5-transcribe-live,Gemini 3.5 Transcribe Live,asr,active,standard,USD,minute,0.009,,,,,,realtime,,blended estimate: $0.005/min audio input + $0.004/min text output,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-3.5-transcribe-live,2026-12-02
+google,lyria-3.5,Lyria 3.5,music,active,standard,USD,1k_requests,80,,,,,,full-song,,published as $0.08 per song (x1000),,,https://ai.google.dev/gemini-api/docs/pricing#lyria-3-5,2026-12-02
+google,lyria-3-pro-preview,Lyria 3 Pro Preview,music,legacy,standard,USD,1k_requests,80,,,,,,full-song,,published as $0.08 per song (x1000),,,https://ai.google.dev/gemini-api/docs/pricing#lyria-3,2026-12-02
+google,lyria-3-clip-preview,Lyria 3 Clip Preview,music,legacy,standard,USD,1k_requests,40,,,,,,clip,,published as $0.04 per 30 s clip (x1000),,,https://ai.google.dev/gemini-api/docs/pricing#lyria-3,2026-12-02
+google,gemini-embedding-2,Gemini Embedding 2,embedding,active,standard,USD,1m_tokens,0.2,,,,,,,input_text,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-embedding-2,2026-12-02
+google,gemini-embedding-2,Gemini Embedding 2,embedding,active,standard,USD,1m_tokens,0.45,,,,,,,input_image,$0.00012 per image,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-embedding-2,2026-12-02
+google,gemini-embedding-2,Gemini Embedding 2,embedding,active,standard,USD,1m_tokens,6.5,,,,,,,input_audio,$0.00016 per second,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-embedding-2,2026-12-02
+google,gemini-embedding-2,Gemini Embedding 2,embedding,active,standard,USD,1m_tokens,12,,,,,,,,video input; $0.00079 per frame,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-embedding-2,2026-12-02
+google,gemini-embedding-2,Gemini Embedding 2,embedding,active,batch,USD,1m_tokens,0.1,,,,,,,input_text,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-embedding-2,2026-12-02
+google,gemini-embedding-2,Gemini Embedding 2,embedding,active,batch,USD,1m_tokens,0.225,,,,,,,input_image,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-embedding-2,2026-12-02
+google,gemini-embedding-2,Gemini Embedding 2,embedding,active,batch,USD,1m_tokens,3.25,,,,,,,input_audio,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-embedding-2,2026-12-02
+google,gemini-embedding-2,Gemini Embedding 2,embedding,active,batch,USD,1m_tokens,6,,,,,,,,video input,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-embedding-2,2026-12-02
+google,gemini-embedding-001,Gemini Embedding,embedding,active,standard,USD,1m_tokens,0.15,,,,,,,,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-embedding,2026-12-02
+google,gemini-embedding-001,Gemini Embedding,embedding,active,batch,USD,1m_tokens,0.075,,,,,,,,,,,https://ai.google.dev/gemini-api/docs/pricing#gemini-embedding,2026-12-02
+xai,grok-imagine-image-2.0,Grok Imagine Image 2.0,image,active,standard,USD,image,0.04,,,,,,,,,,,https://docs.x.ai/docs/models,2026-12-02
+xai,grok-imagine-image,Grok Imagine Image,image,active,standard,USD,image,0.02,,,,,,,,,,,https://docs.x.ai/docs/models,2026-12-02
+xai,grok-imagine-video-1.5,Grok Imagine Video 1.5,video,active,standard,USD,second,0.08,,,,,,,,,,,https://docs.x.ai/docs/models,2026-12-02
+xai,grok-imagine-video-1.5-lite,Grok Imagine Video 1.5 Lite,video,active,standard,USD,second,0.02,,,,,,,,,,,https://docs.x.ai/docs/models,2026-12-02
+xai,grok-imagine-video,Grok Imagine Video,video,active,standard,USD,second,0.05,,,,,,,,,,,https://docs.x.ai/docs/models,2026-12-02
+xai,grok-voice-transcribe-2.0,xAI Speech to Text,asr,active,standard,USD,hour,0.1,,,,,,batch,,REST /v1/stt,,,https://docs.x.ai/docs/models,2026-12-02
+xai,grok-voice-transcribe-2.0,xAI Speech to Text,asr,active,standard,USD,hour,0.2,,,,,,streaming,,,,,https://docs.x.ai/docs/models,2026-12-02
+xai,xai-tts,xAI Text to Speech,tts,active,standard,USD,1m_chars,15,,,,,,,,,,,https://docs.x.ai/docs/models,2026-12-02
+mistral,voxtral-mini-transcribe-3-0,Voxtral Mini Transcribe 3,asr,active,standard,USD,minute,0.0035,,,,,,,,,,,https://docs.mistral.ai/models/voxtral-mini-transcribe-3-0,2026-12-02
+mistral,voxtral-small-transcribe-3-0,Voxtral Small Transcribe 3,asr,active,standard,USD,minute,0.004,,,,,,,,,,,https://docs.mistral.ai/models/voxtral-small-transcribe-3-0,2026-12-02
+mistral,voxtral-mini-transcribe-realtime-3-0,Voxtral Mini Transcribe Realtime 3,asr,active,standard,USD,minute,0.008,,,,,,realtime,,,,,https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-0,2026-12-02
+mistral,voxtral-mini-tts-3-0,Voxtral Mini TTS 3,tts,active,standard,USD,1m_chars,13,,,,,,,,,,,https://docs.mistral.ai/models/voxtral-mini-tts-3-0,2026-12-02
+mistral,codestral-embed-2505,Codestral Embed,embedding,active,standard,USD,1m_tokens,0.15,,,,,,,,,,,https://docs.mistral.ai/models/codestral-embed-25-05,2026-12-02
+mistral,mistral-embed-2312,Mistral Embed,embedding,active,standard,USD,1m_tokens,0.1,,,,,,,,,,,https://docs.mistral.ai/models/mistral-embed-23-12,2026-12-02
+alibaba,qwen-image-3.0-pro,Qwen-Image 3.0 Pro,image,active,standard,CNY,image,0.25,1K,,,,,,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,qwen-image-3.0-pro,Qwen-Image 3.0 Pro,image,active,standard,CNY,image,0.5,2K,,,,,,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,qwen-image-3.0-pro,Qwen-Image 3.0 Pro,image,active,standard,CNY,image,0.02,,,,,,,,per input image (输入图像),,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,qwen-image-3.0,Qwen-Image 3.0,image,active,standard,CNY,image,0.18,1K,,,,,,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,qwen-image-3.0,Qwen-Image 3.0,image,active,standard,CNY,image,0.18,2K,,,,,,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,qwen-image-3.0,Qwen-Image 3.0,image,active,standard,CNY,image,0.02,,,,,,,,per input image (输入图像),,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,qwen-image-2.1-pro,Qwen-Image 2.1 Pro,image,active,standard,CNY,image,0.25,,,,,,,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,qwen-image-2.1-turbo,Qwen-Image 2.1 Turbo,image,active,standard,CNY,image,0.1,,,,,,,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,qwen-image-2.0-pro,Qwen-Image 2.0 Pro,image,active,standard,CNY,image,0.5,,,,,,,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,qwen-image-2.0,Qwen-Image 2.0,image,active,standard,CNY,image,0.2,,,,,,,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,z-image-turbo,Z-Image Turbo,image,active,standard,CNY,image,0.1,,,,,,prompt_extend=false,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,z-image-turbo,Z-Image Turbo,image,active,standard,CNY,image,0.2,,,,,,prompt_extend=true,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,wan2.7-image-pro,Wan 2.7 Image Pro,image,active,standard,CNY,image,0.5,,,,,,,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,wan2.7-image,Wan 2.7 Image,image,active,standard,CNY,image,0.2,,,,,,,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,wan2.6-image,Wan 2.6 Image,image,active,standard,CNY,image,0.2,,,,,,,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,wan2.6-t2i,Wan 2.6 T2I,image,active,standard,CNY,image,0.2,,,,,,text-to-image,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,wan2.2-t2i-flash,Wan 2.2 T2I Flash,image,active,standard,CNY,image,0.14,,,,,,text-to-image,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,wan2.5-i2i-preview,Wan 2.5 I2I Preview,image,preview,standard,CNY,image,0.2,,,,,,image-edit,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,wan3.0-video-prime,Wan 3.0 Video Prime,video,active,standard,CNY,second,0.45,480p,,,,,,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,wan3.0-video-prime,Wan 3.0 Video Prime,video,active,standard,CNY,second,0.9,720p,,,,,,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,wan3.0-video-prime,Wan 3.0 Video Prime,video,active,standard,CNY,second,1.8,1080p,,,,,,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,wan3.0-video,Wan 3.0 Video,video,active,standard,CNY,second,0.3,480p,,,,,,,list price; limited-time 30% off (限时7折),,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,wan3.0-video,Wan 3.0 Video,video,active,standard,CNY,second,0.6,720p,,,,,,,list price; limited-time 30% off (限时7折),,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,wan3.0-video,Wan 3.0 Video,video,active,standard,CNY,second,1.2,1080p,,,,,,,list price; limited-time 30% off (限时7折),,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,wan2.7-t2v,Wan 2.7 T2V,video,active,standard,CNY,second,0.6,720p,,,,true,text-to-video,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,wan2.7-t2v,Wan 2.7 T2V,video,active,standard,CNY,second,1,1080p,,,,true,text-to-video,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,wan2.7-i2v,Wan 2.7 I2V,video,active,standard,CNY,second,0.6,720p,,,,true,image-to-video,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,wan2.7-i2v,Wan 2.7 I2V,video,active,standard,CNY,second,1,1080p,,,,true,image-to-video,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,wan2.7-r2v,Wan 2.7 R2V,video,active,standard,CNY,second,0.6,720p,,,,true,reference-to-video,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,wan2.7-r2v,Wan 2.7 R2V,video,active,standard,CNY,second,1,1080p,,,,true,reference-to-video,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,wan2.7-videoedit,Wan 2.7 Video Edit,video,active,standard,CNY,second,0.6,720p,,,,,video-edit,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,wan2.7-videoedit,Wan 2.7 Video Edit,video,active,standard,CNY,second,1,1080p,,,,,video-edit,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,wan2.6-t2v,Wan 2.6 T2V,video,active,standard,CNY,second,0.6,720p,,,,,text-to-video,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,wan2.6-t2v,Wan 2.6 T2V,video,active,standard,CNY,second,1,1080p,,,,,text-to-video,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,wan2.6-i2v,Wan 2.6 I2V,video,active,standard,CNY,second,0.6,720p,,,,true,image-to-video,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,wan2.6-i2v,Wan 2.6 I2V,video,active,standard,CNY,second,1,1080p,,,,true,image-to-video,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,wan2.6-i2v-flash,Wan 2.6 I2V Flash,video,active,standard,CNY,second,0.3,720p,,,,true,image-to-video,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,wan2.6-i2v-flash,Wan 2.6 I2V Flash,video,active,standard,CNY,second,0.5,1080p,,,,true,image-to-video,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,wan2.6-i2v-flash,Wan 2.6 I2V Flash,video,active,standard,CNY,second,0.15,720p,,,,false,image-to-video,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,wan2.6-i2v-flash,Wan 2.6 I2V Flash,video,active,standard,CNY,second,0.25,1080p,,,,false,image-to-video,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,wan2.2-kf2v-flash,Wan 2.2 KF2V Flash,video,active,standard,CNY,second,0.1,480p,,,,,first-last-frame,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,wan2.2-kf2v-flash,Wan 2.2 KF2V Flash,video,active,standard,CNY,second,0.2,720p,,,,,first-last-frame,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,wan2.2-kf2v-flash,Wan 2.2 KF2V Flash,video,active,standard,CNY,second,0.48,1080p,,,,,first-last-frame,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,happyhorse-1.1-t2v,HappyHorse 1.1 T2V,video,active,standard,CNY,second,0.45,480p,,,,,text-to-video,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,happyhorse-1.1-t2v,HappyHorse 1.1 T2V,video,active,standard,CNY,second,0.9,720p,,,,,text-to-video,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,happyhorse-1.1-t2v,HappyHorse 1.1 T2V,video,active,standard,CNY,second,1.2,1080p,,,,,text-to-video,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,happyhorse-1.1-i2v,HappyHorse 1.1 I2V,video,active,standard,CNY,second,0.45,480p,,,,,image-to-video,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,happyhorse-1.1-i2v,HappyHorse 1.1 I2V,video,active,standard,CNY,second,0.9,720p,,,,,image-to-video,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,happyhorse-1.1-i2v,HappyHorse 1.1 I2V,video,active,standard,CNY,second,1.2,1080p,,,,,image-to-video,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,happyhorse-1.1-r2v,HappyHorse 1.1 R2V,video,active,standard,CNY,second,0.45,480p,,,,,reference-to-video,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,happyhorse-1.1-r2v,HappyHorse 1.1 R2V,video,active,standard,CNY,second,0.9,720p,,,,,reference-to-video,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,happyhorse-1.1-r2v,HappyHorse 1.1 R2V,video,active,standard,CNY,second,1.2,1080p,,,,,reference-to-video,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,wan2.2-animate-move,Wan 2.2 Animate Move,video,active,standard,CNY,second,0.4,,,wan-std,,,,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,wan2.2-animate-move,Wan 2.2 Animate Move,video,active,standard,CNY,second,0.6,,,wan-pro,,,,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,cosyvoice-v3.5-plus,CosyVoice v3.5 Plus,tts,active,standard,CNY,1m_chars,150,,,,,,,,官方 1.5 元/万字符; 1 Chinese character counts as 2 chars,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,cosyvoice-v3.5-flash,CosyVoice v3.5 Flash,tts,active,standard,CNY,1m_chars,80,,,,,,,,官方 0.8 元/万字符; 1 Chinese character counts as 2 chars,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,cosyvoice-v3-plus,CosyVoice v3 Plus,tts,active,standard,CNY,1m_chars,200,,,,,,,,官方 2 元/万字符; 1 Chinese character counts as 2 chars,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,cosyvoice-v3-flash,CosyVoice v3 Flash,tts,active,standard,CNY,1m_chars,100,,,,,,,,官方 1 元/万字符; 1 Chinese character counts as 2 chars,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,qwen3-tts-flash,Qwen3-TTS Flash,tts,active,standard,CNY,1m_chars,80,,,,,,,,官方 0.8 元/万字符; 1 Chinese character counts as 2 chars,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,qwen3-tts-flash-realtime,Qwen3-TTS Flash Realtime,tts,active,standard,CNY,1m_chars,100,,,,,,realtime,,官方 1 元/万字符; 1 Chinese character counts as 2 chars,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,qwen-audio-3.1-tts-plus,Qwen-Audio 3.1 TTS Plus,tts,active,standard,CNY,1m_chars,140,,,,,,,,官方 1.4 元/万字符; 1 Chinese character counts as 2 chars,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,qwen-audio-3.0-tts-flash,Qwen-Audio 3.0 TTS Flash,tts,active,standard,CNY,1m_chars,100,,,,,,,,官方 1 元/万字符; 1 Chinese character counts as 2 chars,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,qwen-audio-3.1-tts-flash,Qwen-Audio 3.1 TTS Flash,tts,active,standard,CNY,1m_tokens,1.5,,,,,,,input_text,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,qwen-audio-3.1-tts-flash,Qwen-Audio 3.1 TTS Flash,tts,active,standard,CNY,1m_tokens,12,,,,,,,output_audio,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,qwen-audio-3.1-tts-next,Qwen-Audio 3.1 TTS Next,tts,active,standard,CNY,1m_tokens,6,,,,,,,input_text,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,qwen-audio-3.1-tts-next,Qwen-Audio 3.1 TTS Next,tts,active,standard,CNY,1m_tokens,12,,,,,,,output_audio,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,qwen3-asr-flash,Qwen3-ASR Flash,asr,active,standard,CNY,minute,0.0132,,,,,,,,官方 0.00022 元/秒,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,qwen3-asr-flash-realtime,Qwen3-ASR Flash Realtime,asr,active,standard,CNY,minute,0.0198,,,,,,realtime,,官方 0.00033 元/秒,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,fun-asr,Fun-ASR,asr,active,standard,CNY,minute,0.0132,,,,,,,,官方 0.00022 元/秒,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,fun-asr-realtime,Fun-ASR Realtime,asr,active,standard,CNY,minute,0.0198,,,,,,realtime,,官方 0.00033 元/秒,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,paraformer-v2,Paraformer v2,asr,active,standard,CNY,minute,0.0048,,,,,,,,官方 8e-05 元/秒,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,paraformer-realtime-v2,Paraformer Realtime v2,asr,active,standard,CNY,minute,0.0144,,,,,,realtime,,官方 0.00024 元/秒,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,qwen-audio-3.1-asr-flash,Qwen-Audio 3.1 ASR Flash,asr,active,standard,CNY,1m_tokens,0.8,,,,,,,input_audio,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,qwen-audio-3.1-asr-flash,Qwen-Audio 3.1 ASR Flash,asr,active,standard,CNY,1m_tokens,2.7,,,,,,,,output text tokens,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,qwen3.7-text-embedding,Qwen3.7 Text Embedding,embedding,active,standard,CNY,1m_tokens,0.5,,,,,,,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,qwen3.7-text-embedding,Qwen3.7 Text Embedding,embedding,active,batch,CNY,1m_tokens,0.25,,,,,,,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,qwen3.7-text-embedding-flash,Qwen3.7 Text Embedding Flash,embedding,active,standard,CNY,1m_tokens,0.125,,,,,,,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,qwen3.7-text-embedding-flash,Qwen3.7 Text Embedding Flash,embedding,active,batch,CNY,1m_tokens,0.0625,,,,,,,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,text-embedding-v4,Text Embedding v4,embedding,active,standard,CNY,1m_tokens,0.5,,,,,,,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,text-embedding-v4,Text Embedding v4,embedding,active,batch,CNY,1m_tokens,0.25,,,,,,,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,qwen3-vl-embedding,Qwen3-VL Embedding,embedding,active,standard,CNY,1m_tokens,0.7,,,,,,,input_text,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,qwen3-vl-embedding,Qwen3-VL Embedding,embedding,active,standard,CNY,1m_tokens,1.8,,,,,,,input_image,image/video input,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,tongyi-embedding-vision-plus,Tongyi Embedding Vision Plus,embedding,active,standard,CNY,1m_tokens,0.5,,,,,,,input_text,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,tongyi-embedding-vision-plus,Tongyi Embedding Vision Plus,embedding,active,standard,CNY,1m_tokens,0.5,,,,,,,input_image,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,qwen3.7-text-rerank,Qwen3.7 Text Rerank,rerank,active,standard,CNY,1m_tokens,0.5,,,,,,,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,qwen3-rerank,Qwen3 Rerank,rerank,active,standard,CNY,1m_tokens,0.5,,,,,,,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,qwen3-vl-rerank,Qwen3-VL Rerank,rerank,active,standard,CNY,1m_tokens,0.5,,,,,,,input_text,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,qwen3-vl-rerank,Qwen3-VL Rerank,rerank,active,standard,CNY,1m_tokens,0.5,,,,,,,input_image,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,gte-rerank-v2,GTE Rerank v2,rerank,active,standard,CNY,1m_tokens,0.8,,,,,,,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+alibaba,fun-music-v1,Fun-Music v1,music,active,standard,CNY,second,0.002,,,,,,,,,,,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-02
+bytedance,doubao-seedream-5-5,Seedream 5.5,image,active,standard,CNY,image,0.13,≤2.61MP,,,,,,,,,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedream-5-5,Seedream 5.5,image,active,standard,CNY,image,0.23,2.61–4.63MP,,,,,,,,,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedream-5-5,Seedream 5.5,image,active,standard,CNY,image,0.52,4.63–8.30MP,,,,,,,,,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedream-5-5,Seedream 5.5,image,active,standard,CNY,image,0.05,,,,,,input-image,,per input image,,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedream-5-0-pro,Seedream 5.0 Pro,image,active,standard,CNY,image,0.3,≤2.61MP,,,,,single-image,,,,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedream-5-0-pro,Seedream 5.0 Pro,image,active,standard,CNY,image,0.6,>2.61MP,,,,,single-image,,,,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedream-5-0-pro,Seedream 5.0 Pro,image,active,standard,CNY,image,0.15,≤2.61MP,,,,,layer-split,,,,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedream-5-0-pro,Seedream 5.0 Pro,image,active,standard,CNY,image,0.3,>2.61MP,,,,,layer-split,,,,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedream-5-0-pro,Seedream 5.0 Pro,image,active,standard,CNY,image,0.02,,,,,,input-image,,"first input image free, 0.02 from the 2nd",,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedream-5-0-flash,Seedream 5.0 Flash,image,active,standard,CNY,image,0.12,,,,,,,,input images free,,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedream-4-0,Seedream 4.0,image,active,standard,CNY,image,0.2,,,,,,,,input images free,,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedance-2-5,Seedance 2.5,video,active,standard,CNY,1m_tokens,70,480p/720p,,,,,no-input-video,output_video,,,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedance-2-5,Seedance 2.5,video,active,standard,CNY,1m_tokens,42,480p/720p,,,,,with-input-video,output_video,,,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedance-2-5,Seedance 2.5,video,active,standard,CNY,1m_tokens,77,1080p,,,,,no-input-video,output_video,,,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedance-2-5,Seedance 2.5,video,active,standard,CNY,1m_tokens,46,1080p,,,,,with-input-video,output_video,,,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedance-2-5,Seedance 2.5,video,active,standard,CNY,1m_tokens,31,4K,,,,,no-input-video,output_video,,,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedance-2-5,Seedance 2.5,video,active,standard,CNY,1m_tokens,19,4K,,,,,with-input-video,output_video,,,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedance-2-5,Seedance 2.5,video,active,standard,CNY,video,3.36,480p,,,5,,,,"official estimate: 16:9, no input video",,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedance-2-5,Seedance 2.5,video,active,standard,CNY,video,7.56,720p,,,5,,,,"official estimate: 16:9, no input video",,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedance-2-5,Seedance 2.5,video,active,standard,CNY,video,18.71,1080p,,,5,,,,"official estimate: 16:9, no input video",,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedance-2-5,Seedance 2.5,video,active,standard,CNY,video,30.13,4K,,,5,,,,"official estimate: 16:9, no input video",,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedance-2-5-flash,Seedance 2.5 Flash,video,active,standard,CNY,1m_tokens,46,480p/720p,,,,,no-input-video,output_video,,,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedance-2-5-flash,Seedance 2.5 Flash,video,active,standard,CNY,1m_tokens,28,480p/720p,,,,,with-input-video,output_video,,,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedance-2-5-flash,Seedance 2.5 Flash,video,active,standard,CNY,video,2.21,480p,,,5,,,,"official estimate: 16:9, no input video",,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedance-2-5-flash,Seedance 2.5 Flash,video,active,standard,CNY,video,4.97,720p,,,5,,,,"official estimate: 16:9, no input video",,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedance-2-0,Seedance 2.0,video,active,standard,CNY,1m_tokens,46,480p/720p,,,,,no-input-video,output_video,,,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedance-2-0,Seedance 2.0,video,active,standard,CNY,1m_tokens,28,480p/720p,,,,,with-input-video,output_video,,,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedance-2-0,Seedance 2.0,video,active,standard,CNY,1m_tokens,51,1080p,,,,,no-input-video,output_video,,,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedance-2-0,Seedance 2.0,video,active,standard,CNY,1m_tokens,31,1080p,,,,,with-input-video,output_video,,,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedance-2-0,Seedance 2.0,video,active,standard,CNY,1m_tokens,26,4K,,,,,no-input-video,output_video,,,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedance-2-0,Seedance 2.0,video,active,standard,CNY,1m_tokens,16,4K,,,,,with-input-video,output_video,,,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedance-2-0,Seedance 2.0,video,active,standard,CNY,video,2.31,480p,,,5,,,,"official estimate: 16:9, no input video",,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedance-2-0,Seedance 2.0,video,active,standard,CNY,video,4.97,720p,,,5,,,,"official estimate: 16:9, no input video",,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedance-2-0,Seedance 2.0,video,active,standard,CNY,video,12.39,1080p,,,5,,,,"official estimate: 16:9, no input video",,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedance-2-0,Seedance 2.0,video,active,standard,CNY,video,25.27,4K,,,5,,,,"official estimate: 16:9, no input video",,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedance-2-0-fast,Seedance 2.0 Fast,video,active,standard,CNY,1m_tokens,37,480p/720p,,,,,no-input-video,output_video,,,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedance-2-0-fast,Seedance 2.0 Fast,video,active,standard,CNY,1m_tokens,22,480p/720p,,,,,with-input-video,output_video,,,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedance-2-0-fast,Seedance 2.0 Fast,video,active,standard,CNY,video,1.86,480p,,,5,,,,"official estimate: 16:9, no input video",,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedance-2-0-fast,Seedance 2.0 Fast,video,active,standard,CNY,video,4,720p,,,5,,,,"official estimate: 16:9, no input video",,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedance-2-0-mini,Seedance 2.0 Mini,video,active,standard,CNY,1m_tokens,23,480p/720p,,,,,no-input-video,output_video,,,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedance-2-0-mini,Seedance 2.0 Mini,video,active,standard,CNY,1m_tokens,14,480p/720p,,,,,with-input-video,output_video,,,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedance-2-0-mini,Seedance 2.0 Mini,video,active,standard,CNY,video,1.16,480p,,,5,,,,"official estimate: 16:9, no input video",,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seedance-2-0-mini,Seedance 2.0 Mini,video,active,standard,CNY,video,2.48,720p,,,5,,,,"official estimate: 16:9, no input video",,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-embedding-vision,Doubao Embedding Vision,embedding,active,standard,CNY,1m_tokens,0.7,,,,,,,input_text,,,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-embedding-vision,Doubao Embedding Vision,embedding,active,standard,CNY,1m_tokens,1.8,,,,,,,input_image,,,,https://www.volcengine.com/docs/82379/1544106,2026-12-02
+bytedance,doubao-seed-tts-3.0,Doubao Seed TTS 3.0 (豆包语音合成模型3.0),tts,active,standard,CNY,1m_chars,150,,,,,,,,官方 1.5 元/万字符 (pay-as-you-go); 1 Chinese character counts as 2 chars,,,https://www.volcengine.com/docs/6561/1359370,2026-12-02
+bytedance,doubao-tts-2.0,豆包语音合成模型2.0,tts,active,standard,CNY,1m_chars,300,,,,,,,,官方 3 元/万字符 (pay-as-you-go); 1 Chinese character counts as 1 char,,,https://www.volcengine.com/docs/6561/1359370,2026-12-02
+bytedance,doubao-voice-clone-2.0,豆包声音复刻模型2.0,tts,active,standard,CNY,1m_chars,300,,,,,,voice-clone,,官方 3 元/万字符 (pay-as-you-go),,,https://www.volcengine.com/docs/6561/1359370,2026-12-02
+bytedance,doubao-asr-streaming-2.0,豆包流式语音识别模型2.0,asr,active,standard,CNY,hour,1,,,,,,streaming,,官方 1 元/小时 (pay-as-you-go),,,https://www.volcengine.com/docs/6561/1359370,2026-12-02
+bytedance,doubao-asr-file-2.0,豆包录音文件识别模型2.0,asr,active,standard,CNY,hour,0.8,,,,,,batch,,"官方 0.8 元/小时 (pay-as-you-go), recorded-file recognition",,,https://www.volcengine.com/docs/6561/1359370,2026-12-02
+zhipu,glm-image,GLM-Image,image,active,standard,CNY,image,0.1,,,,,,,,"官方 0.1 元/次, multiple resolutions",,,https://docs.bigmodel.cn/cn/guide/start/pricing,2026-12-02
+zhipu,cogview-4,CogView-4,image,active,standard,CNY,image,0.06,,,,,,,,官方 0.06 元/次,,,https://docs.bigmodel.cn/cn/guide/start/pricing,2026-12-02
+zhipu,cogview-4,CogView-4,image,active,batch,CNY,image,0.03,,,,,,,,,,,https://docs.bigmodel.cn/cn/guide/start/pricing,2026-12-02
+zhipu,cogview-3-flash,CogView-3-Flash,image,active,standard,CNY,image,0,,,,,,,,免费,,,https://docs.bigmodel.cn/cn/guide/start/pricing,2026-12-02
+zhipu,cogvideox-3,CogVideoX-3,video,active,standard,CNY,video,1,,,,5,,,,"官方 1 元/次; 5 s and 10 s clips cost the same, up to 4K",,,https://docs.bigmodel.cn/cn/guide/start/pricing,2026-12-02
+zhipu,cogvideox-3,CogVideoX-3,video,active,standard,CNY,video,1,,,,10,,,,"官方 1 元/次; 5 s and 10 s clips cost the same, up to 4K",,,https://docs.bigmodel.cn/cn/guide/start/pricing,2026-12-02
+zhipu,glm-tts,GLM-TTS,tts,active,standard,CNY,1m_chars,200,,,,,,,,官方 2 元/万字符,,,https://docs.bigmodel.cn/cn/guide/start/pricing,2026-12-02
+zhipu,glm-tts-clone,GLM-TTS-Clone,tts,active,standard,CNY,1k_requests,6000,,,,,,voice-clone,,官方 6 元/次 per cloned voice,,,https://docs.bigmodel.cn/cn/guide/start/pricing,2026-12-02
+zhipu,glm-asr-2512,GLM-ASR-2512,asr,active,standard,CNY,1m_tokens,16,,,,,,,input_audio,官方 16 元/百万 Tokens (约 0.0002 元/秒); output free,,,https://docs.bigmodel.cn/cn/guide/start/pricing,2026-12-02
+zhipu,embedding-3,Embedding-3,embedding,active,standard,CNY,1m_tokens,0.5,,,,,,,,,,,https://docs.bigmodel.cn/cn/guide/start/pricing,2026-12-02
+zhipu,embedding-3,Embedding-3,embedding,active,batch,CNY,1m_tokens,0.25,,,,,,,,,,,https://docs.bigmodel.cn/cn/guide/start/pricing,2026-12-02
+zhipu,embedding-2,Embedding-2,embedding,legacy,standard,CNY,1m_tokens,0.5,,,,,,,,,,,https://docs.bigmodel.cn/cn/guide/start/pricing,2026-12-02
+zhipu,embedding-2,Embedding-2,embedding,legacy,batch,CNY,1m_tokens,0.25,,,,,,,,,,,https://docs.bigmodel.cn/cn/guide/start/pricing,2026-12-02
+zhipu,rerank,Rerank,rerank,active,standard,CNY,1m_tokens,0.8,,,,,,,,,,,https://docs.bigmodel.cn/cn/guide/start/pricing,2026-12-02
+minimax,MiniMax-H3,MiniMax H3,video,active,standard,CNY,second,0.8,2K,,,,,,,output video per second,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-H3,MiniMax H3,video,active,standard,CNY,second,0.8,2K,,,,,input-video,,input video per second,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-H3,MiniMax H3,video,active,standard,CNY,second,0.5,768p,,,,,,,output video per second,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-H3,MiniMax H3,video,active,standard,CNY,second,0.5,768p,,,,,input-video,,input video per second,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-H3,MiniMax H3,video,active,standard,CNY,image,0.2,,,,,,input-image,,per input image beyond the free allowance,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-H3-Highspeed,MiniMax H3 Highspeed,video,active,standard,CNY,second,0.4,768p,,,,,,,output video per second,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-H3-Highspeed,MiniMax H3 Highspeed,video,active,standard,CNY,second,0.4,768p,,,,,input-video,,input video per second,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-H3-Highspeed,MiniMax H3 Highspeed,video,active,standard,CNY,second,0.26,480p,,,,,,,output video per second,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-H3-Highspeed,MiniMax H3 Highspeed,video,active,standard,CNY,second,0.26,480p,,,,,input-video,,input video per second,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-H3-Highspeed,MiniMax H3 Highspeed,video,active,standard,CNY,image,0.2,,,,,,input-image,,per input image beyond the free allowance,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-H3-Lite,MiniMax H3 Lite,video,active,standard,CNY,second,0.26,768p,,,,,,,output video per second,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-H3-Lite,MiniMax H3 Lite,video,active,standard,CNY,second,0.26,768p,,,,,input-video,,input video per second,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-H3-Lite,MiniMax H3 Lite,video,active,standard,CNY,second,0.16,480p,,,,,,,output video per second,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-H3-Lite,MiniMax H3 Lite,video,active,standard,CNY,second,0.16,480p,,,,,input-video,,input video per second,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-H3-Lite,MiniMax H3 Lite,video,active,standard,CNY,image,0.13,,,,,,input-image,,per input image beyond the free allowance,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-H3-Max,MiniMax H3 Max,video,active,standard,CNY,second,0.5,768p,,,,,,,output video per second,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-H3-Max,MiniMax H3 Max,video,active,standard,CNY,second,0.97,768p,,,,,input-video,,input video per second,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-H3-Max,MiniMax H3 Max,video,active,standard,CNY,second,0.33,480p,,,,,,,output video per second,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-H3-Max,MiniMax H3 Max,video,active,standard,CNY,second,0.37,480p,,,,,input-video,,input video per second,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-H3-Max,MiniMax H3 Max,video,active,standard,CNY,image,0.5,,,,,,input-image,,per input image beyond the free allowance,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-H3-Regeneration,MiniMax H3 Regeneration,video,active,standard,CNY,second,0.3,2K,,,,,upscale,,"768P → 2K, output video per second; input video also 0.30/s",,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-Hailuo-2.3,Hailuo 2.3,video,legacy,standard,CNY,video,2,768p,,,6,,,,,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-Hailuo-2.3,Hailuo 2.3,video,legacy,standard,CNY,video,4,768p,,,10,,,,,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-Hailuo-2.3,Hailuo 2.3,video,legacy,standard,CNY,video,3.5,1080p,,,6,,,,,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-Hailuo-2.3-Fast,Hailuo 2.3 Fast,video,legacy,standard,CNY,video,1.35,768p,,,6,,image-to-video,,,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-Hailuo-2.3-Fast,Hailuo 2.3 Fast,video,legacy,standard,CNY,video,2.25,768p,,,10,,image-to-video,,,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-Hailuo-2.3-Fast,Hailuo 2.3 Fast,video,legacy,standard,CNY,video,2.31,1080p,,,6,,image-to-video,,,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-Hailuo-02,Hailuo 02,video,legacy,standard,CNY,video,2,768p,,,6,,,,,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-Hailuo-02,Hailuo 02,video,legacy,standard,CNY,video,4,768p,,,10,,,,,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-Hailuo-02,Hailuo 02,video,legacy,standard,CNY,video,3.5,1080p,,,6,,,,,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-Hailuo-02,Hailuo 02,video,legacy,standard,CNY,video,0.6,512p,,,6,,image-to-video,,,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-Hailuo-02,Hailuo 02,video,legacy,standard,CNY,video,1,512p,,,10,,image-to-video,,,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-H3-Image,MiniMax H3 Image,image,active,standard,CNY,1m_tokens,15,,,,,,,input_text,,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-H3-Image,MiniMax H3 Image,image,active,standard,CNY,1m_tokens,10,,,,,,,input_image,,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-H3-Image,MiniMax H3 Image,image,active,standard,CNY,1m_tokens,25,,,,,,,output_image,,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-H3-Image,MiniMax H3 Image,image,active,standard,CNY,image,0.143,1K,1024x1024,,,,,,"official reference cost, text-to-image",,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-H3-Image,MiniMax H3 Image,image,active,standard,CNY,image,0.1531,2K,2048x2048,,,,,,"official reference cost, text-to-image",,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-H3-Image,MiniMax H3 Image,image,active,standard,CNY,image,0.4522,4K,4096x4096,,,,,,"official reference cost, text-to-image; limited-time 50% off → 0.2261",,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-H3-Image-Highspeed,MiniMax H3 Image Highspeed,image,active,standard,CNY,1m_tokens,15,,,,,,,input_text,,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-H3-Image-Highspeed,MiniMax H3 Image Highspeed,image,active,standard,CNY,1m_tokens,20,,,,,,,input_image,,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-H3-Image-Highspeed,MiniMax H3 Image Highspeed,image,active,standard,CNY,1m_tokens,50,,,,,,,output_image,,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-H3-Image-Highspeed,MiniMax H3 Image Highspeed,image,active,standard,CNY,image,0.2319,1K,1024x1024,,,,,,"official reference cost, text-to-image",,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-H3-Image-Highspeed,MiniMax H3 Image Highspeed,image,active,standard,CNY,image,0.238,2K,2048x2048,,,,,,"official reference cost, text-to-image",,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,MiniMax-H3-Image-Highspeed,MiniMax H3 Image Highspeed,image,active,standard,CNY,image,0.855,4K,4096x4096,,,,,,"official reference cost, text-to-image; limited-time 50% off → 0.4275",,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,image-01,image-01,image,legacy,standard,CNY,image,0.025,,,,,,,,also image-01-live,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,speech-2.8-hd,Speech 2.8 HD,tts,active,standard,CNY,1m_chars,350,,,,,,,,官方 3.50 元/万字符; sync and async same price; 1 Chinese character counts as 2 chars,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,speech-2.8-turbo,Speech 2.8 Turbo,tts,active,standard,CNY,1m_chars,200,,,,,,,,官方 2.00 元/万字符; sync and async same price; 1 Chinese character counts as 2 chars,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,speech-2.6-hd,Speech 2.6 HD,tts,legacy,standard,CNY,1m_chars,350,,,,,,,,官方 3.50 元/万字符; sync and async same price; 1 Chinese character counts as 2 chars,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,speech-2.6-turbo,Speech 2.6 Turbo,tts,legacy,standard,CNY,1m_chars,200,,,,,,,,官方 2.00 元/万字符; sync and async same price; 1 Chinese character counts as 2 chars,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,speech-02-hd,Speech 02 HD,tts,legacy,standard,CNY,1m_chars,350,,,,,,,,官方 3.50 元/万字符; sync and async same price; 1 Chinese character counts as 2 chars,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,speech-02-turbo,Speech 02 Turbo,tts,legacy,standard,CNY,1m_chars,200,,,,,,,,官方 2.00 元/万字符; sync and async same price; 1 Chinese character counts as 2 chars,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+minimax,speech-to-text,MiniMax Speech-to-Text,asr,active,standard,CNY,hour,2.5,,,,,,,,官方 2.50 元/小时,,,https://platform.minimax.cn/docs/pricing/overview,2026-12-02
+stepfun,stepaudio-3-tts,StepAudio 3 TTS,tts,active,standard,CNY,1m_chars,95,,,,,,,,"官方 95 元/百万计费字符; 1 汉字 = 3 chars, 1 Japanese char = 2.5",,,https://platform.stepfun.com/docs/zh/guides/pricing/details,2026-12-02
+stepfun,stepaudio-2.5-tts,StepAudio 2.5 TTS,tts,active,standard,CNY,1m_chars,580,,,,,,,,"官方 580 元/百万字符; 1 汉字 = 1 char, 2 English letters = 1 char",,,https://platform.stepfun.com/docs/zh/guides/pricing/details,2026-12-02
+stepfun,step-tts-2,Step TTS 2,tts,active,standard,CNY,1m_chars,280,,,,,,,,"官方 280 元/百万字符; 1 汉字 = 1 char, 2 English letters = 1 char",,,https://platform.stepfun.com/docs/zh/guides/pricing/details,2026-12-02
+stepfun,step-tts-mini,Step TTS Mini,tts,active,standard,CNY,1m_chars,90,,,,,,,,"官方 90 元/百万字符; 1 汉字 = 1 char, 2 English letters = 1 char",,,https://platform.stepfun.com/docs/zh/guides/pricing/details,2026-12-02
+stepfun,stepaudio-3-asr-max,StepAudio 3 ASR Max,asr,active,standard,CNY,hour,7.5,,,,,,,,官方 7.50 元/音频小时,,,https://platform.stepfun.com/docs/zh/guides/pricing/details,2026-12-02
+stepfun,stepaudio-2.5-asr,StepAudio 2.5 ASR,asr,active,standard,CNY,hour,0.45,,,,,,,,官方 0.45 元/小时,,,https://platform.stepfun.com/docs/zh/guides/pricing/details,2026-12-02
+stepfun,stepaudio-2.5-asr-stream,StepAudio 2.5 ASR Stream,asr,active,standard,CNY,hour,4.2,,,,,,streaming,,官方 4.20 元/小时,,,https://platform.stepfun.com/docs/zh/guides/pricing/details,2026-12-02
+stepfun,stepaudio-2-asr-pro,StepAudio 2 ASR Pro,asr,active,standard,CNY,hour,2,,,,,,,,官方 2.00 元/小时,,,https://platform.stepfun.com/docs/zh/guides/pricing/details,2026-12-02
+stepfun,step-asr,Step ASR,asr,active,standard,CNY,hour,0.9,,,,,,,,官方 0.90 元/小时,,,https://platform.stepfun.com/docs/zh/guides/pricing/details,2026-12-02
+stepfun,step-asr-1.1,Step ASR 1.1,asr,active,standard,CNY,hour,2.2,,,,,,,,官方 2.20 元/小时,,,https://platform.stepfun.com/docs/zh/guides/pricing/details,2026-12-02
+stepfun,step-asr-1.1-stream,Step ASR 1.1 Stream,asr,active,standard,CNY,hour,5.5,,,,,,streaming,,官方 5.50 元/小时,,,https://platform.stepfun.com/docs/zh/guides/pricing/details,2026-12-02
+stepfun,stepaudio-3-music,StepAudio 3 Music,music,active,standard,CNY,second,0.004444,,,,,,no-audio-input,,官方 16 元/输出音频小时,,,https://platform.stepfun.com/docs/zh/guides/pricing/details,2026-12-02
+stepfun,stepaudio-3-music,StepAudio 3 Music,music,active,standard,CNY,second,0.008889,,,,,,with-audio-input,,官方 32 元/输出音频小时,,,https://platform.stepfun.com/docs/zh/guides/pricing/details,2026-12-02
+amazon,amazon.nova-canvas-v1:0,Amazon Nova Canvas,image,active,standard,USD,image,0.04,,up to 1024x1024,standard,,,,,,,,https://aws.amazon.com/bedrock/pricing/,2026-12-02
+amazon,amazon.nova-canvas-v1:0,Amazon Nova Canvas,image,active,standard,USD,image,0.06,,up to 1024x1024,premium,,,,,,,,https://aws.amazon.com/bedrock/pricing/,2026-12-02
+amazon,amazon.nova-canvas-v1:0,Amazon Nova Canvas,image,active,standard,USD,image,0.06,,up to 2048x2048,standard,,,,,,,,https://aws.amazon.com/bedrock/pricing/,2026-12-02
+amazon,amazon.nova-canvas-v1:0,Amazon Nova Canvas,image,active,standard,USD,image,0.08,,up to 2048x2048,premium,,,,,,,,https://aws.amazon.com/bedrock/pricing/,2026-12-02
+amazon,amazon.nova-reel-v1:0,Amazon Nova Reel,video,active,standard,USD,second,0.08,720p,,,,,,,24 fps,,,https://aws.amazon.com/bedrock/pricing/,2026-12-02
+amazon,amazon.nova-2-multimodal-embeddings-v1:0,Amazon Nova Multimodal Embeddings,embedding,active,standard,USD,1m_tokens,0.135,,,,,,,input_text,,,,https://aws.amazon.com/bedrock/pricing/,2026-12-02
+amazon,amazon.nova-2-multimodal-embeddings-v1:0,Amazon Nova Multimodal Embeddings,embedding,active,batch,USD,1m_tokens,0.0675,,,,,,,input_text,,,,https://aws.amazon.com/bedrock/pricing/,2026-12-02
+amazon,amazon.titan-embed-text-v2:0,Amazon Titan Text Embeddings V2,embedding,active,standard,USD,1m_tokens,0.02,,,,,,,,,,,https://aws.amazon.com/bedrock/pricing/,2026-12-02
+amazon,amazon.titan-embed-text-v2:0,Amazon Titan Text Embeddings V2,embedding,active,batch,USD,1m_tokens,0.01,,,,,,,,,,,https://aws.amazon.com/bedrock/pricing/,2026-12-02
+amazon,amazon.titan-embed-image-v1,Amazon Titan Multimodal Embeddings G1,embedding,legacy,standard,USD,1m_tokens,0.8,,,,,,,input_text,published $0.0008 per 1K tokens (x1000),,,https://aws.amazon.com/bedrock/pricing/,2026-12-02
+amazon,amazon.titan-embed-image-v1,Amazon Titan Multimodal Embeddings G1,embedding,legacy,batch,USD,1m_tokens,0.4,,,,,,,input_text,published $0.0004 per 1K tokens (x1000),,,https://aws.amazon.com/bedrock/pricing/,2026-12-02
+tencent,Hy-Image-3.5-preview,Hy-Image 3.5 Preview,image,preview,standard,CNY,image,0.15,1K,,,,,,,"15,000 tokens/张",,,https://cloud.tencent.com/document/product/1823/130055,2026-12-02
+tencent,Hy-Image-3.5-preview,Hy-Image 3.5 Preview,image,preview,standard,CNY,image,0.15,2K,,,,,,,"15,000 tokens/张",,,https://cloud.tencent.com/document/product/1823/130055,2026-12-02
+tencent,Hy-Image-3.5-preview,Hy-Image 3.5 Preview,image,preview,standard,CNY,image,0.2,4K,,,,,,,"20,000 tokens/张",,,https://cloud.tencent.com/document/product/1823/130055,2026-12-02
+tencent,Hy-Video-1.5,Hy-Video 1.5,video,active,standard,CNY,second,0.3,720p,,,,,text/image-to-video,,"30,000 tokens/秒",,,https://cloud.tencent.com/document/product/1823/130055,2026-12-02
+tencent,Hy-ASR-3.0-Preview,Hy-ASR 3.0 Preview,asr,preview,standard,CNY,minute,0.0132,,,,,,,,官方 0.00022 元/秒 (22 tokens/秒),,,https://cloud.tencent.com/document/product/1823/130055,2026-12-02
+baidu,musesteamer-air-image,MuseSteamer Air Image,image,active,standard,CNY,image,0.05,,1024x1024,,,,,,,,,https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya,2026-12-02
+baidu,MuseSteamer-Air-I2V,MuseSteamer Air I2V (蒸汽机 Air),video,active,standard,CNY,video,1,,,,5,,image-to-video,,1 积分 × 1 元/积分,,,https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya,2026-12-02
+baidu,ERNIE-Wizshot-ME,ERNIE Wizshot ME,video,active,standard,CNY,second,0.7,1080p,,,,,,,,,,https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya,2026-12-02
+baidu,ERNIE-Wizshot-R1,ERNIE Wizshot R1,video,active,standard,CNY,second,0.157,720p,,,,,no-input-video,,,,,https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya,2026-12-02
+baidu,ERNIE-Wizshot-R1,ERNIE Wizshot R1,video,active,standard,CNY,second,0.24,720p,,,,,with-input-video,,billed on input + output seconds,,,https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya,2026-12-02
+baidu,Embedding-V1,Embedding-V1,embedding,active,standard,CNY,1m_tokens,0.5,,,,,,,,官方 0.0005 元/千tokens,,,https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya,2026-12-02
+assemblyai,assemblyai-stt-3.7,AssemblyAI-STT-3.7,asr,active,standard,USD,hour,0.21,,,,,,batch,,pre-recorded,,,https://www.assemblyai.com/pricing,2026-12-02
+assemblyai,universal-2,Universal-2,asr,active,standard,USD,hour,0.15,,,,,,batch,,pre-recorded,,,https://www.assemblyai.com/pricing,2026-12-02
+assemblyai,assemblyai-stt-3.7-realtime,AssemblyAI-STT-3.7-Realtime,asr,active,standard,USD,hour,0.3,,,,,,realtime,,,,,https://www.assemblyai.com/pricing,2026-12-02
+assemblyai,assemblyai-stt-3.7-realtime-agent,AssemblyAI-STT-3.7-Realtime-Agent,asr,active,standard,USD,hour,0.45,,,,,,realtime,,,,,https://www.assemblyai.com/pricing,2026-12-02
+assemblyai,assemblyai-tts-1,AssemblyAI-TTS-1,tts,active,standard,USD,1m_chars,15,,,,,,streaming,,,,,https://www.assemblyai.com/pricing,2026-12-02
+black-forest-labs,flux-3,FLUX 3 Video,video,active,standard,USD,second,0.15,720p,,,,true,text-to-video,,also image-to-video; vendor class hd,,,https://bfl.ai/pricing,2026-12-02
+black-forest-labs,flux-3,FLUX 3 Video,video,active,standard,USD,second,0.24,1080p,,,,true,text-to-video,,also image-to-video; vendor class fhd,,,https://bfl.ai/pricing,2026-12-02
+black-forest-labs,flux-3,FLUX 3 Video,video,active,standard,USD,second,0.28,2K-video,,,,true,text-to-video,,also image-to-video; vendor class qhd,,,https://bfl.ai/pricing,2026-12-02
+black-forest-labs,flux-3,FLUX 3 Video,video,active,standard,USD,second,0.41,4K-video,,,,true,text-to-video,,also image-to-video; vendor class uhd,,,https://bfl.ai/pricing,2026-12-02
+black-forest-labs,flux-3,FLUX 3 Video,video,active,standard,USD,second,0.21,720p,,,,true,video-to-video,,,,,https://bfl.ai/pricing,2026-12-02
+black-forest-labs,flux-3,FLUX 3 Video,video,active,standard,USD,second,0.27,1080p,,,,true,video-to-video,,,,,https://bfl.ai/pricing,2026-12-02
+black-forest-labs,flux-3,FLUX 3 Video,video,active,standard,USD,second,0.31,2K-video,,,,true,video-to-video,,,,,https://bfl.ai/pricing,2026-12-02
+black-forest-labs,flux-3,FLUX 3 Video,video,active,standard,USD,second,0.45,4K-video,,,,true,video-to-video,,,,,https://bfl.ai/pricing,2026-12-02
+black-forest-labs,flux-3,FLUX 3 Video,video,active,standard,USD,second,0.06,720p,,draft,,true,text-to-video,,draft effort; also image-to-video,,,https://bfl.ai/pricing,2026-12-02
+black-forest-labs,flux-3-image,FLUX 3 Image,image,active,standard,USD,image,0.041,768,768x768,,,,,,,,,https://bfl.ai/pricing,2026-12-02
+black-forest-labs,flux-3-image,FLUX 3 Image,image,active,standard,USD,image,0.048,1K,,,,,,,about 1 MP,,,https://bfl.ai/pricing,2026-12-02
+black-forest-labs,flux-3-image,FLUX 3 Image,image,active,standard,USD,image,0.07,1.5K,,,,,,,about 2 MP,,,https://bfl.ai/pricing,2026-12-02
+black-forest-labs,flux-3-image,FLUX 3 Image,image,active,standard,USD,image,0.1,2K,,,,,,,about 4 MP,,,https://bfl.ai/pricing,2026-12-02
+black-forest-labs,flux-3-image,FLUX 3 Image,image,active,standard,USD,image,0.607,4K,,,,,,,about 16 MP,,,https://bfl.ai/pricing,2026-12-02
+black-forest-labs,flux-3-image-klein,FLUX 3 Image Klein,image,active,standard,USD,image,0.008,768,768x768,,,,,,,,,https://bfl.ai/pricing,2026-12-02
+black-forest-labs,flux-3-image-klein,FLUX 3 Image Klein,image,active,standard,USD,image,0.009,1K,,,,,,,about 1 MP,,,https://bfl.ai/pricing,2026-12-02
+black-forest-labs,flux-3-image-klein,FLUX 3 Image Klein,image,active,standard,USD,image,0.011,1.5K,,,,,,,about 2 MP,,,https://bfl.ai/pricing,2026-12-02
+black-forest-labs,flux-3-image-klein,FLUX 3 Image Klein,image,active,standard,USD,image,0.014,2K,,,,,,,about 4 MP,,,https://bfl.ai/pricing,2026-12-02
+black-forest-labs,flux-3-image-klein,FLUX 3 Image Klein,image,active,standard,USD,image,0.036,4K,,,,,,,about 16 MP,,,https://bfl.ai/pricing,2026-12-02
+black-forest-labs,flux-2-max,FLUX.2 [max],image,active,standard,USD,image,0.07,1K,1024x1024,,,,,,first megapixel; +$0.03 per additional megapixel,,,https://bfl.ai/pricing,2026-12-02
+black-forest-labs,flux-2-pro,FLUX.2 [pro],image,active,standard,USD,image,0.03,1K,1024x1024,,,,,,first megapixel; +$0.015 per additional megapixel,,,https://bfl.ai/pricing,2026-12-02
+black-forest-labs,flux-2-flex,FLUX.2 [flex],image,active,standard,USD,image,0.05,1K,1024x1024,,,,,,first megapixel; +$0.05 per additional megapixel,,,https://bfl.ai/pricing,2026-12-02
+black-forest-labs,flux-2-klein-9b,FLUX.2 [klein] 9B,image,active,standard,USD,image,0.015,1K,1024x1024,,,,,,first megapixel; +$0.002 per additional megapixel,,,https://bfl.ai/pricing,2026-12-02
+black-forest-labs,flux-2-klein-4b,FLUX.2 [klein] 4B,image,active,standard,USD,image,0.014,1K,1024x1024,,,,,,first megapixel; +$0.001 per additional megapixel,,,https://bfl.ai/pricing,2026-12-02
+black-forest-labs,flux-kontext-max,FLUX.1 Kontext [max],image,legacy,standard,USD,image,0.08,,,,,,,,,,,https://bfl.ai/pricing,2026-12-02
+black-forest-labs,flux-kontext-pro,FLUX.1 Kontext [pro],image,legacy,standard,USD,image,0.04,,,,,,,,,,,https://bfl.ai/pricing,2026-12-02
+black-forest-labs,flux-pro-1.1-ultra,FLUX 1.1 [pro] Ultra,image,legacy,standard,USD,image,0.06,,,,,,,,,,,https://bfl.ai/pricing,2026-12-02
+black-forest-labs,flux-pro-1.1,FLUX 1.1 [pro],image,legacy,standard,USD,image,0.04,,,,,,,,,,,https://bfl.ai/pricing,2026-12-02
+black-forest-labs,flux-pro-1.0-fill,FLUX.1 Fill [pro],image,legacy,standard,USD,image,0.05,,,,,,,,,,,https://bfl.ai/pricing,2026-12-02
+black-forest-labs,flux-dev,FLUX.1 [dev],image,legacy,standard,USD,image,0.025,,,,,,,,,,,https://bfl.ai/pricing,2026-12-02
+deepgram,flux,Flux STT,asr,active,standard,USD,minute,0.0065,,,,,,streaming,,English; promo price valid until 2027-02-13 (was $0.0077),,,https://deepgram.com/pricing,2026-12-02
+deepgram,flux,Flux STT,asr,active,standard,USD,minute,0.0078,,,,,,streaming-multilingual,,Flux STT Multilingual,,,https://deepgram.com/pricing,2026-12-02
+deepgram,nova-3,Nova-3,asr,active,standard,USD,minute,0.0048,,,,,,streaming,,monolingual; promo price valid until 2027-02-13 (was $0.0077),,,https://deepgram.com/pricing,2026-12-02
+deepgram,nova-3,Nova-3,asr,active,standard,USD,minute,0.0058,,,,,,streaming-multilingual,,promo price valid until 2027-02-13 (was $0.0092),,,https://deepgram.com/pricing,2026-12-02
+deepgram,nova-3,Nova-3,asr,active,standard,USD,minute,0.0043,,,,,,batch,,"pre-recorded, monolingual",,,https://deepgram.com/pricing,2026-12-02
+deepgram,nova-3,Nova-3,asr,active,standard,USD,minute,0.0052,,,,,,batch-multilingual,,"pre-recorded, multilingual",,,https://deepgram.com/pricing,2026-12-02
+deepgram,whisper-large,Whisper Large (hosted),asr,active,standard,USD,minute,0.0048,,,,,,batch,,pre-recorded,,,https://deepgram.com/pricing,2026-12-02
+deepgram,flux-tts,Flux TTS,tts,active,standard,USD,1m_chars,45,,,,,,,,published $0.045 per 1K characters (x1000),,,https://deepgram.com/pricing,2026-12-02
+deepgram,aura-2,Aura-2,tts,active,standard,USD,1m_chars,30,,,,,,,,published $0.030 per 1K characters (x1000),,,https://deepgram.com/pricing,2026-12-02
+deepgram,aura-1,Aura-1,tts,legacy,standard,USD,1m_chars,15,,,,,,,,published $0.015 per 1K characters (x1000),,,https://deepgram.com/pricing,2026-12-02
+elevenlabs,eleven_v4,Eleven v4,tts,active,standard,USD,1m_chars,80,,,,,,,,published $0.08 per 1K characters (x1000),,,https://elevenlabs.io/pricing/api,2026-12-02
+elevenlabs,eleven_v4_turbo,Eleven v4 Turbo,tts,active,standard,USD,1m_chars,40,,,,,,,,published $0.04 per 1K characters (x1000),,,https://elevenlabs.io/pricing/api,2026-12-02
+elevenlabs,eleven_v3,Eleven v3,tts,active,standard,USD,1m_chars,80,,,,,,,,published $0.08 per 1K characters (x1000),,,https://elevenlabs.io/pricing/api,2026-12-02
+elevenlabs,eleven_v3_conversational,Eleven v3 Conversational,tts,active,standard,USD,1m_chars,40,,,,,,,,published $0.04 per 1K characters (x1000),,,https://elevenlabs.io/pricing/api,2026-12-02
+elevenlabs,eleven_multilingual_v2,Eleven Multilingual v2,tts,active,standard,USD,1m_chars,80,,,,,,,,published $0.08 per 1K characters (x1000),,,https://elevenlabs.io/pricing/api,2026-12-02
+elevenlabs,eleven_flash_v2_5,Eleven Flash v2.5,tts,active,standard,USD,1m_chars,40,,,,,,,,published $0.04 per 1K characters (x1000),,,https://elevenlabs.io/pricing/api,2026-12-02
+elevenlabs,eleven_turbo_v2_5,Eleven Turbo v2.5,tts,active,standard,USD,1m_chars,40,,,,,,,,published $0.04 per 1K characters (x1000),,,https://elevenlabs.io/pricing/api,2026-12-02
+elevenlabs,scribe_v3,Scribe v3,asr,active,standard,USD,hour,0.2,,,,,,,,,,,https://elevenlabs.io/pricing/api,2026-12-02
+elevenlabs,scribe_v3_live,Scribe v3 Live,asr,active,standard,USD,hour,0.22,,,,,,realtime,,,,,https://elevenlabs.io/pricing/api,2026-12-02
+elevenlabs,scribe_v2,Scribe v2,asr,active,standard,USD,hour,0.2,,,,,,,,,,,https://elevenlabs.io/pricing/api,2026-12-02
+elevenlabs,scribe_v2_medical,Scribe v2 Medical,asr,active,standard,USD,hour,0.2,,,,,,,,,,,https://elevenlabs.io/pricing/api,2026-12-02
+elevenlabs,scribe_v2_realtime,Scribe v2 Realtime,asr,active,standard,USD,hour,0.22,,,,,,realtime,,,,,https://elevenlabs.io/pricing/api,2026-12-02
+elevenlabs,music_v2_5,Eleven Music v2.5,music,active,standard,USD,second,0.0025,,,,,,,,published $0.15 per minute of generated music (/60),,,https://elevenlabs.io/pricing/api,2026-12-02
+kuaishou,kling-v3-turbo,Kling 3.0 Turbo,video,active,standard,CNY,second,0.8,720p,,,,true,,,,,,https://klingai.com/dev/pricing,2026-12-02
+kuaishou,kling-v3-turbo,Kling 3.0 Turbo,video,active,standard,CNY,second,1,1080p,,,,true,,,,,,https://klingai.com/dev/pricing,2026-12-02
+kuaishou,kling-v3,Kling 3.0,video,active,standard,CNY,second,0.6,720p,,,,false,,,,,,https://klingai.com/dev/pricing,2026-12-02
+kuaishou,kling-v3,Kling 3.0,video,active,standard,CNY,second,0.8,1080p,,,,false,,,,,,https://klingai.com/dev/pricing,2026-12-02
+kuaishou,kling-v3,Kling 3.0,video,active,standard,CNY,second,3,4K-video,,,,false,,,,,,https://klingai.com/dev/pricing,2026-12-02
+kuaishou,kling-v3,Kling 3.0,video,active,standard,CNY,second,0.9,720p,,,,true,,,"有声, no voice specified",,,https://klingai.com/dev/pricing,2026-12-02
+kuaishou,kling-v3,Kling 3.0,video,active,standard,CNY,second,1.2,1080p,,,,true,,,"有声, no voice specified",,,https://klingai.com/dev/pricing,2026-12-02
+kuaishou,kling-v3,Kling 3.0,video,active,standard,CNY,second,3,4K-video,,,,true,,,"有声, no voice specified",,,https://klingai.com/dev/pricing,2026-12-02
+kuaishou,kling-v3-omni,Kling 3.0 Omni,video,active,standard,CNY,second,0.6,720p,,,,false,no-reference-video,,,,,https://klingai.com/dev/pricing,2026-12-02
+kuaishou,kling-v3-omni,Kling 3.0 Omni,video,active,standard,CNY,second,0.8,1080p,,,,false,no-reference-video,,,,,https://klingai.com/dev/pricing,2026-12-02
+kuaishou,kling-v3-omni,Kling 3.0 Omni,video,active,standard,CNY,second,3,4K-video,,,,false,no-reference-video,,,,,https://klingai.com/dev/pricing,2026-12-02
+kuaishou,kling-v3-omni,Kling 3.0 Omni,video,active,standard,CNY,second,0.8,720p,,,,true,no-reference-video,,,,,https://klingai.com/dev/pricing,2026-12-02
+kuaishou,kling-v3-omni,Kling 3.0 Omni,video,active,standard,CNY,second,1,1080p,,,,true,no-reference-video,,,,,https://klingai.com/dev/pricing,2026-12-02
+kuaishou,kling-v3-omni,Kling 3.0 Omni,video,active,standard,CNY,second,3,4K-video,,,,true,no-reference-video,,,,,https://klingai.com/dev/pricing,2026-12-02
+kuaishou,kling-v3-omni,Kling 3.0 Omni,video,active,standard,CNY,second,0.9,720p,,,,false,with-reference-video,,,,,https://klingai.com/dev/pricing,2026-12-02
+kuaishou,kling-v3-omni,Kling 3.0 Omni,video,active,standard,CNY,second,1.2,1080p,,,,false,with-reference-video,,,,,https://klingai.com/dev/pricing,2026-12-02
+kuaishou,kling-v3-omni,Kling 3.0 Omni,video,active,standard,CNY,second,3,4K-video,,,,false,with-reference-video,,,,,https://klingai.com/dev/pricing,2026-12-02
+kuaishou,kling-motion-control,Kling Motion Control,video,active,standard,CNY,second,0.9,720p,,,,,,,,,,https://klingai.com/dev/pricing,2026-12-02
+kuaishou,kling-motion-control,Kling Motion Control,video,active,standard,CNY,second,1.2,1080p,,,,,,,,,,https://klingai.com/dev/pricing,2026-12-02
+kuaishou,kling-avatar,Kling Avatar (数字人),video,active,standard,CNY,second,0.4,720p,,,,,,,,,,https://klingai.com/dev/pricing,2026-12-02
+kuaishou,kling-avatar,Kling Avatar (数字人),video,active,standard,CNY,second,0.8,1080p,,,,,,,,,,https://klingai.com/dev/pricing,2026-12-02
+kuaishou,kling-image-v3,Kling Image 3.0,image,active,standard,CNY,image,0.2,1K/2K,,,,,,,8 积分,,,https://klingai.com/dev/pricing,2026-12-02
+kuaishou,kling-image-v3-omni,Kling Image 3.0 Omni,image,active,standard,CNY,image,0.2,1K/2K,,,,,,,8 积分,,,https://klingai.com/dev/pricing,2026-12-02
+kuaishou,kling-image-v3-omni,Kling Image 3.0 Omni,image,active,standard,CNY,image,0.4,4K,,,,,,,16 积分,,,https://klingai.com/dev/pricing,2026-12-02
+kuaishou,kling-image-o1,Kling Image O1,image,active,standard,CNY,image,0.2,1K/2K,,,,,,,8 积分,,,https://klingai.com/dev/pricing,2026-12-02
+kuaishou,kling-image-v2-1,Kling Image 2.1,image,legacy,standard,CNY,image,0.1,1K/2K,,,,,text-to-image,,4 积分,,,https://klingai.com/dev/pricing,2026-12-02
+kuaishou,kling-image-v2-1,Kling Image 2.1,image,legacy,standard,CNY,image,0.2,1K/2K,,,,,image-to-image,,8 积分,,,https://klingai.com/dev/pricing,2026-12-02
+runway,aleph2,Runway Aleph 2,video,active,standard,USD,second,0.28,,,,,,video-to-video,,28 credits/s; 56-credit minimum per generation,,,https://docs.dev.runwayml.com/guides/pricing/,2026-12-02
+runway,gen4.5,Runway Gen-4.5,video,active,standard,USD,second,0.12,,,,,,,,12 credits/s,,,https://docs.dev.runwayml.com/guides/pricing/,2026-12-02
+runway,gen4_turbo,Runway Gen-4 Turbo,video,active,standard,USD,second,0.05,,,,,,image-to-video,,5 credits/s,,,https://docs.dev.runwayml.com/guides/pricing/,2026-12-02
+runway,act_two,Runway Act-Two,video,active,standard,USD,second,0.05,,,,,,performance-transfer,,5 credits/s,,,https://docs.dev.runwayml.com/guides/pricing/,2026-12-02
+runway,gen4_image,Runway Gen-4 Image,image,active,standard,USD,image,0.05,720p,,,,,,,5 credits,,,https://docs.dev.runwayml.com/guides/pricing/,2026-12-02
+runway,gen4_image,Runway Gen-4 Image,image,active,standard,USD,image,0.08,1080p,,,,,,,8 credits,,,https://docs.dev.runwayml.com/guides/pricing/,2026-12-02
+runway,gen4_image_turbo,Runway Gen-4 Image Turbo,image,active,standard,USD,image,0.02,,,,,,,,"2 credits, any resolution",,,https://docs.dev.runwayml.com/guides/pricing/,2026-12-02
+voyage,voyage-4-large,voyage-4-large,embedding,active,standard,USD,1m_tokens,0.12,,,,,,,,,,,https://docs.voyageai.com/docs/pricing,2026-12-02
+voyage,voyage-4,voyage-4,embedding,active,standard,USD,1m_tokens,0.06,,,,,,,,,,,https://docs.voyageai.com/docs/pricing,2026-12-02
+voyage,voyage-4-lite,voyage-4-lite,embedding,active,standard,USD,1m_tokens,0.02,,,,,,,,,,,https://docs.voyageai.com/docs/pricing,2026-12-02
+voyage,voyage-context-4,voyage-context-4,embedding,active,standard,USD,1m_tokens,0.12,,,,,,,,,,,https://docs.voyageai.com/docs/pricing,2026-12-02
+voyage,voyage-code-4,voyage-code-4,embedding,active,standard,USD,1m_tokens,0.12,,,,,,,,,,,https://docs.voyageai.com/docs/pricing,2026-12-02
+voyage,voyage-finance-2,voyage-finance-2,embedding,active,standard,USD,1m_tokens,0.12,,,,,,,,,,,https://docs.voyageai.com/docs/pricing,2026-12-02
+voyage,voyage-law-2,voyage-law-2,embedding,active,standard,USD,1m_tokens,0.12,,,,,,,,,,,https://docs.voyageai.com/docs/pricing,2026-12-02
+voyage,voyage-multimodal-3.5,voyage-multimodal-3.5,embedding,active,standard,USD,1m_tokens,0.12,,,,,,,input_text,,,,https://docs.voyageai.com/docs/pricing,2026-12-02
+voyage,voyage-multimodal-3,voyage-multimodal-3,embedding,active,standard,USD,1m_tokens,0.12,,,,,,,input_text,,,,https://docs.voyageai.com/docs/pricing,2026-12-02
+voyage,rerank-3,rerank-3,rerank,active,standard,USD,1m_tokens,0.05,,,,,,,,,,,https://docs.voyageai.com/docs/pricing,2026-12-02
+voyage,rerank-3-lite,rerank-3-lite,rerank,active,standard,USD,1m_tokens,0.02,,,,,,,,,,,https://docs.voyageai.com/docs/pricing,2026-12-02

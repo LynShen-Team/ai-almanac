@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+<id>https://loop.firmiana.si/api/v1/feeds/provider/SLAI-AITP.atom</id><title>Loop — SLAI-AITP</title><updated>2026-11-18T00:00:00Z</updated>
+<link rel="self" type="application/atom+xml" href="https://loop.firmiana.si/api/v1/feeds/provider/SLAI-AITP.atom"/><link rel="alternate" type="text/html" href="https://loop.firmiana.si/news/"/>
+<rights>CC BY 4.0</rights><generator>Loop</generator>
+<entry><id>tag:loop.firmiana.si,2026:papers:hf:2611.17621</id><title>AscendGYM: A Cost-Aware Kernel Optimization Benchmark for Real-World Workloads on Ascend NPUs</title><updated>2026-11-18T00:00:00Z</updated><published>2026-11-18T00:00:00Z</published><link rel="alternate" href="https://huggingface.co/papers/2611.17621"/><link rel="related" href="https://loop.firmiana.si/news/#papers_hf_2611_17621"/><author><name>SLAI-AITP</name></author><category term="paper"/><category term="confirmed"/><summary type="text">Kernel optimization is essential for efficient large language model (LLM) training and inference on Ascend NPUs.</summary></entry>
+</feed>

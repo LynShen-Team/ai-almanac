@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-CN">
+<id>https://loop.firmiana.si/api/v1/feeds/zh/provider/sybil-solutions.atom</id><title>Loop — sybil-solutions</title><updated>2026-11-16T18:40:04Z</updated>
+<link rel="self" type="application/atom+xml" href="https://loop.firmiana.si/api/v1/feeds/zh/provider/sybil-solutions.atom"/><link rel="alternate" type="text/html" href="https://loop.firmiana.si/news/zh/"/>
+<rights>CC BY 4.0</rights><generator>Loop</generator>
+<entry><id>tag:loop.firmiana.si,2026:opensource:github-new:sybil-solutions/inference-optimisation-skill</id><title>sybil-solutions/inference-optimisation-skill</title><updated>2026-11-16T18:40:04Z</updated><published>2026-11-16T18:40:04Z</published><link rel="alternate" href="https://github.com/sybil-solutions/inference-optimisation-skill"/><link rel="related" href="https://loop.firmiana.si/news/zh/#opensource_github-new_sybil-solutions_inference-optimisation-skill"/><author><name>sybil-solutions</name></author><category term="github-new"/><category term="confirmed"/><summary type="text">Agent skill for hill-climbing local LLM serving speed (decode, speculative decoding, prefill, KV, startup, TTFT) on any hardware and quantization</summary></entry>
+</feed>

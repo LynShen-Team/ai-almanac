@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+<id>https://loop.firmiana.si/api/v1/feeds/provider/thinkingmachines.atom</id><title>Loop — thinkingmachines</title><updated>2026-11-18T21:23:37Z</updated>
+<link rel="self" type="application/atom+xml" href="https://loop.firmiana.si/api/v1/feeds/provider/thinkingmachines.atom"/><link rel="alternate" type="text/html" href="https://loop.firmiana.si/news/"/>
+<rights>CC BY 4.0</rights><generator>Loop</generator>
+<entry><id>tag:loop.firmiana.si,2026:opensource:hf-model:thinkingmachines/TML-d24-varloop-research</id><title>thinkingmachines/TML-d24-varloop-research</title><updated>2026-11-18T21:23:37Z</updated><published>2026-11-18T21:23:37Z</published><link rel="alternate" href="https://huggingface.co/thinkingmachines/TML-d24-varloop-research"/><link rel="related" href="https://loop.firmiana.si/news/#opensource_hf-model_thinkingmachines_TML-d24-varloop-research"/><author><name>thinkingmachines</name></author><category term="hf-model"/><category term="confirmed"/><summary type="text">image-text-to-text · license apache-2.0</summary></entry>
+<entry><id>tag:loop.firmiana.si,2026:opensource:hf-model:thinkingmachines/Inkling-2-Mini</id><title>thinkingmachines/Inkling-2-Mini</title><updated>2026-11-17T00:26:57Z</updated><published>2026-11-17T00:26:57Z</published><link rel="alternate" href="https://huggingface.co/thinkingmachines/Inkling-2-Mini"/><link rel="related" href="https://loop.firmiana.si/news/#opensource_hf-model_thinkingmachines_Inkling-2-Mini"/><author><name>thinkingmachines</name></author><category term="hf-model"/><category term="confirmed"/><summary type="text">image-text-to-text · license apache-2.0</summary></entry>
+</feed>

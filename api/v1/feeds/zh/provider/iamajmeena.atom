@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-CN">
+<id>https://loop.firmiana.si/api/v1/feeds/zh/provider/iamajmeena.atom</id><title>Loop — iamajmeena</title><updated>2026-11-19T10:00:43Z</updated>
+<link rel="self" type="application/atom+xml" href="https://loop.firmiana.si/api/v1/feeds/zh/provider/iamajmeena.atom"/><link rel="alternate" type="text/html" href="https://loop.firmiana.si/news/zh/"/>
+<rights>CC BY 4.0</rights><generator>Loop</generator>
+<entry><id>tag:loop.firmiana.si,2026:opensource:github-new:iamajmeena/neonclipping</id><title>iamajmeena/neonclipping</title><updated>2026-11-19T10:00:43Z</updated><published>2026-11-19T10:00:43Z</published><link rel="alternate" href="https://github.com/iamajmeena/neonclipping"/><link rel="related" href="https://loop.firmiana.si/news/zh/#opensource_github-new_iamajmeena_neonclipping"/><author><name>iamajmeena</name></author><category term="github-new"/><category term="confirmed"/><summary type="text">Paste a link, get captioned 9:16 clips in ~2 min. Free, local, open-source clipping engine (audio-first, YouTube captions, local LLM).</summary></entry>
+</feed>

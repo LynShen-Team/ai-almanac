@@ -1,0 +1,460 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://loop.firmiana.si/prices/v1/provider.schema.json",
+  "title": "LLM Pricebook provider source file",
+  "description": "One file per provider in data/providers/. Prices are per 1M tokens in the currency the provider publishes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "provider",
+    "models"
+  ],
+  "properties": {
+    "provider": {
+      "$ref": "#/$defs/provider"
+    },
+    "models": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/model"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "modelId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@-]*$"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "price": {
+      "type": "number",
+      "minimum": 0
+    },
+    "tokens": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "provider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "region",
+        "website",
+        "domains",
+        "pricing_pages"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name_zh": {
+          "type": "string",
+          "minLength": 1
+        },
+        "region": {
+          "enum": [
+            "intl",
+            "cn"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "maker",
+            "cloud",
+            "router"
+          ],
+          "description": "maker = builds the models it sells (default); cloud = cloud platform reselling models; router = API aggregator/router. Prices from cloud and router files are reference prices published by that platform."
+        },
+        "website": {
+          "$ref": "#/$defs/url"
+        },
+        "domains": {
+          "description": "Official domains. Every source URL must be on one of these domains or a subdomain.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9.-]+\\.[a-z]{2,}$"
+          }
+        },
+        "pricing_pages": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "url"
+            ],
+            "properties": {
+              "url": {
+                "$ref": "#/$defs/url"
+              },
+              "ignore": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "note": {
+                "type": "string"
+              },
+              "expect_prices": {
+                "type": "boolean",
+                "description": "Set false for model-list pages that carry no prices; the daily check then only requires readable text."
+              }
+            }
+          }
+        }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tools",
+        "vision",
+        "reasoning",
+        "prompt_caching"
+      ],
+      "properties": {
+        "tools": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "vision": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "reasoning": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "prompt_caching": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "structured_output": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    },
+    "when": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "input_tokens_gt": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "input_tokens_lte": {
+          "$ref": "#/$defs/tokens"
+        },
+        "output_tokens_gt": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "output_tokens_lte": {
+          "$ref": "#/$defs/tokens"
+        },
+        "mode": {
+          "enum": [
+            "thinking",
+            "non-thinking"
+          ]
+        },
+        "time": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "priceRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "currency"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "input"
+          ]
+        },
+        {
+          "required": [
+            "output"
+          ]
+        }
+      ],
+      "properties": {
+        "tier": {
+          "enum": [
+            "standard",
+            "batch",
+            "flex",
+            "priority",
+            "fast"
+          ]
+        },
+        "region": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "currency": {
+          "enum": [
+            "USD",
+            "CNY",
+            "EUR"
+          ]
+        },
+        "input": {
+          "$ref": "#/$defs/price"
+        },
+        "output": {
+          "$ref": "#/$defs/price"
+        },
+        "cache_write": {
+          "$ref": "#/$defs/price"
+        },
+        "cache_write_ttl": {
+          "type": "string",
+          "pattern": "^[0-9]+(m|h|d)$",
+          "description": "Lifetime of the cache that cache_write buys, e.g. 5m, 30m."
+        },
+        "cache_write_long": {
+          "$ref": "#/$defs/price",
+          "description": "Price per 1M tokens written to the longer-lived cache option."
+        },
+        "cache_write_long_ttl": {
+          "type": "string",
+          "pattern": "^[0-9]+(m|h|d)$",
+          "description": "Lifetime of the longer cache option, e.g. 1h, 12h."
+        },
+        "cache_read": {
+          "$ref": "#/$defs/price"
+        },
+        "cache_storage_per_hour": {
+          "$ref": "#/$defs/price"
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "$ref": "#/$defs/url"
+        },
+        "from": {
+          "$ref": "#/$defs/date",
+          "description": "First day (UTC) this row applies, for announced price changes."
+        },
+        "until": {
+          "$ref": "#/$defs/date",
+          "description": "Last day (UTC) this row applies, e.g. the end of a promotion."
+        }
+      },
+      "dependentRequired": {
+        "cache_write_long": [
+          "cache_write_long_ttl"
+        ],
+        "cache_write_long_ttl": [
+          "cache_write_long"
+        ]
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "status",
+        "prices",
+        "sources",
+        "verified"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/modelId"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "canonical": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*/[A-Za-z0-9][A-Za-z0-9._:/@-]*$",
+          "description": "Platform files only: the maker's model this offer serves, as maker/id (the key used in models.json)."
+        },
+        "family": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aliases": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/modelId"
+          }
+        },
+        "status": {
+          "enum": [
+            "active",
+            "preview",
+            "legacy",
+            "deprecated"
+          ]
+        },
+        "context_window": {
+          "$ref": "#/$defs/tokens"
+        },
+        "max_output": {
+          "$ref": "#/$defs/tokens"
+        },
+        "release_date": {
+          "$ref": "#/$defs/date"
+        },
+        "knowledge": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}(-\\d{2})?$",
+          "description": "Training data cutoff as published (YYYY-MM or YYYY-MM-DD)."
+        },
+        "modalities": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "input",
+            "output"
+          ],
+          "properties": {
+            "input": {
+              "type": "array",
+              "uniqueItems": true,
+              "minItems": 1,
+              "items": {
+                "enum": [
+                  "text",
+                  "image",
+                  "audio",
+                  "video",
+                  "pdf",
+                  "file"
+                ]
+              }
+            },
+            "output": {
+              "type": "array",
+              "uniqueItems": true,
+              "minItems": 1,
+              "items": {
+                "enum": [
+                  "text",
+                  "image",
+                  "audio",
+                  "video",
+                  "pdf",
+                  "file"
+                ]
+              }
+            }
+          }
+        },
+        "open_weights": {
+          "type": "boolean"
+        },
+        "capabilities": {
+          "$ref": "#/$defs/capabilities"
+        },
+        "prices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/priceRow"
+          }
+        },
+        "sources": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "pricing"
+          ],
+          "properties": {
+            "pricing": {
+              "$ref": "#/$defs/url"
+            },
+            "specs": {
+              "$ref": "#/$defs/url"
+            }
+          }
+        },
+        "verified": {
+          "$ref": "#/$defs/date"
+        },
+        "unverified": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "input",
+              "output",
+              "cache_write",
+              "cache_write_long",
+              "cache_read",
+              "cache_storage_per_hour",
+              "batch",
+              "context_window",
+              "max_output",
+              "tools",
+              "vision",
+              "reasoning",
+              "prompt_caching",
+              "structured_output",
+              "release_date",
+              "knowledge",
+              "modalities",
+              "open_weights"
+            ]
+          }
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

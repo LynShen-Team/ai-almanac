@@ -1,0 +1,432 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://loop.firmiana.si/prices/v1/media.schema.json",
+  "title": "Loop media.json (v1): non-text model prices",
+  "description": "Official prices of image, video, speech (TTS/ASR), embedding and rerank models. Each row has its own unit; see `units`. Prices are in the currency the vendor publishes; `converted` is for display only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "version",
+    "generated_at",
+    "license",
+    "homepage",
+    "repository",
+    "units",
+    "fx",
+    "providers",
+    "models"
+  ],
+  "properties": {
+    "schema": {
+      "const": "https://loop.firmiana.si/prices/v1/media.schema.json"
+    },
+    "version": {
+      "const": 1
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "license": {
+      "const": "CC-BY-4.0"
+    },
+    "homepage": {
+      "type": "string",
+      "format": "uri"
+    },
+    "repository": {
+      "type": "string",
+      "format": "uri"
+    },
+    "units": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "What each unit value means."
+    },
+    "fx": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "date",
+        "source",
+        "source_url",
+        "per_usd"
+      ],
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "source": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "per_usd": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      }
+    },
+    "providers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "name_zh",
+          "region",
+          "website",
+          "pricing_pages",
+          "model_count"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "name_zh": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "region": {
+            "enum": [
+              "intl",
+              "cn"
+            ]
+          },
+          "website": {
+            "type": "string",
+            "format": "uri"
+          },
+          "pricing_pages": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "model_count": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/model"
+      }
+    }
+  },
+  "$defs": {
+    "converted": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rate",
+        "price"
+      ],
+      "properties": {
+        "rate": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "price": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tier",
+        "currency",
+        "unit",
+        "price",
+        "resolution",
+        "size",
+        "quality",
+        "duration",
+        "audio",
+        "mode",
+        "meter",
+        "note",
+        "source",
+        "from",
+        "until",
+        "converted"
+      ],
+      "properties": {
+        "tier": {
+          "enum": [
+            "standard",
+            "batch",
+            "flex",
+            "priority"
+          ]
+        },
+        "currency": {
+          "enum": [
+            "USD",
+            "CNY",
+            "EUR"
+          ]
+        },
+        "unit": {
+          "enum": [
+            "image",
+            "second",
+            "video",
+            "minute",
+            "hour",
+            "1m_chars",
+            "1m_tokens",
+            "1k_requests"
+          ]
+        },
+        "price": {
+          "type": "number",
+          "minimum": 0
+        },
+        "resolution": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "size": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "quality": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "duration": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "audio": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "mode": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "meter": {
+          "enum": [
+            null,
+            "input_text",
+            "input_image",
+            "input_audio",
+            "input_video",
+            "output_image",
+            "output_audio",
+            "output_video"
+          ]
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "format": "uri"
+        },
+        "from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "until": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "converted": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "fx_date"
+          ],
+          "properties": {
+            "fx_date": {
+              "type": "string",
+              "format": "date"
+            },
+            "USD": {
+              "$ref": "#/$defs/converted"
+            },
+            "CNY": {
+              "$ref": "#/$defs/converted"
+            },
+            "EUR": {
+              "$ref": "#/$defs/converted"
+            }
+          },
+          "description": "Display-only conversion at the top-level fx rates. Not an official price."
+        }
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "provider",
+        "id",
+        "name",
+        "modality",
+        "status",
+        "family",
+        "aliases",
+        "release_date",
+        "open_weights",
+        "prices",
+        "upcoming",
+        "sources",
+        "verified",
+        "notes"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "description": "provider/id, unique across media.json"
+        },
+        "provider": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "modality": {
+          "enum": [
+            "image",
+            "video",
+            "tts",
+            "asr",
+            "embedding",
+            "rerank",
+            "music"
+          ]
+        },
+        "status": {
+          "enum": [
+            "active",
+            "preview",
+            "legacy",
+            "deprecated"
+          ]
+        },
+        "family": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "release_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "open_weights": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "prices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/row"
+          },
+          "description": "Rows in force today. prices[0] is the main price."
+        },
+        "upcoming": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/row"
+          },
+          "description": "Announced rows that start later (each has from)."
+        },
+        "sources": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "pricing",
+            "specs"
+          ],
+          "properties": {
+            "pricing": {
+              "type": "string",
+              "format": "uri"
+            },
+            "specs": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri"
+            }
+          }
+        },
+        "verified": {
+          "type": "string",
+          "format": "date"
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-CN">
+<id>https://loop.firmiana.si/api/v1/feeds/zh/provider/ernie-research.atom</id><title>Loop — ernie-research</title><updated>2026-12-03T00:00:00Z</updated>
+<link rel="self" type="application/atom+xml" href="https://loop.firmiana.si/api/v1/feeds/zh/provider/ernie-research.atom"/><link rel="alternate" type="text/html" href="https://loop.firmiana.si/news/zh/"/>
+<rights>CC BY 4.0</rights><generator>Loop</generator>
+<entry><id>tag:loop.firmiana.si,2026:papers:hf:2612.03216</id><title>Beers: Unlocking Pixel-Space Generation in Pretrained Vision-Language Model</title><updated>2026-12-03T00:00:00Z</updated><published>2026-12-03T00:00:00Z</published><link rel="alternate" href="https://huggingface.co/papers/2612.03216"/><link rel="related" href="https://loop.firmiana.si/news/zh/#papers_hf_2612_03216"/><author><name>ernie-research</name></author><category term="paper"/><category term="confirmed"/><summary type="text">Pretrained Vision-Language Models (VLMs) have demonstrated remarkable capabilities in visual understanding, yet extending these established foundations to image generation within Unified Multimodal Models (UMMs) remains challenging.</summary></entry>
+</feed>

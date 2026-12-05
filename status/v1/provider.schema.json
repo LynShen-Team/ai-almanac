@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://loop.firmiana.si/status/v1/provider.schema.json",
+  "title": "Incidents of one provider, as read from its official status page (data/incidents/<provider>.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["provider", "source", "incidents"],
+  "properties": {
+    "provider": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "url"],
+      "properties": {
+        "type": { "enum": ["statuspage", "incidentio", "flashduty", "gcp", "xai", "volcengine", "aliyun"] },
+        "url": { "type": "string", "format": "uri" }
+      }
+    },
+    "incidents": { "type": "array", "items": { "$ref": "#/$defs/incident" } }
+  },
+  "$defs": {
+    "incident": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "url", "started_at", "resolved_at", "severity", "severity_raw", "components", "updated_at"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "description": "Id on the official page, unique within the provider" },
+        "title": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri", "description": "Official page for the incident (or the status page when the source has no per-incident page)" },
+        "started_at": { "type": "string", "format": "date-time" },
+        "resolved_at": { "type": ["string", "null"], "format": "date-time", "description": "null while the incident is open" },
+        "severity": { "enum": ["none", "minor", "major", "critical", "unknown"], "description": "Normalised from severity_raw: minor = degraded, major = partial outage, critical = major/full outage" },
+        "severity_raw": { "type": ["string", "null"], "description": "The provider's own label" },
+        "components": { "type": "array", "items": { "type": "string" }, "description": "Affected components or models, as named by the provider ('Group · Component' when grouped)" },
+        "updated_at": { "type": ["string", "null"], "format": "date-time" }
+      }
+    }
+  }
+}

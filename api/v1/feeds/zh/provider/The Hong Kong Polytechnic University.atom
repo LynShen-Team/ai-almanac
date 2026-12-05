@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-CN">
+<id>https://loop.firmiana.si/api/v1/feeds/zh/provider/The Hong Kong Polytechnic University.atom</id><title>Loop — The Hong Kong Polytechnic University</title><updated>2026-11-23T00:00:00Z</updated>
+<link rel="self" type="application/atom+xml" href="https://loop.firmiana.si/api/v1/feeds/zh/provider/The Hong Kong Polytechnic University.atom"/><link rel="alternate" type="text/html" href="https://loop.firmiana.si/news/zh/"/>
+<rights>CC BY 4.0</rights><generator>Loop</generator>
+<entry><id>tag:loop.firmiana.si,2026:papers:hf:2611.27963</id><title>Non-penetrating World Models</title><updated>2026-11-23T00:00:00Z</updated><published>2026-11-23T00:00:00Z</published><link rel="alternate" href="https://huggingface.co/papers/2611.27963"/><link rel="related" href="https://loop.firmiana.si/news/zh/#papers_hf_2611_27963"/><author><name>The Hong Kong Polytechnic University</name></author><category term="paper"/><category term="confirmed"/><summary type="text">We study a new problem of preventing object penetration in interactive video world models. To understand how existing models handle this, we introduce NoPeBench, a benchmark that evaluates how world models respond to physical obstacles.</summary></entry>
+</feed>

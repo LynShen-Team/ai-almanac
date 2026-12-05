@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+<id>https://loop.firmiana.si/api/v1/feeds/provider/mistralai.atom</id><title>Loop — mistralai</title><updated>2026-11-18T10:39:58Z</updated>
+<link rel="self" type="application/atom+xml" href="https://loop.firmiana.si/api/v1/feeds/provider/mistralai.atom"/><link rel="alternate" type="text/html" href="https://loop.firmiana.si/news/"/>
+<rights>CC BY 4.0</rights><generator>Loop</generator>
+<entry><id>tag:loop.firmiana.si,2026:opensource:hf-model:mistralai/Mistral-Multimodal-Embed-1B</id><title>mistralai/Mistral-Multimodal-Embed-1B</title><updated>2026-11-18T10:39:58Z</updated><published>2026-11-18T10:39:58Z</published><link rel="alternate" href="https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B"/><link rel="related" href="https://loop.firmiana.si/news/#opensource_hf-model_mistralai_Mistral-Multimodal-Embed-1B"/><author><name>mistralai</name></author><category term="hf-model"/><category term="confirmed"/><summary type="text">feature-extraction · license apache-2.0</summary></entry>
+</feed>

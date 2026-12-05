@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-CN">
+<id>https://loop.firmiana.si/api/v1/feeds/zh/provider/Show Lab.atom</id><title>Loop — Show Lab</title><updated>2026-11-18T00:00:00Z</updated>
+<link rel="self" type="application/atom+xml" href="https://loop.firmiana.si/api/v1/feeds/zh/provider/Show Lab.atom"/><link rel="alternate" type="text/html" href="https://loop.firmiana.si/news/zh/"/>
+<rights>CC BY 4.0</rights><generator>Loop</generator>
+<entry><id>tag:loop.firmiana.si,2026:papers:hf:2611.21099</id><title>ForceHarness: Turning Force into Action and Physics for Frozen Frontier Models</title><updated>2026-11-18T00:00:00Z</updated><published>2026-11-18T00:00:00Z</published><link rel="alternate" href="https://huggingface.co/papers/2611.21099"/><link rel="related" href="https://loop.firmiana.si/news/zh/#papers_hf_2611_21099"/><author><name>Show Lab</name></author><category term="paper"/><category term="confirmed"/><summary type="text">Frontier multimodal models can now control robots zero-shot from images, yet many manipulation tasks depend on contact forces that images cannot show. Bringing force to an API-only frozen model raises two challenges.</summary></entry>
+</feed>

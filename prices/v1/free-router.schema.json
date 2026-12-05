@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://loop.firmiana.si/prices/v1/free-router.schema.json",
+  "title": "Free LLM APIs for the Loop router (free-router.json)",
+  "type": "object",
+  "required": ["schema", "version", "generated_at", "license", "providers"],
+  "properties": {
+    "schema": { "type": "string" },
+    "version": { "const": 1 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "license": { "const": "CC-BY-4.0" },
+    "providers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "region", "key_url", "base_url", "env", "models", "terms", "pool"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "name_zh": { "type": ["string", "null"] },
+          "region": { "enum": ["intl", "cn"] },
+          "key_url": { "type": "string", "format": "uri", "description": "Official page where a user creates an API key" },
+          "base_url": { "type": "string", "format": "uri", "description": "OpenAI-compatible base URL, without a trailing slash" },
+          "env": { "type": "array", "items": { "type": "string" } },
+          "headers": { "type": "object", "additionalProperties": { "type": "string" } },
+          "models": { "type": "array", "items": { "type": "object", "required": ["id", "rank"], "properties": { "id": { "type": "string" }, "rank": { "type": "integer", "description": "Lower is tried first by model auto" } } } },
+          "limits": { "type": ["object", "null"], "properties": { "rpm": { "type": ["integer", "null"] }, "rpd": { "type": ["integer", "null"] } } },
+          "free_summary": { "type": ["object", "null"] },
+          "terms": { "type": "object", "required": ["verdict", "url"], "properties": { "verdict": { "enum": ["allows_proxy_own_app", "forbids_sharing", "unclear"] } } },
+          "pool": { "type": "boolean", "description": "Used by the hosted shared pool: only where the terms let an app serve its users with its own key" }
+        }
+      }
+    }
+  }
+}

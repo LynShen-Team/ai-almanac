@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://loop.firmiana.si/plans/v1/vendor.schema.json",
+  "title": "AI subscription plans of one vendor (source file data/vendors/<id>.yaml)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["vendor", "products"],
+  "properties": {
+    "vendor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "name_zh", "region", "website", "domains", "pages"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "name": { "type": "string", "minLength": 1 },
+        "name_zh": { "type": "string", "minLength": 1 },
+        "region": { "enum": ["intl", "cn"], "description": "intl = sold mainly outside mainland China; cn = mainland China vendor/app." },
+        "website": { "type": "string", "format": "uri" },
+        "domains": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^[a-z0-9.-]+\\.[a-z]+$" },
+          "description": "Official domains. Every source URL must be on one of these (or a subdomain)."
+        },
+        "pages": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Official pages the daily check renders and compares.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["url"],
+            "properties": {
+              "url": { "type": "string", "format": "uri" },
+              "note": { "type": "string" },
+              "expect_prices": { "type": "boolean", "default": true, "description": "false for help pages that state limits but no prices." },
+              "ignore": { "type": "array", "items": { "type": "string" }, "description": "Regexes for lines that change on every load." }
+            }
+          }
+        }
+      }
+    },
+    "products": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/product" }
+    }
+  },
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "date": { "type": "string", "format": "date" },
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "zh"],
+      "properties": { "en": { "type": "string", "minLength": 1 }, "zh": { "type": "string", "minLength": 1 } }
+    },
+    "amount": {
+      "description": "A price as printed by the vendor. null = this billing period is not offered. \"unverified\" = offered or likely offered, but the official pages do not state the figure clearly.",
+      "oneOf": [{ "type": "number", "minimum": 0 }, { "type": "null" }, { "const": "unverified" }]
+    },
+    "item": {
+      "description": "One line of models / limits / features, with its own source when it differs from the plan's.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text"],
+      "properties": {
+        "text": { "$ref": "#/$defs/text" },
+        "unverified": { "type": "boolean", "description": "true = not stated clearly on official pages (shown as 待核实 / Unverified)." },
+        "source": { "type": "string", "format": "uri" }
+      }
+    },
+    "price": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["currency", "monthly", "annual", "source", "verified"],
+      "properties": {
+        "region": {
+          "type": "string",
+          "description": "Where this price applies, as the vendor states it: 'global' (one list price, default), an ISO 3166-1 alpha-2 code such as US, CN, IN, or 'EU'.",
+          "pattern": "^(global|EU|[A-Z]{2})$"
+        },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "monthly": { "$ref": "#/$defs/amount", "description": "Price of one month on monthly billing." },
+        "annual": { "$ref": "#/$defs/amount", "description": "Total price of one year on annual billing (not the per-month equivalent)." },
+        "per_seat": { "type": "boolean", "description": "true for team plans billed per user." },
+        "tax": { "enum": ["excluded", "included", "unknown"], "default": "unknown" },
+        "note": { "$ref": "#/$defs/text" },
+        "source": { "type": "string", "format": "uri" },
+        "verified": { "$ref": "#/$defs/date", "description": "Date a person last checked this price on the source page." }
+      }
+    },
+    "quota": {
+      "description": "A countable allowance the vendor states, for comparing coding plans. Omitted when the vendor gives only multiples or nothing countable.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["amount", "unit", "per"],
+      "properties": {
+        "amount": { "type": "number", "minimum": 0 },
+        "unit": { "enum": ["requests", "credits", "usd", "tokens", "prompts", "messages", "hours"] },
+        "per": { "enum": ["month", "week", "day", "5h"] },
+        "note": { "$ref": "#/$defs/text" }
+      }
+    },
+    "plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "audience", "prices", "models", "limits", "features", "sources", "verified"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "name": { "type": "string", "minLength": 1 },
+        "name_zh": { "type": "string" },
+        "audience": { "enum": ["individual", "team"], "description": "team = sold per seat to organisations; kept for comparison, not shown by default." },
+        "free": { "type": "boolean" },
+        "prices": { "type": "array", "items": { "$ref": "#/$defs/price" } },
+        "models": { "type": "array", "items": { "$ref": "#/$defs/item" } },
+        "limits": { "type": "array", "items": { "$ref": "#/$defs/item" } },
+        "features": { "type": "array", "items": { "$ref": "#/$defs/item" } },
+        "quota": { "$ref": "#/$defs/quota" },
+        "note": { "$ref": "#/$defs/text" },
+        "sources": { "type": "array", "minItems": 1, "items": { "type": "string", "format": "uri" } },
+        "verified": { "$ref": "#/$defs/date" }
+      }
+    },
+    "product": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "category", "plans"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "name": { "type": "string", "minLength": 1 },
+        "name_zh": { "type": "string" },
+        "category": { "enum": ["chat", "coding"] },
+        "url": { "type": "string", "format": "uri" },
+        "note": { "$ref": "#/$defs/text" },
+        "plans": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/plan" } }
+      }
+    }
+  }
+}

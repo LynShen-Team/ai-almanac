@@ -1,0 +1,334 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://loop.firmiana.si/prices/v1/free-source.schema.json",
+  "title": "Free API quotas of one provider (source file data/free/<id>.yaml)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "provider",
+    "offers"
+  ],
+  "properties": {
+    "provider": {
+      "$ref": "#/$defs/provider"
+    },
+    "offers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/offer"
+      }
+    },
+    "api": {
+      "$ref": "#/$defs/api"
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "en",
+        "zh"
+      ],
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "zh": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "kind": {
+      "enum": [
+        "signup_credit",
+        "free_tier",
+        "free_model",
+        "trial_credit",
+        "promo"
+      ],
+      "description": "signup_credit = one-off credit for new accounts; free_tier = a standing free plan with rate limits; free_model = models that cost nothing to call; trial_credit = credit that comes with a trial or verification step; promo = time-limited offer."
+    },
+    "amountUnit": {
+      "enum": [
+        "USD",
+        "CNY",
+        "EUR",
+        "tokens",
+        "requests",
+        "images",
+        "chars",
+        "minutes",
+        "seconds",
+        null
+      ]
+    },
+    "provider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "region",
+        "website",
+        "domains"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name_zh": {
+          "type": "string",
+          "minLength": 1
+        },
+        "region": {
+          "enum": [
+            "intl",
+            "cn"
+          ]
+        },
+        "website": {
+          "$ref": "#/$defs/url"
+        },
+        "domains": {
+          "description": "Official domains. Every source URL must be on one of these domains or a subdomain.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9.-]+\\.[a-z]{2,}$"
+          }
+        }
+      }
+    },
+    "offer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "title",
+        "source",
+        "verified"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "$ref": "#/$defs/kind"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "amount": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "amount_unit": {
+          "$ref": "#/$defs/amountUnit"
+        },
+        "per": {
+          "enum": [
+            "once",
+            "day",
+            "month",
+            null
+          ]
+        },
+        "validity_days": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "models": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "limits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "until": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "note": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/url"
+        },
+        "verified": {
+          "$ref": "#/$defs/date"
+        }
+      }
+    },
+    "api": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "How to call this provider's free models through one key (used by the Loop router, v1/free-router.json).",
+      "required": [
+        "key_url",
+        "base_url",
+        "models",
+        "terms"
+      ],
+      "properties": {
+        "key_url": {
+          "$ref": "#/$defs/url",
+          "description": "Official page where a user creates an API key"
+        },
+        "base_url": {
+          "$ref": "#/$defs/url",
+          "description": "OpenAI-compatible base URL (…/v1)"
+        },
+        "env": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "description": "Environment variable names the local router reads"
+        },
+        "headers": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "models": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "rank": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Lower is tried first by model auto, across providers"
+              }
+            }
+          }
+        },
+        "limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "rpm": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "rpd": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            }
+          },
+          "description": "Per key, as the provider states for the free tier"
+        },
+        "summary": {
+          "$ref": "#/$defs/text"
+        },
+        "terms": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "verdict",
+            "url"
+          ],
+          "properties": {
+            "verdict": {
+              "enum": [
+                "allows_proxy_own_app",
+                "forbids_sharing",
+                "unclear"
+              ],
+              "description": "allows_proxy_own_app: an app may serve its users with its own key. Only those go into the shared pool."
+            },
+            "quote": {
+              "$ref": "#/$defs/text"
+            },
+            "url": {
+              "$ref": "#/$defs/url"
+            },
+            "pool": {
+              "type": "boolean",
+              "description": "false keeps a provider out of the shared pool even when the verdict allows serving users, e.g. region rules or a clause against avoiding fees"
+            }
+          }
+        },
+        "verified": {
+          "$ref": "#/$defs/date"
+        }
+      }
+    }
+  }
+}

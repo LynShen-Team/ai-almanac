@@ -1,0 +1,42 @@
+# AI Plans
+
+> Prices, included models and usage limits of 145 consumer AI subscription plans from 24 vendors (chat assistants and coding assistants, global and Chinese). Prices are in the currency each vendor publishes; every price links to the vendor's own page and carries a check date. Data CC BY 4.0.
+
+- Dataset (JSON): https://loop.firmiana.si/plans/v1/plans.json
+- Dataset (CSV): https://loop.firmiana.si/plans/v1/plans.csv
+- JSON Schema: https://loop.firmiana.si/plans/v1/plans.schema.json
+- Source and docs: https://github.com/LynShen-Team/loop
+- Generated: 2026-12-05T14:45:31Z
+
+## Plans
+
+- OpenAI: ChatGPT Free, ChatGPT Go, ChatGPT Plus, ChatGPT Pro 100, ChatGPT Pro 200, ChatGPT Pro 500, ChatGPT Business (Standard seat), Codex Free, Codex Go, Codex Plus, Codex Pro 100, Codex Pro 200, Codex Pro 500, Codex Business (Standard seat)
+- Anthropic: Claude Free, Claude Pro, Claude Max, Claude Ultra, Claude Team Standard seat, Claude Team Premium seat, Claude Code Pro, Claude Code Max, Claude Code Ultra, Claude Code Team Standard seat, Claude Code Team Premium seat
+- Google (谷歌): Gemini Gemini (no Google AI plan), Gemini Google AI Plus, Gemini Google AI Pro, Gemini Google AI Ultra 5x, Gemini Google AI Ultra 20x, Google Antigravity Individual, Google Antigravity Google AI Pro, Google Antigravity Google AI Ultra, Google Antigravity Business (Google Cloud)
+- xAI: Grok Free, Grok Plus, Grok Premium, Grok Super, Grok Ultra, Grok Teams
+- Mistral AI: Le Chat (Mistral Vibe) Free, Le Chat (Mistral Vibe) Pro, Le Chat (Mistral Vibe) Team
+- Perplexity: Perplexity Free (Standard), Perplexity Pro, Perplexity Max, Perplexity Enterprise Pro, Perplexity Enterprise Max
+- Cursor: Grok Build (formerly Cursor) Free, Grok Build (formerly Cursor) Plus, Grok Build (formerly Cursor) Premium, Grok Build (formerly Cursor) Super, Grok Build (formerly Cursor) Ultra, Grok Build (formerly Cursor) Teams
+- GitHub: GitHub Copilot Copilot Free, GitHub Copilot Copilot Pro, GitHub Copilot Copilot Pro+, GitHub Copilot Copilot Max, GitHub Copilot Copilot Business, GitHub Copilot Copilot Enterprise
+- Moonshot AI (Kimi) (月之暗面（Kimi）): Kimi Free, Kimi Go, Kimi Plus, Kimi Pro, Kimi Max, Kimi Ultra
+- ByteDance (Doubao / Volcano Engine) (字节跳动（豆包 / 火山引擎）): Doubao Free, Doubao Standard, Doubao Enhanced, Doubao Advanced, Volcano Ark Coding Plan (Personal) Lite, Volcano Ark Coding Plan (Personal) Pro
+- Alibaba Cloud (阿里云): Model Studio Token Plan (Personal) Lite, Model Studio Token Plan (Personal) Essential, Model Studio Token Plan (Personal) Standard, Model Studio Token Plan (Personal) Pro, Model Studio Coding Plan (legacy) Pro, Qoder (International) Free, Qoder (International) Lite, Qoder (International) Pro, Qoder (International) Pro+, Qoder (International) Ultra, Qoder CN (formerly Lingma) Free, Qoder CN (formerly Lingma) Pro, Qoder CN (formerly Lingma) Advanced, Qoder CN (formerly Lingma) Flagship
+- Zhipu AI (智谱): ChatGLM (Zhipu Qingyan) Free, GLM Coding Plan Lite, GLM Coding Plan Pro, GLM Coding Plan Max
+- DeepSeek (深度求索): DeepSeek Free
+- MiniMax (MiniMax（稀宇科技）): MiniMax M Plan Free, MiniMax M Plan Go, MiniMax M Plan Explore, MiniMax M Plan Build
+- StepFun (阶跃星辰): StepFun AI membership Starter, StepFun AI membership Advanced, StepFun AI membership Pro, StepFun AI membership Professional, Step Plan Plus, Step Plan Pro, Step Plan Max
+- Amazon (AWS) (亚马逊（AWS）): Kiro Kiro Free, Kiro Kiro Pro, Kiro Kiro Pro+, Kiro Kiro Pro Max, Kiro Kiro Power, Kiro Teams (credit pooling), Amazon Q Developer Free, Amazon Q Developer Pro
+- Augment Code: Augment Code Standard, Augment Code Business
+- Baidu (Comate) (百度（文心快码）): Baidu Comate Standard (Free), Baidu Comate Pro, Baidu Comate Max
+- Cognition (Devin / Windsurf) (Cognition（Devin / Windsurf）): Devin Free, Devin Pro, Devin Max, Devin Teams
+- JetBrains: JetBrains AI AI Free, JetBrains AI AI Pro, JetBrains AI AI Ultimate
+- Microsoft (微软): Microsoft Copilot Copilot (free), Microsoft Copilot Microsoft 365 Personal, Microsoft Copilot Microsoft 365 Family, Microsoft Copilot Microsoft 365 Premium, Microsoft Copilot Microsoft 365 Pro
+- Tencent (CodeBuddy) (腾讯（CodeBuddy）): CodeBuddy (China) Trial, CodeBuddy (China) Standard, CodeBuddy (China) Advanced, CodeBuddy (China) Flagship, CodeBuddy (International) Free, CodeBuddy (International) Pro
+- Trae (TRAE): TRAE (International) Free, TRAE (International) Pro, TRAE (International) Pro+, TRAE (International) Ultra, TRAE (China) Free, TRAE (China) Lite, TRAE (China) Pro, TRAE (China) Pro+, TRAE (China) Ultra
+- Zed Industries (Zed): Zed Personal, Zed Pro, Zed Business
+
+## Notes
+
+- `monthly` is one month on monthly billing; `annual` is the total for one year on annual billing; null = not offered; "unverified" = not stated clearly on official pages.
+- `converted` holds display-only conversions at the ECB reference rate named in `fx`. They are not official prices.
+- Lines in models / limits / features with `unverified: true` could not be confirmed on an official page.

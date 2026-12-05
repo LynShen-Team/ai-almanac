@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+<id>https://loop.firmiana.si/api/v1/feeds/provider/black-forest-labs.atom</id><title>Loop — black-forest-labs</title><updated>2026-12-04T09:17:50Z</updated>
+<link rel="self" type="application/atom+xml" href="https://loop.firmiana.si/api/v1/feeds/provider/black-forest-labs.atom"/><link rel="alternate" type="text/html" href="https://loop.firmiana.si/news/"/>
+<rights>CC BY 4.0</rights><generator>Loop</generator>
+<entry><id>tag:loop.firmiana.si,2026:opensource:hf-model:black-forest-labs/flung-8b</id><title>black-forest-labs/flung-8b</title><updated>2026-12-04T09:17:50Z</updated><published>2026-12-04T09:17:50Z</published><link rel="alternate" href="https://huggingface.co/black-forest-labs/flung-8b"/><link rel="related" href="https://loop.firmiana.si/news/#opensource_hf-model_black-forest-labs_flung-8b"/><author><name>black-forest-labs</name></author><category term="hf-model"/><category term="confirmed"/><summary type="text">text-generation · license cc-by-nc-4.0</summary></entry>
+<entry><id>tag:loop.firmiana.si,2026:opensource:hf-model:black-forest-labs/hf-spaces-moderation-client</id><title>black-forest-labs/hf-spaces-moderation-client</title><updated>2026-11-16T20:20:56Z</updated><published>2026-11-16T20:20:56Z</published><link rel="alternate" href="https://huggingface.co/black-forest-labs/hf-spaces-moderation-client"/><link rel="related" href="https://loop.firmiana.si/news/#opensource_hf-model_black-forest-labs_hf-spaces-moderation-client"/><author><name>black-forest-labs</name></author><category term="hf-model"/><category term="confirmed"/><summary type="text"></summary></entry>
+</feed>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+<id>https://loop.firmiana.si/api/v1/feeds/provider/University at Buffalo.atom</id><title>Loop — University at Buffalo</title><updated>2026-11-23T00:00:00Z</updated>
+<link rel="self" type="application/atom+xml" href="https://loop.firmiana.si/api/v1/feeds/provider/University at Buffalo.atom"/><link rel="alternate" type="text/html" href="https://loop.firmiana.si/news/"/>
+<rights>CC BY 4.0</rights><generator>Loop</generator>
+<entry><id>tag:loop.firmiana.si,2026:papers:hf:2611.26954</id><title>Learning Video Foresight Reasoning from Unlabeled Videos via On-Policy Self-Distillation</title><updated>2026-11-23T00:00:00Z</updated><published>2026-11-23T00:00:00Z</published><link rel="alternate" href="https://huggingface.co/papers/2611.26954"/><link rel="related" href="https://loop.firmiana.si/news/#papers_hf_2611_26954"/><author><name>University at Buffalo</name></author><category term="paper"/><category term="confirmed"/><summary type="text">Video foresight reasoning requires vision-language models to anticipate future events or next actions from currently observed videos. Existing methods fit future captions, rationales, or full visual states, but face two limitations.</summary></entry>
+</feed>

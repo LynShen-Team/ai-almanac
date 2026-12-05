@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>(function(){try{var t=localStorage.getItem('aa-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}})();</script>
+<link rel="preload" href="../_shared/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../_shared/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"EB Garamond";src:url("../_shared/eb-garamond.woff2") format("woff2-variations");font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"EB Garamond";font-style:italic;src:url("../_shared/eb-garamond-italic.woff2") format("woff2-variations");font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Source Serif 4";src:url("../_shared/source-serif-4.woff2") format("woff2-variations");font-weight:200 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Instrument Serif";src:url("../_shared/instrument-serif-regular.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Instrument Serif";font-style:italic;src:url("../_shared/instrument-serif-italic.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Geist";src:url("../_shared/geist.woff2") format("woff2-variations");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Geist Mono";src:url("../_shared/geist-mono.woff2") format("woff2-variations");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+:root{--aa-bg:#efe7d6;--aa-bg-2:#e6dcc7;--aa-card:#f6f0e3;--aa-ink:#33271b;--aa-ink-2:#5e5040;--aa-ink-3:#7d6d5a;--aa-rule:#ddd0b8;--aa-rule-2:#bfae8f;--aa-hover:#ebe1cd;--aa-track:#e3d8c2;--aa-s-a:#3d6a64;--aa-s-b:#a5522c;--aa-s-off:#cdbfa3;--aa-value:rgb(61 106 100 / 8%);--aa-ok:#4b7d55;--aa-st1:#d4a843;--aa-st2:#c0602d;--aa-st3:#8f2a24;--aa-nodata:#ddd0b8;--aa-warn-ink:#7f4b12;--aa-warn-bg:#f1e2c6;--aa-shadow:0 0 0 1px #bfae8f,inset 0 0 0 5px #f6f0e3,inset 0 0 0 6px #ddd0b8;--aa-grain-o:.85;--aa-mist:rgb(255 250 240 / 35%);--aa-mist-2:rgb(220 205 175 / 30%);--aa-ink-rgb:51 39 27;--aa-acc:#a5522c;--aa-acc-rgb:165 82 44;color-scheme:light;--aa-serif:"EB Garamond","Source Serif 4","Songti SC","STSong","Noto Serif SC","Source Han Serif SC","Noto Serif CJK SC","SimSun",Georgia,serif;--aa-disp:"Instrument Serif","Songti SC","STSong","Noto Serif SC","Source Han Serif SC","Noto Serif CJK SC","SimSun",Georgia,serif;--aa-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",Roboto,sans-serif;--aa-mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--aa-ease:cubic-bezier(.22,1,.36,1);--aa-ease-io:cubic-bezier(.65,0,.35,1);--aa-maxw:1200px;--aa-gutter:clamp(16px,4vw,40px);--aa-bar-h:56px;scroll-padding-top:calc(var(--aa-bar-h) + 12px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--aa-bg:#1e1b17;--aa-bg-2:#26221d;--aa-card:#25211c;--aa-ink:#eadfca;--aa-ink-2:#c5b79f;--aa-ink-3:#988a73;--aa-rule:#3a342c;--aa-rule-2:#5a4f40;--aa-hover:#2c2721;--aa-track:#3a342c;--aa-s-a:#79aaa2;--aa-s-b:#d98758;--aa-s-off:#5a4f40;--aa-value:rgb(121 170 162 / 9%);--aa-ok:#6fa77a;--aa-st1:#e0bf62;--aa-st2:#e08a55;--aa-st3:#c4463b;--aa-nodata:#3a342c;--aa-warn-ink:#e7b565;--aa-warn-bg:#3a2f1f;--aa-shadow:0 0 0 1px #5a4f40,inset 0 0 0 5px #25211c,inset 0 0 0 6px #3a342c;--aa-grain-o:.3;--aa-mist:rgb(255 248 235 / 3%);--aa-mist-2:rgb(255 240 215 / 2%);--aa-ink-rgb:234 223 202;--aa-acc:#d98758;--aa-acc-rgb:217 135 88;color-scheme:dark}}
+:root[data-theme=dark]{--aa-bg:#1e1b17;--aa-bg-2:#26221d;--aa-card:#25211c;--aa-ink:#eadfca;--aa-ink-2:#c5b79f;--aa-ink-3:#988a73;--aa-rule:#3a342c;--aa-rule-2:#5a4f40;--aa-hover:#2c2721;--aa-track:#3a342c;--aa-s-a:#79aaa2;--aa-s-b:#d98758;--aa-s-off:#5a4f40;--aa-value:rgb(121 170 162 / 9%);--aa-ok:#6fa77a;--aa-st1:#e0bf62;--aa-st2:#e08a55;--aa-st3:#c4463b;--aa-nodata:#3a342c;--aa-warn-ink:#e7b565;--aa-warn-bg:#3a2f1f;--aa-shadow:0 0 0 1px #5a4f40,inset 0 0 0 5px #25211c,inset 0 0 0 6px #3a342c;--aa-grain-o:.3;--aa-mist:rgb(255 248 235 / 3%);--aa-mist-2:rgb(255 240 215 / 2%);--aa-ink-rgb:234 223 202;--aa-acc:#d98758;--aa-acc-rgb:217 135 88;color-scheme:dark}
+html{background:var(--aa-bg)}
+body{background:transparent!important}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:var(--aa-grain-o)}
+.aa-mist{position:fixed;z-index:-2;inset:-20vh 0 auto;height:90vh;pointer-events:none;background:radial-gradient(40% 45% at 22% 40%,var(--aa-mist),transparent 70%),radial-gradient(35% 40% at 78% 30%,var(--aa-mist-2),transparent 70%),radial-gradient(30% 35% at 55% 70%,var(--aa-mist),transparent 70%);animation:aa-drift 38s var(--aa-ease-io) infinite alternate;will-change:transform}
+@keyframes aa-drift{from{transform:translate3d(-4vw,0,0) scale(1)}to{transform:translate3d(5vw,3vh,0) scale(1.08)}}
+h1{text-shadow:1.5px 1px 0 color-mix(in srgb,var(--aa-s-b) 38%,transparent)}
+.aa-vig{position:absolute;z-index:-1;pointer-events:none;top:calc(var(--aa-bar-h) + 58px);right:max(var(--aa-gutter),calc((100% - var(--aa-maxw)) / 2));width:140px;height:100px;background:var(--aa-ink);-webkit-mask:var(--v) right center/contain no-repeat;mask:var(--v) right center/contain no-repeat;opacity:.38}
+@media (max-width:900px){.aa-vig{display:none}}
+::selection{background:color-mix(in srgb,var(--aa-s-a) 22%,transparent);color:var(--aa-ink)}
+html{scrollbar-color:var(--aa-rule-2) transparent;accent-color:var(--aa-ink);caret-color:var(--aa-ink)}
+.aa-bar{position:sticky;top:0;z-index:60;background:var(--aa-bg);font:14px/1 var(--aa-sans);view-transition-name:aa-bar;transition:box-shadow .3s var(--aa-ease)}
+.aa-bar.is-scrolled{box-shadow:0 1px 0 var(--aa-rule),0 8px 24px -20px rgb(40 30 15 / 35%)}
+.aa-bar__in{width:min(var(--aa-maxw),100% - 2 * var(--aa-gutter));margin-inline:auto;height:var(--aa-bar-h);display:flex;align-items:center;gap:6px}
+.aa-bar a,.aa-bar button{color:var(--aa-ink-2);text-decoration:none;white-space:nowrap;background:none;border:0;font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 10px;border-radius:999px;transition:color .2s var(--aa-ease),background-color .2s var(--aa-ease)}
+.aa-bar a:hover,.aa-bar button:hover{color:var(--aa-ink)}
+.aa-bar a.aa-brand{color:var(--aa-ink);font:600 19px/1 var(--aa-serif);letter-spacing:-.01em;padding-left:0;margin-right:18px;gap:9px}
+.aa-brand svg{flex:none}
+/* logo slot: replace .aa-logo's contents when the logo is final */.aa-logo{flex:none;width:17px;height:17px;border:1.4px solid currentColor;border-radius:50%;display:inline-block}
+.aa-nav{position:relative;display:flex;align-items:center;height:100%}
+.aa-nav a{height:100%;border-radius:0;padding:0 12px}
+.aa-nav a[aria-current]{color:var(--aa-ink);font-weight:600}.aa-more{position:relative;height:100%;display:flex;align-items:center}.aa-more>summary{list-style:none;cursor:pointer;color:var(--aa-ink-2);padding:0 12px;height:100%;display:flex;align-items:center;gap:4px;white-space:nowrap}.aa-more>summary::-webkit-details-marker{display:none}.aa-more>summary::after{content:'';width:5px;height:5px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s var(--aa-ease)}.aa-more[open]>summary::after{transform:translateY(1px) rotate(225deg)}.aa-more>summary:hover,.aa-more>summary[aria-current]{color:var(--aa-ink)}.aa-more>summary[aria-current]{font-weight:600}.aa-more__menu{position:absolute;top:calc(100% - 6px);left:0;min-width:180px;display:grid;padding:6px;background:var(--aa-card);border:1px solid var(--aa-rule);border-radius:12px;box-shadow:var(--aa-shadow);z-index:70}.aa-more__menu a{height:38px!important;padding:0 12px!important;border-radius:8px!important;justify-content:flex-start}.aa-more__menu a:hover{background:var(--aa-hover)}.aa-more__menu a[aria-current]{color:var(--aa-ink);font-weight:600}@media (prefers-reduced-motion:reduce){.aa-more>summary::after{transition:none}}
+.aa-ind{position:absolute;left:0;bottom:10px;height:2px;width:0;border-radius:2px;background:var(--aa-ink);view-transition-name:aa-ind;pointer-events:none;transition:transform .45s var(--aa-ease),width .45s var(--aa-ease),opacity .2s}
+.aa-sp{flex:1}
+.aa-side{display:flex;align-items:center;gap:2px}
+.aa-side a:hover,.aa-side button:hover{background:var(--aa-hover)}
+.aa-bar a.aa-con{height:32px;margin-right:6px;padding:0 13px;border:1px solid var(--aa-rule-2);border-radius:999px;color:var(--aa-ink);font-weight:500}
+@media (max-width:430px){.aa-bar a.aa-con{padding:0 7px;margin-right:0;height:28px;font-size:12.5px}.aa-bar a.lang,.aa-bar .aa-theme{padding:0 5px}.aa-nav a{padding:0 5px!important}.aa-more>summary{padding:0 5px}}
+/* Narrow screens: the console link moves to the top of "More" so the bar fits. */
+.aa-more__menu a.aa-con-m{display:none!important}
+@media (max-width:520px){.aa-bar a.aa-con{display:none}.aa-more__menu a.aa-con-m{display:flex!important}}
+@media (max-width:380px){.aa-bar .aa-nav a,.aa-bar .aa-more>summary{padding:0 4px!important;font-size:12.5px}.aa-bar a.lang,.aa-bar button.aa-theme{padding:0 4px}.aa-bar .aa-bar__in{gap:0}}
+.aa-bar a.aa-con[aria-current]{background:var(--aa-ink);border-color:var(--aa-ink);color:var(--aa-card)}
+.aa-ico{width:16px;height:16px;flex:none}
+.aa-theme .aa-sun{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .aa-theme .aa-sun{display:block}:root:not([data-theme=light]) .aa-theme .aa-moon{display:none}}
+:root[data-theme=dark] .aa-theme .aa-sun{display:block}:root[data-theme=dark] .aa-theme .aa-moon{display:none}
+.aa-short{display:none}
+@media (max-width:720px){.aa-bar a.aa-brand{margin-right:2px}.aa-brand span,.aa-gh span,.aa-long{display:none}.aa-short{display:inline}.aa-nav a{padding:0 8px;font-size:13.5px}.aa-bar a,.aa-bar button{padding:0 7px}.aa-bar__in{gap:2px}.aa-sp{display:none}.aa-more>summary{padding:0 8px;font-size:13.5px}.aa-more__menu{left:auto;right:-40px}}@media (max-width:430px){.aa-gh{display:none!important}.aa-nav a{padding:0 6px!important}.aa-more>summary{padding:0 6px}.aa-bar a.aa-brand{margin-right:0}}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:aa-vt-out .22s var(--aa-ease-io) both}
+::view-transition-new(root){animation:aa-vt-in .5s var(--aa-ease) both}
+::view-transition-group(aa-ind){animation-duration:.5s;animation-timing-function:var(--aa-ease)}
+@keyframes aa-vt-out{to{opacity:0;transform:translateY(-6px)}}
+@keyframes aa-vt-in{from{opacity:0;transform:translateY(14px)}}
+.aa-tick{position:relative;z-index:50;padding:8px 0 0;overflow:hidden;transition:opacity .26s var(--aa-ease),transform .26s var(--aa-ease)}
+.aa-tick.is-closing{opacity:0;transform:translateY(-6px)}
+.aa-tick__in{width:min(var(--aa-maxw),100% - 2 * var(--aa-gutter));margin-inline:auto;display:flex;align-items:center;gap:4px;height:36px;padding:0 4px 0 4px;border-radius:999px;border:1px solid var(--aa-rule);background:color-mix(in srgb,var(--aa-card) 72%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:13px/1 var(--aa-sans);box-shadow:0 1px 2px rgb(60 45 25 / 4%)}
+.aa-tick__lab{flex:none;height:28px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;background:var(--aa-ink);color:var(--aa-bg);font-weight:600;text-decoration:none;letter-spacing:.02em}
+.aa-tick.has-live .aa-tick__lab{background:var(--aa-st3);color:#fff}
+.aa-tick__vp{position:relative;flex:1;min-width:0;overflow:hidden;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.aa-tick__track{display:flex;width:max-content;height:100%;animation:aa-tick var(--aa-tick-dur,60s) linear infinite}
+.aa-tick__run{display:flex;align-items:center;height:100%;padding-right:28px;flex:none}
+.aa-tick:hover .aa-tick__track,.aa-tick:focus-within .aa-tick__track{animation-play-state:paused}
+@keyframes aa-tick{to{transform:translate3d(-50%,0,0)}}
+.aa-tick.is-short .aa-tick__track{animation:none}.aa-tick.is-short .aa-tick__run[aria-hidden]{display:none}
+.aa-tick__it{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 10px;border-radius:999px;color:var(--aa-ink);text-decoration:none;white-space:nowrap;transition:background-color .2s var(--aa-ease)}
+.aa-tick__it:hover{background:var(--aa-hover)}
+.aa-tick__it b{font-weight:600;font-size:12px;color:var(--aa-ink-3)}
+.aa-tick__it.is-hot b{color:var(--aa-st2)}
+.aa-tick__it i{font-style:normal;font-size:11.5px;font-weight:600;padding:2px 6px;border-radius:999px;background:var(--aa-warn-bg);color:var(--aa-warn-ink)}
+.aa-tick__it time{font-size:12px;color:var(--aa-ink-3);font-variant-numeric:tabular-nums}
+.aa-tick__it.is-live{background:color-mix(in srgb,var(--aa-st3) 12%,transparent)}
+.aa-tick__it.is-live b{color:var(--aa-st3)}.aa-tick__it.is-live b::before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:var(--aa-st3);vertical-align:1px;animation:aa-blink 1.6s ease-in-out infinite}
+@keyframes aa-blink{50%{opacity:.2}}
+.aa-tick__sep{flex:none;width:4px;height:4px;border-radius:50%;background:var(--aa-rule-2);margin:0 6px}
+.aa-tick__x{flex:none;width:28px;height:28px;display:inline-grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--aa-ink-3);cursor:pointer}
+.aa-tick__x:hover{background:var(--aa-hover);color:var(--aa-ink)}
+.aa-player{width:min(960px,100vw - 24px);max-height:calc(100vh - 24px);padding:0;border:1px solid var(--aa-rule);border-radius:16px;background:var(--aa-card);color:var(--aa-ink);box-shadow:0 30px 80px -30px rgb(0 0 0 / 45%)}
+.aa-player::backdrop{background:rgb(30 25 18 / 55%)}
+.aa-player__bar,.aa-player__foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;font:14px var(--aa-sans)}
+.aa-player__bar b{font:600 16px/1.3 var(--aa-serif)}
+.aa-player__x{border:1px solid var(--aa-rule);background:none;color:var(--aa-ink-2);border-radius:999px;height:30px;padding:0 12px;cursor:pointer;font:inherit}
+.aa-player__box{aspect-ratio:16/9;background:#14110d;display:grid;place-items:center}
+.aa-player__box iframe{width:100%;height:100%;border:0;display:block}
+.aa-player__face{display:flex;flex-direction:column;align-items:center;gap:10px;color:#ede6da;text-align:center;padding:16px}
+.aa-player__face p{margin:0;font-size:12.5px;opacity:.7}
+.aa-player__go{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px;border-radius:999px;border:1px solid rgb(255 255 255 / 35%);background:rgb(255 255 255 / 8%);color:#fff;font:600 15px var(--aa-sans);cursor:pointer}
+.aa-player__go:hover{background:rgb(255 255 255 / 16%)}
+.aa-player__foot a{color:var(--aa-ink-2)}
+.aa-live-line{margin:0 0 12px;font:13px/1.5 var(--aa-sans);color:var(--aa-ink-2)}
+.aa-live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px;background:var(--aa-ink-3)}.aa-live-dot.ok{background:var(--aa-ok)}.aa-live-dot.deg{background:var(--aa-st1)}.aa-live-dot.out{background:var(--aa-st3)}
+@media (max-width:480px){.aa-bar__in{gap:2px}.aa-nav a,.aa-more>summary{padding:0 5px!important;font-size:13px}.aa-gh{display:none!important}.aa-tick__in{height:34px}.aa-tick__lab{padding:0 10px}}
+@media (prefers-reduced-motion:reduce){.aa-mist{animation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}.aa-ind{transition:none}
+.aa-tick__track{animation:none!important}.aa-tick__vp{overflow-x:auto;scrollbar-width:none}.aa-tick__run[aria-hidden]{display:none}.aa-tick__it.is-live b::before{animation:none}.aa-tick{transition:none}}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI policy · Loop</title>
+<meta name="description" content="AI laws, regulations and official actions in China, the EU and the US, from government sites and official journals only, each with date, summary and link. JSON and CSV.">
+<link rel="canonical" href="https://loop.firmiana.si/policy/">
+<link rel="alternate" hreflang="en" href="https://loop.firmiana.si/policy/">
+<link rel="alternate" hreflang="zh-CN" href="https://loop.firmiana.si/policy/zh/">
+<link rel="alternate" type="application/json" href="https://loop.firmiana.si/policy/v1/policy.json">
+<meta property="og:title" content="AI policy · Loop">
+<meta property="og:description" content="AI laws, regulations and official actions in China, the EU and the US, from government sites and official journals only, each with date, summary and link. JSON and CSV.">
+<meta property="og:url" content="https://loop.firmiana.si/policy/">
+<meta name="color-scheme" content="light dark">
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--aa-ink);font:15px/1.6 var(--aa-sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--aa-rule-2);text-underline-offset:3px}a:hover{text-decoration-color:currentColor}
+.wrap{width:min(var(--aa-maxw),100% - 2 * var(--aa-gutter));margin-inline:auto}
+.phead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 40px;padding:clamp(28px,5vh,48px) 0 18px}
+h1{font:600 clamp(30px,4vw,44px)/1.08 var(--aa-serif);margin:0 0 8px;letter-spacing:-.015em}
+h2{font:600 22px/1.2 var(--aa-serif);margin:0 0 12px}
+.lede{color:var(--aa-ink-2);margin:0;max-width:42em}
+.meta{color:var(--aa-ink-3);font-size:13px;margin:0}
+.card{background:var(--aa-card);border:1px solid var(--aa-rule);border-radius:14px;box-shadow:var(--aa-shadow)}
+.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:26px}
+.nx{padding:16px 18px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:transform .35s var(--aa-ease),border-color .35s}
+.nx[hidden]{display:none}
+.nx:hover{transform:translateY(-3px);border-color:var(--aa-rule-2)}
+.nx .when{display:flex;align-items:baseline;gap:8px}
+.nx .when b{font:600 30px/1 var(--aa-serif);color:var(--aa-s-b);font-variant-numeric:tabular-nums}
+.nx .when span{font-size:13px;color:var(--aa-ink-3)}
+.nx .t{font-weight:600;line-height:1.4}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.chip{font:inherit;font-size:13px;color:var(--aa-ink-2);background:var(--aa-card);border:1px solid var(--aa-rule);border-radius:999px;padding:5px 14px;cursor:pointer;transition:color .2s,border-color .2s,background-color .2s}
+.chip:hover{color:var(--aa-ink);border-color:var(--aa-rule-2)}
+.chip[aria-pressed=true]{background:var(--aa-ink);border-color:var(--aa-ink);color:var(--aa-bg)}
+.chip small{opacity:.7;margin-left:4px}
+.feed{max-height:780px;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;padding:0 20px}
+.mo{display:grid;grid-template-columns:130px minmax(0,1fr);gap:0 24px;padding:14px 0}.mo+.mo{border-top:1px solid var(--aa-rule)}
+.mo>h3{font:600 15px/1.4 var(--aa-serif);margin:4px 0 0;color:var(--aa-ink-2);position:sticky;top:12px;align-self:start}
+.it{display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px 16px;padding:10px 0;scroll-margin-top:calc(var(--aa-bar-h) + 16px)}
+.it+.it{border-top:1px dashed var(--aa-rule)}
+.it .d{font:13px/1.6 var(--aa-mono);color:var(--aa-ink-3)}
+.it .tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px}
+.tag{font-size:11.5px;padding:1px 8px;border-radius:999px;border:1px solid var(--aa-rule-2);color:var(--aa-ink-2);white-space:nowrap}
+.tag.j{border-color:transparent;background:var(--aa-ink);color:var(--aa-bg)}
+.tag.e{border-color:var(--aa-s-b);color:var(--aa-s-b)}
+.it h4{font-size:16px;font-weight:600;margin:0;line-height:1.45}
+.it .o{font-size:12.5px;color:var(--aa-ink-3);margin:2px 0 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it p.s{margin:6px 0 4px;color:var(--aa-ink-2);font-size:14px;max-width:52em}
+.it .src{font-size:13px;color:var(--aa-ink-3)}
+.it[hidden],.mo[hidden]{display:none}
+.it:target{animation:hl 1.6s var(--aa-ease)}
+@keyframes hl{from{background:var(--aa-hover)}}
+.data{margin-top:26px}
+.data summary{list-style:none;cursor:pointer;padding:14px 18px;font:600 17px/1.2 var(--aa-serif)}
+.data summary::-webkit-details-marker{display:none}
+.data .fin{padding:0 18px 16px}
+table.dt{border-collapse:collapse;width:100%;font-size:13.5px}
+table.dt td{padding:8px 12px 8px 0;border-top:1px solid var(--aa-rule)}
+table.dt code{font:12.5px var(--aa-mono);word-break:break-all}table.dt a{text-decoration:none}
+ul.method{margin:12px 0 0;padding-left:18px;color:var(--aa-ink-2);font-size:13.5px}
+footer{margin-top:36px;border-top:1px solid var(--aa-rule);padding:18px 0 36px;color:var(--aa-ink-3);font-size:13px}
+footer .wrap{display:flex;gap:6px 22px;flex-wrap:wrap}footer a{text-decoration:none}
+.rise{animation:rise .7s var(--aa-ease) both;animation-delay:calc(var(--i,0) * 70ms)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@media (max-width:860px){.next{grid-template-columns:1fr}.mo{grid-template-columns:1fr}.mo>h3{position:static;margin-bottom:4px}.feed{padding:0 14px;max-height:75vh}}
+@media (max-width:520px){.it{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.rise,.it:target{animation:none}.nx{transition:none}}
+</style>
+<link rel="icon" href="../_shared/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../_shared/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../_shared/apple-touch-icon.png">
+<meta property="og:image" content="https://loop.firmiana.si/_shared/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Loop">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://loop.firmiana.si/_shared/og.png">
+<link rel="alternate" type="text/markdown" href="index.md" title="Markdown">
+<style>@property --k-ink{syntax:"<length>";inherits:false;initial-value:0px}
+:root{--k-r-xs:2px;--k-r-sm:3px;--k-r-md:3px;--k-r-lg:4px;--k-r-pill:999px;--k-h-sm:32px;--k-h-md:36px;--k-h-lg:44px;--k-sw-w:34px;--k-sw-h:20px;--k-check:16px;--k-d-press:90ms;--k-d-fast:160ms;--k-d-base:260ms;--k-d-slow:420ms;--k-d-ink:520ms;--k-d-roll:420ms;--k-d-menu:180ms;--k-d-done:1600ms;--k-handoff:90ms;--k-e-out:cubic-bezier(.22,1,.36,1);--k-e-in-out:cubic-bezier(.65,0,.35,1);--k-e-spring:cubic-bezier(.3,1.35,.5,1);--k-e-settle:cubic-bezier(.25,1.2,.45,1);--k-e-ink:cubic-bezier(.2,.75,.25,1);--k-e-exit:cubic-bezier(.5,0,.75,0);--k-focus-w:2px;--k-focus-o:2px;--k-ring:4px;--k-ring-a:8%;--k-tick-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2016%2016'%3E%3Cpath%20d%3D'M3.5%208.4%206.6%2011.3%2012.5%204.9'%20fill%3D'none'%20stroke%3D'%23000'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3C%2Fsvg%3E");--k-x-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2010%2010'%3E%3Cpath%20d%3D'M2%202l6%206M8%202%202%208'%20stroke%3D'%23000'%20stroke-width%3D'1.6'%20stroke-linecap%3D'round'%2F%3E%3C%2Fsvg%3E");--k-thumb:var(--aa-card);--k-tick:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2016%2016'%3E%3Cpath%20d%3D'M3.5%208.4%206.6%2011.3%2012.5%204.9'%20fill%3D'none'%20stroke%3D'%23efe7d6'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3C%2Fsvg%3E");--k-chev:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2012%2012'%3E%3Cpath%20d%3D'M3%204.5%206%207.5%209%204.5'%20fill%3D'none'%20stroke%3D'%237d6d5a'%20stroke-width%3D'1.5'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3C%2Fsvg%3E")}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--k-thumb:color-mix(in srgb,var(--aa-ink) 14%,var(--aa-bg-2));--k-tick:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2016%2016'%3E%3Cpath%20d%3D'M3.5%208.4%206.6%2011.3%2012.5%204.9'%20fill%3D'none'%20stroke%3D'%231e1b17'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3C%2Fsvg%3E");--k-chev:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2012%2012'%3E%3Cpath%20d%3D'M3%204.5%206%207.5%209%204.5'%20fill%3D'none'%20stroke%3D'%23988a73'%20stroke-width%3D'1.5'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3C%2Fsvg%3E")}}
+:root[data-theme=dark]{--k-thumb:color-mix(in srgb,var(--aa-ink) 14%,var(--aa-bg-2));--k-tick:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2016%2016'%3E%3Cpath%20d%3D'M3.5%208.4%206.6%2011.3%2012.5%204.9'%20fill%3D'none'%20stroke%3D'%231e1b17'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3C%2Fsvg%3E");--k-chev:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2012%2012'%3E%3Cpath%20d%3D'M3%204.5%206%207.5%209%204.5'%20fill%3D'none'%20stroke%3D'%23988a73'%20stroke-width%3D'1.5'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3C%2Fsvg%3E")}
+@media (prefers-reduced-motion:reduce){:root{--k-d-press:0ms;--k-d-fast:0ms;--k-d-base:0ms;--k-d-slow:0ms;--k-d-ink:0ms;--k-d-roll:0ms;--k-d-menu:0ms;--k-d-done:0ms;--k-handoff:0ms}}
+/* Loop control kit: one look and one motion for every control on every page (docs/DESIGN.md).
+ *
+ * Sources. The copy morph, the ink switch, the rolling digits and the check pop are adapted from UI Moments originals
+ * (https://github.com/guanmo-ai/ui-moments, gallery/originals, commit a82d469), Copyright (c) 2026 guanmo-ai,
+ * MIT licence: see scripts/ui/LICENSE-ui-moments.txt. The two-edge "rubber" thumb and the gliding menu highlight follow
+ * the behaviour of React Bits RubberSegment and GlideSelect (https://github.com/DavidHDev/react-bits); no React Bits
+ * code is copied here, so this file is under the repository's MIT licence.
+ *
+ * Tokens (--k-*) come from scripts/ui/tokens.json; colours are the site palette (--aa-*). */
+
+/* ---------- press: every button sinks a little and springs back (kit.js, WAAPI on `scale`) ---------- */
+:is(.btn, .more-btn, .k-copy, .k-sel__btn, .chip, .seg button, .chips button, .tabs button):focus-visible,
+.k-menu [role='option']:focus-visible {
+  outline: var(--k-focus-w) solid var(--aa-ink);
+  outline-offset: var(--k-focus-o);
+}
+
+/* ---------- thumb: one sliding piece for every single-choice row (segmented, tabs, filter rows) ----------
+ * The leading edge moves first, the trailing edge follows a beat later and settles: the piece stretches across the
+ * gap and lands. kit.js sets --k-l / --k-rr (left / right insets), --k-t / --k-h and data-k-dir. */
+:where([data-kt]) { position: relative; } [data-kt] { isolation: isolate; }
+[data-kt] > * { position: relative; z-index: 1; }
+[data-kt]::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  left: var(--k-l, 0);
+  right: var(--k-rr, 100%);
+  top: var(--k-t, 3px);
+  height: var(--k-h, 0);
+  border-radius: var(--k-r-pill);
+  background: var(--k-thumb);
+  box-shadow: 0 1px 2px rgb(var(--aa-ink-rgb) / 10%), 0 0 0 1px var(--aa-rule);
+  opacity: var(--k-o, 0);
+  pointer-events: none;
+}
+[data-kt][data-k-live][data-k-dir='r']::before {
+  transition: right var(--k-d-base) var(--k-e-out), left var(--k-d-slow) var(--k-e-settle) var(--k-handoff), opacity var(--k-d-fast);
+}
+[data-kt][data-k-live][data-k-dir='l']::before {
+  transition: left var(--k-d-base) var(--k-e-out), right var(--k-d-slow) var(--k-e-settle) var(--k-handoff), opacity var(--k-d-fast);
+}
+[data-kt] > :is([aria-pressed='true'], [aria-checked='true'], [aria-selected='true']) {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+[data-kt] > .seg__ind, [data-kt] > .tabs__ind { display: none !important; }
+/* underline variant: serif section tabs */
+[data-kt=line]::before { top: calc(var(--k-t, 0) + var(--k-h, 0) - 2px); height: 2px; border-radius: 2px; background: var(--aa-ink); box-shadow: none; }
+/* ink variant: rows of filter chips; the chosen label turns paper as the ink arrives */
+[data-kt=ink]::before { background: var(--aa-ink); box-shadow: none; }
+[data-kt=ink] > button { background: transparent !important; transition: color var(--k-d-base) var(--k-e-out) var(--k-handoff), border-color var(--k-d-fast); }
+[data-kt=ink] > [aria-selected='true'], [data-kt=ink] > [aria-pressed='true'] { color: var(--aa-bg) !important; }
+[data-kt=ink] > [aria-selected='true'] span, [data-kt=ink] > [aria-pressed='true'] span { color: inherit !important; opacity: .7; }
+
+/* ---------- ink toggle: a chip that turns on fills with ink from where it was pressed (after UI Moments Ink Switch) ---------- */
+.chip[aria-pressed], [data-k-ink] { position: relative; isolation: isolate; overflow: hidden; }
+.chip[aria-pressed]::after, [data-k-ink]::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background: var(--aa-ink);
+  clip-path: circle(0 at var(--k-x, 50%) var(--k-y, 50%));
+  transition: clip-path var(--k-d-ink) var(--k-e-ink);
+}
+.chip[aria-pressed='true']::after, [data-k-ink][aria-pressed='true']::after { clip-path: circle(150% at var(--k-x, 50%) var(--k-y, 50%)); }
+.chip[aria-pressed='true'], [data-k-ink][aria-pressed='true'] {
+  background: var(--aa-card) !important;
+  border-color: var(--aa-ink) !important;
+  color: var(--aa-bg) !important;
+  transition: color var(--k-d-fast) var(--k-e-out) 60ms, border-color var(--k-d-fast);
+}
+
+/* ---------- switch (after UI Moments Ink Switch): ink spreads from the knob across the track ---------- */
+.k-sw-in { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.k-sw {
+  --k-cx: calc(var(--k-sw-w) - var(--k-sw-h) / 2);
+  --k-ink: 0px;
+  position: relative;
+  flex: none;
+  display: inline-block;
+  width: var(--k-sw-w);
+  height: var(--k-sw-h);
+  border-radius: var(--k-r-pill);
+  vertical-align: middle;
+  background: radial-gradient(circle at var(--k-cx) 50%, var(--aa-ink) var(--k-ink), var(--aa-track) calc(var(--k-ink) + .5px));
+  box-shadow: inset 0 0 0 1px var(--aa-rule-2);
+  transition: --k-ink var(--k-d-ink) var(--k-e-ink);
+}
+.k-sw-in:checked + .k-sw { --k-cx: calc(var(--k-sw-h) / 2); --k-ink: calc(var(--k-sw-w) * 1.3); box-shadow: inset 0 0 0 1px var(--aa-ink); }
+.k-sw i {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: calc(var(--k-sw-h) - 4px);
+  height: calc(var(--k-sw-h) - 4px);
+  border-radius: 50%;
+  background: var(--aa-card);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 22%);
+  transition: translate var(--k-d-slow) var(--k-e-spring);
+}
+.k-sw-in:checked + .k-sw i { translate: calc(var(--k-sw-w) - var(--k-sw-h)) 0; }
+.k-sw-in:focus-visible + .k-sw { outline: var(--k-focus-w) solid var(--aa-ink); outline-offset: var(--k-focus-o); }
+label:hover > .k-sw i { box-shadow: 0 1px 2px rgb(0 0 0 / 22%), 0 0 0 4px rgb(var(--aa-ink-rgb) / 7%); }
+
+/* ---------- checkbox and radio: the box fills with ink, the tick is drawn left to right, the dot grows ---------- */
+input[type='checkbox']:not(.k-sw-in), input[type='radio'] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: var(--k-check);
+  height: var(--k-check);
+  margin: 0;
+  border: 1.5px solid var(--aa-rule-2);
+  background: var(--aa-card) no-repeat left center / 0 100%;
+  vertical-align: -3px;
+  cursor: pointer;
+  transition: background-color var(--k-d-fast) var(--k-e-out), border-color var(--k-d-fast) var(--k-e-out), background-size var(--k-d-base) var(--k-e-out) 40ms, box-shadow var(--k-d-base) var(--k-e-spring);
+}
+input[type='checkbox']:not(.k-sw-in) { border-radius: 5px; }
+input[type='checkbox']:not(.k-sw-in):checked {
+  border-color: var(--aa-ink);
+  background-color: var(--aa-ink);
+  background-size: 100% 100%;
+  background-image: var(--k-tick);
+}
+input[type='radio'] { border-radius: 50%; box-shadow: inset 0 0 0 8px var(--aa-card); }
+input[type='radio']:checked { border-color: var(--aa-ink); background-color: var(--aa-ink); box-shadow: inset 0 0 0 3.5px var(--aa-card); }
+:is(input[type='checkbox'], input[type='radio']):hover:not(:checked) { border-color: var(--aa-ink-3); }
+:is(input[type='checkbox'], input[type='radio']):focus-visible { outline: var(--k-focus-w) solid var(--aa-ink); outline-offset: var(--k-focus-o); }
+
+/* ---------- copy (UI Moments Copy Button): the icon turns into a tick, the label rolls up ---------- */
+:where(.k-copy) { position: relative; }
+.k-copy__ico { display: inline-grid; flex: none; width: 14px; height: 14px; }
+.k-copy__ico svg { grid-area: 1 / 1; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: scale var(--k-d-slow) var(--k-e-spring), opacity var(--k-d-fast); }
+.k-copy__ico .k-check { stroke-width: 1.8; stroke-dasharray: 16; stroke-dashoffset: 16; color: var(--aa-ok); transition: stroke-dashoffset var(--k-d-base) var(--k-e-out) 90ms; }
+.k-copy[data-done] .k-copy__ico .k-clip { scale: .4; opacity: 0; }
+.k-copy[data-done] .k-copy__ico .k-check { stroke-dashoffset: 0; }
+.k-swap { display: inline-grid; overflow: hidden; text-align: left; }
+.k-swap > * { grid-area: 1 / 1; transition: translate var(--k-d-slow) var(--k-e-spring), opacity var(--k-d-fast); }
+.k-swap > :last-child { translate: 0 110%; opacity: 0; }
+[data-done] .k-swap > :first-child { translate: 0 -110%; opacity: 0; }
+[data-done] .k-swap > :last-child { translate: 0 0; opacity: 1; }
+.k-copy--bare { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border: 1px solid var(--aa-rule-2); border-radius: var(--k-r-pill); background: var(--aa-card); color: var(--aa-ink-2); font: inherit; font-size: 13px; cursor: pointer; transition: color var(--k-d-fast), border-color var(--k-d-fast); }
+.k-copy--bare:hover { color: var(--aa-ink); border-color: var(--aa-ink-3); }
+
+/* ---------- rolling digits (after UI Moments Odometer Stepper / Like Burst) ---------- */
+.k-roll { display: inline; font-variant-numeric: tabular-nums; white-space: pre; }
+.k-cell { display: inline-grid; overflow: hidden; vertical-align: top; }
+.k-cell > * { grid-area: 1 / 1; }
+.k-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- select: a capsule button and a menu that opens from its corner; the highlight glides ---------- */
+[data-k-native] { position: absolute !important; opacity: 0 !important; width: 1px !important; height: 1px !important; pointer-events: none !important; }
+.k-sel__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: var(--k-h-md);
+  max-width: 100%;
+  padding: 0 12px 0 14px;
+  border: 1px solid var(--aa-rule-2);
+  border-radius: var(--k-r-pill);
+  background: var(--aa-card);
+  color: var(--aa-ink);
+  font: inherit;
+  font-size: 13.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--k-d-fast), box-shadow var(--k-d-fast);
+}
+.k-sel__btn:hover { border-color: var(--aa-ink-3); }
+.k-sel__btn[aria-expanded='true'] { border-color: var(--aa-ink-3); box-shadow: 0 0 0 var(--k-ring) rgb(var(--aa-ink-rgb) / var(--k-ring-a)); }
+.k-sel__v { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.k-sel__btn svg { flex: none; width: 12px; height: 12px; color: var(--aa-ink-3); transition: rotate var(--k-d-slow) var(--k-e-spring); }
+.k-sel__btn[aria-expanded='true'] svg { rotate: 180deg; }
+.k-menu, .aa-more__menu {
+  border: 1px solid var(--aa-rule) !important;
+  border-radius: var(--k-r-md) !important;
+  background: var(--aa-card) !important;
+  box-shadow: 0 1px 2px rgb(var(--aa-ink-rgb) / 6%), 0 18px 40px -18px rgb(var(--aa-ink-rgb) / 38%) !important;
+}
+.k-menu {
+  position: fixed;
+  z-index: 90;
+  max-height: min(340px, 60vh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  font: 13.5px/1.2 var(--aa-sans);
+  color: var(--aa-ink);
+  outline: none;
+  scrollbar-width: thin;
+}
+.k-menu::before, .aa-more__menu::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  left: 6px;
+  right: 6px;
+  top: 0;
+  height: var(--k-hh, 0);
+  translate: 0 var(--k-hy, 0);
+  border-radius: 8px;
+  background: var(--aa-hover);
+  opacity: var(--k-ho, 0);
+  pointer-events: none;
+  transition: translate var(--k-d-fast) var(--k-e-out), height var(--k-d-fast) var(--k-e-out), opacity var(--k-d-fast);
+}
+.aa-more__menu a:hover { background: none !important; }
+.aa-more__menu a { position: relative; z-index: 1; }
+.k-menu [role='option'] { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 34px; padding: 0 10px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+.k-menu [role='option'][aria-selected='true'] { font-weight: 600; }
+.k-menu [role='option'][aria-selected='true']::after { content: ''; width: 12px; height: 12px; flex: none; background: currentColor; -webkit-mask: var(--k-tick-mask) center / contain no-repeat; mask: var(--k-tick-mask) center / contain no-repeat; }
+.k-menu [aria-disabled='true'] { opacity: .45; cursor: default; }
+.k-menu__g { position: relative; z-index: 1; padding: 10px 10px 4px; color: var(--aa-ink-3); font-size: 12px; }
+/* a native select left as is (touch screens keep the system picker): same capsule */
+select:not([data-k-native]) {
+  appearance: none;
+  -webkit-appearance: none;
+  height: var(--k-h-md);
+  padding: 0 32px 0 14px !important;
+  border: 1px solid var(--aa-rule-2) !important;
+  border-radius: var(--k-r-pill) !important;
+  background: var(--aa-card) var(--k-chev) no-repeat right 12px center / 12px 12px !important;
+  color: var(--aa-ink);
+  font: inherit;
+  font-size: 13.5px;
+}
+
+/* ---------- fields: one focus treatment ---------- */
+:is(input[type='search'], input[type='text'], input[type='url'], input[type='number'], input[type='email'], textarea):focus {
+  outline: none;
+  border-color: var(--aa-ink-3) !important;
+  box-shadow: 0 0 0 var(--k-ring) rgb(var(--aa-ink-rgb) / var(--k-ring-a)) !important;
+}
+:is(input[type='search'], input[type='text'], input[type='url'], input[type='number'], input[type='email'], textarea) {
+  transition: border-color var(--k-d-fast) var(--k-e-out), box-shadow var(--k-d-base) var(--k-e-out);
+}
+/* the search field's clear button: an ink cross, not the browser's blue one */
+input[type='search']::-webkit-search-cancel-button { -webkit-appearance: none; width: 14px; height: 14px; background: var(--aa-ink-3); -webkit-mask: var(--k-x-mask) center / 10px 10px no-repeat; cursor: pointer; }
+.k-shake { animation: k-shake var(--k-d-slow) var(--k-e-out); }
+@keyframes k-shake { 20% { translate: -5px 0; } 45% { translate: 4px 0; } 70% { translate: -2px 0; } }
+
+/* ---------- busy: a run button turns its triangle into a turning arc ---------- */
+.copy.run { position: relative; }
+.copy.run[disabled] svg { opacity: 0; }
+.copy.run[disabled]::before { content: ''; position: absolute; left: 12px; top: 50%; width: 11px; height: 11px; margin-top: -5.5px; border-radius: 50%; border: 1.5px solid currentColor; border-right-color: transparent; animation: k-spin .7s linear infinite; }
+@keyframes k-spin { to { rotate: 1turn; } }
+
+/* ---------- live marks breathe (UI Moments Breath Orb rhythm: four seconds in, four out) ---------- */
+.aa-tick__it.is-live b::before, .aa-live-dot.out, .dot.critical, .live::before { animation: k-breathe 4s ease-in-out infinite !important; }
+@keyframes k-breathe { 50% { opacity: .35; scale: .8; } }
+
+/* ---------- theme button: sun and moon trade places ---------- */
+.aa-theme { position: relative; }
+.aa-theme .aa-ico { display: block !important; transition: rotate var(--k-d-slow) var(--k-e-spring), scale var(--k-d-slow) var(--k-e-spring), opacity var(--k-d-fast); }
+.aa-theme .aa-sun { position: absolute; left: 50%; top: 50%; margin: -8px 0 0 -8px; opacity: 0; scale: .5; rotate: -90deg; }
+:root[data-theme='dark'] .aa-theme .aa-sun { opacity: 1; scale: 1; rotate: 0deg; }
+:root[data-theme='dark'] .aa-theme .aa-moon { opacity: 0; scale: .5; rotate: 90deg; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .aa-theme .aa-sun { opacity: 1; scale: 1; rotate: 0deg; }
+  :root:not([data-theme='light']) .aa-theme .aa-moon { opacity: 0; scale: .5; rotate: 90deg; }
+}
+
+/* ---------- small screens ---------- */
+@media (pointer: coarse) {
+  .seg button, .chips button { min-height: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aa-tick__it.is-live b::before, .aa-live-dot.out, .dot.critical, .live::before, .copy.run[disabled]::before { animation: none !important; }
+}
+
+/* ---------- defaults: the shared look of each control, at zero specificity (a section's own rule still wins).
+ * New markup should use these names and no section CSS of its own. ---------- */
+:where(.seg) { display: inline-flex; padding: 3px; border-radius: var(--k-r-pill); background: var(--aa-bg-2); border: 1px solid var(--aa-rule); }
+:where(.seg) > :where(button) { height: var(--k-h-sm); padding: 0 14px; border: 0; border-radius: var(--k-r-pill); background: transparent; color: var(--aa-ink-2); font: inherit; font-size: 13.5px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: color var(--k-d-fast) var(--k-e-out); }
+:where(.seg) > :where([aria-pressed='true'], [aria-checked='true'], [aria-selected='true']) { color: var(--aa-ink); }
+:where(.chip) { display: inline-flex; align-items: center; gap: 6px; height: var(--k-h-md); padding: 0 14px; border: 1px solid var(--aa-rule-2); border-radius: var(--k-r-pill); background: var(--aa-card); color: var(--aa-ink-2); font: inherit; font-size: 13.5px; font-weight: 500; white-space: nowrap; cursor: pointer; }
+:where(.chips) { display: flex; gap: 6px; flex-wrap: wrap; }
+:where(.chips) > :where(button) { display: inline-flex; align-items: center; gap: 7px; height: var(--k-h-sm); padding: 0 12px; border-radius: var(--k-r-pill); border: 1px solid var(--aa-rule); background: var(--aa-card); color: var(--aa-ink-2); font: inherit; font-size: 13.5px; cursor: pointer; }
+:where(.chips) > :where(button) span { font-size: 12px; color: var(--aa-ink-3); font-variant-numeric: tabular-nums; }
+:where(.tabs) { display: flex; gap: 26px; }
+:where(.tabs) > :where(button) { padding: 0 0 8px; border: 0; background: none; cursor: pointer; color: var(--aa-ink-3); font: 600 clamp(22px, 2.2vw, 28px)/1.15 var(--aa-serif); letter-spacing: -.015em; transition: color var(--k-d-base) var(--k-e-out); }
+:where(.tabs) > :where([aria-selected='true'], :hover) { color: var(--aa-ink); }
+:where(.btn) { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: var(--k-h-lg); padding: 0 18px; border: 0; border-radius: var(--k-r-pill); background: var(--aa-ink); color: var(--aa-bg); font: inherit; font-weight: 500; white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--k-d-fast) var(--k-e-out); }
+:where(.btn):hover { background: color-mix(in srgb, var(--aa-ink) 86%, var(--aa-bg)); }
+:where(.btn.ghost, .btn--ghost) { background: var(--aa-card); color: var(--aa-ink); box-shadow: inset 0 0 0 1px var(--aa-rule-2); }
+:where(.btn.ghost, .btn--ghost):hover { background: var(--aa-hover); }
+:where(.k-field) { height: var(--k-h-md); padding: 0 14px; border: 1px solid var(--aa-rule-2); border-radius: var(--k-r-pill); background: var(--aa-card); color: var(--aa-ink); font: inherit; font-size: 14px; }
+:where(.k-field)::placeholder { color: var(--aa-ink-3); }
+
+/* ---------- filter bar: a section's filters stay under the site bar while its list scrolls (wide screens) ---------- */
+@media (min-width: 761px) {
+  .tools, .controls, [data-k-bar] {
+    position: sticky;
+    top: var(--aa-bar-h);
+    z-index: 20;
+    margin-inline: -12px;
+    padding: 10px 12px;
+    border-radius: 0 0 var(--k-r-md) var(--k-r-md);
+    background: color-mix(in srgb, var(--aa-bg) 90%, transparent);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+}
+</style>
+</head>
+<body>
+<script data-k-kit>/* Loop control kit, behaviour half (styles: kit.css; rules: docs/DESIGN.md). Runs on every page, before the page's own
+ * scripts finish, and only enhances markup that is already there: without it every control still works.
+ *
+ * Adapted in part from UI Moments originals (https://github.com/guanmo-ai/ui-moments, gallery/originals, commit a82d469):
+ * the knob squash of Ink Switch, the Copy Button state, the digit roll of Like Burst / Odometer Stepper.
+ * Copyright (c) 2026 guanmo-ai, MIT licence: see scripts/ui/LICENSE-ui-moments.txt.
+ * The thumb's two edges and the menu's gliding highlight follow React Bits RubberSegment / GlideSelect in behaviour only;
+ * no React Bits code is copied.
+ *
+ * window.LoopUI: roll(el, text) · copied(button) · shake(el) · refresh(). __TOKENS__ is replaced at build time. */
+(function () {
+  if (window.LoopUI) return;
+  var T = {"d":{"press":90,"fast":160,"base":260,"slow":420,"ink":520,"roll":420,"menu":180,"done":1600},"e":{"out":"cubic-bezier(.22,1,.36,1)","in-out":"cubic-bezier(.65,0,.35,1)","spring":"cubic-bezier(.3,1.35,.5,1)","settle":"cubic-bezier(.25,1.2,.45,1)","ink":"cubic-bezier(.2,.75,.25,1)","exit":"cubic-bezier(.5,0,.75,0)"},"press":0.96,"handoff":90};
+  var doc = document;
+  var RM = matchMedia('(prefers-reduced-motion: reduce)');
+  var calm = function () { return RM.matches || !Element.prototype.animate; };
+  var ON = '[aria-pressed="true"],[aria-checked="true"],[aria-selected="true"]';
+  var zh = (doc.documentElement.lang || '').indexOf('zh') === 0;
+
+  /* ---------- press ---------- */
+  var PRESS = '.btn,.more-btn,button.b,.k-copy,.copy,.cp,.calc__share,.k-sel__btn,.chip,.seg button,.chips button,.aa-side button,.aa-tick__x,.pc__btn,.board__row,[data-k-press]';
+  doc.addEventListener('pointerdown', function (e) {
+    if (e.button || calm()) return;
+    var el = e.target.closest && e.target.closest(PRESS);
+    if (!el || el.disabled) return;
+    if (el.__kp) el.__kp.cancel();
+    el.__kp = el.animate([{ scale: '1' }, { scale: String(T.press) }], { duration: T.d.press, easing: T.e.out, fill: 'forwards' });
+    var up = function () {
+      removeEventListener('pointerup', up, true); removeEventListener('pointercancel', up, true);
+      var held = el.__kp;
+      el.__kp = el.animate([{ scale: String(T.press) }, { scale: '1' }], { duration: T.d.slow, easing: T.e.spring });
+      if (held) held.cancel();
+    };
+    addEventListener('pointerup', up, true); addEventListener('pointercancel', up, true);
+  }, true);
+
+  /* ---------- thumb: segmented controls, tabs, filter rows ---------- */
+  function thumb(c) {
+    if (c.__kt || !c.querySelector('button')) return;
+    c.__kt = 1;
+    // Attributes, not classes: a React root may rewrite className on re-render, never an attribute it did not set.
+    c.setAttribute('data-kt', c.classList.contains('tabs') ? 'line' : c.matches('.chips[role=tablist]') ? 'ink' : 'seg');
+    var place = function (animate) {
+      var s = null;
+      for (var i = 0; i < c.children.length; i++) if (c.children[i].matches(ON)) { s = c.children[i]; break; }
+      if (!s || !s.offsetWidth) { c.style.setProperty('--k-o', '0'); return; }
+      var l = s.offsetLeft, r = l + s.offsetWidth;
+      var still = !animate || calm() || c.__l == null;
+      c.dataset.kDir = c.__l == null || l + r >= c.__l + c.__r ? 'r' : 'l';
+      if (still) c.removeAttribute('data-k-live');
+      c.style.setProperty('--k-l', l + 'px');
+      c.style.setProperty('--k-rr', (c.clientWidth - r) + 'px');
+      c.style.setProperty('--k-t', s.offsetTop + 'px');
+      c.style.setProperty('--k-h', s.offsetHeight + 'px');
+      c.style.setProperty('--k-o', '1');
+      c.__l = l; c.__r = r;
+      if (still) { void c.offsetWidth; c.setAttribute('data-k-live', ''); }
+    };
+    place(false);
+    new MutationObserver(function () { place(true); }).observe(c, { subtree: true, attributes: true, attributeFilter: ['aria-pressed', 'aria-checked', 'aria-selected'] });
+    if (window.ResizeObserver) new ResizeObserver(function () { place(false); }).observe(c);
+    if (doc.fonts) doc.fonts.ready.then(function () { place(false); });
+  }
+
+  /* ---------- ink toggles remember where they were pressed ---------- */
+  doc.addEventListener('pointerdown', function (e) {
+    var c = e.target.closest && e.target.closest('.chip[aria-pressed],[data-k-ink]');
+    if (!c) return;
+    var r = c.getBoundingClientRect();
+    c.style.setProperty('--k-x', e.clientX - r.left + 'px');
+    c.style.setProperty('--k-y', e.clientY - r.top + 'px');
+  }, true);
+  doc.addEventListener('keydown', function (e) {
+    var c = (e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('.chip[aria-pressed],[data-k-ink]');
+    if (c) { c.style.removeProperty('--k-x'); c.style.removeProperty('--k-y'); }
+  }, true);
+
+  /* ---------- switches ---------- */
+  function sw(input) {
+    if (input.__ks) return;
+    input.__ks = 1;
+    input.classList.add('k-sw-in');
+    input.setAttribute('role', 'switch');
+    var s = doc.createElement('span');
+    s.className = 'k-sw';
+    s.setAttribute('aria-hidden', 'true');
+    s.appendChild(doc.createElement('i'));
+    input.insertAdjacentElement('afterend', s);
+    input.addEventListener('change', function () {
+      if (calm()) return;
+      s.firstChild.animate([{ scale: '1 1' }, { scale: '1.3 .84', offset: 0.32 }, { scale: '.94 1.06', offset: 0.68 }, { scale: '1 1' }], { duration: T.d.ink, easing: 'cubic-bezier(.3,.7,.4,1)' });
+    });
+  }
+  // A checkbox or radio that changes pops a little as its ink lands.
+  doc.addEventListener('change', function (e) {
+    var i = e.target;
+    if (calm() || !i.matches || !i.matches('input[type=checkbox]:not(.k-sw-in),input[type=radio]')) return;
+    i.animate([{ scale: '.8' }, { scale: '1' }], { duration: T.d.slow, easing: T.e.spring });
+  }, true);
+
+  /* ---------- copy ---------- */
+  var live = null;
+  function say(text) {
+    if (!live) { live = doc.createElement('span'); live.className = 'k-sr'; live.setAttribute('aria-live', 'polite'); doc.body.appendChild(live); }
+    live.textContent = ''; setTimeout(function () { live.textContent = text; }, 30);
+  }
+  function copied(b) {
+    b.setAttribute('data-done', '');
+    var l = b.querySelector('.k-swap > :last-child');
+    say(l ? l.textContent : zh ? '已复制' : 'Copied');
+    clearTimeout(b.__kc);
+    b.__kc = setTimeout(function () { b.removeAttribute('data-done'); }, T.d.done);
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (ok, no) {
+      var t = doc.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;opacity:0';
+      doc.body.appendChild(t); t.select();
+      try { doc.execCommand('copy') ? ok() : no(); } catch (err) { no(err); } t.remove();
+    });
+  }
+  doc.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-k-copy],[data-k-copy-from]');
+    if (!b) return;
+    var text = b.getAttribute('data-k-copy');
+    var from = b.getAttribute('data-k-copy-from');
+    if (from) {
+      var src = from === 'prev' ? b.previousElementSibling : from === 'code' ? b.parentElement.querySelector('pre,code') : doc.querySelector(from);
+      text = src ? src.textContent : '';
+    }
+    if (text == null) return;
+    copyText(text).then(function () { copied(b); }, function () { shake(b); });
+  });
+
+  /* ---------- rolling digits ---------- */
+  function numOf(s) { var m = /-?[0-9][0-9,]*(\.[0-9]+)?/.exec(s || ''); return m ? Number(m[0].replace(/,/g, '')) : NaN; }
+  function roll(el, text) {
+    text = String(text);
+    var old = el.__kv;
+    el.__kv = text;
+    if (old == null || old === text || calm()) { el.textContent = text; return; }
+    var up = !(numOf(text) < numOf(old));
+    // Characters line up from the right, like digits on a counter: 170 → 98 rolls only the changed places.
+    var shift = text.length - old.length;
+    var units = text.split('').map(function (c, i) { var j = i - shift; return [j >= 0 ? old[j] : '', c]; });
+    // A number that lost places (126 → 80): the dropped leading characters roll out of cells that then close.
+    for (var k = -shift - 1; k >= 0; k--) units.unshift([old[k], '']);
+    var sr = doc.createElement('span'); sr.className = 'k-sr'; sr.textContent = text;
+    var vis = doc.createElement('span'); vis.className = 'k-roll'; vis.setAttribute('aria-hidden', 'true');
+    var n = units.length;
+    units.forEach(function (u, i) {
+      var cell = doc.createElement('span'); cell.className = 'k-cell';
+      var nb = doc.createElement('span'); nb.textContent = u[1]; cell.appendChild(nb);
+      if (!u[1]) cell.__gone = 1;
+      vis.appendChild(cell);
+      if (u[0] === u[1]) return;
+      var ob = doc.createElement('span'); ob.textContent = u[0] || ' '; cell.appendChild(ob);
+      var o = { duration: T.d.roll, delay: (n - 1 - i) * 18, easing: T.e.settle };
+      nb.animate([{ transform: 'translateY(' + (up ? 100 : -100) + '%)', opacity: 0.2 }, { transform: 'none', opacity: 1 }], Object.assign({ fill: 'backwards' }, o));
+      ob.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(' + (up ? -100 : 100) + '%)', opacity: 0 }], Object.assign({ fill: 'forwards' }, o)).onfinish = function () { if (cell.__gone) cell.remove(); else ob.remove(); };
+    });
+    el.textContent = '';
+    el.appendChild(sr); el.appendChild(vis);
+  }
+
+  function shake(el) {
+    if (calm()) return;
+    el.classList.remove('k-shake'); void el.offsetWidth; el.classList.add('k-shake');
+    setTimeout(function () { el.classList.remove('k-shake'); }, T.d.slow);
+  }
+
+  /* ---------- glide select ---------- */
+  var CHEV = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var fine = matchMedia('(hover: hover) and (pointer: fine)');
+  var gid = 0;
+  var sels = [];
+  function nameOf(sel) {
+    if (sel.getAttribute('aria-label')) return sel.getAttribute('aria-label');
+    var lab = sel.labels && sel.labels[0];
+    if (!lab) return '';
+    var t = '';
+    lab.childNodes.forEach(function (n) { if (n.nodeType === 3) t += n.nodeValue; else if (n.nodeType === 1 && n !== sel && !n.contains(sel) && !n.classList.contains('k-sel__btn')) t += n.textContent; });
+    return t.trim();
+  }
+  function glideSelect(sel) {
+    if (sel.__kg || sel.multiple || sel.size > 1 || !fine.matches) return;
+    sel.__kg = 1;
+    var btn = doc.createElement('button');
+    btn.type = 'button';
+    btn.className = 'k-sel__btn';
+    btn.setAttribute('aria-haspopup', 'listbox');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = '<span class="k-sel__v"></span>' + CHEV;
+    var w = sel.getBoundingClientRect().width;
+    if (w > 60) btn.style.minWidth = Math.round(w) + 'px';
+    sel.setAttribute('data-k-native', '');
+    sel.tabIndex = -1;
+    sel.setAttribute('aria-hidden', 'true');
+    sel.insertAdjacentElement('afterend', btn);
+    var name = nameOf(sel);
+    var sync = function () {
+      var o = sel.options[sel.selectedIndex];
+      var v = o ? o.text : '';
+      btn.firstChild.textContent = v;
+      btn.setAttribute('aria-label', name ? name + ': ' + v : v);
+    };
+    sel.__ksync = sync;
+    sync();
+    sels.push(sel);
+    sel.addEventListener('change', sync);
+    ['value', 'selectedIndex'].forEach(function (p) {
+      var d = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, p);
+      Object.defineProperty(sel, p, { configurable: true, get: function () { return d.get.call(this); }, set: function (v) { d.set.call(this, v); sync(); } });
+    });
+    btn.addEventListener('click', function () { if (btn.getAttribute('aria-expanded') === 'true') close(); else open(sel, btn); });
+    btn.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(sel, btn); }
+    });
+  }
+  // A label around an enhanced select sends its clicks to the button, not to the hidden select.
+  doc.addEventListener('click', function (e) {
+    var lab = e.target.closest && e.target.closest('label');
+    var sel = lab && lab.querySelector('[data-k-native]');
+    if (sel && !e.target.closest('.k-sel__btn')) { e.preventDefault(); var b = sel.nextElementSibling; if (b) b.focus(); }
+    requestAnimationFrame(function () { sels.forEach(function (s) { if (s.isConnected) s.__ksync(); }); });
+  });
+
+  var menu = null;
+  function close(keepFocus) {
+    if (!menu) return;
+    var m = menu, btn = m.__btn;
+    menu = null;
+    btn.setAttribute('aria-expanded', 'false');
+    removeEventListener('pointerdown', outside, true);
+    removeEventListener('resize', closeNow); removeEventListener('scroll', onScroll, true);
+    if (keepFocus) btn.focus();
+    if (calm()) { m.remove(); return; }
+    m.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.98)' }], { duration: 120, easing: T.e.exit, fill: 'forwards' }).onfinish = function () { m.remove(); };
+  }
+  function closeNow() { close(false); }
+  // The page may scroll while a menu is open (smooth scrolling, a sticky bar settling): the menu follows its button
+  // and closes only once the button has left the screen.
+  function onScroll(e) {
+    if (!menu || menu.contains(e.target)) return;
+    var b = menu.__btn.getBoundingClientRect();
+    if (b.bottom < 0 || b.top > innerHeight) { close(false); return; }
+    place(menu, b);
+  }
+  function place(m, b) {
+    var h = m.offsetHeight, below = innerHeight - b.bottom - 8, up = below < Math.min(h, 220) && b.top > below;
+    m.style.left = Math.max(8, Math.min(b.left, innerWidth - m.offsetWidth - 8)) + 'px';
+    m.style.top = m.style.bottom = '';
+    if (up) { m.style.bottom = innerHeight - b.top + 6 + 'px'; m.style.transformOrigin = 'left bottom'; } else { m.style.top = b.bottom + 6 + 'px'; m.style.transformOrigin = 'left top'; }
+    return up;
+  }
+  function outside(e) { if (menu && !menu.contains(e.target) && e.target !== menu.__btn && !menu.__btn.contains(e.target)) close(false); }
+  function glide(m, row) {
+    if (!row) { m.style.setProperty('--k-ho', '0'); return; }
+    m.style.setProperty('--k-hy', row.offsetTop + 'px');
+    m.style.setProperty('--k-hh', row.offsetHeight + 'px');
+    m.style.setProperty('--k-ho', '1');
+  }
+  function open(sel, btn) {
+    close(false);
+    var m = doc.createElement('div');
+    m.className = 'k-menu';
+    m.id = 'k-menu-' + ++gid;
+    m.setAttribute('role', 'listbox');
+    m.setAttribute('aria-label', nameOf(sel) || '');
+    m.tabIndex = -1;
+    m.__btn = btn;
+    var rows = [];
+    var add = function (o, parent) {
+      var r = doc.createElement('div');
+      r.setAttribute('role', 'option');
+      r.id = m.id + '-' + rows.length;
+      r.textContent = o.text;
+      r.__i = o.index;
+      r.setAttribute('aria-selected', String(o.index === sel.selectedIndex));
+      if (o.disabled) r.setAttribute('aria-disabled', 'true');
+      parent.appendChild(r);
+      rows.push(r);
+    };
+    Array.prototype.forEach.call(sel.children, function (c) {
+      if (c.tagName === 'OPTGROUP') {
+        var g = doc.createElement('div'); g.className = 'k-menu__g'; g.setAttribute('role', 'presentation'); g.textContent = c.label; m.appendChild(g);
+        Array.prototype.forEach.call(c.children, function (o) { add(o, m); });
+      } else if (c.tagName === 'OPTION') add(c, m);
+    });
+    doc.body.appendChild(m);
+    var b = btn.getBoundingClientRect();
+    m.style.minWidth = Math.max(b.width, 160) + 'px';
+    var up = place(m, b);
+    menu = m;
+    btn.setAttribute('aria-expanded', 'true');
+    btn.setAttribute('aria-controls', m.id);
+    var cur = Math.max(0, rows.findIndex(function (r) { return r.__i === sel.selectedIndex; }));
+    var go = function (i) {
+      cur = i;
+      rows.forEach(function (r, k) { r.classList.toggle('is-active', k === i); });
+      m.setAttribute('aria-activedescendant', rows[i].id);
+      glide(m, rows[i]);
+      var top = rows[i].offsetTop, bot = top + rows[i].offsetHeight;
+      if (top < m.scrollTop + 6) m.scrollTop = top - 6; else if (bot > m.scrollTop + m.clientHeight - 6) m.scrollTop = bot - m.clientHeight + 6;
+    };
+    var step = function (from, d) { for (var i = from + d; i >= 0 && i < rows.length; i += d) if (!rows[i].hasAttribute('aria-disabled')) return i; return from; };
+    var choose = function (i) {
+      var r = rows[i];
+      if (!r || r.hasAttribute('aria-disabled')) return;
+      if (r.__i !== sel.selectedIndex) {
+        Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'selectedIndex').set.call(sel, r.__i);
+        sel.dispatchEvent(new Event('input', { bubbles: true }));
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+        sel.__ksync();
+      }
+      close(true);
+    };
+    m.style.setProperty('--k-ho', '0');
+    void m.offsetWidth;
+    go(cur);
+    m.focus({ preventScroll: true });
+    var typed = '', typedAt = 0;
+    m.addEventListener('keydown', function (e) {
+      var k = e.key;
+      if (k === 'ArrowDown') go(step(cur, 1));
+      else if (k === 'ArrowUp') go(step(cur, -1));
+      else if (k === 'Home') go(step(-1, 1));
+      else if (k === 'End') go(step(rows.length, -1));
+      else if (k === 'PageDown') go(Math.min(rows.length - 1, cur + 8));
+      else if (k === 'PageUp') go(Math.max(0, cur - 8));
+      else if (k === 'Enter' || k === ' ') choose(cur);
+      else if (k === 'Escape') close(true);
+      else if (k === 'Tab') { close(false); return; }
+      else if (k.length === 1) {
+        var now = Date.now(); typed = now - typedAt > 700 ? k.toLowerCase() : typed + k.toLowerCase(); typedAt = now;
+        for (var j = 1; j <= rows.length; j++) { var q = (cur + j) % rows.length; if (rows[q].textContent.toLowerCase().indexOf(typed) === 0) { go(q); break; } }
+      } else return;
+      e.preventDefault();
+    });
+    m.addEventListener('pointermove', function (e) { var r = e.target.closest('[role=option]'); if (r && rows.indexOf(r) !== cur && !r.hasAttribute('aria-disabled')) go(rows.indexOf(r)); });
+    m.addEventListener('click', function (e) { var r = e.target.closest('[role=option]'); if (r) choose(rows.indexOf(r)); });
+    addEventListener('pointerdown', outside, true);
+    addEventListener('resize', closeNow);
+    addEventListener('scroll', onScroll, true);
+    if (!calm()) m.animate([{ opacity: 0, transform: 'translateY(' + (up ? 4 : -4) + 'px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: T.d.menu, easing: T.e.out });
+  }
+
+  /* ---------- the bar's "More" menu: same opening, same gliding highlight ---------- */
+  function moreMenu(d) {
+    if (d.__km) return;
+    d.__km = 1;
+    var m = d.querySelector('.aa-more__menu');
+    if (!m) return;
+    d.addEventListener('toggle', function () {
+      if (d.open && !calm()) m.animate([{ opacity: 0, transform: 'translateY(-4px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: T.d.menu, easing: T.e.out });
+      m.style.setProperty('--k-ho', '0');
+    });
+    m.addEventListener('pointerover', function (e) { var a = e.target.closest('a'); if (a) glide(m, a); });
+    m.addEventListener('pointerleave', function () { glide(m, null); });
+    m.addEventListener('focusin', function (e) { glide(m, e.target.closest('a')); });
+  }
+
+  /* ---------- wiring ---------- */
+  // A server-rendered React root carries data-k-hydrate until it has hydrated: nothing is added inside it before then.
+  function each(root, sel, fn) {
+    root.querySelectorAll(sel).forEach(function (el) { if (!el.closest('[data-k-hydrate]')) fn(el); });
+  }
+  function refresh(root) {
+    root = root || doc;
+    each(root, '.seg,.tabs,.chips[role=tablist],[data-k-thumb]', thumb);
+    each(root, 'label.chk-ctl input[type=checkbox],label.tog input[type=checkbox],input[type=checkbox][data-k-switch]', sw);
+    each(root, 'select', glideSelect);
+    each(root, 'details.aa-more', moreMenu);
+  }
+  var pending = 0;
+  function boot() {
+    refresh();
+    new MutationObserver(function (recs) {
+      if (pending) return;
+      for (var i = 0; i < recs.length; i++) if (recs[i].addedNodes.length) { pending = requestAnimationFrame(function () { pending = 0; refresh(); }); return; }
+    }).observe(doc.body, { childList: true, subtree: true });
+  }
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot); else boot();
+
+  window.LoopUI = { roll: roll, copied: copied, shake: shake, refresh: refresh, copyText: copyText };
+})();
+</script>
+<div class="aa-mist" aria-hidden="true"></div><header class="aa-bar"><div class="aa-bar__in"><a class="aa-brand" href="../"><svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true"><defs><mask id="aa-mk"><rect width="64" height="64" fill="#fff"/><path d="M44.5 23.9L43.4 23.7L42.3 23.6L41.1 23.5L40 23.6L38.8 23.7L37.6 23.9L36.4 24.2L35.2 24.5L34.4 24.8" stroke="#000" stroke-width="7.199999999999999" fill="none"/><path d="M28 28.5L27.1 29.4L26.1 30.4L25.3 31.4L24.5 32.4L23.7 33.5L23.1 34.6L22.5 35.8L21.9 37L21.6 37.8" stroke="#000" stroke-width="7.199999999999999" fill="none"/><path d="M39.1 47.5L39.3 46.4L39.4 45.3L39.5 44.1L39.4 43L39.3 41.8L39.1 40.6L38.8 39.4L38.5 38.2L38.2 37.4" stroke="#000" stroke-width="7.199999999999999" fill="none"/><path d="M34.5 31L33.6 30.1L32.6 29.1L31.6 28.3L30.6 27.5L29.5 26.7L28.4 26.1L27.2 25.5L26 24.9L25.2 24.6" stroke="#000" stroke-width="7.199999999999999" fill="none"/><path d="M15.5 42.1L16.6 42.3L17.7 42.4L18.9 42.5L20 42.4L21.2 42.3L22.4 42.1L23.6 41.8L24.8 41.5L25.6 41.2" stroke="#000" stroke-width="7.199999999999999" fill="none"/><path d="M32 37.5L32.9 36.6L33.9 35.6L34.7 34.6L35.5 33.6L36.3 32.5L36.9 31.4L37.5 30.2L38.1 29L38.4 28.2" stroke="#000" stroke-width="7.199999999999999" fill="none"/><path d="M20.9 18.5L20.7 19.6L20.6 20.7L20.5 21.9L20.6 23L20.7 24.2L20.9 25.4L21.2 26.6L21.5 27.8L21.8 28.6" stroke="#000" stroke-width="7.199999999999999" fill="none"/><path d="M25.5 35L26.4 35.9L27.4 36.9L28.4 37.7L29.4 38.5L30.5 39.3L31.6 39.9L32.8 40.5L34 41.1L34.8 41.4" stroke="#000" stroke-width="7.199999999999999" fill="none"/></mask></defs><path d="M53 33L52.9 31.9L52.7 30.8L52.3 29.7L51.7 28.7L51 27.7L50.2 26.8L49.2 26L48.1 25.3L46.9 24.7L45.5 24.2L44.1 23.8L42.7 23.6L41.1 23.5L39.6 23.6L38 23.8L36.4 24.2L34.8 24.6L33.2 25.3L31.6 26.1L30.1 27L28.7 28L27.4 29.1L26.1 30.4L25 31.7L24 33.1L23.1 34.6L22.3 36.2L21.6 37.8L21.2 39.4L20.8 41L20.6 42.6L20.5 44.1L20.6 45.7L20.8 47.1L21.2 48.5L21.7 49.9L22.3 51.1L23 52.2L23.8 53.2L24.7 54L25.7 54.7L26.7 55.3L27.8 55.7L28.9 55.9L30 56L31.1 55.9L32.2 55.7L33.3 55.3L34.3 54.7L35.3 54L36.2 53.2L37 52.2L37.7 51.1L38.3 49.9L38.8 48.5L39.2 47.1L39.4 45.7L39.5 44.1L39.4 42.6L39.2 41L38.8 39.4L38.4 37.8L37.7 36.2L36.9 34.6L36 33.1L35 31.7L33.9 30.4L32.6 29.1L31.3 28L29.9 27L28.4 26.1L26.8 25.3L25.2 24.6L23.6 24.2L22 23.8L20.4 23.6L18.9 23.5L17.3 23.6L15.9 23.8L14.5 24.2L13.1 24.7L11.9 25.3L10.8 26L9.8 26.8L9 27.7L8.3 28.7L7.7 29.7L7.3 30.8L7.1 31.9L7 33L7.1 34.1L7.3 35.2L7.7 36.3L8.3 37.3L9 38.3L9.8 39.2L10.8 40L11.9 40.7L13.1 41.3L14.5 41.8L15.9 42.2L17.3 42.4L18.9 42.5L20.4 42.4L22 42.2L23.6 41.8L25.2 41.4L26.8 40.7L28.4 39.9L29.9 39L31.3 38L32.6 36.9L33.9 35.6L35 34.3L36 32.9L36.9 31.4L37.7 29.8L38.4 28.2L38.8 26.6L39.2 25L39.4 23.4L39.5 21.9L39.4 20.3L39.2 18.9L38.8 17.5L38.3 16.1L37.7 14.9L37 13.8L36.2 12.8L35.3 12L34.3 11.3L33.3 10.7L32.2 10.3L31.1 10.1L30 10L28.9 10.1L27.8 10.3L26.7 10.7L25.7 11.3L24.7 12L23.8 12.8L23 13.8L22.3 14.9L21.7 16.1L21.2 17.5L20.8 18.9L20.6 20.3L20.5 21.9L20.6 23.4L20.8 25L21.2 26.6L21.6 28.2L22.3 29.8L23.1 31.4L24 32.9L25 34.3L26.1 35.6L27.4 36.9L28.7 38L30.1 39L31.6 39.9L33.2 40.7L34.8 41.4L36.4 41.8L38 42.2L39.6 42.4L41.1 42.5L42.7 42.4L44.1 42.2L45.5 41.8L46.9 41.3L48.1 40.7L49.2 40L50.2 39.2L51 38.3L51.7 37.3L52.3 36.3L52.7 35.2L52.9 34.1Z" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linejoin="round" mask="url(#aa-mk)"/><path d="M45.2 24.1L44.1 23.8L43 23.7L41.9 23.6L40.7 23.5L39.6 23.6L38.4 23.7L37.2 24L36 24.3L34.8 24.6L33.6 25.1" fill="none" stroke="currentColor" stroke-width="3.8"/><path d="M28.7 28L27.7 28.8L26.7 29.7L25.8 30.7L25 31.7L24.2 32.8L23.5 33.9L22.9 35L22.3 36.2L21.8 37.4L21.4 38.6" fill="none" stroke="currentColor" stroke-width="3.8"/><path d="M38.9 48.2L39.2 47.1L39.3 46L39.4 44.9L39.5 43.7L39.4 42.6L39.3 41.4L39 40.2L38.7 39L38.4 37.8L37.9 36.6" fill="none" stroke="currentColor" stroke-width="3.8"/><path d="M35 31.7L34.2 30.7L33.3 29.7L32.3 28.8L31.3 28L30.2 27.2L29.1 26.5L28 25.9L26.8 25.3L25.6 24.8L24.4 24.4" fill="none" stroke="currentColor" stroke-width="3.8"/><path d="M14.8 41.9L15.9 42.2L17 42.3L18.1 42.4L19.3 42.5L20.4 42.4L21.6 42.3L22.8 42L24 41.7L25.2 41.4L26.4 40.9" fill="none" stroke="currentColor" stroke-width="3.8"/><path d="M31.3 38L32.3 37.2L33.3 36.3L34.2 35.3L35 34.3L35.8 33.2L36.5 32.1L37.1 31L37.7 29.8L38.2 28.6L38.6 27.4" fill="none" stroke="currentColor" stroke-width="3.8"/><path d="M21.1 17.8L20.8 18.9L20.7 20L20.6 21.1L20.5 22.3L20.6 23.4L20.7 24.6L21 25.8L21.3 27L21.6 28.2L22.1 29.4" fill="none" stroke="currentColor" stroke-width="3.8"/><path d="M25 34.3L25.8 35.3L26.7 36.3L27.7 37.2L28.7 38L29.8 38.8L30.9 39.5L32 40.1L33.2 40.7L34.4 41.2L35.6 41.6" fill="none" stroke="currentColor" stroke-width="3.8"/><circle cx="53.5" cy="10.5" r="3.4" fill="#c9702a"/></svg><span>Loop</span></a><nav class="aa-nav" aria-label="Loop"><a href="../prices/"><span class="aa-long">API prices</span><span class="aa-short">Prices</span></a><a href="../plans/"><span class="aa-long">AI plans</span><span class="aa-short">Plans</span></a><a href="../status/"><span class="aa-long">API status</span><span class="aa-short">Status</span></a><a href="../news/"><span class="aa-long">Latest</span><span class="aa-short">Latest</span></a><a href="../api/"><span class="aa-long">API</span><span class="aa-short">API</span></a><details class="aa-more"><summary aria-current="page">More</summary><div class="aa-more__menu"><a class="aa-con-m" href="../console/">Console</a><a href="../papers/"><span class="aa-long">Papers</span><span class="aa-short">Papers</span></a><a href="../deprecations/"><span class="aa-long">Deprecations</span><span class="aa-short">Deprecations</span></a><a href="../filings/"><span class="aa-long">China filings</span><span class="aa-short">China filings</span></a><a href="../policy/" aria-current="page"><span class="aa-long">AI policy</span><span class="aa-short">AI policy</span></a><a href="../push/"><span class="aa-long">Push</span><span class="aa-short">Push</span></a><a href="../opensource/"><span class="aa-long">Open source</span><span class="aa-short">Open source</span></a><a href="../capabilities/"><span class="aa-long">Capabilities</span><span class="aa-short">Capabilities</span></a><a href="../calc/">Cost calculator</a><a href="../embed/">Badges and embeds</a></div></details><span class="aa-ind" aria-hidden="true"></span></nav><span class="aa-sp"></span><div class="aa-side"><a class="aa-con" href="../console/">Console</a><button type="button" class="aa-theme" aria-label="Switch light or dark theme" title="Switch light or dark theme"><svg class="aa-ico aa-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><svg class="aa-ico aa-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M3.2 12.8l1.1-1.1M11.7 4.3l1.1-1.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button><a class="lang" href="../policy/zh/" hreflang="zh-CN" data-lang="zh"><span class="aa-long">中文</span><span class="aa-short">中</span></a><a class="aa-gh" href="https://github.com/LynShen-Team/loop"><svg class="aa-ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg><span>GitHub</span></a></div></div></header><script>(function(){var b=document.querySelector('.aa-bar');if(!b)return;var n=b.querySelector('.aa-nav'),i=b.querySelector('.aa-ind');
+function put(a,on){if(!a){i.style.opacity='0';return}i.style.opacity='1';i.style.width=a.offsetWidth-24+'px';i.style.transform='translateX('+(a.offsetLeft+12)+'px)'}
+var cur=n.querySelector('a[aria-current]');i.style.transition='none';put(cur);i.offsetWidth;i.style.transition='';
+n.addEventListener('pointerover',function(e){var a=e.target.closest('a');if(a)put(a)});n.addEventListener('pointerleave',function(){put(cur)});
+addEventListener('resize',function(){put(cur)});if(document.fonts)document.fonts.ready.then(function(){i.style.transition='none';put(cur);i.offsetWidth;i.style.transition=''});
+var s=function(){b.classList.toggle('is-scrolled',scrollY>4)};addEventListener('scroll',s,{passive:true});s();
+var t=b.querySelector('.aa-theme');t&&t.addEventListener('click',function(){var d=document.documentElement,dark=d.dataset.theme?d.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,nx=dark?'light':'dark';
+var go=function(){d.dataset.theme=nx;try{localStorage.setItem('aa-theme',nx)}catch(e){}};if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(go);else go()});
+b.querySelectorAll('a[data-lang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('lang',a.dataset.lang)}catch(e){}})})})();</script><div class="aa-tick" id="aa-tick" data-newest="1voldwi"><div class="aa-tick__in"><a class="aa-tick__lab" href="../news/">Latest</a><div class="aa-tick__vp"><div class="aa-tick__track"><div class="aa-tick__run"><a class="aa-tick__it" href="../news/#news_release-note_433cf9ba10"><b>Official</b><span>Context API: two new result statuses and a time budget for the whole request</span><time>5 Dec 14:19 UTC</time></a><span class="aa-tick__sep" aria-hidden="true"></span><a class="aa-tick__it is-hot" href="../news/#status_incident-opened_xai_ps_28040341f6ffcd7c"><b>Incident</b><span>xAI: API model outage</span><time>4 Dec 21:52 UTC</time></a><span class="aa-tick__sep" aria-hidden="true"></span><a class="aa-tick__it" href="../news/#news_release-note_d7360afc0a"><b>Official</b><span>How NVIDIA NIM Tuning Delivers 2x Throughput for Open Models</span><time>4 Dec 17:49 UTC</time></a><span class="aa-tick__sep" aria-hidden="true"></span><a class="aa-tick__it" href="../news/#news_release-note_1734fc7195"><b>Official</b><span>Measure GPU Compute Efficiency at Scale with NVIDIA Tensor Flop Utilization</span><time>4 Dec 16:00 UTC</time></a><span class="aa-tick__sep" aria-hidden="true"></span><a class="aa-tick__it" href="../news/#news_new-model_alibaba_qwen435b"><b>New model</b><i>unconfirmed</i><span>Qwen4-35B (Alibaba (Qwen)) spotted</span><time>4 Dec 02:12 UTC</time></a><span class="aa-tick__sep" aria-hidden="true"></span><a class="aa-tick__it" href="../news/#news_new-model_google_gemini4livetranslatemd"><b>New model</b><span>gemini-4-live-translate.md (Google) spotted</span><time>3 Dec 17:34 UTC</time></a><span class="aa-tick__sep" aria-hidden="true"></span><a class="aa-tick__it" href="../news/#news_new-model_google_gemini4livemd"><b>New model</b><span>gemini-4-live.md (Google) spotted</span><time>3 Dec 17:34 UTC</time></a><span class="aa-tick__sep" aria-hidden="true"></span><a class="aa-tick__it" href="../news/#news_new-model_minimax_minimaxm4"><b>New model</b><span>MiniMax-M4 (MiniMax) spotted</span><time>3 Dec 12:34 UTC</time></a><span class="aa-tick__sep" aria-hidden="true"></span><a class="aa-tick__it" href="../news/#news_new-model_alibaba_qwen435ba3b"><b>New model</b><span>Qwen4-35B-A3B-FP8 (Alibaba (Qwen)) spotted</span><time>3 Dec 02:46 UTC</time></a><span class="aa-tick__sep" aria-hidden="true"></span><a class="aa-tick__it" href="../news/#news_new-model_google_gemini4models"><b>New model</b><span>gemini-4-models (Google) spotted</span><time>2 Dec 19:19 UTC</time></a></div><div class="aa-tick__run" aria-hidden="true"><a class="aa-tick__it" href="../news/#news_release-note_433cf9ba10"><b>Official</b><span>Context API: two new result statuses and a time budget for the whole request</span><time>5 Dec 14:19 UTC</time></a><span class="aa-tick__sep" aria-hidden="true"></span><a class="aa-tick__it is-hot" href="../news/#status_incident-opened_xai_ps_28040341f6ffcd7c"><b>Incident</b><span>xAI: API model outage</span><time>4 Dec 21:52 UTC</time></a><span class="aa-tick__sep" aria-hidden="true"></span><a class="aa-tick__it" href="../news/#news_release-note_d7360afc0a"><b>Official</b><span>How NVIDIA NIM Tuning Delivers 2x Throughput for Open Models</span><time>4 Dec 17:49 UTC</time></a><span class="aa-tick__sep" aria-hidden="true"></span><a class="aa-tick__it" href="../news/#news_release-note_1734fc7195"><b>Official</b><span>Measure GPU Compute Efficiency at Scale with NVIDIA Tensor Flop Utilization</span><time>4 Dec 16:00 UTC</time></a><span class="aa-tick__sep" aria-hidden="true"></span><a class="aa-tick__it" href="../news/#news_new-model_alibaba_qwen435b"><b>New model</b><i>unconfirmed</i><span>Qwen4-35B (Alibaba (Qwen)) spotted</span><time>4 Dec 02:12 UTC</time></a><span class="aa-tick__sep" aria-hidden="true"></span><a class="aa-tick__it" href="../news/#news_new-model_google_gemini4livetranslatemd"><b>New model</b><span>gemini-4-live-translate.md (Google) spotted</span><time>3 Dec 17:34 UTC</time></a><span class="aa-tick__sep" aria-hidden="true"></span><a class="aa-tick__it" href="../news/#news_new-model_google_gemini4livemd"><b>New model</b><span>gemini-4-live.md (Google) spotted</span><time>3 Dec 17:34 UTC</time></a><span class="aa-tick__sep" aria-hidden="true"></span><a class="aa-tick__it" href="../news/#news_new-model_minimax_minimaxm4"><b>New model</b><span>MiniMax-M4 (MiniMax) spotted</span><time>3 Dec 12:34 UTC</time></a><span class="aa-tick__sep" aria-hidden="true"></span><a class="aa-tick__it" href="../news/#news_new-model_alibaba_qwen435ba3b"><b>New model</b><span>Qwen4-35B-A3B-FP8 (Alibaba (Qwen)) spotted</span><time>3 Dec 02:46 UTC</time></a><span class="aa-tick__sep" aria-hidden="true"></span><a class="aa-tick__it" href="../news/#news_new-model_google_gemini4models"><b>New model</b><span>gemini-4-models (Google) spotted</span><time>2 Dec 19:19 UTC</time></a></div></div></div><button type="button" class="aa-tick__x" aria-label="Hide the latest bar" title="Hide the latest bar"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div></div><script>(function(){var el=document.getElementById('aa-tick');if(!el)return;var key='aa-tick-off';
+try{if(localStorage.getItem(key)===el.dataset.newest){el.remove();return}}catch(e){}
+var lang=document.documentElement.lang.indexOf('zh')===0?'zh':'en',L=lang==='zh'?'正在直播':'Live now';
+var runs=el.querySelectorAll('.aa-tick__run'),now=Date.now(),live=0;
+runs.forEach(function(run){run.querySelectorAll('[data-s]').forEach(function(a){var s=Date.parse(a.dataset.s),e=a.dataset.e?Date.parse(a.dataset.e):s+7200000;if(now>=s&&now<=e){live=1;a.classList.add('is-live');a.querySelector('b').textContent=L;var t=a.querySelector('time');if(t)t.remove();if(a.dataset.watch&&!a.dataset.play){a.href=a.dataset.watch;a.target='_blank';a.rel='noopener'}var sep=a.nextElementSibling;run.insertBefore(a,run.firstChild);if(sep&&sep.classList.contains('aa-tick__sep')){run.insertBefore(sep,a.nextSibling)}}else if(now>e){a.style.display='none';var n=a.nextElementSibling;if(n&&n.classList.contains('aa-tick__sep'))n.style.display='none'}})});
+if(live)el.classList.add('has-live');
+var track=el.querySelector('.aa-tick__track'),w=runs[0].scrollWidth;track.style.setProperty('--aa-tick-dur',Math.max(30,Math.round(w/38))+'s');
+if(el.querySelector('.aa-tick__vp').clientWidth>=w)el.classList.add('is-short');
+el.querySelector('.aa-tick__x').addEventListener('click',function(){try{localStorage.setItem(key,el.dataset.newest)}catch(e){}el.classList.add('is-closing');setTimeout(function(){el.remove()},matchMedia('(prefers-reduced-motion: reduce)').matches?0:260)});
+})();</script>
+<main class="wrap">
+<div class="phead"><div class="rise"><h1>AI policy</h1><p class="lede">Laws, rules and official actions on AI in China, the EU and the US. Official sources only, each with its link.</p></div><p class="meta rise" style="--i:1">Updated 2026-12-05</p></div>
+
+<div class="chips rise" style="--i:2"><button type="button" class="chip" data-j="" aria-pressed="true">All<small>55</small></button><button type="button" class="chip" data-j="cn" aria-pressed="false">China<small>15</small></button><button type="button" class="chip" data-j="eu" aria-pressed="false">EU<small>16</small></button><button type="button" class="chip" data-j="us" aria-pressed="false">US<small>24</small></button></div>
+<div class="feed card rise" style="--i:3"><section class="mo"><h3>December 2026</h3><div><article class="it" id="eu-2026-12-02-regulation-eu-2024-1689-ai-act" data-j="eu"><span class="d">12-02</span><div><div class="tags"><span class="tag j">EU</span> <span class="tag">Takes effect</span> <span class="src">European Parliament and Council of the EU · applies</span></div><h4>AI Act: ban on AI nudification and CSAM tools applies; output-marking transition ends</h4><p class="o" title="Regulation (EU) 2024/1689 (AI Act) as amended by Regulation (EU) 2026/1744: new prohibition on AI-generated non-consensual intimate content and CSAM applies; Article 50(2) transition ends">Regulation (EU) 2024/1689 (AI Act) as amended by Regulation (EU) 2026/1744: new prohibition on AI-generated non-consensual intimate content and CSAM applies; Article 50(2) transition ends</p><p class="s">From this date the AI Act bans placing on the market or using AI systems whose purpose or design is to generate realistic intimate or sexual images/video/audio of identifiable people without consent, or child sexual abuse material (e.g. &quot;nudification&quot; apps). Generative AI systems already on the market before 2026-08-02 must also have machine-readable marking of outputs (Art. 50(2)) by this date.</p><a class="src" href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32026R1744" rel="nofollow noopener">Official text ↗</a></div></article></div></section><section class="mo"><h3>November 2026</h3><div><article class="it" id="us-2026-11-19-addressing-remote-access-to-advanced-semiconduct" data-j="us"><span class="d">11-19</span><div><div class="tags"><span class="tag j">US</span> <span class="tag">Export control</span> <span class="src">Bureau of Industry and Security, U.S. Department of Commerce · published</span></div><h4>Addressing Remote Access to Advanced Semiconductors</h4><p class="s">Interim final rule that extends export controls to overseas data centers that rent out large amounts of compute to companies headquartered in China (Country Group D:5) or Macau, and requires data centers, foundries and chip exporters to check who ultimately owns their customers. It targets cloud access used to train advanced models.</p><a class="src" href="https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors" rel="nofollow noopener">Official text ↗</a></div></article></div></section><section class="mo"><h3>October 2026</h3><div><article class="it" id="cn-2026-10-23-general-office-of-the-state-council" data-j="cn"><span class="d">10-23</span><div><div class="tags"><span class="tag j">China</span> <span class="tag">Guidance</span> <span class="src">国务院办公厅 · published</span></div><h4>General Office of the State Council: Opinions on adapting to AI development and building an employment-friendly development model</h4><p class="o" title="国务院办公厅关于适应人工智能技术发展助力构建就业友好型发展方式的意见">国务院办公厅关于适应人工智能技术发展助力构建就业友好型发展方式的意见</p><p class="s">State Council policy (Guobanfa [2026] No. 29, signed 2026-10-16) to expand AI-related jobs, support small firms adopting AI and soften job displacement from AI, using funds, loans and training programmes.</p><a class="src" href="https://www.gov.cn/zhengce/zhengceku/202610/content_7084108.htm" rel="nofollow noopener">Official text ↗</a></div></article><article class="it" id="eu-2026-10-19-first-harmonised-standard-supporting-the-ai" data-j="eu"><span class="d">10-19</span><div><div class="tags"><span class="tag j">EU</span> <span class="tag">Standard</span> <span class="src">European Commission · published</span></div><h4>First AI Act harmonised standard: EN 18286:2026 quality management systems</h4><p class="o" title="First harmonised standard supporting the AI Act published in the Official Journal (EN 18286:2026 Artificial intelligence - Quality management system for EU AI Act regulatory purposes; Commission Implementing Decision (EU) 2026/2274)">First harmonised standard supporting the AI Act published in the Official Journal (EN 18286:2026 Artificial intelligence - Quality management system for EU AI Act regulatory purposes; Commission Implementing Decision (EU) 2026/2274)</p><p class="s">The Commission referenced the CEN-CENELEC standard EN 18286 in the Official Journal, so providers of high-risk AI systems that follow it get a presumption of conformity with the AI Act&#39;s quality management system requirement (Article 17). It builds on ISO/IEC 42001 and ISO 9001.</p><a class="src" href="https://digital-strategy.ec.europa.eu/en/library/first-harmonised-standard-supporting-ai-act-published-official-journal" rel="nofollow noopener">Official text ↗</a></div></article></div></section><section class="mo"><h3>September 2026</h3><div><article class="it" id="us-2026-09-29-executive-order-14434-inaugurating-the-era" data-j="us"><span class="d">09-29</span><div><div class="tags"><span class="tag j">US</span> <span class="tag">Executive order</span> <span class="src">The White House · signed</span></div><h4>Executive Order 14434: Inaugurating the Era of Super Intelligence</h4><p class="s">Directs federal agencies to use the terms &quot;Super Intelligence&quot; / &quot;SI&quot; instead of &quot;Artificial Intelligence&quot; / &quot;AI&quot; in their non-statutory documents, keeping the existing statutory definition, and asks for proposed legislation defining the new term. Later federal documents (e.g. BIS rules, agency notices) use the new wording, which matters when searching official sources.</p><a class="src" href="https://www.federalregister.gov/documents/2026/10/02/2026-20321/inaugurating-the-era-of-super-intelligence" rel="nofollow noopener">Official text ↗</a></div></article></div></section><section class="mo"><h3>August 2026</h3><div><article class="it" id="eu-2026-08-02-regulation-eu-2024-1689-ai-act" data-j="eu"><span class="d">08-02</span><div><div class="tags"><span class="tag j">EU</span> <span class="tag">Takes effect</span> <span class="src">European Parliament and Council of the EU · applies</span></div><h4>Regulation (EU) 2024/1689 (AI Act): general date of application, including Article 50 transparency obligations</h4><p class="s">Most remaining AI Act provisions apply from this date, notably the transparency duties: telling users they are talking to an AI, marking AI-generated content in a machine-readable way, and labelling deepfakes. High-risk system obligations were moved later by the AI Omnibus (2027-12-02 for Annex III, 2028-08-02 for Annex I products).</p><a class="src" href="https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32024R1689" rel="nofollow noopener">Official text ↗</a></div></article></div></section><section class="mo"><h3>July 2026</h3><div><article class="it" id="eu-2026-07-20-guidelines-on-transparency-obligations-for-provi" data-j="eu"><span class="d">07-20</span><div><div class="tags"><span class="tag j">EU</span> <span class="tag">Guidance</span> <span class="tag e">effective 2026-08-02</span> <span class="src">European Commission · published</span></div><h4>Guidelines on transparency obligations for providers and deployers of AI systems</h4><p class="s">Commission guidelines explaining the scope of Article 50 AI Act duties (chatbot disclosure, marking of synthetic content, deepfake and AI-text labelling) for providers and deployers, ahead of their application on 2026-08-02.</p><a class="src" href="https://digital-strategy.ec.europa.eu/en/library/guidelines-transparency-obligations-providers-and-deployers-ai-systems" rel="nofollow noopener">Official text ↗</a></div></article><article class="it" id="eu-2026-07-09-commission-opinion-on-the-assessment-of" data-j="eu"><span class="d">07-09</span><div><div class="tags"><span class="tag j">EU</span> <span class="tag">Guidance</span> <span class="src">European Commission and AI Board · published</span></div><h4>Commission opinion on the assessment of the Code of Practice on Transparency of AI-generated Content</h4><p class="s">The Commission (8 July 2026) and the AI Board (9 July) found the voluntary Code of Practice on Transparency of AI-generated Content adequate for Articles 50(2), (4) and (5); providers of generative AI and deployers of deepfakes can sign it to show compliance, though signing is not conclusive proof.</p><a class="src" href="https://digital-strategy.ec.europa.eu/en/library/commission-opinion-assessment-code-practice-transparency-ai-generated-content" rel="nofollow noopener">Official text ↗</a></div></article><article class="it" id="eu-2026-07-08-regulation-eu-2026-1744-of-the" data-j="eu"><span class="d">07-08</span><div><div class="tags"><span class="tag j">EU</span> <span class="tag">Regulation</span> <span class="tag e">effective 2026-07-27</span> <span class="src">European Parliament and Council of the EU · adopted</span></div><h4>Digital Omnibus on AI: Regulation (EU) 2026/1744 amending the AI Act</h4><p class="o" title="Regulation (EU) 2026/1744 of the European Parliament and of the Council of 8 July 2026 amending Regulations (EU) 2024/1689, (EU) 2018/1139 and (EU) 2023/1230 as regards the simplification of the implementation of harmonised rules on artificial intelligence (Digital Omnibus on AI)">Regulation (EU) 2026/1744 of the European Parliament and of the Council of 8 July 2026 amending Regulations (EU) 2024/1689, (EU) 2018/1139 and (EU) 2023/1230 as regards the simplification of the implementation of harmonised rules on artificial intelligence (Digital Omnibus on AI)</p><p class="s">Amends the AI Act: delays high-risk obligations to 2027-12-02 (Annex III) and 2028-08-02 (Annex I products), adds a ban on AI nudification/CSAM generators from 2026-12-02, gives a 4-month marking transition for existing generative AI, lightens rules for smaller companies and clarifies the grace period. Published in the OJ on 2026-07-24, in force 2026-07-27.</p><a class="src" href="https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32026R1744" rel="nofollow noopener">Official text ↗</a></div></article><article class="it" id="us-2026-07-07-policy-statement-concerning-the-suppression-of" data-j="us"><span class="d">07-07</span><div><div class="tags"><span class="tag j">US</span> <span class="tag">Draft for comment</span> <span class="src">Federal Trade Commission · published</span></div><h4>Policy Statement Concerning the Suppression of Accuracy in Artificial Intelligence Systems</h4><p class="s">Proposed FTC policy statement saying that an AI company that secretly steers model outputs away from accurate answers (including to comply with state laws such as Colorado&#39;s AI Act) may be committing a deceptive practice under Section 5 of the FTC Act, unless it clearly discloses this. Comments were due 2026-07-31.</p><a class="src" href="https://www.federalregister.gov/documents/2026/07/07/2026-13628/policy-statement-concerning-the-suppression-of-accuracy-in-artificial-intelligence-systems" rel="nofollow noopener">Official text ↗</a></div></article><article class="it" id="cn-2026-07-02-gb-t-47863-2026-social-impact" data-j="cn"><span class="d">07-02</span><div><div class="tags"><span class="tag j">China</span> <span class="tag">Standard</span> <span class="tag e">effective 2026-11-01</span> <span class="src">国家市场监督管理总局、国家标准化管理委员会 · published</span></div><h4>GB/T 47863-2026 Social impact of generative AI applications - Compliance management guide for service providers</h4><p class="o" title="GB/T 47863-2026 生成式人工智能技术应用社会影响 服务提供者合规管理指南">GB/T 47863-2026 生成式人工智能技术应用社会影响 服务提供者合规管理指南</p><p class="s">Recommended (voluntary) national standard giving generative AI service providers a framework for managing compliance and social-impact risks; in force from 2026-11-01.</p><a class="src" href="https://openstd.samr.gov.cn/bzgk/gb/std_list?r=0.3&amp;page=1&amp;pageSize=50&amp;p.p1=0&amp;p.p2=%E7%94%9F%E6%88%90%E5%BC%8F%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD&amp;p.p90=circulation_date&amp;p.p91=desc" rel="nofollow noopener">Official text ↗</a></div></article></div></section><section class="mo"><h3>June 2026</h3><div><article class="it" id="us-2026-06-02-executive-order-14409-promoting-advanced-artific" data-j="us"><span class="d">06-02</span><div><div class="tags"><span class="tag j">US</span> <span class="tag">Executive order</span> <span class="src">The White House · signed</span></div><h4>Executive Order 14409: Promoting Advanced Artificial Intelligence Innovation and Security</h4><p class="s">Orders agencies to harden federal and critical-infrastructure systems with AI-enabled cyber defense, and has NSA, CISA, Treasury and NIST build a classified benchmark for &quot;covered frontier models&quot; with strong cyber capabilities plus a voluntary framework for developers to give the government pre-release access (up to 30 days). It states that no mandatory licensing of model releases is created.</p><a class="src" href="https://www.federalregister.gov/documents/2026/06/05/2026-11415/promoting-advanced-artificial-intelligence-innovation-and-security" rel="nofollow noopener">Official text ↗</a></div></article></div></section><section class="mo"><h3>May 2026</h3><div><article class="it" id="cn-2026-05-08-implementation-opinions-on-the-regulated-applica" data-j="cn"><span class="d">05-08</span><div><div class="tags"><span class="tag j">China</span> <span class="tag">Guidance</span> <span class="src">国家互联网信息办公室、国家发展和改革委员会、工业和信息化部等 · published</span></div><h4>Implementation Opinions on the Regulated Application and Innovative Development of AI Agents</h4><p class="o" title="智能体规范应用与创新发展实施意见">智能体规范应用与创新发展实施意见</p><p class="s">National policy on AI agents: promotes agent tooling, standards and use cases, and sets up tiered governance, with filing, testing and product recall for agents in sensitive sectors and self-testing plus platform management for low-risk uses.</p><a class="src" href="https://www.cac.gov.cn/2026-05/08/c_1779979789523320.htm" rel="nofollow noopener">Official text ↗</a></div></article></div></section><section class="mo"><h3>April 2026</h3><div><article class="it" id="cn-2026-04-10-interim-measures-for-the-administration-of" data-j="cn"><span class="d">04-10</span><div><div class="tags"><span class="tag j">China</span> <span class="tag">Regulation</span> <span class="tag e">effective 2026-07-15</span> <span class="src">国家互联网信息办公室、国家发展和改革委员会、工业和信息化部、公安部、国家市场监督管理总局 · published</span></div><h4>Interim Measures for the Administration of Anthropomorphic AI Interaction Services</h4><p class="o" title="人工智能拟人化互动服务管理暂行办法">人工智能拟人化互动服务管理暂行办法</p><p class="s">CAC Order No. 21: regulates AI companion-style services that simulate a human personality for ongoing emotional interaction (customer service, Q&amp;A, work and study assistants are excluded). Providers need security assessments and algorithm filing, and app stores must check compliance; fines up to RMB 200,000.</p><a class="src" href="https://www.cac.gov.cn/2026-04/10/c_1777558395078289.htm" rel="nofollow noopener">Official text ↗</a></div></article></div></section><section class="mo"><h3>March 2026</h3><div><article class="it" id="cn-2026-03-20-measures-for-ai-science-and-technology" data-j="cn"><span class="d">03-20</span><div><div class="tags"><span class="tag j">China</span> <span class="tag">Regulation</span> <span class="src">工业和信息化部等十部门 · signed</span></div><h4>Measures for AI Science and Technology Ethics Review and Services (Trial)</h4><p class="o" title="人工智能科技伦理审查与服务办法（试行）">人工智能科技伦理审查与服务办法（试行）</p><p class="s">Ten-ministry measures (MIIT-led, Gongxinbulianke [2026] No. 75, published on gov.cn 2026-04-03) setting up ethics review for AI research and development activities and encouraging technical tools to manage AI ethics risks.</p><a class="src" href="https://www.gov.cn/zhengce/zhengceku/202604/content_7064646.htm" rel="nofollow noopener">Official text ↗</a></div></article></div></section><section class="mo"><h3>January 2026</h3><div><article class="it" id="us-2026-01-15-revision-to-license-review-policy-for" data-j="us"><span class="d">01-15</span><div><div class="tags"><span class="tag j">US</span> <span class="tag">Export control</span> <span class="src">Bureau of Industry and Security, U.S. Department of Commerce · published</span></div><h4>Revision to License Review Policy for Advanced Computing Commodities</h4><p class="s">Changes the license review policy for exports to China and Macau of Nvidia H200-class and less advanced AI chips from presumption of denial to case-by-case, if the exporter certifies U.S. supply is sufficient, the buyer has security procedures and the chip is independently tested in the U.S.</p><a class="src" href="https://www.federalregister.gov/documents/2026/01/15/2026-00789/revision-to-license-review-policy-for-advanced-computing-commodities" rel="nofollow noopener">Official text ↗</a></div></article><article class="it" id="us-2026-01-08-request-for-information-regarding-security-consi" data-j="us"><span class="d">01-08</span><div><div class="tags"><span class="tag j">US</span> <span class="tag">Draft for comment</span> <span class="src">Center for AI Standards and Innovation (CAISI), NIST, U.S. Department of Commerce · published</span></div><h4>Request for Information Regarding Security Considerations for Artificial Intelligence Agents</h4><p class="s">NIST&#39;s CAISI asks industry for practices to measure and improve the security of AI agent systems (hijacking, backdoors and other exploits); input feeds future agent security guidance. Comments closed 2026-03-09.</p><a class="src" href="https://www.federalregister.gov/documents/2026/01/08/2026-00206/request-for-information-regarding-security-considerations-for-artificial-intelligence-agents" rel="nofollow noopener">Official text ↗</a></div></article></div></section><section class="mo"><h3>December 2025</h3><div><article class="it" id="us-2025-12-11-executive-order-14365-ensuring-a-national" data-j="us"><span class="d">12-11</span><div><div class="tags"><span class="tag j">US</span> <span class="tag">Executive order</span> <span class="src">The White House · signed</span></div><h4>Executive Order 14365: Ensuring a National Policy Framework for Artificial Intelligence</h4><p class="s">Aims for a single, light-touch national AI policy and pushes back on state AI laws seen as burdensome, including through federal litigation and funding conditions, and calls for a federal legislative proposal that would preempt conflicting state rules.</p><a class="src" href="https://www.federalregister.gov/documents/2025/12/16/2025-23092/ensuring-a-national-policy-framework-for-artificial-intelligence" rel="nofollow noopener">Official text ↗</a></div></article></div></section><section class="mo"><h3>November 2025</h3><div><article class="it" id="us-2025-11-24-executive-order-14363-launching-the-genesis" data-j="us"><span class="d">11-24</span><div><div class="tags"><span class="tag j">US</span> <span class="tag">Executive order</span> <span class="src">The White House · signed</span></div><h4>Executive Order 14363: Launching the Genesis Mission</h4><p class="s">Launches a Department of Energy-led national effort to build an AI platform on federal supercomputers and scientific datasets to speed up scientific discovery, with partners from national labs, academia and industry.</p><a class="src" href="https://www.federalregister.gov/documents/2025/11/28/2025-21665/launching-the-genesis-mission" rel="nofollow noopener">Official text ↗</a></div></article><article class="it" id="eu-2025-11-19-digital-omnibus-on-ai-regulation-proposal" data-j="eu"><span class="d">11-19</span><div><div class="tags"><span class="tag j">EU</span> <span class="tag">Draft for comment</span> <span class="src">European Commission · published</span></div><h4>Digital Omnibus on AI Regulation Proposal</h4><p class="s">Commission legislative proposal (COM(2025) 836) to simplify and delay parts of the AI Act, part of the wider digital omnibus package; it became Regulation (EU) 2026/1744.</p><a class="src" href="https://digital-strategy.ec.europa.eu/en/library/digital-omnibus-ai-regulation-proposal" rel="nofollow noopener">Official text ↗</a></div></article></div></section><section class="mo"><h3>October 2025</h3><div><article class="it" id="cn-2025-10-28-decision-of-the-npc-standing-committee" data-j="cn"><span class="d">10-28</span><div><div class="tags"><span class="tag j">China</span> <span class="tag">Law</span> <span class="src">全国人民代表大会常务委员会 · adopted</span></div><h4>Decision of the NPC Standing Committee amending the Cybersecurity Law of the PRC</h4><p class="o" title="全国人民代表大会常务委员会关于修改《中华人民共和国网络安全法》的决定（修正后的《中华人民共和国网络安全法》）">全国人民代表大会常务委员会关于修改《中华人民共和国网络安全法》的决定（修正后的《中华人民共和国网络安全法》）</p><p class="s">The amended Cybersecurity Law adds an article on AI: the state supports basic AI research, training data and compute infrastructure, AI ethics rules, and risk monitoring and safety oversight. It also raises fines for security failures.</p><a class="src" href="https://www.cac.gov.cn/2025-12/29/c_1768735112911946.htm" rel="nofollow noopener">Official text ↗</a></div></article></div></section><section class="mo"><h3>August 2025</h3><div><article class="it" id="cn-2025-08-26-state-council-opinions-on-deepening-the" data-j="cn"><span class="d">08-26</span><div><div class="tags"><span class="tag j">China</span> <span class="tag">Guidance</span> <span class="src">国务院 · published</span></div><h4>State Council Opinions on Deepening the &quot;AI+&quot; Initiative</h4><p class="o" title="国务院关于深入实施“人工智能+”行动的意见">国务院关于深入实施“人工智能+”行动的意见</p><p class="s">State Council top-level plan (Guofa [2025] No. 11, signed 2025-08-21) to integrate AI into science, industry, consumption, public services and governance, with support for models, compute, data and open source.</p><a class="src" href="https://www.gov.cn/zhengce/content/202508/content_7037861.htm" rel="nofollow noopener">Official text ↗</a></div></article><article class="it" id="eu-2025-08-02-regulation-eu-2024-1689-ai-act" data-j="eu"><span class="d">08-02</span><div><div class="tags"><span class="tag j">EU</span> <span class="tag">Takes effect</span> <span class="src">European Parliament and Council of the EU · applies</span></div><h4>Regulation (EU) 2024/1689 (AI Act): obligations for providers of general-purpose AI models apply</h4><p class="s">From this date providers of general-purpose AI models placed on the EU market must keep technical documentation, share information with downstream providers, have a copyright policy and publish a training-content summary; models with systemic risk have extra safety duties. Governance and penalty rules also start; models already on the market before this date have until 2027-08-02.</p><a class="src" href="https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32024R1689" rel="nofollow noopener">Official text ↗</a></div></article></div></section><section class="mo"><h3>July 2025</h3><div><article class="it" id="eu-2025-07-24-explanatory-notice-and-template-for-the" data-j="eu"><span class="d">07-24</span><div><div class="tags"><span class="tag j">EU</span> <span class="tag">Guidance</span> <span class="tag e">effective 2025-08-02</span> <span class="src">European Commission · published</span></div><h4>Explanatory Notice and Template for the Public Summary of Training Content for general-purpose AI models</h4><p class="s">Mandatory template GPAI providers use to publish a summary of their training data, including main datasets, top domain names scraped and how copyright opt-outs were respected.</p><a class="src" href="https://digital-strategy.ec.europa.eu/en/library/explanatory-notice-and-template-public-summary-training-content-general-purpose-ai-models" rel="nofollow noopener">Official text ↗</a></div></article><article class="it" id="us-2025-07-23-executive-order-14319-preventing-woke-ai" data-j="us"><span class="d">07-23</span><div><div class="tags"><span class="tag j">US</span> <span class="tag">Executive order</span> <span class="src">The White House · signed</span></div><h4>Executive Order 14319: Preventing Woke AI in the Federal Government</h4><p class="s">Requires federal agencies to procure only large language models that meet &quot;truth-seeking&quot; and &quot;ideological neutrality&quot; principles, with OMB guidance to follow; this affects model vendors selling to the U.S. government.</p><a class="src" href="https://www.federalregister.gov/documents/2025/07/28/2025-14217/preventing-woke-ai-in-the-federal-government" rel="nofollow noopener">Official text ↗</a></div></article><article class="it" id="us-2025-07-23-executive-order-14320-promoting-the-export" data-j="us"><span class="d">07-23</span><div><div class="tags"><span class="tag j">US</span> <span class="tag">Executive order</span> <span class="src">The White House · signed</span></div><h4>Executive Order 14320: Promoting the Export of the American AI Technology Stack</h4><p class="s">Sets up a Commerce-run program to promote full-stack American AI export packages (chips, cloud, models, applications) to allies, using federal financing tools.</p><a class="src" href="https://www.federalregister.gov/documents/2025/07/28/2025-14218/promoting-the-export-of-the-american-ai-technology-stack" rel="nofollow noopener">Official text ↗</a></div></article><article class="it" id="us-2025-07-23-winning-the-race-america-s-ai" data-j="us"><span class="d">07-23</span><div><div class="tags"><span class="tag j">US</span> <span class="tag">Guidance</span> <span class="src">The White House · published</span></div><h4>Winning the Race: America&#39;s AI Action Plan</h4><p class="s">The administration&#39;s AI policy roadmap with about 90 federal actions across innovation, infrastructure and international diplomacy/security, such as cutting regulation, encouraging open-weight models, faster data-center permitting and exporting U.S. AI.</p><a class="src" href="https://www.whitehouse.gov/articles/2025/07/white-house-unveils-americas-ai-action-plan/" rel="nofollow noopener">Official text ↗</a></div></article><article class="it" id="eu-2025-07-18-guidelines-on-the-scope-of-obligations" data-j="eu"><span class="d">07-18</span><div><div class="tags"><span class="tag j">EU</span> <span class="tag">Guidance</span> <span class="tag e">effective 2025-08-02</span> <span class="src">European Commission · published</span></div><h4>Guidelines on the scope of obligations for providers of general-purpose AI models under the AI Act</h4><p class="s">Explains which models count as general-purpose AI (including a training-compute indicator), who is a provider (including fine-tuners), open-source exemptions and when models carry systemic risk.</p><a class="src" href="https://digital-strategy.ec.europa.eu/en/library/guidelines-scope-obligations-providers-general-purpose-ai-models-under-ai-act" rel="nofollow noopener">Official text ↗</a></div></article><article class="it" id="eu-2025-07-10-the-general-purpose-ai-code-of" data-j="eu"><span class="d">07-10</span><div><div class="tags"><span class="tag j">EU</span> <span class="tag">Guidance</span> <span class="src">European Commission (AI Office), drafted by independent experts · published</span></div><h4>The General-Purpose AI Code of Practice</h4><p class="s">Voluntary code with three chapters (transparency, copyright, safety and security) that GPAI model providers can sign to show compliance with AI Act obligations; the Commission and AI Board judged it adequate.</p><a class="src" href="https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai" rel="nofollow noopener">Official text ↗</a></div></article></div></section><section class="mo"><h3>May 2025</h3><div><article class="it" id="us-2025-05-19-tools-to-address-known-exploitation-by" data-j="us"><span class="d">05-19</span><div><div class="tags"><span class="tag j">US</span> <span class="tag">Law</span> <span class="tag e">effective 2026-05-19</span> <span class="src">U.S. Congress (Public Law 119-12) · signed</span></div><h4>Tools to Address Known Exploitation by Immobilizing Technological Deepfakes on Websites and Networks Act (TAKE IT DOWN Act)</h4><p class="s">Federal law making it a crime to publish non-consensual intimate images, including AI-generated deepfakes, and requiring covered online platforms to set up a notice-and-removal process (take down within 48 hours) within one year of enactment.</p><a class="src" href="https://www.govinfo.gov/content/pkg/PLAW-119publ12/html/PLAW-119publ12.htm" rel="nofollow noopener">Official text ↗</a></div></article><article class="it" id="us-2025-05-13-department-of-commerce-announces-rescission-of" data-j="us"><span class="d">05-13</span><div><div class="tags"><span class="tag j">US</span> <span class="tag">Export control</span> <span class="src">Bureau of Industry and Security, U.S. Department of Commerce · published</span></div><h4>Department of Commerce Announces Rescission of Biden-Era Artificial Intelligence Diffusion Rule, Strengthens Chip-Related Export Controls</h4><p class="s">BIS said it would not enforce the January 2025 AI Diffusion Rule and would formally rescind and replace it, and issued guidance warning that using certain Huawei Ascend chips may breach U.S. export controls and that letting U.S. chips train or run Chinese AI models carries risk; it also added licensing for AI chip exports to Malaysia and Thailand.</p><a class="src" href="https://www.bis.gov/press-release/department-commerce-announces-rescission-biden-era-artificial-intelligence-diffusion-rule-strengthens" rel="nofollow noopener">Official text ↗</a></div></article></div></section><section class="mo"><h3>April 2025</h3><div><article class="it" id="cn-2025-04-25-gb-t-45654-2025-cybersecurity-technology" data-j="cn"><span class="d">04-25</span><div><div class="tags"><span class="tag j">China</span> <span class="tag">Standard</span> <span class="tag e">effective 2025-11-01</span> <span class="src">国家市场监督管理总局、国家标准化管理委员会 · published</span></div><h4>GB/T 45654-2025: basic security requirements for generative AI services</h4><p class="o" title="GB/T 45654-2025 网络安全技术 生成式人工智能服务安全基本要求（同批：GB/T 45652-2025 生成式人工智能预训练和优化训练数据安全规范；GB/T 45674-2025 生成式人工智能数据标注安全规范）">GB/T 45654-2025 网络安全技术 生成式人工智能服务安全基本要求（同批：GB/T 45652-2025 生成式人工智能预训练和优化训练数据安全规范；GB/T 45674-2025 生成式人工智能数据标注安全规范）</p><p class="s">Three recommended national standards that turn China&#39;s generative AI security rules into checkable requirements for training data sources, data annotation, model security and service operation; commonly used as the reference for security self-assessments.</p><a class="src" href="https://openstd.samr.gov.cn/bzgk/gb/std_list?r=0.3&amp;page=1&amp;pageSize=50&amp;p.p1=0&amp;p.p2=%E7%94%9F%E6%88%90%E5%BC%8F%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD&amp;p.p90=circulation_date&amp;p.p91=desc" rel="nofollow noopener">Official text ↗</a></div></article><article class="it" id="cn-2025-04-23-measures-for-ai-meteorological-application-servi" data-j="cn"><span class="d">04-23</span><div><div class="tags"><span class="tag j">China</span> <span class="tag">Regulation</span> <span class="tag e">effective 2025-06-01</span> <span class="src">中国气象局、国家互联网信息办公室 · signed</span></div><h4>Measures for AI Meteorological Application Services</h4><p class="o" title="人工智能气象应用服务办法">人工智能气象应用服务办法</p><p class="s">CMA Order No. 45: sector rules for using AI to provide weather forecasts and other meteorological services, covering data, models and service quality.</p><a class="src" href="https://www.cac.gov.cn/2025-04/30/c_1747718893685033.htm" rel="nofollow noopener">Official text ↗</a></div></article><article class="it" id="eu-2025-04-09-the-ai-continent-action-plan" data-j="eu"><span class="d">04-09</span><div><div class="tags"><span class="tag j">EU</span> <span class="tag">Guidance</span> <span class="src">European Commission · published</span></div><h4>The AI Continent Action Plan</h4><p class="s">Commission strategy (COM(2025) 165) to boost EU AI capacity: AI factories and gigafactories, more data and compute, skills, and help for businesses to comply with the AI Act (AI Act Service Desk).</p><a class="src" href="https://digital-strategy.ec.europa.eu/en/library/ai-continent-action-plan" rel="nofollow noopener">Official text ↗</a></div></article><article class="it" id="us-2025-04-03-m-25-21-accelerating-federal-use" data-j="us"><span class="d">04-03</span><div><div class="tags"><span class="tag j">US</span> <span class="tag">Guidance</span> <span class="src">Office of Management and Budget, Executive Office of the President · signed</span></div><h4>M-25-21: Accelerating Federal Use of AI through Innovation, Governance, and Public Trust</h4><p class="s">OMB memo telling federal agencies how to adopt AI faster while managing &quot;high-impact&quot; uses with minimum risk practices; it replaces the 2024 memo M-24-10 and shapes what AI vendors to government must support.</p><a class="src" href="https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-21-Accelerating-Federal-Use-of-AI-through-Innovation-Governance-and-Public-Trust.pdf" rel="nofollow noopener">Official text ↗</a></div></article></div></section><section class="mo"><h3>March 2025</h3><div><article class="it" id="cn-2025-03-14-measures-for-labeling-ai-generated-synthetic" data-j="cn"><span class="d">03-14</span><div><div class="tags"><span class="tag j">China</span> <span class="tag">Regulation</span> <span class="tag e">effective 2025-09-01</span> <span class="src">国家互联网信息办公室、工业和信息化部、公安部、国家广播电视总局 · published</span></div><h4>Measures for Labeling AI-Generated Synthetic Content</h4><p class="o" title="人工智能生成合成内容标识办法">人工智能生成合成内容标识办法</p><p class="s">Requires AI content generators to add visible labels and implicit labels (metadata, optionally watermarks) to AI-generated text, images, audio, video and virtual scenes, and requires distribution platforms to detect and flag such content.</p><a class="src" href="https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm" rel="nofollow noopener">Official text ↗</a></div></article><article class="it" id="cn-2025-03-13-measures-for-the-security-management-of" data-j="cn"><span class="d">03-13</span><div><div class="tags"><span class="tag j">China</span> <span class="tag">Regulation</span> <span class="tag e">effective 2025-06-01</span> <span class="src">国家互联网信息办公室、公安部 · signed</span></div><h4>Measures for the Security Management of Facial Recognition Technology Applications</h4><p class="o" title="人脸识别技术应用安全管理办法">人脸识别技术应用安全管理办法</p><p class="s">CAC Order No. 19: rules for processing face data with facial recognition, including consent, necessity, alternatives to face verification and filing for large-scale use; face-data use for R&amp;D and algorithm training is excluded.</p><a class="src" href="https://www.cac.gov.cn/2025-03/21/c_1744174262156096.htm" rel="nofollow noopener">Official text ↗</a></div></article></div></section><section class="mo"><h3>February 2025</h3><div><article class="it" id="cn-2025-02-28-gb-45438-2025-cybersecurity-technology-labeling" data-j="cn"><span class="d">02-28</span><div><div class="tags"><span class="tag j">China</span> <span class="tag">Standard</span> <span class="tag e">effective 2025-09-01</span> <span class="src">国家市场监督管理总局、国家标准化管理委员会 · published</span></div><h4>GB 45438-2025 Cybersecurity technology - Labeling method for content generated by artificial intelligence</h4><p class="o" title="GB 45438-2025 网络安全技术 人工智能生成合成内容标识方法">GB 45438-2025 网络安全技术 人工智能生成合成内容标识方法</p><p class="s">Mandatory national standard specifying how explicit and implicit (metadata) labels must be applied to AI-generated content, the technical companion to the CAC labeling measures.</p><a class="src" href="https://openstd.samr.gov.cn/bzgk/gb/newGbInfo?hcno=F32EA2A561F1886CD8D606513512D547" rel="nofollow noopener">Official text ↗</a></div></article><article class="it" id="eu-2025-02-06-guidelines-on-the-ai-system-definition" data-j="eu"><span class="d">02-06</span><div><div class="tags"><span class="tag j">EU</span> <span class="tag">Guidance</span> <span class="src">European Commission · published</span></div><h4>Guidelines on the AI system definition of the AI Act</h4><p class="s">Non-binding guidelines helping companies decide whether their software counts as an &quot;AI system&quot; and therefore falls under the AI Act.</p><a class="src" href="https://digital-strategy.ec.europa.eu/en/library/commission-publishes-guidelines-ai-system-definition-facilitate-first-ai-acts-rules-application" rel="nofollow noopener">Official text ↗</a></div></article><article class="it" id="eu-2025-02-04-guidelines-on-prohibited-artificial-intelligence" data-j="eu"><span class="d">02-04</span><div><div class="tags"><span class="tag j">EU</span> <span class="tag">Guidance</span> <span class="src">European Commission · published</span></div><h4>Guidelines on prohibited artificial intelligence (AI) practices, as defined by the AI Act</h4><p class="s">Explains with examples the banned AI practices (harmful manipulation, social scoring, untargeted face scraping, workplace emotion recognition, etc.) that apply from 2025-02-02.</p><a class="src" href="https://digital-strategy.ec.europa.eu/en/library/commission-publishes-guidelines-prohibited-artificial-intelligence-ai-practices-defined-ai-act" rel="nofollow noopener">Official text ↗</a></div></article><article class="it" id="eu-2025-02-02-regulation-eu-2024-1689-ai-act" data-j="eu"><span class="d">02-02</span><div><div class="tags"><span class="tag j">EU</span> <span class="tag">Takes effect</span> <span class="src">European Parliament and Council of the EU · applies</span></div><h4>Regulation (EU) 2024/1689 (AI Act): Chapters I and II apply (prohibited AI practices and AI literacy)</h4><p class="s">First AI Act obligations apply: eight AI practices are banned in the EU, and providers and deployers must ensure sufficient AI literacy among staff who use AI systems.</p><a class="src" href="https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32024R1689" rel="nofollow noopener">Official text ↗</a></div></article></div></section><section class="mo"><h3>January 2025</h3><div><article class="it" id="us-2025-01-29-copyright-and-artificial-intelligence-part-2" data-j="us"><span class="d">01-29</span><div><div class="tags"><span class="tag j">US</span> <span class="tag">Guidance</span> <span class="src">U.S. Copyright Office · published</span></div><h4>Copyright and Artificial Intelligence, Part 2: Copyrightability</h4><p class="s">Copyright Office report concluding that purely AI-generated material is not protected, while human creative contributions (selection, arrangement, modification) can be; prompts alone are generally not enough. Part 3 on training data was released only as a pre-publication version (2025-05-09).</p><a class="src" href="https://www.copyright.gov/ai/" rel="nofollow noopener">Official text ↗</a></div></article><article class="it" id="us-2025-01-23-executive-order-14179-removing-barriers-to" data-j="us"><span class="d">01-23</span><div><div class="tags"><span class="tag j">US</span> <span class="tag">Executive order</span> <span class="src">The White House · signed</span></div><h4>Executive Order 14179: Removing Barriers to American Leadership in Artificial Intelligence</h4><p class="s">Revokes policies seen as hindering AI innovation, orders review of actions taken under the revoked EO 14110, and requires an AI action plan within 180 days.</p><a class="src" href="https://www.federalregister.gov/documents/2025/01/31/2025-02172/removing-barriers-to-american-leadership-in-artificial-intelligence" rel="nofollow noopener">Official text ↗</a></div></article><article class="it" id="us-2025-01-20-executive-order-14148-initial-rescissions-of" data-j="us"><span class="d">01-20</span><div><div class="tags"><span class="tag j">US</span> <span class="tag">Executive order</span> <span class="src">The White House · signed</span></div><h4>Executive Order 14148: Initial Rescissions of Harmful Executive Orders and Actions</h4><p class="s">Among many rescissions, revokes EO 14110 on safe, secure and trustworthy AI, ending its reporting duties for developers of large dual-use foundation models.</p><a class="src" href="https://www.federalregister.gov/documents/2025/01/28/2025-01901/initial-rescissions-of-harmful-executive-orders-and-actions" rel="nofollow noopener">Official text ↗</a></div></article><article class="it" id="us-2025-01-15-framework-for-artificial-intelligence-diffusion" data-j="us"><span class="d">01-15</span><div><div class="tags"><span class="tag j">US</span> <span class="tag">Export control</span> <span class="tag e">effective 2025-01-13</span> <span class="src">Bureau of Industry and Security, U.S. Department of Commerce · published</span></div><h4>Framework for Artificial Intelligence Diffusion</h4><p class="s">Interim final rule that set worldwide tiered licensing for advanced AI chips and, for the first time, controlled the weights of certain advanced closed-weight AI models, with new license exceptions and data-center authorizations for trusted destinations. Compliance dates were later dropped when the administration announced it would rescind the rule (May 2025).</p><a class="src" href="https://www.federalregister.gov/documents/2025/01/15/2025-00636/framework-for-artificial-intelligence-diffusion" rel="nofollow noopener">Official text ↗</a></div></article></div></section><section class="mo"><h3>December 2024</h3><div><article class="it" id="us-2024-12-05-foreign-produced-direct-product-rule-additions" data-j="us"><span class="d">12-05</span><div><div class="tags"><span class="tag j">US</span> <span class="tag">Export control</span> <span class="tag e">effective 2024-12-02</span> <span class="src">Bureau of Industry and Security, U.S. Department of Commerce · published</span></div><h4>Foreign-Produced Direct Product Rule Additions, and Refinements to Controls for Advanced Computing and Semiconductor Manufacturing Items</h4><p class="s">Adds controls on high-bandwidth memory (HBM) used in AI accelerators, more chipmaking equipment and new foreign direct product rules, tightening China&#39;s access to AI hardware.</p><a class="src" href="https://www.federalregister.gov/documents/2024/12/05/2024-28270/foreign-produced-direct-product-rule-additions-and-refinements-to-controls-for-advanced-computing" rel="nofollow noopener">Official text ↗</a></div></article></div></section><section class="mo"><h3>July 2024</h3><div><article class="it" id="us-2024-07-26-artificial-intelligence-risk-management-framewor" data-j="us"><span class="d">07-26</span><div><div class="tags"><span class="tag j">US</span> <span class="tag">Guidance</span> <span class="src">National Institute of Standards and Technology (NIST) · published</span></div><h4>Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1)</h4><p class="s">Voluntary NIST companion to the AI RMF listing risks specific to generative AI (e.g. confabulation, harmful content, data privacy, IP) and suggested actions for developers and deployers.</p><a class="src" href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence" rel="nofollow noopener">Official text ↗</a></div></article><article class="it" id="eu-2024-07-12-regulation-eu-2024-1689-of-the" data-j="eu"><span class="d">07-12</span><div><div class="tags"><span class="tag j">EU</span> <span class="tag">Regulation</span> <span class="tag e">effective 2024-08-01</span> <span class="src">European Parliament and Council of the EU · published</span></div><h4>AI Act (Regulation (EU) 2024/1689) published in the Official Journal</h4><p class="o" title="Regulation (EU) 2024/1689 of the European Parliament and of the Council of 13 June 2024 laying down harmonised rules on artificial intelligence and amending Regulations (EC) No 300/2008, (EU) No 167/2013, (EU) No 168/2013, (EU) 2018/858, (EU) 2018/1139 and (EU) 2019/2144 and Directives 2014/90/EU, (EU) 2016/797 and (EU) 2020/1828 (Artificial Intelligence Act)">Regulation (EU) 2024/1689 of the European Parliament and of the Council of 13 June 2024 laying down harmonised rules on artificial intelligence and amending Regulations (EC) No 300/2008, (EU) No 167/2013, (EU) No 168/2013, (EU) 2018/858, (EU) 2018/1139 and (EU) 2019/2144 and Directives 2014/90/EU, (EU) 2016/797 and (EU) 2020/1828 (Artificial Intelligence Act)</p><p class="s">The EU&#39;s horizontal AI law: risk-based rules covering banned practices, high-risk systems, transparency duties and general-purpose AI models, applying to anyone placing AI on the EU market. Signed 2024-06-13, published in the OJ 2024-07-12, in force 2024-08-01 with staggered application dates.</p><a class="src" href="https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32024R1689" rel="nofollow noopener">Official text ↗</a></div></article></div></section><section class="mo"><h3>October 2023</h3><div><article class="it" id="us-2023-10-30-executive-order-14110-safe-secure-and" data-j="us"><span class="d">10-30</span><div><div class="tags"><span class="tag j">US</span> <span class="tag">Executive order</span> <span class="src">The White House · signed</span></div><h4>Executive Order 14110: Safe, Secure, and Trustworthy Development and Use of Artificial Intelligence</h4><p class="s">Biden-era order that required developers of large dual-use foundation models to report training runs and red-team results to the government and tasked NIST and other agencies with AI safety guidance. Revoked on 2025-01-20.</p><a class="src" href="https://www.federalregister.gov/documents/2023/11/01/2023-24283/safe-secure-and-trustworthy-development-and-use-of-artificial-intelligence" rel="nofollow noopener">Official text ↗</a></div></article><article class="it" id="us-2023-10-25-implementation-of-additional-export-controls-cer" data-j="us"><span class="d">10-25</span><div><div class="tags"><span class="tag j">US</span> <span class="tag">Export control</span> <span class="tag e">effective 2023-11-17</span> <span class="src">Bureau of Industry and Security, U.S. Department of Commerce · published</span></div><h4>Additional export controls on advanced computing items and supercomputers</h4><p class="o" title="Implementation of Additional Export Controls: Certain Advanced Computing Items; Supercomputer and Semiconductor End Use; Updates and Corrections">Implementation of Additional Export Controls: Certain Advanced Computing Items; Supercomputer and Semiconductor End Use; Updates and Corrections</p><p class="s">Tightens the October 2022 AI chip controls by using performance-density thresholds that caught chips like Nvidia&#39;s A800/H800, and widens the country scope; the basis of later U.S. AI chip restrictions.</p><a class="src" href="https://www.federalregister.gov/documents/2023/10/25/2023-23055/implementation-of-additional-export-controls-certain-advanced-computing-items-supercomputer-and" rel="nofollow noopener">Official text ↗</a></div></article></div></section><section class="mo"><h3>September 2023</h3><div><article class="it" id="cn-2023-09-07-measures-for-science-and-technology-ethics" data-j="cn"><span class="d">09-07</span><div><div class="tags"><span class="tag j">China</span> <span class="tag">Regulation</span> <span class="tag e">effective 2023-12-01</span> <span class="src">科学技术部等十部门 · signed</span></div><h4>Measures for Science and Technology Ethics Review (Trial)</h4><p class="o" title="科技伦理审查办法（试行）">科技伦理审查办法（试行）</p><p class="s">Requires ethics review committees for research with ethics risks; its list of activities needing expert re-review includes human-machine fusion systems and algorithms/models with the ability to mobilise public opinion.</p><a class="src" href="https://www.gov.cn/zhengce/zhengceku/202310/content_6908045.htm" rel="nofollow noopener">Official text ↗</a></div></article></div></section><section class="mo"><h3>July 2023</h3><div><article class="it" id="cn-2023-07-10-interim-measures-for-the-management-of" data-j="cn"><span class="d">07-10</span><div><div class="tags"><span class="tag j">China</span> <span class="tag">Regulation</span> <span class="tag e">effective 2023-08-15</span> <span class="src">国家互联网信息办公室、国家发展和改革委员会、教育部、科学技术部、工业和信息化部、公安部、国家广播电视总局 · signed</span></div><h4>Interim Measures for the Management of Generative AI Services</h4><p class="o" title="生成式人工智能服务管理暂行办法">生成式人工智能服务管理暂行办法</p><p class="s">CAC Order No. 15, China&#39;s core rule for public-facing generative AI services: lawful training data, content controls, labeling, security assessment and algorithm filing; overseas services that break the rules can be blocked.</p><a class="src" href="https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm" rel="nofollow noopener">Official text ↗</a></div></article></div></section><section class="mo"><h3>March 2023</h3><div><article class="it" id="us-2023-03-16-copyright-registration-guidance-works-containing" data-j="us"><span class="d">03-16</span><div><div class="tags"><span class="tag j">US</span> <span class="tag">Guidance</span> <span class="src">U.S. Copyright Office, Library of Congress · published</span></div><h4>Copyright Registration Guidance: Works Containing Material Generated by Artificial Intelligence</h4><p class="s">Policy statement requiring applicants to disclose AI-generated material in works submitted for copyright registration and explaining that only human-authored parts are registrable.</p><a class="src" href="https://www.federalregister.gov/documents/2023/03/16/2023-05321/copyright-registration-guidance-works-containing-material-generated-by-artificial-intelligence" rel="nofollow noopener">Official text ↗</a></div></article></div></section><section class="mo"><h3>January 2023</h3><div><article class="it" id="us-2023-01-26-artificial-intelligence-risk-management-framewor" data-j="us"><span class="d">01-26</span><div><div class="tags"><span class="tag j">US</span> <span class="tag">Guidance</span> <span class="src">National Institute of Standards and Technology (NIST) · published</span></div><h4>Artificial Intelligence Risk Management Framework (AI RMF 1.0)</h4><p class="s">Voluntary framework (Govern, Map, Measure, Manage) for organizations to manage AI risks; widely referenced in U.S. federal policy and contracts.</p><a class="src" href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10" rel="nofollow noopener">Official text ↗</a></div></article><article class="it" id="cn-2023-01-10-provisions-on-the-administration-of-deep" data-j="cn"><span class="d">01-10</span><div><div class="tags"><span class="tag j">China</span> <span class="tag">Regulation</span> <span class="src">国家互联网信息办公室、工业和信息化部、公安部 · in force</span></div><h4>Provisions on the Administration of Deep Synthesis Internet Information Services</h4><p class="o" title="互联网信息服务深度合成管理规定">互联网信息服务深度合成管理规定</p><p class="s">CAC Order No. 12 (signed 2022-11-25, effective 2023-01-10): rules for deepfake and other deep-synthesis services, including real-name verification, labeling of synthetic content and algorithm filing; the base for later generative AI rules.</p><a class="src" href="https://www.cac.gov.cn/2022-12/11/c_1672221949354811.htm" rel="nofollow noopener">Official text ↗</a></div></article></div></section></div>
+<details class="data card" data-anim><summary>Notes</summary><div class="fin"><ul class="method"><li>Only government websites and official journals. Summaries are ours; follow the link for the text.</li><li>Items from the last 12 months also appear on the Latest page.</li></ul></div></details>
+</main>
+<footer><div class="wrap"><span>Code MIT · Data CC BY 4.0</span><a href="https://github.com/LynShen-Team/ai-almanac">Source on GitHub</a></div></footer>
+<script>(()=>{const cs=[...document.querySelectorAll('.chip[data-j]')];cs.forEach(c=>c.addEventListener('click',()=>{const j=c.dataset.j;cs.forEach(x=>x.setAttribute('aria-pressed',x===c));
+document.querySelectorAll('.it').forEach(i=>i.hidden=!!j&&i.dataset.j!==j);document.querySelectorAll('.mo').forEach(m=>m.hidden=!m.querySelector('.it:not([hidden])'))}));
+const t=new Date(),T=Date.UTC(t.getFullYear(),t.getMonth(),t.getDate());document.querySelectorAll('[data-eff]').forEach(e=>{const n=Math.round((Date.parse(e.dataset.eff+'T00:00:00Z')-T)/864e5);if(n<0)e.closest('.nx').hidden=true;else if(n>0)e.textContent=n})})();</script>
+<script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!Element.prototype.animate)return;
+document.addEventListener('click',function(e){var s=e.target.closest('details[data-anim]>summary,details.data>summary');if(!s)return;var d=s.parentElement,c=s.nextElementSibling;if(!c||d.__busy)return;e.preventDefault();d.__busy=1;
+var h0=d.offsetHeight;if(!d.open){d.open=true;var h1=d.offsetHeight;var a=d.animate({height:[h0+'px',h1+'px']},{duration:420,easing:'cubic-bezier(.22,1,.36,1)'});c.animate({opacity:[0,1],transform:['translateY(-6px)','none']},{duration:420,easing:'cubic-bezier(.22,1,.36,1)'});d.style.overflow='hidden';a.onfinish=function(){d.style.overflow='';d.__busy=0}}
+else{var h1=s.offsetHeight;d.style.overflow='hidden';var a=d.animate({height:[h0+'px',h1+'px']},{duration:280,easing:'cubic-bezier(.65,0,.35,1)'});c.animate({opacity:[1,0]},{duration:200,fill:'forwards'});a.onfinish=function(){d.open=false;d.style.overflow='';d.__busy=0}}});})();</script>
+<script>(function(){if(window.aaPlay)return;var lang=document.documentElement.lang.indexOf('zh')===0?'zh':'en';
+var T=lang==='zh'?{load:'加载官方播放器',note:function(h){return '点击后会从 '+h+' 加载播放器。'},watch:function(h){return '在 '+h+' 观看'},close:'关闭'}:{load:'Load the official player',note:function(h){return 'Clicking loads the player from '+h+'.'},watch:function(h){return 'Watch on '+h},close:'Close'};
+var SRC={youtube:function(id){return 'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&mute=1&rel=0'},bilibili:function(id){return 'https://player.bilibili.com/player.html?bvid='+encodeURIComponent(id)+'&autoplay=0&muted=1'}};
+var HOST={youtube:'youtube-nocookie.com',bilibili:'player.bilibili.com'};
+function host(u){try{return new URL(u).hostname.replace(/^www./,'')}catch(e){return u}}
+window.aaPlay=function(spec,title,watch){var p=spec.split(':'),pf=p[0],id=p.slice(1).join(':');if(!SRC[pf]){if(watch)open(watch,'_blank','noopener');return}
+var d=document.createElement('dialog');d.className='aa-player';d.innerHTML='<div class="aa-player__bar"><b></b><button type="button" class="aa-player__x"></button></div><div class="aa-player__box"><div class="aa-player__face"><button type="button" class="aa-player__go"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span></span></button><p></p></div></div><div class="aa-player__foot"><a target="_blank" rel="noopener"></a></div>';
+d.querySelector('b').textContent=title||'';var x=d.querySelector('.aa-player__x');x.textContent=T.close;d.querySelector('.aa-player__go span').textContent=T.load;d.querySelector('.aa-player__face p').textContent=T.note(HOST[pf]);
+var a=d.querySelector('.aa-player__foot a');if(watch){a.href=watch;a.textContent=T.watch(host(watch))}else a.remove();
+d.querySelector('.aa-player__go').addEventListener('click',function(){var f=document.createElement('iframe');f.src=SRC[pf](id);f.title=title||'';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';var box=d.querySelector('.aa-player__box');box.innerHTML='';box.appendChild(f)});
+x.addEventListener('click',function(){d.close()});d.addEventListener('close',function(){d.remove()});d.addEventListener('click',function(e){if(e.target===d)d.close()});document.body.appendChild(d);d.showModal()};
+document.addEventListener('click',function(e){var b=e.target.closest('[data-play]');if(!b)return;if(b.tagName==='A'&&!b.classList.contains('is-live')&&!b.closest('.ev'))return;e.preventDefault();window.aaPlay(b.dataset.play,b.dataset.title,b.dataset.watch||b.getAttribute('href'))});})();</script>
+</body>
+</html>

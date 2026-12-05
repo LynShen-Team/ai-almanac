@@ -1,0 +1,1248 @@
+{
+ "schema": "https://loop.firmiana.si/prices/v1/free.schema.json",
+ "version": 1,
+ "generated_at": "2026-12-05T14:45:29Z",
+ "license": "CC-BY-4.0",
+ "homepage": "https://loop.firmiana.si/prices/",
+ "repository": "https://github.com/LynShen-Team/loop",
+ "providers": [
+  {
+   "id": "openai",
+   "name": "OpenAI",
+   "name_zh": "OpenAI",
+   "region": "intl",
+   "website": "https://openai.com",
+   "offer_count": 1
+  },
+  {
+   "id": "google",
+   "name": "Google",
+   "name_zh": "谷歌",
+   "region": "intl",
+   "website": "https://ai.google.dev",
+   "offer_count": 2
+  },
+  {
+   "id": "alibaba",
+   "name": "Alibaba Cloud",
+   "name_zh": "阿里云",
+   "region": "cn",
+   "website": "https://www.aliyun.com",
+   "offer_count": 2
+  },
+  {
+   "id": "zhipu",
+   "name": "Zhipu AI",
+   "name_zh": "智谱",
+   "region": "cn",
+   "website": "https://www.zhipuai.cn",
+   "offer_count": 2
+  },
+  {
+   "id": "moonshot",
+   "name": "Moonshot AI",
+   "name_zh": "月之暗面",
+   "region": "cn",
+   "website": "https://www.moonshot.cn",
+   "offer_count": 1
+  },
+  {
+   "id": "cohere",
+   "name": "Cohere",
+   "name_zh": null,
+   "region": "intl",
+   "website": "https://cohere.com",
+   "offer_count": 1
+  },
+  {
+   "id": "iflytek",
+   "name": "iFlytek Spark",
+   "name_zh": "讯飞星火",
+   "region": "cn",
+   "website": "https://xinghuo.xfyun.cn",
+   "offer_count": 1
+  },
+  {
+   "id": "baidu-qianfan",
+   "name": "Baidu AI Cloud Qianfan",
+   "name_zh": "百度智能云千帆",
+   "region": "cn",
+   "website": "https://cloud.baidu.com/product/qianfan.html",
+   "offer_count": 1
+  },
+  {
+   "id": "cerebras",
+   "name": "Cerebras",
+   "name_zh": null,
+   "region": "intl",
+   "website": "https://www.cerebras.ai",
+   "offer_count": 1
+  },
+  {
+   "id": "fireworks",
+   "name": "Fireworks AI",
+   "name_zh": null,
+   "region": "intl",
+   "website": "https://fireworks.ai",
+   "offer_count": 1
+  },
+  {
+   "id": "groq",
+   "name": "Groq",
+   "name_zh": null,
+   "region": "intl",
+   "website": "https://groq.com",
+   "offer_count": 1
+  },
+  {
+   "id": "internlm",
+   "name": "InternLM API",
+   "name_zh": "书生大模型",
+   "region": "cn",
+   "website": "https://internlm.intern-ai.org.cn",
+   "offer_count": 1
+  },
+  {
+   "id": "kilo",
+   "name": "Kilo AI Gateway",
+   "name_zh": null,
+   "region": "intl",
+   "website": "https://kilo.ai",
+   "offer_count": 1
+  },
+  {
+   "id": "moark",
+   "name": "MoArk",
+   "name_zh": "模力方舟",
+   "region": "cn",
+   "website": "https://moark.com",
+   "offer_count": 1
+  },
+  {
+   "id": "modelscope",
+   "name": "ModelScope",
+   "name_zh": "魔搭社区",
+   "region": "cn",
+   "website": "https://modelscope.cn",
+   "offer_count": 1
+  },
+  {
+   "id": "nvidia",
+   "name": "NVIDIA",
+   "name_zh": "英伟达",
+   "region": "intl",
+   "website": "https://build.nvidia.com",
+   "offer_count": 1
+  },
+  {
+   "id": "openrouter",
+   "name": "OpenRouter",
+   "name_zh": null,
+   "region": "intl",
+   "website": "https://openrouter.ai",
+   "offer_count": 1
+  },
+  {
+   "id": "sensenova",
+   "name": "SenseNova Token Plan",
+   "name_zh": "商汤日日新",
+   "region": "cn",
+   "website": "https://www.sensenova.cn",
+   "offer_count": 1
+  },
+  {
+   "id": "siliconflow",
+   "name": "SiliconFlow",
+   "name_zh": "硅基流动",
+   "region": "cn",
+   "website": "https://siliconflow.cn",
+   "offer_count": 2
+  },
+  {
+   "id": "tencent-cloud",
+   "name": "Tencent Cloud TokenHub",
+   "name_zh": "腾讯云 TokenHub",
+   "region": "cn",
+   "website": "https://cloud.tencent.com/product/tokenhub",
+   "offer_count": 1
+  },
+  {
+   "id": "volcengine-ark",
+   "name": "Volcano Engine Ark",
+   "name_zh": "火山方舟",
+   "region": "cn",
+   "website": "https://www.volcengine.com/product/ark",
+   "offer_count": 2
+  },
+  {
+   "id": "zai",
+   "name": "Z.ai",
+   "name_zh": "智谱国际站",
+   "region": "intl",
+   "website": "https://z.ai",
+   "offer_count": 1
+  }
+ ],
+ "offers": [
+  {
+   "key": "openai/openai-data-sharing-daily-tokens",
+   "provider": "openai",
+   "id": "openai-data-sharing-daily-tokens",
+   "kind": "promo",
+   "title": {
+    "en": "Free daily tokens for traffic shared with OpenAI",
+    "zh": "共享数据换每日免费 tokens"
+   },
+   "amount": 1000000,
+   "amount_unit": "tokens",
+   "per": "day",
+   "validity_days": 1,
+   "models": [
+    "gpt-6.1-sol",
+    "gpt-6-sol",
+    "gpt-5.6-sol",
+    "gpt-5.5-2026-04-23",
+    "gpt-4.1-2025-04-14",
+    "o3-2025-04-16",
+    "gpt-5.6-terra",
+    "gpt-5.6-luna",
+    "gpt-5.4-mini-2026-03-17",
+    "gpt-5.4-nano-2026-03-17",
+    "gpt-5-mini-2025-08-07",
+    "gpt-4.1-mini-2025-04-14",
+    "gpt-4o-mini-2024-07-18",
+    "o4-mini-2025-04-16"
+   ],
+   "limits": [
+    {
+     "en": "Large-model group 1M/day (250K on Build tier); small-model group 10M/day (2.5M on Build)",
+     "zh": "大模型组每天 100 万（Build 档 25 万）；小模型组每天 1000 万（Build 档 250 万）"
+    },
+    {
+     "en": "Resets 00:00 UTC; fine-tuning, evals and tool use excluded",
+     "zh": "UTC 0 点重置；微调、评测、工具调用不计入"
+    }
+   ],
+   "conditions": [
+    {
+     "en": "Eligible orgs only; inputs and outputs shared with OpenAI for training",
+     "zh": "仅限符合资格的组织；输入输出共享给 OpenAI 用于训练"
+    },
+    {
+     "en": "Needs a positive account balance; 30 days notice before program ends",
+     "zh": "账户需有正余额；结束前提前 30 天通知"
+    }
+   ],
+   "from": null,
+   "until": null,
+   "note": null,
+   "source": "https://help.openai.com/en/articles/10306912",
+   "verified": "2026-12-02"
+  },
+  {
+   "key": "google/gemini-decision-1-free",
+   "provider": "google",
+   "id": "gemini-decision-1-free",
+   "kind": "free_model",
+   "title": {
+    "en": "Gemini Decision 1 free tier",
+    "zh": "Gemini Decision 1 免费档"
+   },
+   "amount": 10000,
+   "amount_unit": "requests",
+   "per": "day",
+   "validity_days": null,
+   "models": [
+    "gemini-decision-1"
+   ],
+   "limits": [
+    {
+     "en": "200 RPM, 50,000 TPM, 10,000 requests per day",
+     "zh": "每分钟 200 次、5 万 tokens，每天 1 万次"
+    }
+   ],
+   "conditions": [
+    {
+     "en": "Content on the free tier is used to improve Google products",
+     "zh": "免费档内容会被用于改进谷歌产品"
+    }
+   ],
+   "from": null,
+   "until": null,
+   "note": null,
+   "source": "https://aistudio.google.com/docs/rate-limits",
+   "verified": "2026-12-02"
+  },
+  {
+   "key": "google/gemini-api-free-tier",
+   "provider": "google",
+   "id": "gemini-api-free-tier",
+   "kind": "free_tier",
+   "title": {
+    "en": "Gemini API free tier",
+    "zh": "Gemini API 免费档"
+   },
+   "amount": null,
+   "amount_unit": null,
+   "per": null,
+   "validity_days": null,
+   "models": [
+    "gemini-3.8-flash",
+    "gemini-3.6-flash",
+    "gemini-4-hydrogen",
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-3-flash-preview",
+    "gemini-2.5-flash-lite",
+    "gemini-3.8-live",
+    "gemini-3.8-flash-tts",
+    "gemini-3.5-transcribe",
+    "gemini-embedding-2",
+    "gemini-embedding-001",
+    "gemini-decision-1"
+   ],
+   "limits": [
+    {
+     "en": "Per-model rate limits are shown per project in AI Studio and are not guaranteed",
+     "zh": "各模型限速在 AI Studio 按项目显示，不作保证"
+    },
+    {
+     "en": "Pro, image, Omni, Lyria and Genie models are not on the free tier",
+     "zh": "Pro、图像、Omni、Lyria、Genie 模型不在免费档"
+    }
+   ],
+   "conditions": [
+    {
+     "en": "Content on the free tier is used to improve Google products",
+     "zh": "免费档内容会被用于改进谷歌产品"
+    },
+    {
+     "en": "Needs an active project or free trial; some projects need verification",
+     "zh": "需有效项目或试用；部分项目需验证"
+    }
+   ],
+   "from": null,
+   "until": null,
+   "note": null,
+   "source": "https://aistudio.google.com/docs/pricing",
+   "verified": "2026-12-02"
+  },
+  {
+   "key": "alibaba/bailian-new-user-quota-beijing",
+   "provider": "alibaba",
+   "id": "bailian-new-user-quota-beijing",
+   "kind": "signup_credit",
+   "title": {
+    "en": "Model Studio new-user free quota (Beijing)",
+    "zh": "百炼新人免费额度（北京）"
+   },
+   "amount": 1000000,
+   "amount_unit": "tokens",
+   "per": "once",
+   "validity_days": 90,
+   "models": [],
+   "limits": [
+    {
+     "en": "Typically 1M tokens per model, not shared across models; real-time inference only",
+     "zh": "一般每个模型 100 万 tokens，模型间不互通；仅实时推理"
+    },
+    {
+     "en": "Only China (Beijing) region models; some models (e.g. qwen-plus) no longer granted",
+     "zh": "仅华北2（北京）地域模型；部分模型（如 qwen-plus）已不再赠送"
+    }
+   ],
+   "conditions": [
+    {
+     "en": "Real-name verification required; 90 days from activation or model release",
+     "zh": "需实名认证；自开通或模型上线起 90 天"
+    },
+    {
+     "en": "Billed after use unless 'stop when free quota used up' is enabled",
+     "zh": "未开启「免费额度用完即停」时超出部分按量计费"
+    }
+   ],
+   "from": null,
+   "until": null,
+   "note": null,
+   "source": "https://help.aliyun.com/zh/model-studio/new-free-quota",
+   "verified": "2026-12-02"
+  },
+  {
+   "key": "alibaba/model-studio-new-user-quota-singapore",
+   "provider": "alibaba",
+   "id": "model-studio-new-user-quota-singapore",
+   "kind": "signup_credit",
+   "title": {
+    "en": "Model Studio new-user free quota (Singapore)",
+    "zh": "百炼国际站新人免费额度（新加坡）"
+   },
+   "amount": 1000000,
+   "amount_unit": "tokens",
+   "per": "once",
+   "validity_days": 90,
+   "models": [],
+   "limits": [
+    {
+     "en": "Typically 1M tokens per model; Singapore region only; real-time inference only",
+     "zh": "一般每个模型 100 万 tokens；仅新加坡地域；仅实时推理"
+    }
+   ],
+   "conditions": [
+    {
+     "en": "Account information must be completed before activation",
+     "zh": "开通前需补全账号信息"
+    },
+    {
+     "en": "Billed after use unless 'Free Quota Only' is enabled",
+     "zh": "未开启「仅用免费额度」时超出部分按量计费"
+    }
+   ],
+   "from": null,
+   "until": null,
+   "note": null,
+   "source": "https://www.alibabacloud.com/help/en/model-studio/new-free-quota",
+   "verified": "2026-12-02"
+  },
+  {
+   "key": "zhipu/glm-flash-free-models",
+   "provider": "zhipu",
+   "id": "glm-flash-free-models",
+   "kind": "free_model",
+   "title": {
+    "en": "Free GLM Flash models",
+    "zh": "免费 GLM Flash 模型"
+   },
+   "amount": null,
+   "amount_unit": null,
+   "per": null,
+   "validity_days": null,
+   "models": [
+    "glm-4.7-flash",
+    "glm-4-flash-250414",
+    "glm-z1-flash",
+    "glm-4.6v-flash",
+    "glm-4v-flash",
+    "glm-4.1v-thinking-flash",
+    "cogview-3-flash",
+    "cogvideox-flash"
+   ],
+   "limits": [
+    {
+     "en": "Listed as free on the China price page; concurrency limits apply",
+     "zh": "国内价格页标为免费；有并发限制"
+    }
+   ],
+   "conditions": [
+    {
+     "en": "API calls do not require real-name verification",
+     "zh": "调用 API 不强制实名认证"
+    }
+   ],
+   "from": null,
+   "until": null,
+   "note": null,
+   "source": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+   "verified": "2026-12-02"
+  },
+  {
+   "key": "zhipu/zhipu-referral-tokens",
+   "provider": "zhipu",
+   "id": "zhipu-referral-tokens",
+   "kind": "promo",
+   "title": {
+    "en": "Referral tokens",
+    "zh": "邀请好友赠 tokens"
+   },
+   "amount": 20000000,
+   "amount_unit": "tokens",
+   "per": "once",
+   "validity_days": null,
+   "models": [
+    "glm-4.5-air"
+   ],
+   "limits": [
+    {
+     "en": "Inviter and invitee each get 20M GLM-4.5-Air tokens; invitee also gets a 25M-token new-user pack",
+     "zh": "邀请双方各得 2000 万 GLM-4.5-Air tokens；被邀请人另得 2500 万 tokens 新人礼包"
+    },
+    {
+     "en": "Up to 10 invites and 200M tokens per month",
+     "zh": "每月最多邀请 10 人、2 亿 tokens"
+    }
+   ],
+   "conditions": [
+    {
+     "en": "Invitee registers via invite link and completes real-name verification",
+     "zh": "被邀请人经邀请链接注册并实名认证"
+    }
+   ],
+   "from": null,
+   "until": null,
+   "note": null,
+   "source": "https://docs.bigmodel.cn/cn/update/promotion",
+   "verified": "2026-12-02"
+  },
+  {
+   "key": "moonshot/kimi-new-user-voucher",
+   "provider": "moonshot",
+   "id": "kimi-new-user-voucher",
+   "kind": "signup_credit",
+   "title": {
+    "en": "CNY 15 new-user voucher (China site)",
+    "zh": "国内站新用户 15 元代金券"
+   },
+   "amount": 15,
+   "amount_unit": "CNY",
+   "per": "once",
+   "validity_days": 90,
+   "models": [
+    "kimi-k3.1-pro",
+    "kimi-k3"
+   ],
+   "limits": [
+    {
+     "en": "Not usable for Kimi K3.1 Pro Highspeed; valid 3 months from issue",
+     "zh": "不可用于 K3.1 Pro 高速版；发放后 3 个月有效"
+    },
+    {
+     "en": "Vouchers do not count toward recharge tier (rate limits)",
+     "zh": "代金券不计入累计充值（不提升限速等级）"
+    }
+   ],
+   "conditions": [
+    {
+     "en": "Mainland China phone number and real-name verification",
+     "zh": "需国内手机号注册并完成实名认证"
+    }
+   ],
+   "from": null,
+   "until": null,
+   "note": null,
+   "source": "https://platform.kimi.com/docs/pricing/promotion",
+   "verified": "2026-12-02"
+  },
+  {
+   "key": "cohere/cohere-trial-key",
+   "provider": "cohere",
+   "id": "cohere-trial-key",
+   "kind": "free_tier",
+   "title": {
+    "en": "Trial API key",
+    "zh": "试用 API 密钥"
+   },
+   "amount": 1000,
+   "amount_unit": "requests",
+   "per": "month",
+   "validity_days": null,
+   "models": [],
+   "limits": [
+    {
+     "en": "1,000 API calls per month",
+     "zh": "每月 1000 次调用"
+    },
+    {
+     "en": "Chat 20 RPM, Rerank 10 RPM, Embed 2,000 inputs/min",
+     "zh": "对话每分钟 20 次，Rerank 10 次，Embed 每分钟 2000 条"
+    }
+   ],
+   "conditions": [
+    {
+     "en": "Free on sign-up; meant for testing and proofs of concept",
+     "zh": "注册即可免费使用；用于测试和概念验证"
+    }
+   ],
+   "from": null,
+   "until": null,
+   "note": null,
+   "source": "https://docs.cohere.com/docs/rate-limits",
+   "verified": "2026-12-02"
+  },
+  {
+   "key": "iflytek/spark-lite-free",
+   "provider": "iflytek",
+   "id": "spark-lite-free",
+   "kind": "free_model",
+   "title": {
+    "en": "Spark Lite, free to use",
+    "zh": "星火 Lite 免费使用"
+   },
+   "amount": null,
+   "amount_unit": null,
+   "per": null,
+   "validity_days": null,
+   "models": [
+    "lite"
+   ],
+   "limits": [
+    {
+     "en": "Max input 8K, max output 4K; concurrency not published",
+     "zh": "最大输入 8K、输出 4K；并发未公布"
+    }
+   ],
+   "conditions": [
+    {
+     "en": "Claim the free quota on the product page; each model version has its own APIPassword",
+     "zh": "需在产品页领取；每个模型版本的 APIPassword 不同"
+    }
+   ],
+   "from": null,
+   "until": null,
+   "note": null,
+   "source": "https://www.xfyun.cn/doc/spark/HTTP%E8%B0%83%E7%94%A8%E6%96%87%E6%A1%A3.html",
+   "verified": "2026-12-03"
+  },
+  {
+   "key": "baidu-qianfan/qianfan-new-user-tokens",
+   "provider": "baidu-qianfan",
+   "id": "qianfan-new-user-tokens",
+   "kind": "signup_credit",
+   "title": {
+    "en": "Qianfan new-user free tokens",
+    "zh": "千帆新用户免费 Tokens"
+   },
+   "amount": 1000000,
+   "amount_unit": "tokens",
+   "per": "once",
+   "validity_days": 90,
+   "models": [
+    "ERNIE-4.5-Turbo-128K",
+    "ERNIE-4.5-Turbo-32K",
+    "ERNIE-4.5-Turbo-VL",
+    "ERNIE-X1-Turbo-32K",
+    "DeepSeek-R1",
+    "DeepSeek-R1-250528",
+    "DeepSeek-V3-250324",
+    "DeepSeek-V3.1-250821",
+    "DeepSeek-V3.1-Think-250821",
+    "Kimi-K2-Instruct",
+    "Qwen3-235B-A22B-Instruct-2507",
+    "Qwen3-30B-A3B-Instruct-2507",
+    "Qwen3-Coder-30B-A3B-Instruct",
+    "Qwen3-Coder-480B-A35B-Instruct",
+    "bge-large-en",
+    "bge-large-zh",
+    "qianfan-sug-8k"
+   ],
+   "limits": [
+    {
+     "en": "1M tokens per listed model, valid 3 months; online inference only, not batch",
+     "zh": "所列每个模型 100 万 tokens，3 个月有效；仅在线推理，不含批量"
+    }
+   ],
+   "conditions": [
+    {
+     "en": "Granted automatically on first platform access after accepting the user agreement",
+     "zh": "首次访问平台并同意用户协议后自动发放"
+    }
+   ],
+   "from": null,
+   "until": null,
+   "note": null,
+   "source": "https://cloud.baidu.com/doc/qianfan/s/Imi2rpirg",
+   "verified": "2026-12-02"
+  },
+  {
+   "key": "cerebras/cerebras-trial-credit",
+   "provider": "cerebras",
+   "id": "cerebras-trial-credit",
+   "kind": "trial_credit",
+   "title": {
+    "en": "Free Trial: one-time $5 credit",
+    "zh": "免费试用：一次性 5 美元额度"
+   },
+   "amount": 5,
+   "amount_unit": "USD",
+   "per": "once",
+   "validity_days": 30,
+   "models": [
+    "gpt-oss-120b",
+    "qwen-3.8-27b"
+   ],
+   "limits": [
+    {
+     "en": "gpt-oss-120b: 5 requests a minute, 1M tokens a day",
+     "zh": "gpt-oss-120b：每分钟 5 次，每天 100 万 token"
+    }
+   ],
+   "conditions": [
+    {
+     "en": "Needs a payment method; access pauses when the credit runs out",
+     "zh": "需绑定付款方式；额度用完即暂停"
+    }
+   ],
+   "from": null,
+   "until": null,
+   "note": null,
+   "source": "https://www.cerebras.ai/pricing",
+   "verified": "2026-12-03"
+  },
+  {
+   "key": "fireworks/fireworks-starter-credit",
+   "provider": "fireworks",
+   "id": "fireworks-starter-credit",
+   "kind": "signup_credit",
+   "title": {
+    "en": "$1 starter credit",
+    "zh": "1 美元起步额度"
+   },
+   "amount": 1,
+   "amount_unit": "USD",
+   "per": "once",
+   "validity_days": null,
+   "models": [],
+   "limits": [
+    {
+     "en": "10 RPM account-wide without a payment method",
+     "zh": "未绑定付款方式时全账号每分钟 10 次"
+    }
+   ],
+   "conditions": [
+    {
+     "en": "Account is suspended when the credit runs out until a payment method is added",
+     "zh": "额度用完后需绑定付款方式，否则账号暂停"
+    }
+   ],
+   "from": null,
+   "until": null,
+   "note": null,
+   "source": "https://docs.fireworks.ai/faq-new/billing-pricing/what-happens-when-i-finish-my-1-dollar-credit",
+   "verified": "2026-12-02"
+  },
+  {
+   "key": "groq/groq-free-plan",
+   "provider": "groq",
+   "id": "groq-free-plan",
+   "kind": "free_tier",
+   "title": {
+    "en": "Groq Free plan",
+    "zh": "Groq 免费套餐"
+   },
+   "amount": null,
+   "amount_unit": null,
+   "per": null,
+   "validity_days": null,
+   "models": [],
+   "limits": [
+    {
+     "en": "Free-plan per-model limits are shown only in the console; lower than Developer plan",
+     "zh": "免费档各模型限额只在控制台显示，低于 Developer 档"
+    },
+    {
+     "en": "Speech-to-text files up to 25 MB; no spend limits, Batch or Flex",
+     "zh": "语音转写文件上限 25 MB；无支出上限、Batch、Flex"
+    }
+   ],
+   "conditions": [
+    {
+     "en": "Upgrading to Developer plan needs a payment method",
+     "zh": "升级 Developer 档需绑定付款方式"
+    }
+   ],
+   "from": null,
+   "until": null,
+   "note": null,
+   "source": "https://console.groq.com/docs/billing-faqs",
+   "verified": "2026-12-02"
+  },
+  {
+   "key": "internlm/internlm-free-api",
+   "provider": "internlm",
+   "id": "internlm-free-api",
+   "kind": "free_tier",
+   "title": {
+    "en": "InternLM API, no charge",
+    "zh": "书生 API 免费调用"
+   },
+   "amount": null,
+   "amount_unit": null,
+   "per": null,
+   "validity_days": null,
+   "models": [
+    "intern-s2",
+    "intern-latest"
+   ],
+   "limits": [
+    {
+     "en": "30 requests a minute per user by default",
+     "zh": "默认每用户每分钟 30 次"
+    }
+   ],
+   "conditions": [
+    {
+     "en": "OpenXLab account; tokens valid 6 months; this endpoint closes 2027-01-26",
+     "zh": "需 OpenXLab 账号；token 有效 6 个月；该接口 2027-01-26 停用"
+    }
+   ],
+   "from": null,
+   "until": null,
+   "note": null,
+   "source": "https://internlm.intern-ai.org.cn/doc/docs/Chat/",
+   "verified": "2026-12-03"
+  },
+  {
+   "key": "kilo/kilo-free-models",
+   "provider": "kilo",
+   "id": "kilo-free-models",
+   "kind": "free_model",
+   "title": {
+    "en": "Free models on the Kilo AI Gateway",
+    "zh": "Kilo AI Gateway 免费模型"
+   },
+   "amount": null,
+   "amount_unit": null,
+   "per": null,
+   "validity_days": null,
+   "models": [
+    "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "nvidia/nemotron-3.5-super-vl:free",
+    "baidu/ernie-5.5-flash-preview:free",
+    "nvidia/nemotron-3.5-lightning:free",
+    "kilo-auto/free"
+   ],
+   "limits": [
+    {
+     "en": "Without an account: 200 requests an hour per IP; no limits published for signed-in users",
+     "zh": "不登录：每个 IP 每小时 200 次；登录后的限额未公布"
+    }
+   ],
+   "conditions": [
+    {
+     "en": "Auto Free may route to providers that log prompts",
+     "zh": "Auto Free 可能路由到会记录提示词的服务商"
+    }
+   ],
+   "from": null,
+   "until": null,
+   "note": null,
+   "source": "https://kilo.ai/docs/gateway/models-and-providers",
+   "verified": "2026-12-03"
+  },
+  {
+   "key": "moark/moark-free-trial-token",
+   "provider": "moark",
+   "id": "moark-free-trial-token",
+   "kind": "free_tier",
+   "title": {
+    "en": "Free trial token: 100 calls a day",
+    "zh": "免费体验令牌：每天 100 次"
+   },
+   "amount": 100,
+   "amount_unit": "requests",
+   "per": "day",
+   "validity_days": null,
+   "models": [
+    "Qwen3-8B",
+    "Qwen3-4B"
+   ],
+   "limits": [
+    {
+     "en": "100 free calls a day in total, shared public pool",
+     "zh": "每天共 100 次，公共资源池"
+    }
+   ],
+   "conditions": [
+    {
+     "en": "Gitee account; for trying the service",
+     "zh": "需 Gitee 账号；仅供体验"
+    }
+   ],
+   "from": null,
+   "until": null,
+   "note": null,
+   "source": "https://moark.com/docs/getting-started",
+   "verified": "2026-12-03"
+  },
+  {
+   "key": "modelscope/api-inference-daily-points",
+   "provider": "modelscope",
+   "id": "api-inference-daily-points",
+   "kind": "free_tier",
+   "title": {
+    "en": "API-Inference: free points every day",
+    "zh": "API-Inference 每日免费魔粒"
+   },
+   "amount": 250,
+   "amount_unit": "requests",
+   "per": "day",
+   "validity_days": null,
+   "models": [
+    "deepseek-ai/DeepSeek-V4-Pro",
+    "moonshotai/Kimi-K3.1-Pro",
+    "ZhipuAI/GLM-5.2",
+    "MiniMax/MiniMax-M3",
+    "Qwen/Qwen3.5-397B-A17B"
+   ],
+   "limits": [
+    {
+     "en": "200 points a day for logging in plus 50 after binding Aliyun; a call costs 0.5 to 2 points (about 125 to 500 calls)",
+     "zh": "登录每天 200 魔粒，绑定阿里云再加 50；每次调用 0.5 到 2 魔粒（约 125 到 500 次）"
+    }
+   ],
+   "conditions": [
+    {
+     "en": "Bind an Aliyun account with real-name verification; non-commercial, not for production",
+     "zh": "需绑定实名阿里云账号；非商业、不用于生产"
+    }
+   ],
+   "from": null,
+   "until": null,
+   "note": null,
+   "source": "https://www.modelscope.cn/docs/model-service/API-Inference/limits",
+   "verified": "2026-12-03"
+  },
+  {
+   "key": "nvidia/nim-developer-free-endpoints",
+   "provider": "nvidia",
+   "id": "nim-developer-free-endpoints",
+   "kind": "free_tier",
+   "title": {
+    "en": "Free NIM API endpoints for NVIDIA Developer Program members",
+    "zh": "NVIDIA 开发者计划免费 NIM 接口"
+   },
+   "amount": null,
+   "amount_unit": null,
+   "per": null,
+   "validity_days": null,
+   "models": [
+    "nvidia/nemotron-3-ultra-550b-a55b",
+    "moonshotai/kimi-k3.1-pro",
+    "mistralai/mistral-large-4-1t-a52b",
+    "z-ai/glm-5.3-flash",
+    "minimaxai/minimax-m3.1-flash",
+    "nvidia/nemotron-3.5-super-vl-120b-a12b"
+   ],
+   "limits": [
+    {
+     "en": "Rate limits are not published and vary by model",
+     "zh": "限速未公布，按模型不同"
+    }
+   ],
+   "conditions": [
+    {
+     "en": "For prototyping, research, development and testing; serving real users needs NVIDIA AI Enterprise",
+     "zh": "只用于原型、研究、开发和测试；给真实用户用需 NVIDIA AI Enterprise"
+    },
+    {
+     "en": "Inputs and outputs may be recorded and used to improve NVIDIA models",
+     "zh": "输入输出可能被记录并用于改进 NVIDIA 模型"
+    }
+   ],
+   "from": null,
+   "until": null,
+   "note": null,
+   "source": "https://docs.api.nvidia.com/nim/docs/product",
+   "verified": "2026-12-03"
+  },
+  {
+   "key": "openrouter/openrouter-free-models",
+   "provider": "openrouter",
+   "id": "openrouter-free-models",
+   "kind": "free_model",
+   "title": {
+    "en": "Free (:free) model variants",
+    "zh": "免费（:free）模型"
+   },
+   "amount": 50,
+   "amount_unit": "requests",
+   "per": "day",
+   "validity_days": null,
+   "models": [
+    "scaledown/toolcall:free",
+    "baidu/ernie-5.5-flash-preview:free",
+    "liquid/lfm-3-1.7b:free",
+    "particle-ai/particle-1:free",
+    "recursive/flint-v1.0:free",
+    "nvidia/nemotron-3.5-super-vl:free",
+    "nvidia/nemotron-3.5-lightning:free",
+    "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "google/gemma-4-26b-a4b-it:free",
+    "google/gemma-4-31b-it:free"
+   ],
+   "limits": [
+    {
+     "en": "20 requests per minute",
+     "zh": "每分钟 20 次"
+    },
+    {
+     "en": "50 requests per day; 1,000 per day after buying at least 10 credits",
+     "zh": "每天 50 次；累计购买至少 10 credits 后每天 1000 次"
+    }
+   ],
+   "conditions": [
+    {
+     "en": "Free model list changes often (11 models in the API on 2026-12-02)",
+     "zh": "免费模型名单常变（2026-12-02 接口中 11 个）"
+    }
+   ],
+   "from": null,
+   "until": null,
+   "note": null,
+   "source": "https://openrouter.ai/docs/api/reference/limits",
+   "verified": "2026-12-02"
+  },
+  {
+   "key": "sensenova/token-plan-free-beta",
+   "provider": "sensenova",
+   "id": "token-plan-free-beta",
+   "kind": "free_tier",
+   "title": {
+    "en": "Token Plan Free (public beta)",
+    "zh": "Token Plan 免费档（公测）"
+   },
+   "amount": null,
+   "amount_unit": null,
+   "per": null,
+   "validity_days": null,
+   "models": [
+    "sensenova-6.8-flash",
+    "sensenova-6.8-flash-lite"
+   ],
+   "limits": [
+    {
+     "en": "1,500 calls per model every 5 hours",
+     "zh": "每个模型每 5 小时 1500 次"
+    }
+   ],
+   "conditions": [
+    {
+     "en": "Public beta; may change",
+     "zh": "公测期，可能调整"
+    }
+   ],
+   "from": null,
+   "until": null,
+   "note": null,
+   "source": "https://www.sensetime.com/cn/faq",
+   "verified": "2026-12-03"
+  },
+  {
+   "key": "siliconflow/siliconflow-free-models",
+   "provider": "siliconflow",
+   "id": "siliconflow-free-models",
+   "kind": "free_model",
+   "title": {
+    "en": "Free models",
+    "zh": "免费模型"
+   },
+   "amount": null,
+   "amount_unit": null,
+   "per": null,
+   "validity_days": null,
+   "models": [
+    "THUDM/GLM-Z1-9B-0414",
+    "tencent/Hunyuan-MT-7B",
+    "PaddlePaddle/PaddleOCR-VL-1.5",
+    "XingChenAGI/Xing4.1-Preview",
+    "XingChenAGI/Xing4.0-29B",
+    "BAAI/bge-m3",
+    "BAAI/bge-reranker-v2-m3",
+    "BAAI/bge-large-en-v1.5",
+    "BAAI/bge-large-zh-v1.5",
+    "Kwai-Kolors/Kolors",
+    "FunAudioLLM/SenseVoiceSmall",
+    "XingChenAGI/XingChenASR-V3.2"
+   ],
+   "limits": [
+    {
+     "en": "Marked free on the China price page; rate limits per account level",
+     "zh": "国内价格页标为免费；限速按账户等级"
+    }
+   ],
+   "conditions": [],
+   "from": null,
+   "until": null,
+   "note": null,
+   "source": "https://siliconflow.cn/pricing",
+   "verified": "2026-12-02"
+  },
+  {
+   "key": "siliconflow/siliconflow-verification-voucher",
+   "provider": "siliconflow",
+   "id": "siliconflow-verification-voucher",
+   "kind": "signup_credit",
+   "title": {
+    "en": "New-user credit (CNY 16 / USD 1)",
+    "zh": "新用户赠金（16 元 / 1 美元）"
+   },
+   "amount": 16,
+   "amount_unit": "CNY",
+   "per": "once",
+   "validity_days": null,
+   "models": [],
+   "limits": [
+    {
+     "en": "Voucher usable platform-wide, including Pro and high-speed models",
+     "zh": "代金券全平台通用，含 Pro 和高速版模型"
+    },
+    {
+     "en": "International site grants USD 1",
+     "zh": "国际站为 1 美元"
+    }
+   ],
+   "conditions": [
+    {
+     "en": "Real-name verification (Alipay face check, 18+); claim manually in Activity Center",
+     "zh": "需实名认证（支付宝人脸，18 岁以上）；在活动中心手动领取"
+    }
+   ],
+   "from": null,
+   "until": null,
+   "note": null,
+   "source": "https://www.siliconflow.cn/news/od7wj9rr23p95uhihmhrombp",
+   "verified": "2026-12-02"
+  },
+  {
+   "key": "tencent-cloud/tokenhub-new-user-pack",
+   "provider": "tencent-cloud",
+   "id": "tokenhub-new-user-pack",
+   "kind": "signup_credit",
+   "title": {
+    "en": "TokenHub new-user free trial pack",
+    "zh": "TokenHub 新人免费体验包"
+   },
+   "amount": 1000000,
+   "amount_unit": "tokens",
+   "per": "once",
+   "validity_days": 365,
+   "models": [],
+   "limits": [
+    {
+     "en": "1M tokens per language or multimodal-understanding model (incl. Hunyuan), valid 1 year",
+     "zh": "每个语言/多模态理解模型（含混元）100 万 tokens，1 年有效"
+    },
+    {
+     "en": "Hy3D models 100 credits each; YT-Video-HumanActor 50 credits",
+     "zh": "Hy3D 模型各 100 积分；YT-Video-HumanActor 50 积分"
+    }
+   ],
+   "conditions": [
+    {
+     "en": "Once per model per main account; service stops when used up unless pay-as-you-go is on",
+     "zh": "每主账号每模型限领一次；用完未开后付费则停服"
+    }
+   ],
+   "from": null,
+   "until": "2026-12-31",
+   "note": null,
+   "source": "https://cloud.tencent.com/document/product/1823/130053",
+   "verified": "2026-12-02"
+  },
+  {
+   "key": "volcengine-ark/ark-new-user-free-quota",
+   "provider": "volcengine-ark",
+   "id": "ark-new-user-free-quota",
+   "kind": "signup_credit",
+   "title": {
+    "en": "Ark new-user free inference quota",
+    "zh": "方舟新用户免费推理额度"
+   },
+   "amount": 500000,
+   "amount_unit": "tokens",
+   "per": "once",
+   "validity_days": null,
+   "models": [],
+   "limits": [
+    {
+     "en": "500K tokens per text model, 2M tokens per video model, 200 images per image model",
+     "zh": "文本模型每个 50 万 tokens，视频模型每个 200 万 tokens，图像模型每个 200 张"
+    },
+    {
+     "en": "Online inference only; not batch, plugins, knowledge base or cache storage",
+     "zh": "仅在线推理；不含批量推理、插件、知识库、缓存存储"
+    }
+   ],
+   "conditions": [
+    {
+     "en": "Volcengine account sign-up; real-name verification needed to continue after the quota",
+     "zh": "注册火山引擎账号即得；用完后续用需实名认证"
+    },
+    {
+     "en": "Optional safe-trial mode stops service before charges",
+     "zh": "可开安心体验模式，额度将尽时停服不扣费"
+    }
+   ],
+   "from": null,
+   "until": null,
+   "note": null,
+   "source": "https://docs.volcengine.com/docs/87301/2106521?lang=zh",
+   "verified": "2026-12-02"
+  },
+  {
+   "key": "volcengine-ark/ark-collaboration-reward",
+   "provider": "volcengine-ark",
+   "id": "ark-collaboration-reward",
+   "kind": "promo",
+   "title": {
+    "en": "Ark collaboration reward program",
+    "zh": "方舟协作奖励计划"
+   },
+   "amount": 2000000,
+   "amount_unit": "tokens",
+   "per": "day",
+   "validity_days": 30,
+   "models": [],
+   "limits": [
+    {
+     "en": "Per model per day: 2M tokens for individuals, 5M for verified enterprises; returned next day, valid 30 days",
+     "zh": "每模型每天：个人 200 万、企业认证 500 万 tokens；次日返还，30 天有效"
+    },
+    {
+     "en": "Rules list the period to 2026-09-30; some models exited on 2026-09-01 and 2026-10-08",
+     "zh": "规则写合作期至 2026-09-30；部分模型已于 9-01、10-08 退出"
+    }
+   ],
+   "conditions": [
+    {
+     "en": "Inference data is licensed to Volcengine for model training",
+     "zh": "调用数据授权火山引擎用于模型优化训练"
+    },
+    {
+     "en": "Personal or enterprise real-name verification; one account per entity",
+     "zh": "需个人或企业实名；同一主体限一个账号"
+    }
+   ],
+   "from": null,
+   "until": null,
+   "note": null,
+   "source": "https://docs.volcengine.com/docs/ark/collaboration-reward-program?lang=zh",
+   "verified": "2026-12-02"
+  },
+  {
+   "key": "zai/zai-free-flash-models",
+   "provider": "zai",
+   "id": "zai-free-flash-models",
+   "kind": "free_model",
+   "title": {
+    "en": "Free GLM Flash models",
+    "zh": "免费 GLM Flash 模型"
+   },
+   "amount": null,
+   "amount_unit": null,
+   "per": null,
+   "validity_days": null,
+   "models": [
+    "glm-4.7-flash",
+    "glm-4.5-flash",
+    "glm-4.6v-flash"
+   ],
+   "limits": [
+    {
+     "en": "Input and output are free; rate limits are not stated",
+     "zh": "输入输出都免费；限速未写明"
+    }
+   ],
+   "conditions": [
+    {
+     "en": "Z.ai account",
+     "zh": "需 Z.ai 账号"
+    }
+   ],
+   "from": null,
+   "until": null,
+   "note": null,
+   "source": "https://docs.z.ai/guides/overview/pricing",
+   "verified": "2026-12-03"
+  }
+ ]
+}

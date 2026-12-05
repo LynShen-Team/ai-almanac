@@ -1,0 +1,739 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Loop//Model deprecations//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Model deprecations · Loop
+X-WR-TIMEZONE:UTC
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:alibaba-2026-10-10@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20261010
+DTEND;VALUE=DATE:20261011
+SUMMARY:Alibaba Cloud Model Studio shuts down qwen-turbo\, qwen-turbo-realt
+ ime\, qwen-vl-max\, qwen-vl-plus\, qwq-plus\, qvq-max\, qvq-plus\, qwen-ma
+ th-turbo\, qwen-coder-turbo\, qwen-coder-plus and 3 more
+DESCRIPTION:qwen-turbo\, qwen-turbo-realtime\, qwen-vl-max\, qwen-vl-plus\,
+  qwq-plus\, qvq-max\, qvq-plus\, qwen-math-turbo\, qwen-coder-turbo\, qwen
+ -coder-plus → Qwen3.6 / Qwen3.7 系列最新模型\nqwen3-coder-plus →
+  qwen3.7-plus\nqwen3-vl-flash → qwen3.6-flash\nqwen3.6-max-preview\, qwe
+ n3-max-preview\, qwen3-max → qwen3.7-max\n\nSource: https://www.aliyun.c
+ om/notice/118177
+URL:https://www.aliyun.com/notice/118177
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:alibaba-2027-01-19@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270120
+SUMMARY:Alibaba Cloud Model Studio shuts down qwen3.5-plus\, qwen3.5-plus-2
+ 026-02-15\, qwen3.5-plus-2026-04-20\, qwen3.5-397b-a17b
+DESCRIPTION:qwen3.5-plus\, qwen3.5-plus-2026-02-15\, qwen3.5-plus-2026-04-2
+ 0\, qwen3.5-397b-a17b → qwen3.8-flash\n\nSource: https://www.aliyun.com/
+ notice/118728
+URL:https://www.aliyun.com/notice/118728
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:anthropic-2026-06-15@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20260615
+DTEND;VALUE=DATE:20260616
+SUMMARY:Anthropic shuts down claude-opus-4-20250514\; claude-sonnet-4-20250
+ 514
+DESCRIPTION:claude-opus-4-20250514 → claude-opus-4-8\nclaude-sonnet-4-202
+ 50514 → claude-sonnet-5-5\n\nSource: https://platform.claude.com/docs/en
+ /about-claude/model-deprecations
+URL:https://platform.claude.com/docs/en/about-claude/model-deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:anthropic-2026-08-05@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20260805
+DTEND;VALUE=DATE:20260806
+SUMMARY:Anthropic shuts down claude-opus-4-1-20250805
+DESCRIPTION:claude-opus-4-1-20250805 → claude-opus-4-8\n\nSource: https:/
+ /platform.claude.com/docs/en/about-claude/model-deprecations
+URL:https://platform.claude.com/docs/en/about-claude/model-deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:anthropic-2026-11-30@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261201
+SUMMARY:Anthropic shuts down claude-sonnet-4-5-20250929
+DESCRIPTION:claude-sonnet-4-5-20250929 → claude-sonnet-5-5\n\nSource: htt
+ ps://platform.claude.com/docs/en/about-claude/model-deprecations
+URL:https://platform.claude.com/docs/en/about-claude/model-deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:anthropic-2027-01-22@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:Anthropic shuts down claude-opus-4-5-20251101
+DESCRIPTION:claude-opus-4-5-20251101 → claude-opus-5-5\n\nSource: https:/
+ /platform.claude.com/docs/en/about-claude/model-deprecations
+URL:https://platform.claude.com/docs/en/about-claude/model-deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:baidu-2026-10-29@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20261029
+DTEND;VALUE=DATE:20261030
+SUMMARY:Baidu Qianfan shuts down ERNIE-5.0\, ERNIE-5.0-Thinking-Latest\, ER
+ NIE-5.0-Thinking-Preview\, ERNIE-4.5-Turbo-128K\, ERNIE-4.5-Turbo-32K\, ER
+ NIE-4.5-Turbo-32K-Lowlatency\, ERNIE-4.5-Turbo-20260402\, ERNIE-4.5-Turbo-
+ VL\, ERNIE-4.5-Turbo-VL-32K\, ERNIE-4.0-Turbo-8K\, ERNIE-4.0-Turbo-8K-0628
+ \, ERNIE-4.0-Turbo-8K-Latest\, ERNIE-4.0-Turbo-8K-Preview\, ERNIE-4.0-8K-0
+ 613\, ERNIE-4.0-8K-Latest\, ERNIE-4.0-8K-Preview\, ERNIE-3.5-128K\, ERNIE-
+ 3.5-128K-Preview\, ERNIE-3.5-8K\, ERNIE-3.5-8K-Preview\, ERNIE-Tiny-8K
+DESCRIPTION:ERNIE-5.0\, ERNIE-5.0-Thinking-Latest\, ERNIE-5.0-Thinking-Prev
+ iew\, ERNIE-4.5-Turbo-128K\, ERNIE-4.5-Turbo-32K\, ERNIE-4.5-Turbo-32K-Low
+ latency\, ERNIE-4.5-Turbo-20260402\, ERNIE-4.5-Turbo-VL\, ERNIE-4.5-Turbo-
+ VL-32K\, ERNIE-4.0-Turbo-8K\, ERNIE-4.0-Turbo-8K-0628\, ERNIE-4.0-Turbo-8K
+ -Latest\, ERNIE-4.0-Turbo-8K-Preview\, ERNIE-4.0-8K-0613\, ERNIE-4.0-8K-La
+ test\, ERNIE-4.0-8K-Preview\, ERNIE-3.5-128K\, ERNIE-3.5-128K-Preview\, ER
+ NIE-3.5-8K\, ERNIE-3.5-8K-Preview\, ERNIE-Tiny-8K → DeepSeek-V4.1-Flash\
+ n\nSource: https://cloud.baidu.com/doc/qianfan/s/zmh4stou3
+URL:https://cloud.baidu.com/doc/qianfan/s/zmh4stou3
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:baidu-2026-11-23@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20261123
+DTEND;VALUE=DATE:20261124
+SUMMARY:Baidu Qianfan shuts down InternVL3-38B and 2 more
+DESCRIPTION:InternVL3-38B → DeepSeek-V4.1-Flash-1017\nPaddleOCR-VL\, Deep
+ Seek-OCR → Unlimited-OCR-2\nQwen-Image\, Qwen-Image-Edit → MuseSteamer
+ -Air-Image\n\nSource: https://cloud.baidu.com/doc/qianfan/s/zmh4stou3
+URL:https://cloud.baidu.com/doc/qianfan/s/zmh4stou3
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:baidu-2026-12-04@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261205
+SUMMARY:Baidu Qianfan shuts down DeepSeek-V4-Flash-0731
+DESCRIPTION:DeepSeek-V4-Flash-0731 → DeepSeek-V4.1-Flash-1017\n\nSource: 
+ https://cloud.baidu.com/doc/qianfan/s/zmh4stou3
+URL:https://cloud.baidu.com/doc/qianfan/s/zmh4stou3
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bytedance-2026-10-22@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20261022
+DTEND;VALUE=DATE:20261023
+SUMMARY:Volcengine Ark shuts down doubao-seed-2-0-lite-260215\; doubao-seed
+ -2-0-mini-260215
+DESCRIPTION:doubao-seed-2-0-lite-260215 → doubao-seed-2-1-lite-260915\ndo
+ ubao-seed-2-0-mini-260215 → doubao-seed-2-0-mini-260428\n\nSource: https
+ ://www.volcengine.com/docs/82379/1350667
+URL:https://www.volcengine.com/docs/82379/1350667
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bytedance-2026-11-24@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20261124
+DTEND;VALUE=DATE:20261125
+SUMMARY:Volcengine Ark shuts down deepseek-v4-pro-260425 and 5 more
+DESCRIPTION:deepseek-v4-pro-260425 → deepseek-v4-1-flash-261017\ndoubao-s
+ eed-2-0-code-preview-260215 → doubao-seed-evolving\ndoubao-seedance-1-0-
+ pro-250528\, doubao-seedance-1-0-pro-fast-251015 → doubao-seedance-2-0-m
+ ini-260615\ndoubao-seedream-4-0-250828 → doubao-seedream-4-0-20260415\nd
+ oubao-seedream-4-5-251128\, doubao-seedream-5-0-lite-260128\, doubao-seedr
+ eam-5-0-260128 → doubao-seedream-5-0-pro-260628\nglm-5-1-260428 → doub
+ ao-seed-evolving\n\nSource: https://www.volcengine.com/docs/82379/1350667
+URL:https://www.volcengine.com/docs/82379/1350667
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bytedance-2027-01-22@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:Volcengine Ark shuts down doubao-seed-2-0-pro-260215
+DESCRIPTION:doubao-seed-2-0-pro-260215 → doubao-seed-2-1-lite-260915\n\nS
+ ource: https://www.volcengine.com/docs/82379/1350667
+URL:https://www.volcengine.com/docs/82379/1350667
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:google-2026-06-25@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20260625
+DTEND;VALUE=DATE:20260626
+SUMMARY:Google Gemini API shuts down gemini-3-pro-image-preview\; gemini-3.
+ 1-flash-image-preview
+DESCRIPTION:gemini-3-pro-image-preview → gemini-3-pro-image\ngemini-3.1-f
+ lash-image-preview → gemini-nano-banana-2.1\n\nSource: https://ai.google
+ .dev/gemini-api/docs/deprecations
+URL:https://ai.google.dev/gemini-api/docs/deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:google-2026-06-30@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20260630
+DTEND;VALUE=DATE:20260701
+SUMMARY:Google Gemini API shuts down veo-2.0-generate-001 and 2 more
+DESCRIPTION:veo-2.0-generate-001 → gemini-omni-1.2-flash\nveo-3.0-fast-ge
+ nerate-001 → gemini-omni-1.2-flash\nveo-3.0-generate-001 → gemini-omni
+ -1.2-flash\n\nSource: https://ai.google.dev/gemini-api/docs/deprecations
+URL:https://ai.google.dev/gemini-api/docs/deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:google-2026-07-28@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20260728
+DTEND;VALUE=DATE:20260729
+SUMMARY:Google Gemini API shuts down gemini-2.5-computer-use-preview-10-202
+ 5
+DESCRIPTION:gemini-2.5-computer-use-preview-10-2025 → gemini-3.8-flash\n\
+ nSource: https://ai.google.dev/gemini-api/docs/deprecations
+URL:https://ai.google.dev/gemini-api/docs/deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:google-2026-08-17@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20260817
+DTEND;VALUE=DATE:20260818
+SUMMARY:Google Gemini API shuts down imagen-4.0-fast-generate-001 and 2 mor
+ e
+DESCRIPTION:imagen-4.0-fast-generate-001 → gemini-nano-banana-2.1\nimagen
+ -4.0-generate-001 → gemini-nano-banana-2.1\nimagen-4.0-ultra-generate-00
+ 1 → gemini-nano-banana-2.1\n\nSource: https://ai.google.dev/gemini-api/d
+ ocs/deprecations
+URL:https://ai.google.dev/gemini-api/docs/deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:google-2026-08-31@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20260831
+DTEND;VALUE=DATE:20260901
+SUMMARY:Google Gemini API shuts down gemini-robotics-er-1.6-preview
+DESCRIPTION:gemini-robotics-er-1.6-preview → gemini-robotics-er-2-preview
+ \n\nSource: https://ai.google.dev/gemini-api/docs/deprecations
+URL:https://ai.google.dev/gemini-api/docs/deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:google-2026-10-05@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20261005
+DTEND;VALUE=DATE:20261006
+SUMMARY:Google Gemini API shuts down antigravity-preview-05-2026
+DESCRIPTION:antigravity-preview-05-2026 → antigravity-preview-09-2026\n\n
+ Source: https://ai.google.dev/gemini-api/docs/deprecations
+URL:https://ai.google.dev/gemini-api/docs/deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:google-2026-10-22@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20261022
+DTEND;VALUE=DATE:20261023
+SUMMARY:Google Gemini API shuts down gemini-omni-flash-preview and 3 more
+DESCRIPTION:gemini-omni-flash-preview → gemini-omni-1.2-flash\nveo-3.1-fa
+ st-generate-preview → gemini-omni-1.2-flash\nveo-3.1-generate-preview 
+ → gemini-omni-1.2-flash\nveo-3.1-lite-generate-preview → gemini-omni-1
+ .2-flash\n\nSource: https://ai.google.dev/gemini-api/docs/deprecations
+URL:https://ai.google.dev/gemini-api/docs/deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:google-2026-10-23@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20261023
+DTEND;VALUE=DATE:20261024
+SUMMARY:Google Gemini API shuts down deep-research-pro-preview-12-2025
+DESCRIPTION:deep-research-pro-preview-12-2025 → deep-research-preview-04-
+ 2026\n\nSource: https://ai.google.dev/gemini-api/docs/deprecations
+URL:https://ai.google.dev/gemini-api/docs/deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:google-2026-11-06@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20261106
+DTEND;VALUE=DATE:20261107
+SUMMARY:Google Gemini API shuts down gemini-embedding-2-preview
+DESCRIPTION:gemini-embedding-2-preview → gemini-embedding-2\n\nSource: ht
+ tps://ai.google.dev/gemini-api/docs/deprecations
+URL:https://ai.google.dev/gemini-api/docs/deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:google-2026-12-01@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20261201
+DTEND;VALUE=DATE:20261202
+SUMMARY:Google Gemini API shuts down gemini-2.5-flash\; gemini-2.5-pro
+DESCRIPTION:gemini-2.5-flash → gemini-3.5-flash-lite\ngemini-2.5-pro → 
+ gemini-3.8-flash\n\nSource: https://ai.google.dev/gemini-api/docs/deprecat
+ ions
+URL:https://ai.google.dev/gemini-api/docs/deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:google-2026-12-03@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261204
+SUMMARY:Google Gemini API shuts down gemini-omni-1.1-flash
+DESCRIPTION:gemini-omni-1.1-flash → gemini-omni-1.2-flash\n\nSource: http
+ s://ai.google.dev/gemini-api/docs/deprecations
+URL:https://ai.google.dev/gemini-api/docs/deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:google-2026-12-15@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:Google Gemini API shuts down gemini-4-argon (earliest)
+DESCRIPTION:gemini-4-argon → gemini-4-carbon\n\nSource: https://ai.google
+ .dev/gemini-api/docs/deprecations
+URL:https://ai.google.dev/gemini-api/docs/deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:google-2026-12-18@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:Google Gemini API shuts down gemini-2.5-flash-preview-tts and 2 mor
+ e (earliest)
+DESCRIPTION:gemini-2.5-flash-preview-tts → gemini-3.8-flash-tts / gemini-
+ 3.8-flash-lite-tts\ngemini-2.5-pro-preview-tts → gemini-3.8-flash-tts / 
+ gemini-3.8-flash-lite-tts\ngemini-3.1-flash-tts-preview → gemini-3.8-fla
+ sh-tts / gemini-3.8-flash-lite-tts\n\nSource: https://ai.google.dev/gemini
+ -api/docs/deprecations
+URL:https://ai.google.dev/gemini-api/docs/deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:google-2027-03-15@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Google Gemini API shuts down gemini-2.5-flash-image (earliest)
+DESCRIPTION:gemini-2.5-flash-image → gemini-3.1-flash-lite-image\n\nSourc
+ e: https://ai.google.dev/gemini-api/docs/deprecations
+URL:https://ai.google.dev/gemini-api/docs/deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:google-2027-03-31@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:Google Gemini API shuts down gemini-2.5-flash-native-audio-preview-
+ 12-2025 (earliest)
+DESCRIPTION:gemini-2.5-flash-native-audio-preview-12-2025 → gemini-4-live
+ \n\nSource: https://ai.google.dev/gemini-api/docs/deprecations
+URL:https://ai.google.dev/gemini-api/docs/deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:google-2027-05-07@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20270507
+DTEND;VALUE=DATE:20270508
+SUMMARY:Google Gemini API shuts down gemini-3.1-flash-lite (earliest)
+DESCRIPTION:gemini-3.1-flash-lite → gemini-3.5-flash-lite\n\nSource: http
+ s://ai.google.dev/gemini-api/docs/deprecations
+URL:https://ai.google.dev/gemini-api/docs/deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:google-2028-05-14@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20280514
+DTEND;VALUE=DATE:20280515
+SUMMARY:Google Gemini API shuts down gemini-embedding-001 (earliest)
+DESCRIPTION:gemini-embedding-001 → gemini-embedding-2\n\nSource: https://
+ ai.google.dev/gemini-api/docs/deprecations
+URL:https://ai.google.dev/gemini-api/docs/deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:minimax-2026-11-18@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20261118
+DTEND;VALUE=DATE:20261119
+SUMMARY:MiniMax shuts down MiniMax-M2.7\, MiniMax-M2.7-highspeed\, MiniMax-
+ M2.5\, MiniMax-M2.5-highspeed
+DESCRIPTION:MiniMax-M2.7\, MiniMax-M2.7-highspeed\, MiniMax-M2.5\, MiniMax-
+ M2.5-highspeed → 套餐用户的请求从 2026-10-19 起转到 M3.1 Flas
+ h；按量付费用户需自行迁移\n\nSource: https://platform.minimaxi
+ .com/docs/faq/models
+URL:https://platform.minimaxi.com/docs/faq/models
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:openai-2026-07-23@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20260723
+DTEND;VALUE=DATE:20260724
+SUMMARY:OpenAI shuts down computer-use-preview-2025-03-11\, computer-use-pr
+ eview and 13 more
+DESCRIPTION:computer-use-preview-2025-03-11\, computer-use-preview → gpt-
+ 5.6-terra\ngpt-4o-mini-search-preview-2025-03-11 → gpt-5.6-terra\ngpt-4o
+ -search-preview-2025-03-11 → gpt-5.6-terra\ngpt-5-chat-latest → gpt-5.
+ 6-sol\ngpt-5-codex → gpt-5.6-sol\ngpt-5.1-chat-latest → gpt-5.6-sol\ng
+ pt-5.1-codex → gpt-5.6-sol\ngpt-5.1-codex-max → gpt-5.6-sol\ngpt-5.1-c
+ odex-mini → gpt-5.6-terra\ngpt-5.2-codex → gpt-5.6-sol\ngpt-audio-mini
+ -2025-10-06 → gpt-audio-1.5\ngpt-realtime-mini-2025-10-06 → gpt-realti
+ me-2.1-mini\no3-deep-research-2025-06-26\, o3-deep-research → gpt-5.6-so
+ l\no4-mini-deep-research-2025-06-26\, o4-mini-deep-research → gpt-5.6-so
+ l\n\nSource: https://developers.openai.com/api/docs/deprecations
+URL:https://developers.openai.com/api/docs/deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:openai-2026-08-10@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20260810
+DTEND;VALUE=DATE:20260811
+SUMMARY:OpenAI shuts down gpt-5.2-chat-latest\; gpt-5.3-chat-latest
+DESCRIPTION:gpt-5.2-chat-latest → gpt-5.6-sol\ngpt-5.3-chat-latest → gp
+ t-5.6-sol\n\nSource: https://developers.openai.com/api/docs/deprecations
+URL:https://developers.openai.com/api/docs/deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:openai-2026-08-26@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20260826
+DTEND;VALUE=DATE:20260827
+SUMMARY:OpenAI shuts down Assistants API
+DESCRIPTION:Assistants API → Responses API and Conversations API (migrati
+ on guide)\n\nSource: https://developers.openai.com/api/docs/deprecations
+URL:https://developers.openai.com/api/docs/deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:openai-2026-09-24@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20260924
+DTEND;VALUE=DATE:20260925
+SUMMARY:OpenAI shuts down sora-2 and 5 more
+DESCRIPTION:sora-2 → No one-to-one replacement\nsora-2-2025-10-06 → No 
+ one-to-one replacement\nsora-2-2025-12-08 → No one-to-one replacement\ns
+ ora-2-pro → No one-to-one replacement\nsora-2-pro-2025-10-06 → No one-
+ to-one replacement\nVideos API → No one-to-one replacement\n\nSource: ht
+ tps://developers.openai.com/api/docs/deprecations
+URL:https://developers.openai.com/api/docs/deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:openai-2026-09-28@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20260928
+DTEND;VALUE=DATE:20260929
+SUMMARY:OpenAI shuts down babbage-002 and 3 more
+DESCRIPTION:babbage-002 → gpt-5.6-terra\ndavinci-002 → gpt-5.6-terra\ng
+ pt-3.5-turbo-1106 → gpt-5.6-terra\ngpt-3.5-turbo-instruct → gpt-5.6-te
+ rra\n\nSource: https://developers.openai.com/api/docs/deprecations
+URL:https://developers.openai.com/api/docs/deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:openai-2026-10-01@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20261001
+DTEND;VALUE=DATE:20261002
+SUMMARY:OpenAI shuts down gpt-5.4-cyber
+DESCRIPTION:gpt-5.4-cyber → The most capable cyber model available to you
+ .\n\nSource: https://developers.openai.com/api/docs/deprecations
+URL:https://developers.openai.com/api/docs/deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:openai-2026-10-23@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20261023
+DTEND;VALUE=DATE:20261024
+SUMMARY:OpenAI shuts down ft-o4-mini-2025-04-16 and 11 more
+DESCRIPTION:ft-o4-mini-2025-04-16 → gpt-5.6-terra\ngpt-3.5-turbo-0125\, g
+ pt-3.5-turbo\, gpt-3.5-turbo-completions → gpt-5.6-terra\ngpt-4-0613\, g
+ pt-4\, gpt-4-0613-completions\, gpt-4-completions → gpt-5.6-sol\ngpt-4-1
+ 106-preview → gpt-5.6-sol\ngpt-4-turbo\, gpt-4-turbo-2024-04-09\, gpt-4-
+ turbo-completions → gpt-5.6-sol\ngpt-4.1-nano\, gpt-4.1-nano-2025-04-14 
+ → gpt-5.6-luna\ngpt-4o-2024-05-13 → gpt-5.6-sol\ngpt-image-1 → gpt-i
+ mage-2.5-sunburst / gpt-image-2.5-flare\no1-2024-12-17\, o1 → gpt-5.6-so
+ l\no1-pro-2025-03-19\, o1-pro → gpt-5.6-sol\no3-mini-2025-01-31\, o3-min
+ i → gpt-5.6-sol\no4-mini-2025-04-16\, o4-mini → gpt-5.6-terra\n\nSourc
+ e: https://developers.openai.com/api/docs/deprecations
+URL:https://developers.openai.com/api/docs/deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:openai-2026-11-30@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261201
+SUMMARY:OpenAI shuts down Agent Builder and 2 more
+DESCRIPTION:Agent Builder → Agents SDK or ChatGPT Workspace Agents\nEvals
+  API and dashboard\, Datasets\, prompt optimizer\, and graders for eval wo
+ rkflows → Promptfoo. Fine-tuning\n/v1/prompts and reusable prompt object
+ s → Move prompts into code\n\nSource: https://developers.openai.com/api/
+ docs/deprecations
+URL:https://developers.openai.com/api/docs/deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:openai-2026-12-01@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20261201
+DTEND;VALUE=DATE:20261202
+SUMMARY:OpenAI shuts down chatgpt-image-latest and 2 more
+DESCRIPTION:chatgpt-image-latest → gpt-image-2.6-sunburst / gpt-image-2.6
+ -flare\ngpt-image-1-mini → gpt-image-2.6-sunburst / gpt-image-2.6-flare\
+ ngpt-image-1.5\, gpt-image-1.5-2025-12-16 → gpt-image-2.6-sunburst / gpt
+ -image-2.6-flare\n\nSource: https://developers.openai.com/api/docs/depreca
+ tions
+URL:https://developers.openai.com/api/docs/deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:openai-2026-12-11@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:OpenAI shuts down gpt-5\, gpt-5-2025-08-07 and 5 more
+DESCRIPTION:gpt-5\, gpt-5-2025-08-07 → gpt-6.2-sol\ngpt-5-mini\, gpt-5-mi
+ ni-2025-08-07 → gpt-6.1-terra\ngpt-5-nano\, gpt-5-nano-2025-08-07 → gp
+ t-6-luna\ngpt-5-pro\, gpt-5-pro-2025-10-06 → gpt-6.2-sol\no3\, o3-2025-0
+ 4-16 → gpt-6.2-sol\no3-pro\, o3-pro-2025-06-10 → gpt-6.2-sol\n\nSource
+ : https://developers.openai.com/api/docs/deprecations
+URL:https://developers.openai.com/api/docs/deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:openai-2026-12-15@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:OpenAI shuts down Self-serve fine-tuning job creation
+DESCRIPTION:Self-serve fine-tuning job creation → See the fine-tuning tim
+ eline.\n\nSource: https://developers.openai.com/api/docs/deprecations
+URL:https://developers.openai.com/api/docs/deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:openai-2027-01-06@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:OpenAI shuts down gpt-4o-mini-tts\, gpt-4o-mini-tts-2025-03-20\, gp
+ t-4o-mini-tts-2025-12-15 and 2 more
+DESCRIPTION:gpt-4o-mini-tts\, gpt-4o-mini-tts-2025-03-20\, gpt-4o-mini-tts-
+ 2025-12-15 → gpt-realtime-2.1-mini\ntts-1 → gpt-realtime-2.1-mini\ntts
+ -1-hd → gpt-realtime-2.1-mini\n\nSource: https://developers.openai.com/a
+ pi/docs/deprecations
+URL:https://developers.openai.com/api/docs/deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:openai-2027-01-11@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:OpenAI shuts down GPT-5.2\, GPT-5.4\, and GPT-5.4 mini with EU data
+  residency and service_tier: fast or priority
+DESCRIPTION:GPT-5.2\, GPT-5.4\, and GPT-5.4 mini with EU data residency and
+  service_tier: fast or priority → The same models with EU data residency
+  and Standard processing (service_tier: default)\, or the GPT-6.2 model fa
+ mily.\n\nSource: https://developers.openai.com/api/docs/deprecations
+URL:https://developers.openai.com/api/docs/deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:openai-2027-01-14@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:OpenAI shuts down gpt-4.1-2025-04-14 and 3 more
+DESCRIPTION:gpt-4.1-2025-04-14 → gpt-6-luna\ngpt-4.1-mini-2025-04-14 → 
+ gpt-6-luna\ngpt-4o-2024-08-06\, gpt-4o-2024-11-20 → gpt-6-luna\ngpt-4o-m
+ ini-2024-07-18 → gpt-6-luna\n\nSource: https://developers.openai.com/api
+ /docs/deprecations
+URL:https://developers.openai.com/api/docs/deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:openai-2027-01-20@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:OpenAI shuts down gpt-4o-audio and 8 more
+DESCRIPTION:gpt-4o-audio → gpt-audio-1.5\ngpt-4o-mini-audio → gpt-audio
+ -1.5\ngpt-4o-mini-realtime → gpt-realtime-2.1-mini\ngpt-4o-mini-transcri
+ be-2025-03-20 → gpt-4o-mini-transcribe-2025-12-15\ngpt-4o-realtime → g
+ pt-realtime-2.1\ngpt-audio\, gpt-audio-2025-08-28 → gpt-audio-1.5\ngpt-a
+ udio-mini\, gpt-audio-mini-2025-12-15 → gpt-audio-1.5\ngpt-realtime\, gp
+ t-realtime-2025-08-28 → gpt-realtime-2.1\ngpt-realtime-mini\, gpt-realti
+ me-mini-2025-12-15 → gpt-realtime-2.1-mini\n\nSource: https://developers
+ .openai.com/api/docs/deprecations
+URL:https://developers.openai.com/api/docs/deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:openai-2027-02-01@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:OpenAI shuts down gpt-5.5-cyber-preview
+DESCRIPTION:gpt-5.5-cyber-preview → The most capable cyber model availabl
+ e to you.\n\nSource: https://developers.openai.com/api/docs/deprecations
+URL:https://developers.openai.com/api/docs/deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:openai-2027-02-10@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20270210
+DTEND;VALUE=DATE:20270211
+SUMMARY:OpenAI shuts down gpt-image-2\, gpt-image-2-2026-04-21
+DESCRIPTION:gpt-image-2\, gpt-image-2-2026-04-21 → gpt-image-2.6-sunburst
+  / gpt-image-2.6-flare\n\nSource: https://developers.openai.com/api/docs/d
+ eprecations
+URL:https://developers.openai.com/api/docs/deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:openai-2027-02-26@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270227
+SUMMARY:OpenAI shuts down gpt-4o-mini-transcribe\, gpt-4o-mini-transcribe-2
+ 025-12-15 and 4 more
+DESCRIPTION:gpt-4o-mini-transcribe\, gpt-4o-mini-transcribe-2025-12-15 → 
+ gpt-live-transcribe / gpt-transcribe\ngpt-4o-transcribe → gpt-live-trans
+ cribe / gpt-transcribe\ngpt-4o-transcribe-diarize → gpt-live-transcribe 
+ / gpt-transcribe\n/v1/audio/translations → /v1/realtime/translations\nwh
+ isper-1 → gpt-live-transcribe / gpt-transcribe\n\nSource: https://develo
+ pers.openai.com/api/docs/deprecations
+URL:https://developers.openai.com/api/docs/deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:openai-2027-04-01@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270402
+SUMMARY:OpenAI shuts down gpt-5.1\, gpt-5.1-2025-11-13 and 2 more
+DESCRIPTION:gpt-5.1\, gpt-5.1-2025-11-13 → gpt-6.2-sol\ngpt-5.3-codex →
+  gpt-6.2-sol\ngpt-5.4-nano\, gpt-5.4-nano-2026-03-17 → gpt-6-luna\n\nSou
+ rce: https://developers.openai.com/api/docs/deprecations
+URL:https://developers.openai.com/api/docs/deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:openai-2027-06-01@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
+SUMMARY:OpenAI shuts down gpt-live-1\; gpt-realtime-2
+DESCRIPTION:gpt-live-1 → gpt-live-1.1\ngpt-realtime-2 → gpt-realtime-2.
+ 1\n\nSource: https://developers.openai.com/api/docs/deprecations
+URL:https://developers.openai.com/api/docs/deprecations
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:stepfun-2026-10-10@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20261010
+DTEND;VALUE=DATE:20261011
+SUMMARY:StepFun shuts down step-2x-large\, step-image-edit-2
+DESCRIPTION:step-2x-large\, step-image-edit-2 → 未指定替代模型\n\n
+ Source: https://platform.stepfun.com/docs/zh/announcements/image-model-ret
+ irement
+URL:https://platform.stepfun.com/docs/zh/announcements/image-model-retireme
+ nt
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tencent-2026-10-30@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20261030
+DTEND;VALUE=DATE:20261031
+SUMMARY:Tencent TokenHub shuts down glm-5v-turbo
+DESCRIPTION:glm-5v-turbo\n\nSource: https://cloud.tencent.com/document/prod
+ uct/1823/130051
+URL:https://cloud.tencent.com/document/product/1823/130051
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tencent-2026-11-12@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20261112
+DTEND;VALUE=DATE:20261113
+SUMMARY:Tencent TokenHub shuts down hy-image-v3
+DESCRIPTION:hy-image-v3\n\nSource: https://cloud.tencent.com/document/produ
+ ct/1823/130051
+URL:https://cloud.tencent.com/document/product/1823/130051
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tencent-2026-11-17@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20261117
+DTEND;VALUE=DATE:20261118
+SUMMARY:Tencent TokenHub shuts down minimax-m2.7
+DESCRIPTION:minimax-m2.7\n\nSource: https://cloud.tencent.com/document/prod
+ uct/1823/130051
+URL:https://cloud.tencent.com/document/product/1823/130051
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tencent-2026-11-24@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20261124
+DTEND;VALUE=DATE:20261125
+SUMMARY:Tencent TokenHub shuts down seedream-image-v5.0-lite
+DESCRIPTION:seedream-image-v5.0-lite\n\nSource: https://cloud.tencent.com/d
+ ocument/product/1823/130051
+URL:https://cloud.tencent.com/document/product/1823/130051
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tencent-2026-12-07@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:Tencent TokenHub shuts down hy4-preview
+DESCRIPTION:hy4-preview → hy4\n\nSource: https://cloud.tencent.com/announ
+ ce/detail/2559
+URL:https://cloud.tencent.com/announce/detail/2559
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tencent-2026-12-10@loop.firmiana.si
+DTSTAMP:20261205T144531Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:Tencent TokenHub shuts down deepseek-v4-flash-202605\, deepseek-v4-
+ pro-202606
+DESCRIPTION:deepseek-v4-flash-202605\, deepseek-v4-pro-202606\n\nSource: ht
+ tps://cloud.tencent.com/document/product/1823/130060
+URL:https://cloud.tencent.com/document/product/1823/130060
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

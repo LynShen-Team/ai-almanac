@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-CN">
+<id>https://loop.firmiana.si/api/v1/feeds/zh/provider/Mind2Act-World.atom</id><title>Loop — Mind2Act-World</title><updated>2026-11-20T00:00:00Z</updated>
+<link rel="self" type="application/atom+xml" href="https://loop.firmiana.si/api/v1/feeds/zh/provider/Mind2Act-World.atom"/><link rel="alternate" type="text/html" href="https://loop.firmiana.si/news/zh/"/>
+<rights>CC BY 4.0</rights><generator>Loop</generator>
+<entry><id>tag:loop.firmiana.si,2026:papers:hf:2611.26444</id><title>Mind2Act World: A Diagnostic Benchmark for Embodied Mind, Physical Action, and Mind-Action Composition in Robotic Manipulation</title><updated>2026-11-20T00:00:00Z</updated><published>2026-11-20T00:00:00Z</published><link rel="alternate" href="https://huggingface.co/papers/2611.26444"/><link rel="related" href="https://loop.firmiana.si/news/zh/#papers_hf_2611_26444"/><author><name>Mind2Act-World</name></author><category term="paper"/><category term="confirmed"/><summary type="text">Embodied intelligence aims to let robots perform complex physical tasks with human-like adaptability and reliability, which requires three complementary capabilities: history-based cognitive reasoning, precise and timely physical execution, and the composition of reasoning and…</summary></entry>
+</feed>

@@ -1,0 +1,246 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://loop.firmiana.si/prices/v1/free.schema.json",
+  "title": "Loop free.json (v1): free API quotas",
+  "description": "New-account credits, free tiers and free models of LLM API providers and platforms. Each offer links to the provider's own page and carries the date it was checked. Expired promotions are left out.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "version",
+    "generated_at",
+    "license",
+    "homepage",
+    "repository",
+    "providers",
+    "offers"
+  ],
+  "properties": {
+    "schema": {
+      "const": "https://loop.firmiana.si/prices/v1/free.schema.json"
+    },
+    "version": {
+      "const": 1
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "license": {
+      "const": "CC-BY-4.0"
+    },
+    "homepage": {
+      "type": "string",
+      "format": "uri"
+    },
+    "repository": {
+      "type": "string",
+      "format": "uri"
+    },
+    "providers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "name_zh",
+          "region",
+          "website",
+          "offer_count"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "name_zh": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "region": {
+            "enum": [
+              "intl",
+              "cn"
+            ]
+          },
+          "website": {
+            "type": "string",
+            "format": "uri"
+          },
+          "offer_count": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "offers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/offer"
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "en",
+        "zh"
+      ],
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "zh": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "kind": {
+      "enum": [
+        "signup_credit",
+        "free_tier",
+        "free_model",
+        "trial_credit",
+        "promo"
+      ],
+      "description": "signup_credit = one-off credit for new accounts; free_tier = a standing free plan with rate limits; free_model = models that cost nothing to call; trial_credit = credit that comes with a trial or verification step; promo = time-limited offer."
+    },
+    "amountUnit": {
+      "enum": [
+        "USD",
+        "CNY",
+        "EUR",
+        "tokens",
+        "requests",
+        "images",
+        "chars",
+        "minutes",
+        "seconds",
+        null
+      ]
+    },
+    "offer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "provider",
+        "id",
+        "kind",
+        "title",
+        "amount",
+        "amount_unit",
+        "per",
+        "validity_days",
+        "models",
+        "limits",
+        "conditions",
+        "from",
+        "until",
+        "note",
+        "source",
+        "verified"
+      ],
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "provider": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/kind"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "amount": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "amount_unit": {
+          "$ref": "#/$defs/amountUnit"
+        },
+        "per": {
+          "enum": [
+            "once",
+            "day",
+            "month",
+            null
+          ]
+        },
+        "validity_days": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "models": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "limits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "until": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "note": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "type": "string",
+          "format": "uri"
+        },
+        "verified": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    }
+  }
+}

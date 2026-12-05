@@ -1,0 +1,594 @@
+{
+ "schema": "https://loop.firmiana.si/prices/v1/free-router.schema.json",
+ "version": 1,
+ "generated_at": "2026-12-05T14:45:29Z",
+ "license": "CC-BY-4.0",
+ "providers": [
+  {
+   "id": "modelscope",
+   "name": "ModelScope",
+   "name_zh": "魔搭社区",
+   "region": "cn",
+   "key_url": "https://modelscope.cn/my/myaccesstoken",
+   "base_url": "https://api-inference.modelscope.cn/v1",
+   "env": [
+    "MODELSCOPE_API_KEY"
+   ],
+   "models": [
+    {
+     "id": "deepseek-ai/DeepSeek-V4-Pro",
+     "rank": 3
+    },
+    {
+     "id": "moonshotai/Kimi-K3.1-Pro",
+     "rank": 4
+    },
+    {
+     "id": "Qwen/Qwen3.5-397B-A17B",
+     "rank": 8
+    },
+    {
+     "id": "ZhipuAI/GLM-5.2",
+     "rank": 10
+    },
+    {
+     "id": "MiniMax/MiniMax-M3",
+     "rank": 11
+    },
+    {
+     "id": "deepseek-ai/DeepSeek-V4.1-Flash",
+     "rank": 17
+    },
+    {
+     "id": "stepfun-ai/Step-5-Preview",
+     "rank": 18
+    }
+   ],
+   "limits": null,
+   "free_summary": {
+    "en": "Flagship open models free, about 125 to 500 calls a day; non-commercial",
+    "zh": "旗舰开源模型免费，每天约 125 到 500 次；非商业"
+   },
+   "terms": {
+    "verdict": "unclear",
+    "quote": {
+     "en": "API-Inference is non-commercial and non-profit; use commercial platforms for commercial needs",
+     "zh": "API-Inference 为非商业化、非盈利产品，商用请用商业平台"
+    },
+    "url": "https://www.modelscope.cn/docs/model-service/API-Inference/limits"
+   },
+   "pool": false
+  },
+  {
+   "id": "nvidia",
+   "name": "NVIDIA",
+   "name_zh": "英伟达",
+   "region": "intl",
+   "key_url": "https://build.nvidia.com/settings/api-keys",
+   "base_url": "https://integrate.api.nvidia.com/v1",
+   "env": [
+    "NVIDIA_API_KEY"
+   ],
+   "models": [
+    {
+     "id": "moonshotai/kimi-k3.1-pro",
+     "rank": 5
+    },
+    {
+     "id": "nvidia/nemotron-3-ultra-550b-a55b",
+     "rank": 9
+    },
+    {
+     "id": "mistralai/mistral-large-4-1t-a52b",
+     "rank": 15
+    },
+    {
+     "id": "z-ai/glm-5.3-flash",
+     "rank": 30
+    },
+    {
+     "id": "minimaxai/minimax-m3.1-flash",
+     "rank": 31
+    }
+   ],
+   "limits": null,
+   "free_summary": {
+    "en": "Free endpoints for development and testing, including Kimi K3.1 Pro",
+    "zh": "开发测试用免费接口，含 Kimi K3.1 Pro"
+   },
+   "terms": {
+    "verdict": "forbids_sharing",
+    "quote": {
+     "en": "Developer Program access is for prototyping, research, development and testing; production needs NVIDIA AI Enterprise",
+     "zh": "开发者计划只用于原型、研究、开发测试；生产使用需 AI Enterprise"
+    },
+    "url": "https://docs.api.nvidia.com/nim/docs/product"
+   },
+   "pool": false
+  },
+  {
+   "id": "openrouter",
+   "name": "OpenRouter",
+   "name_zh": null,
+   "region": "intl",
+   "key_url": "https://openrouter.ai/settings/keys",
+   "base_url": "https://openrouter.ai/api/v1",
+   "env": [
+    "OPENROUTER_API_KEY"
+   ],
+   "headers": {
+    "HTTP-Referer": "https://loop.firmiana.si/",
+    "X-Title": "Loop router"
+   },
+   "models": [
+    {
+     "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "rank": 10
+    },
+    {
+     "id": "google/gemma-4-31b-it:free",
+     "rank": 24
+    },
+    {
+     "id": "baidu/ernie-5.5-flash-preview:free",
+     "rank": 18
+    },
+    {
+     "id": "nvidia/nemotron-3.5-super-vl:free",
+     "rank": 26
+    },
+    {
+     "id": "google/gemma-4-26b-a4b-it:free",
+     "rank": 33
+    },
+    {
+     "id": "openrouter/free",
+     "rank": 60
+    }
+   ],
+   "limits": {
+    "rpm": 20,
+    "rpd": 50
+   },
+   "free_summary": {
+    "en": ":free models: 20 a minute, 50 a day (1,000 a day after buying $10 of credit)",
+    "zh": ":free 模型：每分钟 20 次，每天 50 次（累计充值 10 美元后每天 1000 次）"
+   },
+   "terms": {
+    "verdict": "allows_proxy_own_app",
+    "quote": {
+     "en": "You may incorporate the Service into your own products and services; no reselling API access, no multiple accounts",
+     "zh": "可以把服务接入自己的产品；不得转售 API、不得多开账号绕限额"
+    },
+    "url": "https://openrouter.ai/terms"
+   },
+   "pool": true
+  },
+  {
+   "id": "groq",
+   "name": "Groq",
+   "name_zh": null,
+   "region": "intl",
+   "key_url": "https://console.groq.com/keys",
+   "base_url": "https://api.groq.com/openai/v1",
+   "env": [
+    "GROQ_API_KEY"
+   ],
+   "models": [
+    {
+     "id": "openai/gpt-oss-120b",
+     "rank": 11
+    },
+    {
+     "id": "qwen/qwen3.8-27b",
+     "rank": 20
+    },
+    {
+     "id": "openai/gpt-oss-20b",
+     "rank": 35
+    }
+   ],
+   "limits": {
+    "rpm": 30,
+    "rpd": 1000
+   },
+   "free_summary": {
+    "en": "Free plan: 30 requests a minute and 1,000 a day per model, no card",
+    "zh": "免费套餐：每个模型每分钟 30 次、每天 1000 次，不用绑卡"
+   },
+   "terms": {
+    "verdict": "allows_proxy_own_app",
+    "pool": false,
+    "quote": {
+     "en": "Use in a manner intended to avoid incurring Fees is prohibited (s6.3(d))",
+     "zh": "禁止以规避费用为目的使用（6.3(d)）"
+    },
+    "url": "https://console.groq.com/docs/legal/services-agreement"
+   },
+   "pool": false
+  },
+  {
+   "id": "google",
+   "name": "Google",
+   "name_zh": "谷歌",
+   "region": "intl",
+   "key_url": "https://aistudio.google.com/apikey",
+   "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+   "env": [
+    "GEMINI_API_KEY",
+    "GOOGLE_API_KEY"
+   ],
+   "models": [
+    {
+     "id": "gemini-3.8-flash",
+     "rank": 12
+    },
+    {
+     "id": "gemini-4-hydrogen",
+     "rank": 14
+    },
+    {
+     "id": "gemini-3.6-flash",
+     "rank": 22
+    },
+    {
+     "id": "gemini-3.5-flash-lite",
+     "rank": 40
+    },
+    {
+     "id": "gemini-3.1-flash-lite",
+     "rank": 45
+    }
+   ],
+   "limits": null,
+   "free_summary": {
+    "en": "Flash and Flash-Lite models free, per-project daily limits; content used to improve Google products",
+    "zh": "Flash、Flash-Lite 免费，按项目每日限额；内容会被谷歌用于改进产品"
+   },
+   "terms": {
+    "verdict": "allows_proxy_own_app",
+    "pool": false,
+    "quote": {
+     "en": "You may use only Paid Services when making API Clients available to users in the European Economic Area",
+     "zh": "向欧洲经济区用户提供应用时只能用付费服务"
+    },
+    "url": "https://aistudio.google.com/docs/terms"
+   },
+   "pool": false
+  },
+  {
+   "id": "kilo",
+   "name": "Kilo AI Gateway",
+   "name_zh": null,
+   "region": "intl",
+   "key_url": "https://app.kilo.ai",
+   "base_url": "https://ai-gateway.kilo.ai/api/v1",
+   "env": [
+    "KILO_API_KEY"
+   ],
+   "models": [
+    {
+     "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "rank": 13
+    },
+    {
+     "id": "baidu/ernie-5.5-flash-preview:free",
+     "rank": 19
+    },
+    {
+     "id": "nvidia/nemotron-3.5-super-vl:free",
+     "rank": 27
+    },
+    {
+     "id": "kilo-auto/free",
+     "rank": 61
+    }
+   ],
+   "limits": null,
+   "free_summary": {
+    "en": "Free models; 200 requests an hour per IP without an account",
+    "zh": "免费模型；不登录每 IP 每小时 200 次"
+   },
+   "terms": {
+    "verdict": "unclear",
+    "url": "https://kilo.ai/docs/gateway/models-and-providers"
+   },
+   "pool": false
+  },
+  {
+   "id": "cerebras",
+   "name": "Cerebras",
+   "name_zh": null,
+   "region": "intl",
+   "key_url": "https://cloud.cerebras.ai",
+   "base_url": "https://api.cerebras.ai/v1",
+   "env": [
+    "CEREBRAS_API_KEY"
+   ],
+   "models": [
+    {
+     "id": "gpt-oss-120b",
+     "rank": 16
+    },
+    {
+     "id": "qwen-3.8-27b",
+     "rank": 21
+    }
+   ],
+   "limits": null,
+   "free_summary": {
+    "en": "One-time $5 credit for 30 days (card needed), very fast",
+    "zh": "一次性 5 美元、30 天（需绑卡），速度很快"
+   },
+   "terms": {
+    "verdict": "allows_proxy_own_app",
+    "pool": false,
+    "quote": {
+     "en": "You may allow access to your integration of the APIs within your applications to end users; Developer tier is not for production",
+     "zh": "可让终端用户通过你的应用使用；开发者档不用于生产"
+    },
+    "url": "https://www.cerebras.ai/terms-of-service"
+   },
+   "pool": false
+  },
+  {
+   "id": "sensenova",
+   "name": "SenseNova Token Plan",
+   "name_zh": "商汤日日新",
+   "region": "cn",
+   "key_url": "https://platform.sensenova.cn/console",
+   "base_url": "https://token.sensenova.cn/v1",
+   "env": [
+    "SENSENOVA_API_KEY"
+   ],
+   "models": [
+    {
+     "id": "sensenova-6.8-flash",
+     "rank": 23
+    },
+    {
+     "id": "sensenova-6.8-flash-lite",
+     "rank": 41
+    }
+   ],
+   "limits": null,
+   "free_summary": {
+    "en": "Free in public beta, 1,500 calls per model every 5 hours",
+    "zh": "公测免费，每个模型每 5 小时 1500 次"
+   },
+   "terms": {
+    "verdict": "unclear",
+    "url": "https://www.sensetime.com/cn/faq"
+   },
+   "pool": false
+  },
+  {
+   "id": "internlm",
+   "name": "InternLM API",
+   "name_zh": "书生大模型",
+   "region": "cn",
+   "key_url": "https://internlm.intern-ai.org.cn/api/tokens",
+   "base_url": "https://chat.intern-ai.org.cn/api/v1",
+   "env": [
+    "INTERNLM_API_KEY"
+   ],
+   "models": [
+    {
+     "id": "intern-s2",
+     "rank": 25
+    }
+   ],
+   "limits": {
+    "rpm": 30
+   },
+   "free_summary": {
+    "en": "intern-s2 free, 30 a minute; endpoint closes 2027-01-26",
+    "zh": "intern-s2 免费，每分钟 30 次；2027-01-26 停用"
+   },
+   "terms": {
+    "verdict": "unclear",
+    "url": "https://internlm.intern-ai.org.cn/doc/docs/Chat/"
+   },
+   "pool": false
+  },
+  {
+   "id": "siliconflow",
+   "name": "SiliconFlow",
+   "name_zh": "硅基流动",
+   "region": "cn",
+   "key_url": "https://cloud.siliconflow.cn/account/ak",
+   "base_url": "https://api.siliconflow.cn/v1",
+   "env": [
+    "SILICONFLOW_API_KEY"
+   ],
+   "models": [
+    {
+     "id": "zai-org/GLM-5.3-Flash",
+     "rank": 29
+    },
+    {
+     "id": "XingChenAGI/Xing4.0-29B",
+     "rank": 38
+    },
+    {
+     "id": "Qwen/Qwen3-8B",
+     "rank": 50
+    },
+    {
+     "id": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+     "rank": 52
+    },
+    {
+     "id": "THUDM/GLM-4-9B-0414",
+     "rank": 55
+    }
+   ],
+   "limits": null,
+   "free_summary": {
+    "en": "Free models at price 0, fixed per-account limits; needs real-name verification",
+    "zh": "价格为 0 的免费模型，按账号固定限速；需实名认证"
+   },
+   "terms": {
+    "verdict": "unclear",
+    "quote": {
+     "en": "One personal account per phone number; for your own or your organisation's internal use; no resale",
+     "zh": "每个手机号一个个人账户；仅限个人或企业内部使用；不得转售"
+    },
+    "url": "https://docs.siliconflow.cn/cn/legals/terms-of-service"
+   },
+   "pool": false
+  },
+  {
+   "id": "zhipu",
+   "name": "Zhipu AI",
+   "name_zh": "智谱",
+   "region": "cn",
+   "key_url": "https://bigmodel.cn/usercenter/proj-mgmt/apikeys",
+   "base_url": "https://open.bigmodel.cn/api/paas/v4",
+   "env": [
+    "ZHIPU_API_KEY",
+    "ZHIPUAI_API_KEY"
+   ],
+   "models": [
+    {
+     "id": "glm-4.7-flash",
+     "rank": 33
+    },
+    {
+     "id": "glm-z1-flash",
+     "rank": 44
+    },
+    {
+     "id": "glm-4-flash-250414",
+     "rank": 47
+    },
+    {
+     "id": "glm-4.6v-flash",
+     "rank": 49
+    }
+   ],
+   "limits": null,
+   "free_summary": {
+    "en": "GLM Flash models free; free features for non-commercial personal use",
+    "zh": "GLM Flash 系列免费；免费功能仅限非商业的个人研究学习"
+   },
+   "terms": {
+    "verdict": "allows_proxy_own_app",
+    "pool": false,
+    "quote": {
+     "en": "Integrating the service into your own product is allowed; service relaying and aggregation relays are not",
+     "zh": "允许集成到自有产品；禁止服务中转、聚合中转"
+    },
+    "url": "https://docs.bigmodel.cn/cn/terms/user-agreement"
+   },
+   "pool": false
+  },
+  {
+   "id": "zai",
+   "name": "Z.ai",
+   "name_zh": "智谱国际站",
+   "region": "intl",
+   "key_url": "https://z.ai/manage-apikey/apikey-list",
+   "base_url": "https://api.z.ai/api/paas/v4",
+   "env": [
+    "ZAI_API_KEY"
+   ],
+   "models": [
+    {
+     "id": "glm-4.7-flash",
+     "rank": 34
+    },
+    {
+     "id": "glm-4.6v-flash",
+     "rank": 42
+    },
+    {
+     "id": "glm-4.5-flash",
+     "rank": 48
+    }
+   ],
+   "limits": null,
+   "free_summary": {
+    "en": "GLM Flash models free to call",
+    "zh": "GLM Flash 系列免费调用"
+   },
+   "terms": {
+    "verdict": "allows_proxy_own_app",
+    "quote": {
+     "en": "Use allowed to develop downstream systems, applications or functions to your end users; do not share your keys",
+     "zh": "可用于为终端用户开发下游应用；不得把 key 分享给他人"
+    },
+    "url": "https://docs.z.ai/legal-agreement/terms-of-use"
+   },
+   "pool": true
+  },
+  {
+   "id": "moark",
+   "name": "MoArk",
+   "name_zh": "模力方舟",
+   "region": "cn",
+   "key_url": "https://moark.com/dashboard/tokens",
+   "base_url": "https://api.moark.com/v1",
+   "env": [
+    "MOARK_API_KEY"
+   ],
+   "models": [
+    {
+     "id": "Qwen3-8B",
+     "rank": 51
+    },
+    {
+     "id": "Qwen3-4B",
+     "rank": 58
+    }
+   ],
+   "limits": {
+    "rpd": 100
+   },
+   "free_summary": {
+    "en": "100 calls a day with the free trial token",
+    "zh": "免费体验令牌每天 100 次"
+   },
+   "terms": {
+    "verdict": "forbids_sharing",
+    "quote": {
+     "en": "The account is for your use only; do not let others use it",
+     "zh": "账号仅限本人使用，不得提供给他人"
+    },
+    "url": "https://moark.com/docs/appendix/terms"
+   },
+   "pool": false
+  },
+  {
+   "id": "iflytek",
+   "name": "iFlytek Spark",
+   "name_zh": "讯飞星火",
+   "region": "cn",
+   "key_url": "https://console.xfyun.cn/services/cbm",
+   "base_url": "https://spark-api-open.xf-yun.com/v1",
+   "env": [
+    "SPARK_API_PASSWORD"
+   ],
+   "models": [
+    {
+     "id": "lite",
+     "rank": 70
+    }
+   ],
+   "limits": null,
+   "free_summary": {
+    "en": "Spark Lite free; the key is the APIPassword of the Lite version",
+    "zh": "星火 Lite 免费；key 填 Lite 版本的 APIPassword"
+   },
+   "terms": {
+    "verdict": "allows_proxy_own_app",
+    "quote": {
+     "en": "Integrating into your product for end users is allowed; no bulk sign-ups, no resale",
+     "zh": "允许集成到产品服务终端用户；不得批量注册、不得转售"
+    },
+    "url": "https://www.xfyun.cn/doc/policy/SparkInterfacePolicy.html"
+   },
+   "pool": true
+  }
+ ]
+}

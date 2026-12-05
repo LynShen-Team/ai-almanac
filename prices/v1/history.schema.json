@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://loop.firmiana.si/prices/v1/history.schema.json",
+  "title": "Loop: price history of official LLM API list prices, rebuilt from the dataset's git history",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "version", "license", "unit", "through_commit", "through_date", "fields", "models", "changes"],
+  "properties": {
+    "schema": { "const": "https://loop.firmiana.si/prices/v1/history.schema.json" },
+    "version": { "const": 1 },
+    "generated_at": { "type": "string", "format": "date-time", "description": "Only in the published file" },
+    "license": { "const": "CC-BY-4.0" },
+    "unit": { "const": "per 1M tokens" },
+    "through_commit": { "type": ["string", "null"], "description": "Newest commit of data/providers/ that was read" },
+    "through_date": { "type": ["string", "null"], "format": "date" },
+    "fields": { "type": "array", "items": { "enum": ["input", "output", "cache_read"] } },
+    "models": {
+      "type": "object",
+      "description": "Keyed by provider/model-id, the same key as models.json",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["provider", "id", "name", "currency", "when", "points"],
+        "properties": {
+          "provider": { "type": "string" },
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+          "when": { "type": ["object", "null"], "description": "The price band followed (the main row's band), as in models.json" },
+          "points": {
+            "type": "array",
+            "minItems": 1,
+            "description": "One point per documented change, oldest first. A point holds until the next one; nothing in between is interpolated.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["date", "input", "output", "cache_read", "basis", "commit", "source"],
+              "properties": {
+                "date": { "type": "string", "format": "date" },
+                "input": { "type": ["number", "null"] },
+                "output": { "type": ["number", "null"] },
+                "cache_read": { "type": ["number", "null"] },
+                "basis": {
+                  "enum": ["first_recorded", "recorded", "from", "until"],
+                  "description": "first_recorded / recorded: the day a commit recorded this price (the vendor may have changed it earlier); from: the first day of an announced row; until: the day after a row ended"
+                },
+                "commit": { "type": "string", "description": "Commit that documents the point" },
+                "source": { "type": ["string", "null"], "description": "Official price page of the row" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "changes": {
+      "type": "array",
+      "description": "Every field change, newest first (dates after today are announced changes)",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["model", "date", "field", "currency", "before", "after", "change_pct", "basis", "commit", "source"],
+        "properties": {
+          "model": { "type": "string" },
+          "date": { "type": "string", "format": "date" },
+          "field": { "enum": ["input", "output", "cache_read"] },
+          "currency": { "type": "string" },
+          "before": { "type": "number" },
+          "after": { "type": "number" },
+          "change_pct": { "type": "number" },
+          "basis": { "enum": ["recorded", "from", "until"] },
+          "commit": { "type": "string" },
+          "source": { "type": ["string", "null"] }
+        }
+      }
+    }
+  }
+}

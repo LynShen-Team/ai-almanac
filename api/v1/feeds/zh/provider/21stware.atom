@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-CN">
+<id>https://loop.firmiana.si/api/v1/feeds/zh/provider/21stware.atom</id><title>Loop — 21stware</title><updated>2026-11-07T17:45:52Z</updated>
+<link rel="self" type="application/atom+xml" href="https://loop.firmiana.si/api/v1/feeds/zh/provider/21stware.atom"/><link rel="alternate" type="text/html" href="https://loop.firmiana.si/news/zh/"/>
+<rights>CC BY 4.0</rights><generator>Loop</generator>
+<entry><id>tag:loop.firmiana.si,2026:opensource:github-new:21stware/bowel</id><title>21stware/bowel</title><updated>2026-11-07T17:45:52Z</updated><published>2026-11-07T17:45:52Z</published><link rel="alternate" href="https://github.com/21stware/bowel"/><link rel="related" href="https://loop.firmiana.si/news/zh/#opensource_github-new_21stware_bowel"/><author><name>21stware</name></author><category term="github-new"/><category term="confirmed"/><summary type="text">Native mihomo (Clash Meta) client for macOS, Windows, Linux &amp; Android: GPU-rendered Go UI, no Electron or WebView. Rules, TUN, gateway mode, CLI/TUI and a built-in MCP server.</summary></entry>
+</feed>

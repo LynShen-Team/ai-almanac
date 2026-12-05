@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Loop card</title>
+<style>
+:root{--bg:#fbf9f4;--ink:#24201b;--ink2:#565048;--ink3:#736b61;--rule:#e3ddd1;--a:#008a9e;--ok:#3d9a5b;--st1:#e2bd4f;--st2:#d4622a;--st3:#9a2a2c;--nd:#e3ddd1;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#2a2724;--ink:#ede6da;--ink2:#c4bcae;--ink3:#9d9486;--rule:#3a3631;--a:#239aa8;--ok:#43a063;--st1:#e6c86a;--st2:#e0823e;--st3:#b3302c;--nd:#3a3631;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#2a2724;--ink:#ede6da;--ink2:#c4bcae;--ink3:#9d9486;--rule:#3a3631;--a:#239aa8;--ok:#43a063;--st1:#e6c86a;--st2:#e0823e;--st3:#b3302c;--nd:#3a3631;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;background:transparent}
+body{font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Roboto,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.c{background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:14px 16px 12px;max-width:420px}
+.k{font-size:12px;color:var(--ink3);margin:0}
+h1{font:600 19px/1.2 "Source Serif 4","Songti SC","STSong","Noto Serif SC",Georgia,serif;margin:2px 0 10px;letter-spacing:-.01em}
+.nums{display:flex;gap:22px;margin:0 0 10px}
+.nums div{display:flex;flex-direction:column}
+.nums b{font:600 22px/1.1 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums}
+.nums span{font-size:12px;color:var(--ink3)}
+.f{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--rule);padding-top:8px;font-size:11.5px;color:var(--ink3)}
+.f a{color:inherit}.f a:hover{color:var(--ink)}.f>a{white-space:nowrap}
+.st{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:14px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ok);flex:none}
+.dot.on{background:var(--st2)}.dot.nd{background:var(--nd)}
+.st a{color:inherit}
+.bars{display:flex;gap:2px;height:22px;margin:0 0 4px}
+.bars i{flex:1;border-radius:2px;background:var(--ok)}
+.bars i.a{background:var(--st1)}.bars i.b{background:var(--st2)}.bars i.c{background:var(--st3)}.bars i.n{background:var(--nd)}
+.sub{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink3);margin:0 0 10px}
+.miss{color:var(--ink3);font-size:13px}
+</style></head><body><div class="c" id="c"><p class="miss">…</p></div>
+<script>
+(function(){
+var q=new URLSearchParams(location.search),zh=q.get('lang')==='zh',th=q.get('theme');
+if(th==='dark'||th==='light')document.documentElement.dataset.theme=th;
+if(zh)document.documentElement.lang='zh-CN';
+var T=zh?{inp:'输入',out:'输出',cr:'缓存读取',per:'每百万 token',src:'来源',chk:'核对',none:'没有找到这一项',ok:'过去 24 小时没有事故',on:'事故进行中',inc:function(n){return '过去 24 小时 '+n+' 起事故'},up:function(d){return d+' 天可用率'},nodata:'暂无官方状态页数据',mo:'每月',yr:'每年',seat:'每人',ago:'30 天前',today:'今天',page:'状态页',site:'Loop'}
+:{inp:'Input',out:'Output',cr:'Cache read',per:'per 1M tokens',src:'Source',chk:'checked',none:'Not found',ok:'No incidents in the last 24 hours',on:'Incident ongoing',inc:function(n){return n+(n===1?' incident':' incidents')+' in the last 24 hours'},up:function(d){return d+'-day uptime'},nodata:'No official status page data',mo:'per month',yr:'per year',seat:'per seat',ago:'30 days ago',today:'today',page:'Status page',site:'Loop'};
+var SYM={USD:'$',CNY:'¥',EUR:'€'};
+function e(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function m(v,c){return v==null?'—':(SYM[c]||c+' ')+(+v.toFixed(4))}
+function host(u){try{return new URL(u).host.replace(/^www\./,'')}catch(x){return u}}
+var site=new URL('../../',location.href).href;
+function foot(src,chk,href){return '<div class="f"><span>'+(src?T.src+' <a href="'+e(src)+'" target="_blank" rel="noopener">'+e(host(src))+'</a> · ':'')+T.chk+' '+e(String(chk).slice(0,10))+'</span><a href="'+e(href)+'" target="_blank" rel="noopener">'+T.site+'</a></div>'}
+function size(){var h=document.getElementById('c').getBoundingClientRect().height+2;try{parent.postMessage({aiAlmanac:'height',id:q.get('id'),h:Math.ceil(h)},'*')}catch(x){}}
+fetch('cards.json').then(function(r){return r.json()}).then(function(d){
+var c=document.getElementById('c'),k,x,h='';
+if((k=q.get('price'))!==null){x=d.price[k];if(x){h='<p class="k">'+e(zh&&x.pz?x.pz:x.p)+'</p><h1>'+e(x.n)+'</h1><div class="nums"><div><b>'+m(x.in,x.cur)+'</b><span>'+T.inp+'</span></div><div><b>'+m(x.out,x.cur)+'</b><span>'+T.out+'</span></div>'+(x.cr!=null?'<div><b>'+m(x.cr,x.cur)+'</b><span>'+T.cr+'</span></div>':'')+'</div><p class="k" style="margin:-4px 0 10px">'+T.per+'</p>'+foot(x.src,x.chk,site+(zh?'prices/zh/':'prices/')+'?q='+encodeURIComponent(k.split('/')[1]))}}
+else if((k=q.get('status'))!==null){x=d.status[k];if(x){
+var st=x.av==null?'<p class="st"><span class="dot nd"></span>'+T.nodata+'</p>':x.on.length?'<p class="st"><span class="dot on"></span><a href="'+e(x.on[0].u)+'" target="_blank" rel="noopener">'+T.on+': '+e(x.on[0].t)+'</a></p>':'<p class="st"><span class="dot"></span>'+(x.d24?T.inc(x.d24):T.ok)+'</p>';
+var bars=x.daily.length?'<div class="bars" aria-hidden="true">'+x.daily.map(function(a){return '<i class="'+(a==null?'n':a>=1?'':a>=.99?'a':a>=.95?'b':'c')+'"></i>'}).join('')+'</div><div class="sub"><span>'+T.ago+'</span><span>'+(x.av!=null?T.up(x.days)+' '+(Math.floor(x.av*10000)/100).toFixed(2)+'%':'')+'</span><span>'+T.today+'</span></div>':'';
+h='<p class="k">'+(zh?'服务状态':'API status')+'</p><h1>'+e(x.n)+'</h1>'+st+bars+foot(x.page,x.chk,site+(zh?'status/zh/':'status/'))}}
+else if((k=q.get('plan'))!==null){x=d.plan[k];if(x){h='<p class="k">'+e(x.v)+'</p><h1>'+e(zh?x.nz:x.n)+'</h1><div class="nums"><div><b>'+m(x.mo,x.cur)+'</b><span>'+T.mo+(x.seat?' · '+T.seat:'')+'</span></div>'+(x.yr!=null?'<div><b>'+m(x.yr,x.cur)+'</b><span>'+T.yr+'</span></div>':'')+'</div>'+foot(x.src,x.chk,site+(zh?'plans/zh/':'plans/'))}}
+c.innerHTML=h||'<p class="miss">'+T.none+'</p>';size();
+}).catch(function(){document.getElementById('c').innerHTML='<p class="miss">'+T.none+'</p>';size()});
+addEventListener('resize',size);
+})();
+</script></body></html>

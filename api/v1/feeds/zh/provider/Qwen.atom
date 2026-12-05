@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-CN">
+<id>https://loop.firmiana.si/api/v1/feeds/zh/provider/Qwen.atom</id><title>Loop — Qwen</title><updated>2026-12-03T02:45:46Z</updated>
+<link rel="self" type="application/atom+xml" href="https://loop.firmiana.si/api/v1/feeds/zh/provider/Qwen.atom"/><link rel="alternate" type="text/html" href="https://loop.firmiana.si/news/zh/"/>
+<rights>CC BY 4.0</rights><generator>Loop</generator>
+<entry><id>tag:loop.firmiana.si,2026:opensource:hf-model:Qwen/Qwen4-35B-A3B</id><title>Qwen/Qwen4-35B-A3B</title><updated>2026-12-03T02:45:46Z</updated><published>2026-12-03T02:45:46Z</published><link rel="alternate" href="https://huggingface.co/Qwen/Qwen4-35B-A3B"/><link rel="related" href="https://loop.firmiana.si/news/zh/#opensource_hf-model_Qwen_Qwen4-35B-A3B"/><author><name>Qwen</name></author><category term="hf-model"/><category term="confirmed"/><summary type="text">image-text-to-text · license apache-2.0</summary></entry>
+</feed>

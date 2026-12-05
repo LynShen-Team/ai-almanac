@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+<id>https://loop.firmiana.si/api/v1/feeds/provider/ant-international.atom</id><title>Loop — ant-international</title><updated>2026-11-25T00:00:00Z</updated>
+<link rel="self" type="application/atom+xml" href="https://loop.firmiana.si/api/v1/feeds/provider/ant-international.atom"/><link rel="alternate" type="text/html" href="https://loop.firmiana.si/news/"/>
+<rights>CC BY 4.0</rights><generator>Loop</generator>
+<entry><id>tag:loop.firmiana.si,2026:papers:hf:2611.25403</id><title>Antom 3-in-1 Transformer: A Payment Foundation Model</title><updated>2026-11-25T00:00:00Z</updated><published>2026-11-25T00:00:00Z</published><link rel="alternate" href="https://huggingface.co/papers/2611.25403"/><link rel="related" href="https://loop.firmiana.si/news/#papers_hf_2611_25403"/><author><name>ant-international</name></author><category term="paper"/><category term="confirmed"/><summary type="text">We report the development of Antom 3-in-1 Transformer, a payment foundation model that integrates sequence, tabular, and graph representations for payment risk detection.</summary></entry>
+</feed>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+<id>https://loop.firmiana.si/api/v1/feeds/provider/ThreatDefence.atom</id><title>Loop — ThreatDefence</title><updated>2026-11-20T00:06:24Z</updated>
+<link rel="self" type="application/atom+xml" href="https://loop.firmiana.si/api/v1/feeds/provider/ThreatDefence.atom"/><link rel="alternate" type="text/html" href="https://loop.firmiana.si/news/"/>
+<rights>CC BY 4.0</rights><generator>Loop</generator>
+<entry><id>tag:loop.firmiana.si,2026:opensource:github-new:ThreatDefence/agentic-attack-detections</id><title>ThreatDefence/agentic-attack-detections</title><updated>2026-11-20T00:06:24Z</updated><published>2026-11-20T00:06:24Z</published><link rel="alternate" href="https://github.com/ThreatDefence/agentic-attack-detections"/><link rel="related" href="https://loop.firmiana.si/news/#opensource_github-new_ThreatDefence_agentic-attack-detections"/><author><name>ThreatDefence</name></author><category term="github-new"/><category term="confirmed"/><summary type="text">Detection rules and IOCs for AI agent attack frameworks: ARTEX, Cairn, PentAGI, HexStrike, CyberStrikeAI, Strix, Hermes Agent, Agent Zero, RedAmon, Xalgorix, Pentest Swarm AI. KQL hunts for Microsoft </summary></entry>
+</feed>

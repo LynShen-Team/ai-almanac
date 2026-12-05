@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://loop.firmiana.si/filings/v1/batch.schema.json",
+  "title": "One batch of the CAC generative-AI service filing list, read from its official attachment (data/batches/<YYYY-MM>.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["batch", "label", "period", "notice", "file", "sha256", "counts", "records", "changes"],
+  "properties": {
+    "batch": { "type": "string", "pattern": "^\\d{4}-\\d{2}$", "description": "Year and month in the attachment's name" },
+    "label": { "type": "string", "description": "The attachment's name as published" },
+    "period": { "type": ["string", "null"], "description": "The period printed in the attachment, e.g. 2026年9月至10月" },
+    "notice": { "type": "string", "format": "uri", "description": "The CAC announcement page that carries the attachment" },
+    "file": { "type": "string", "format": "uri", "description": "The attachment (PDF) on cac.gov.cn" },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["filing", "registration", "change"],
+      "properties": { "filing": { "type": "integer" }, "registration": { "type": "integer" }, "change": { "type": "integer" } }
+    },
+    "records": { "type": "array", "items": { "$ref": "#/$defs/record" } },
+    "changes": { "type": "array", "items": { "$ref": "#/$defs/record" } }
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "scene", "seq", "region", "name", "org", "id", "date", "late", "unverified"],
+      "properties": {
+        "kind": { "enum": ["filing", "registration", "change"], "description": "filing = 备案 (a model service, by the national CAC); registration = 登记 (an app or feature that calls a filed model, by a local CAC office); change = 备案变更" },
+        "scene": { "type": ["string", "null"], "description": "device = 手机端侧; companion = 拟人化互动; or the scene text printed in a change row" },
+        "seq": { "type": "integer", "minimum": 1, "description": "序号 in the official list" },
+        "region": { "type": "string", "minLength": 1, "description": "属地" },
+        "name": { "type": "string", "minLength": 1, "description": "模型名称 or 应用/功能名称" },
+        "org": { "type": "string", "minLength": 1, "description": "备案单位 or 登记单位" },
+        "id": { "type": "string", "minLength": 1, "description": "备案编号 or 上线编号" },
+        "date": { "type": ["string", "null"], "format": "date", "description": "备案时间 or 登记时间" },
+        "unverified": { "type": "array", "items": { "enum": ["id"] }, "description": "Fields whose text could not be read whole from the PDF" },
+        "late": { "type": "boolean", "description": "Marked 补登 (registered late) in the list" },
+        "changed": { "type": "string", "format": "date", "description": "变更时间, change rows only" }
+      }
+    }
+  }
+}

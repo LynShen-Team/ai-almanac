@@ -1,0 +1,49 @@
+# LLM API Prices
+
+> Official API list prices of 294 large language models from 29 providers, per 1M tokens, in the currency each provider publishes. Every price links to the provider's own page. Data CC BY 4.0.
+
+- Dataset (JSON): https://loop.firmiana.si/prices/v1/models.json
+- Dataset (CSV): https://loop.firmiana.si/prices/v1/models.csv
+- JSON Schema: https://loop.firmiana.si/prices/v1/models.schema.json
+- Price history and recent price changes (JSON): https://loop.firmiana.si/prices/v1/history.json
+- Capability rankings (LMArena, LiveBench; matched to these model keys): https://loop.firmiana.si/prices/v1/rankings.json
+- Source and docs: https://github.com/LynShen-Team/loop
+- Generated: 2026-12-05T14:45:29Z
+
+## Providers
+
+- Anthropic: 21 models, https://platform.claude.com/docs/en/about-claude/pricing
+- OpenAI: 44 models, https://developers.openai.com/api/docs/pricing.md
+- Google (谷歌): 15 models, https://ai.google.dev/gemini-api/docs/pricing
+- xAI: 7 models, https://docs.x.ai/developers/pricing
+- Mistral AI: 7 models, https://docs.mistral.ai/inference/pricing
+- DeepSeek (深度求索): 2 models, https://api-docs.deepseek.com/zh-cn/quick_start/pricing
+- Alibaba Cloud (阿里云): 51 models, https://help.aliyun.com/zh/model-studio/model-pricing
+- Volcengine (火山引擎): 9 models, https://www.volcengine.com/docs/82379/1544106
+- Zhipu AI (智谱): 40 models, https://docs.bigmodel.cn/cn/guide/start/pricing
+- Moonshot AI (月之暗面): 6 models, https://platform.kimi.com/docs/pricing/chat
+- MiniMax: 2 models, https://platform.minimax.cn/docs/pricing/overview
+- StepFun (阶跃星辰): 6 models, https://platform.stepfun.com/docs/zh/guides/pricing/details
+- Cohere: 3 models, https://cohere.com/pricing
+- Amazon: 5 models, https://aws.amazon.com/bedrock/pricing/
+- Meta: 7 models, https://dev.meta.ai/docs/pricing-rate-limits.md
+- AI21 Labs: 2 models, https://www.ai21.com/pricing/
+- Perplexity: 5 models, https://docs.perplexity.ai/docs/agent-api/models.md
+- Upstage: 4 models, https://www.upstage.ai/pricing
+- Reka: 2 models, https://api.reka.ai/v1/site/chat-models
+- Liquid AI: 5 models, https://www.liquid.ai/pricing
+- Inception: 4 models, https://docs.inceptionlabs.ai/get-started/models.md
+- Tencent Hunyuan (腾讯混元): 12 models, https://cloud.tencent.com/document/product/1823/130055
+- Baidu ERNIE (百度文心): 3 models, https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya
+- Xiaomi MiMo (小米 MiMo): 3 models, https://mimo.mi.com/static/docs/price/pay-as-you-go.md
+- Meituan LongCat (美团 LongCat): 1 models, https://longcat.chat/platform/docs/zh/pricing/longcat-2.5
+- Ant Group Bailing (蚂蚁百灵): 4 models, https://developer.ant-ling.com/zh-CN/docs/models/price/
+- iFlytek Spark (讯飞星火): 5 models, https://xinghuo.xfyun.cn/sparkapi?scr=price
+- SenseTime SenseNova (商汤日日新): 8 models, https://www.sensecore.cn/help/docs/model-as-a-service/nova/pricing/
+- Baichuan AI (百川智能): 11 models, https://platform.baichuan-ai.com/prices
+
+## Notes
+
+- prices[0] of each model is the main price (standard tier, no region). Other rows are long-context bands, batch or other tiers, and regional prices.
+- Chinese providers are recorded in CNY as published. The `converted` fields are display-only conversions at the ECB reference rate given in `fx`.
+- Fields that could not be confirmed on an official page are listed in `unverified` and left null.

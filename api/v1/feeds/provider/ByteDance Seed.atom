@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+<id>https://loop.firmiana.si/api/v1/feeds/provider/ByteDance Seed.atom</id><title>Loop — ByteDance Seed</title><updated>2026-11-26T00:00:00Z</updated>
+<link rel="self" type="application/atom+xml" href="https://loop.firmiana.si/api/v1/feeds/provider/ByteDance Seed.atom"/><link rel="alternate" type="text/html" href="https://loop.firmiana.si/news/"/>
+<rights>CC BY 4.0</rights><generator>Loop</generator>
+<entry><id>tag:loop.firmiana.si,2026:papers:hf:2611.34923</id><title>Mixture-of-Loops Transformer</title><updated>2026-11-26T00:00:00Z</updated><published>2026-11-26T00:00:00Z</published><link rel="alternate" href="https://huggingface.co/papers/2611.34923"/><link rel="related" href="https://loop.firmiana.si/news/#papers_hf_2611_34923"/><author><name>ByteDance Seed</name></author><category term="paper"/><category term="confirmed"/><summary type="text">Looped Transformers boost expressivity by reusing shared layers across loops, yet at the cost of efficiency. Pushing their expressivity-efficiency frontier requires rethinking the core mechanism connecting adjacent loops: What should be passed as a Transformer loops?</summary></entry>
+</feed>

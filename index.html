@@ -1,0 +1,1003 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home · Loop</title>
+<meta name="description" content="Official LLM API prices, consumer AI subscription plans, and LLM API incidents and uptime from official status pages. Free JSON and CSV.">
+<link rel="canonical" href="https://loop.firmiana.si/">
+<link rel="alternate" hreflang="en" href="https://loop.firmiana.si/">
+<link rel="alternate" hreflang="zh-CN" href="https://loop.firmiana.si/zh/">
+<meta property="og:title" content="Home · Loop">
+<meta property="og:description" content="Official LLM API prices, consumer AI subscription plans, and LLM API incidents and uptime from official status pages. Free JSON and CSV.">
+<meta property="og:url" content="https://loop.firmiana.si/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#efe7d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1e1b17" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="_shared/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="_shared/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="_shared/apple-touch-icon.png">
+<meta property="og:image" content="https://loop.firmiana.si/_shared/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Loop">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://loop.firmiana.si/_shared/og.png">
+<link rel="preload" href="_shared/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){try{var t=localStorage.getItem('aa-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Loop","url":"https://loop.firmiana.si/","description":"Official LLM API prices, consumer AI subscription plans, and LLM API incidents and uptime from official status pages. Free JSON and CSV.","inLanguage":"en","publisher":{"@type":"Organization","name":"LynShen-Team"}}</script>
+<style>@font-face{font-family:"EB Garamond";src:url("_shared/eb-garamond.woff2") format("woff2-variations");font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"EB Garamond";font-style:italic;src:url("_shared/eb-garamond-italic.woff2") format("woff2-variations");font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Source Serif 4";src:url("_shared/source-serif-4.woff2") format("woff2-variations");font-weight:200 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Instrument Serif";src:url("_shared/instrument-serif-regular.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Instrument Serif";font-style:italic;src:url("_shared/instrument-serif-italic.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Geist";src:url("_shared/geist.woff2") format("woff2-variations");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Geist Mono";src:url("_shared/geist-mono.woff2") format("woff2-variations");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+:root{--aa-bg:#efe7d6;--aa-bg-2:#e6dcc7;--aa-card:#f6f0e3;--aa-ink:#33271b;--aa-ink-2:#5e5040;--aa-ink-3:#7d6d5a;--aa-rule:#ddd0b8;--aa-rule-2:#bfae8f;--aa-hover:#ebe1cd;--aa-track:#e3d8c2;--aa-s-a:#3d6a64;--aa-s-b:#a5522c;--aa-s-off:#cdbfa3;--aa-value:rgb(61 106 100 / 8%);--aa-ok:#4b7d55;--aa-st1:#d4a843;--aa-st2:#c0602d;--aa-st3:#8f2a24;--aa-nodata:#ddd0b8;--aa-warn-ink:#7f4b12;--aa-warn-bg:#f1e2c6;--aa-shadow:0 0 0 1px #bfae8f,inset 0 0 0 5px #f6f0e3,inset 0 0 0 6px #ddd0b8;--aa-grain-o:.85;--aa-mist:rgb(255 250 240 / 35%);--aa-mist-2:rgb(220 205 175 / 30%);--aa-ink-rgb:51 39 27;--aa-acc:#a5522c;--aa-acc-rgb:165 82 44;color-scheme:light;--aa-serif:"EB Garamond","Source Serif 4","Songti SC","STSong","Noto Serif SC","Source Han Serif SC","Noto Serif CJK SC","SimSun",Georgia,serif;--aa-disp:"Instrument Serif","Songti SC","STSong","Noto Serif SC","Source Han Serif SC","Noto Serif CJK SC","SimSun",Georgia,serif;--aa-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",Roboto,sans-serif;--aa-mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--aa-ease:cubic-bezier(.22,1,.36,1);--aa-ease-io:cubic-bezier(.65,0,.35,1);--aa-maxw:1200px;--aa-gutter:clamp(16px,4vw,40px);--aa-bar-h:56px;scroll-padding-top:calc(var(--aa-bar-h) + 12px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--aa-bg:#1e1b17;--aa-bg-2:#26221d;--aa-card:#25211c;--aa-ink:#eadfca;--aa-ink-2:#c5b79f;--aa-ink-3:#988a73;--aa-rule:#3a342c;--aa-rule-2:#5a4f40;--aa-hover:#2c2721;--aa-track:#3a342c;--aa-s-a:#79aaa2;--aa-s-b:#d98758;--aa-s-off:#5a4f40;--aa-value:rgb(121 170 162 / 9%);--aa-ok:#6fa77a;--aa-st1:#e0bf62;--aa-st2:#e08a55;--aa-st3:#c4463b;--aa-nodata:#3a342c;--aa-warn-ink:#e7b565;--aa-warn-bg:#3a2f1f;--aa-shadow:0 0 0 1px #5a4f40,inset 0 0 0 5px #25211c,inset 0 0 0 6px #3a342c;--aa-grain-o:.3;--aa-mist:rgb(255 248 235 / 3%);--aa-mist-2:rgb(255 240 215 / 2%);--aa-ink-rgb:234 223 202;--aa-acc:#d98758;--aa-acc-rgb:217 135 88;color-scheme:dark}}
+:root[data-theme=dark]{--aa-bg:#1e1b17;--aa-bg-2:#26221d;--aa-card:#25211c;--aa-ink:#eadfca;--aa-ink-2:#c5b79f;--aa-ink-3:#988a73;--aa-rule:#3a342c;--aa-rule-2:#5a4f40;--aa-hover:#2c2721;--aa-track:#3a342c;--aa-s-a:#79aaa2;--aa-s-b:#d98758;--aa-s-off:#5a4f40;--aa-value:rgb(121 170 162 / 9%);--aa-ok:#6fa77a;--aa-st1:#e0bf62;--aa-st2:#e08a55;--aa-st3:#c4463b;--aa-nodata:#3a342c;--aa-warn-ink:#e7b565;--aa-warn-bg:#3a2f1f;--aa-shadow:0 0 0 1px #5a4f40,inset 0 0 0 5px #25211c,inset 0 0 0 6px #3a342c;--aa-grain-o:.3;--aa-mist:rgb(255 248 235 / 3%);--aa-mist-2:rgb(255 240 215 / 2%);--aa-ink-rgb:234 223 202;--aa-acc:#d98758;--aa-acc-rgb:217 135 88;color-scheme:dark}
+html{background:var(--aa-bg)}
+body{background:transparent!important}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:var(--aa-grain-o)}
+.aa-mist{position:fixed;z-index:-2;inset:-20vh 0 auto;height:90vh;pointer-events:none;background:radial-gradient(40% 45% at 22% 40%,var(--aa-mist),transparent 70%),radial-gradient(35% 40% at 78% 30%,var(--aa-mist-2),transparent 70%),radial-gradient(30% 35% at 55% 70%,var(--aa-mist),transparent 70%);animation:aa-drift 38s var(--aa-ease-io) infinite alternate;will-change:transform}
+@keyframes aa-drift{from{transform:translate3d(-4vw,0,0) scale(1)}to{transform:translate3d(5vw,3vh,0) scale(1.08)}}
+h1{text-shadow:1.5px 1px 0 color-mix(in srgb,var(--aa-s-b) 38%,transparent)}
+.aa-vig{position:absolute;z-index:-1;pointer-events:none;top:calc(var(--aa-bar-h) + 58px);right:max(var(--aa-gutter),calc((100% - var(--aa-maxw)) / 2));width:140px;height:100px;background:var(--aa-ink);-webkit-mask:var(--v) right center/contain no-repeat;mask:var(--v) right center/contain no-repeat;opacity:.38}
+@media (max-width:900px){.aa-vig{display:none}}
+::selection{background:color-mix(in srgb,var(--aa-s-a) 22%,transparent);color:var(--aa-ink)}
+html{scrollbar-color:var(--aa-rule-2) transparent;accent-color:var(--aa-ink);caret-color:var(--aa-ink)}
+.aa-bar{position:sticky;top:0;z-index:60;background:var(--aa-bg);font:14px/1 var(--aa-sans);view-transition-name:aa-bar;transition:box-shadow .3s var(--aa-ease)}
+.aa-bar.is-scrolled{box-shadow:0 1px 0 var(--aa-rule),0 8px 24px -20px rgb(40 30 15 / 35%)}
+.aa-bar__in{width:min(var(--aa-maxw),100% - 2 * var(--aa-gutter));margin-inline:auto;height:var(--aa-bar-h);display:flex;align-items:center;gap:6px}
+.aa-bar a,.aa-bar button{color:var(--aa-ink-2);text-decoration:none;white-space:nowrap;background:none;border:0;font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 10px;border-radius:999px;transition:color .2s var(--aa-ease),background-color .2s var(--aa-ease)}
+.aa-bar a:hover,.aa-bar button:hover{color:var(--aa-ink)}
+.aa-bar a.aa-brand{color:var(--aa-ink);font:600 19px/1 var(--aa-serif);letter-spacing:-.01em;padding-left:0;margin-right:18px;gap:9px}
+.aa-brand svg{flex:none}
+/* logo slot: replace .aa-logo's contents when the logo is final */.aa-logo{flex:none;width:17px;height:17px;border:1.4px solid currentColor;border-radius:50%;display:inline-block}
+.aa-nav{position:relative;display:flex;align-items:center;height:100%}
+.aa-nav a{height:100%;border-radius:0;padding:0 12px}
+.aa-nav a[aria-current]{color:var(--aa-ink);font-weight:600}.aa-more{position:relative;height:100%;display:flex;align-items:center}.aa-more>summary{list-style:none;cursor:pointer;color:var(--aa-ink-2);padding:0 12px;height:100%;display:flex;align-items:center;gap:4px;white-space:nowrap}.aa-more>summary::-webkit-details-marker{display:none}.aa-more>summary::after{content:'';width:5px;height:5px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s var(--aa-ease)}.aa-more[open]>summary::after{transform:translateY(1px) rotate(225deg)}.aa-more>summary:hover,.aa-more>summary[aria-current]{color:var(--aa-ink)}.aa-more>summary[aria-current]{font-weight:600}.aa-more__menu{position:absolute;top:calc(100% - 6px);left:0;min-width:180px;display:grid;padding:6px;background:var(--aa-card);border:1px solid var(--aa-rule);border-radius:12px;box-shadow:var(--aa-shadow);z-index:70}.aa-more__menu a{height:38px!important;padding:0 12px!important;border-radius:8px!important;justify-content:flex-start}.aa-more__menu a:hover{background:var(--aa-hover)}.aa-more__menu a[aria-current]{color:var(--aa-ink);font-weight:600}@media (prefers-reduced-motion:reduce){.aa-more>summary::after{transition:none}}
+.aa-ind{position:absolute;left:0;bottom:10px;height:2px;width:0;border-radius:2px;background:var(--aa-ink);view-transition-name:aa-ind;pointer-events:none;transition:transform .45s var(--aa-ease),width .45s var(--aa-ease),opacity .2s}
+.aa-sp{flex:1}
+.aa-side{display:flex;align-items:center;gap:2px}
+.aa-side a:hover,.aa-side button:hover{background:var(--aa-hover)}
+.aa-bar a.aa-con{height:32px;margin-right:6px;padding:0 13px;border:1px solid var(--aa-rule-2);border-radius:999px;color:var(--aa-ink);font-weight:500}
+@media (max-width:430px){.aa-bar a.aa-con{padding:0 7px;margin-right:0;height:28px;font-size:12.5px}.aa-bar a.lang,.aa-bar .aa-theme{padding:0 5px}.aa-nav a{padding:0 5px!important}.aa-more>summary{padding:0 5px}}
+/* Narrow screens: the console link moves to the top of "More" so the bar fits. */
+.aa-more__menu a.aa-con-m{display:none!important}
+@media (max-width:520px){.aa-bar a.aa-con{display:none}.aa-more__menu a.aa-con-m{display:flex!important}}
+@media (max-width:380px){.aa-bar .aa-nav a,.aa-bar .aa-more>summary{padding:0 4px!important;font-size:12.5px}.aa-bar a.lang,.aa-bar button.aa-theme{padding:0 4px}.aa-bar .aa-bar__in{gap:0}}
+.aa-bar a.aa-con[aria-current]{background:var(--aa-ink);border-color:var(--aa-ink);color:var(--aa-card)}
+.aa-ico{width:16px;height:16px;flex:none}
+.aa-theme .aa-sun{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .aa-theme .aa-sun{display:block}:root:not([data-theme=light]) .aa-theme .aa-moon{display:none}}
+:root[data-theme=dark] .aa-theme .aa-sun{display:block}:root[data-theme=dark] .aa-theme .aa-moon{display:none}
+.aa-short{display:none}
+@media (max-width:720px){.aa-bar a.aa-brand{margin-right:2px}.aa-brand span,.aa-gh span,.aa-long{display:none}.aa-short{display:inline}.aa-nav a{padding:0 8px;font-size:13.5px}.aa-bar a,.aa-bar button{padding:0 7px}.aa-bar__in{gap:2px}.aa-sp{display:none}.aa-more>summary{padding:0 8px;font-size:13.5px}.aa-more__menu{left:auto;right:-40px}}@media (max-width:430px){.aa-gh{display:none!important}.aa-nav a{padding:0 6px!important}.aa-more>summary{padding:0 6px}.aa-bar a.aa-brand{margin-right:0}}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:aa-vt-out .22s var(--aa-ease-io) both}
+::view-transition-new(root){animation:aa-vt-in .5s var(--aa-ease) both}
+::view-transition-group(aa-ind){animation-duration:.5s;animation-timing-function:var(--aa-ease)}
+@keyframes aa-vt-out{to{opacity:0;transform:translateY(-6px)}}
+@keyframes aa-vt-in{from{opacity:0;transform:translateY(14px)}}
+.aa-tick{position:relative;z-index:50;padding:8px 0 0;overflow:hidden;transition:opacity .26s var(--aa-ease),transform .26s var(--aa-ease)}
+.aa-tick.is-closing{opacity:0;transform:translateY(-6px)}
+.aa-tick__in{width:min(var(--aa-maxw),100% - 2 * var(--aa-gutter));margin-inline:auto;display:flex;align-items:center;gap:4px;height:36px;padding:0 4px 0 4px;border-radius:999px;border:1px solid var(--aa-rule);background:color-mix(in srgb,var(--aa-card) 72%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:13px/1 var(--aa-sans);box-shadow:0 1px 2px rgb(60 45 25 / 4%)}
+.aa-tick__lab{flex:none;height:28px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;background:var(--aa-ink);color:var(--aa-bg);font-weight:600;text-decoration:none;letter-spacing:.02em}
+.aa-tick.has-live .aa-tick__lab{background:var(--aa-st3);color:#fff}
+.aa-tick__vp{position:relative;flex:1;min-width:0;overflow:hidden;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.aa-tick__track{display:flex;width:max-content;height:100%;animation:aa-tick var(--aa-tick-dur,60s) linear infinite}
+.aa-tick__run{display:flex;align-items:center;height:100%;padding-right:28px;flex:none}
+.aa-tick:hover .aa-tick__track,.aa-tick:focus-within .aa-tick__track{animation-play-state:paused}
+@keyframes aa-tick{to{transform:translate3d(-50%,0,0)}}
+.aa-tick.is-short .aa-tick__track{animation:none}.aa-tick.is-short .aa-tick__run[aria-hidden]{display:none}
+.aa-tick__it{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 10px;border-radius:999px;color:var(--aa-ink);text-decoration:none;white-space:nowrap;transition:background-color .2s var(--aa-ease)}
+.aa-tick__it:hover{background:var(--aa-hover)}
+.aa-tick__it b{font-weight:600;font-size:12px;color:var(--aa-ink-3)}
+.aa-tick__it.is-hot b{color:var(--aa-st2)}
+.aa-tick__it i{font-style:normal;font-size:11.5px;font-weight:600;padding:2px 6px;border-radius:999px;background:var(--aa-warn-bg);color:var(--aa-warn-ink)}
+.aa-tick__it time{font-size:12px;color:var(--aa-ink-3);font-variant-numeric:tabular-nums}
+.aa-tick__it.is-live{background:color-mix(in srgb,var(--aa-st3) 12%,transparent)}
+.aa-tick__it.is-live b{color:var(--aa-st3)}.aa-tick__it.is-live b::before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:var(--aa-st3);vertical-align:1px;animation:aa-blink 1.6s ease-in-out infinite}
+@keyframes aa-blink{50%{opacity:.2}}
+.aa-tick__sep{flex:none;width:4px;height:4px;border-radius:50%;background:var(--aa-rule-2);margin:0 6px}
+.aa-tick__x{flex:none;width:28px;height:28px;display:inline-grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--aa-ink-3);cursor:pointer}
+.aa-tick__x:hover{background:var(--aa-hover);color:var(--aa-ink)}
+.aa-player{width:min(960px,100vw - 24px);max-height:calc(100vh - 24px);padding:0;border:1px solid var(--aa-rule);border-radius:16px;background:var(--aa-card);color:var(--aa-ink);box-shadow:0 30px 80px -30px rgb(0 0 0 / 45%)}
+.aa-player::backdrop{background:rgb(30 25 18 / 55%)}
+.aa-player__bar,.aa-player__foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;font:14px var(--aa-sans)}
+.aa-player__bar b{font:600 16px/1.3 var(--aa-serif)}
+.aa-player__x{border:1px solid var(--aa-rule);background:none;color:var(--aa-ink-2);border-radius:999px;height:30px;padding:0 12px;cursor:pointer;font:inherit}
+.aa-player__box{aspect-ratio:16/9;background:#14110d;display:grid;place-items:center}
+.aa-player__box iframe{width:100%;height:100%;border:0;display:block}
+.aa-player__face{display:flex;flex-direction:column;align-items:center;gap:10px;color:#ede6da;text-align:center;padding:16px}
+.aa-player__face p{margin:0;font-size:12.5px;opacity:.7}
+.aa-player__go{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px;border-radius:999px;border:1px solid rgb(255 255 255 / 35%);background:rgb(255 255 255 / 8%);color:#fff;font:600 15px var(--aa-sans);cursor:pointer}
+.aa-player__go:hover{background:rgb(255 255 255 / 16%)}
+.aa-player__foot a{color:var(--aa-ink-2)}
+.aa-live-line{margin:0 0 12px;font:13px/1.5 var(--aa-sans);color:var(--aa-ink-2)}
+.aa-live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px;background:var(--aa-ink-3)}.aa-live-dot.ok{background:var(--aa-ok)}.aa-live-dot.deg{background:var(--aa-st1)}.aa-live-dot.out{background:var(--aa-st3)}
+@media (max-width:480px){.aa-bar__in{gap:2px}.aa-nav a,.aa-more>summary{padding:0 5px!important;font-size:13px}.aa-gh{display:none!important}.aa-tick__in{height:34px}.aa-tick__lab{padding:0 10px}}
+@media (prefers-reduced-motion:reduce){.aa-mist{animation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}.aa-ind{transition:none}
+.aa-tick__track{animation:none!important}.aa-tick__vp{overflow-x:auto;scrollbar-width:none}.aa-tick__run[aria-hidden]{display:none}.aa-tick__it.is-live b::before{animation:none}.aa-tick{transition:none}}
+*{box-sizing:border-box}body{margin:0;color:var(--aa-ink);font:15px/1.55 var(--aa-sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{width:min(var(--aa-maxw),100% - 2 * var(--aa-gutter));margin-inline:auto}
+.hero{padding:clamp(36px,7vh,72px) 0 28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 40px;align-items:end}
+h1{font:600 clamp(40px,6vw,68px)/1.02 var(--aa-serif);letter-spacing:-.02em;margin:0 0 14px}
+.lede{color:var(--aa-ink-2);margin:0;max-width:34em;font-size:17px}
+.upd{color:var(--aa-ink-3);font-size:13px;margin:0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.sec{min-width:0}.sec li>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sec{position:relative;display:flex;flex-direction:column;gap:14px;padding:22px 22px 18px;color:var(--aa-ink);text-decoration:none;border-radius:16px;isolation:isolate}
+.sec::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--aa-card);border:1px solid var(--aa-rule);box-shadow:var(--aa-shadow);transition:transform .35s var(--aa-ease),box-shadow .35s var(--aa-ease),border-color .35s var(--aa-ease)}
+.sec:hover::before{transform:translateY(-3px);border-color:var(--aa-rule-2);box-shadow:0 2px 4px rgb(60 45 25 / 6%),0 22px 40px -22px rgb(60 45 25 / 32%)}
+.sec h2{font:600 24px/1.15 var(--aa-serif);margin:0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sec h2 svg{color:var(--aa-ink-3);transition:transform .35s var(--aa-ease),color .2s}
+.sec:hover h2 svg{transform:translateX(4px);color:var(--aa-ink)}
+.sec .l{color:var(--aa-ink-2);margin:-6px 0 0;font-size:14px}
+.sec .k{font-size:12.5px;color:var(--aa-ink-3);margin:0 0 6px}
+.sec ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--aa-rule)}
+.sec li{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--aa-rule);font-size:14px}
+.sec li span:first-child{display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sec li b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sec li img{width:16px;height:16px;flex:none}
+.sec .n{margin-top:auto;color:var(--aa-ink-3);font-size:12.5px;font-variant-numeric:tabular-nums}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none;background:var(--aa-ink-3)}.dot.ok{background:var(--aa-ok)}.dot.minor{background:var(--aa-st1)}.dot.major{background:var(--aa-st2)}.dot.critical{background:var(--aa-st3)}
+.live{color:var(--aa-st3);font-size:12px;font-weight:600}
+.calm{display:flex;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--aa-rule);font-size:15px}
+.live-st{margin:10px 0 0;font-size:12.5px;color:var(--aa-ink-2)}
+.latest{margin-top:28px}
+.latest .lh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.latest h2{font:600 22px/1.2 var(--aa-serif);margin:0}
+.latest .lh p{margin:0;display:flex;gap:16px;font-size:13.5px}.latest .lh a{color:var(--aa-ink-2);text-decoration:none}.latest .lh a:hover{color:var(--aa-ink)}
+.latest ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--aa-rule)}
+.latest li a{display:flex;align-items:baseline;gap:10px;padding:10px 4px;border-bottom:1px solid var(--aa-rule);text-decoration:none;transition:background-color .2s var(--aa-ease)}
+.latest li a:hover{background:var(--aa-hover)}
+.latest time{flex:none;width:58px;color:var(--aa-ink-3);font-size:13px;font-variant-numeric:tabular-nums}.latest .kd,.latest .un{flex:none}
+.latest .kd{font-size:12px;font-weight:600;color:var(--aa-ink-2)}.latest .kd-new-model{color:var(--aa-s-a)}.latest .kd-incident-opened{color:var(--aa-st2)}.latest .kd-price-change,.latest .kd-upcoming-price{color:var(--aa-s-b)}
+.latest .un{font-style:normal;font-size:11.5px;font-weight:600;padding:2px 6px;border-radius:999px;background:var(--aa-warn-bg);color:var(--aa-warn-ink)}
+.latest li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:640px){.latest time{width:52px}}
+.latest time{white-space:nowrap}
+details.data{margin-top:22px;border-top:1px solid var(--aa-rule)}
+details.data summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:14px 0;color:var(--aa-ink-2);font-size:14px}
+details.data summary::-webkit-details-marker{display:none}
+details.data summary svg{transition:transform .35s var(--aa-ease)}
+details.data[open] summary svg{transform:rotate(90deg)}
+details.data summary:hover{color:var(--aa-ink)}
+.data-in{overflow:hidden}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin-bottom:8px}
+td{padding:8px 14px 8px 0;border-top:1px solid var(--aa-rule);vertical-align:top}
+td:first-child{white-space:nowrap;color:var(--aa-ink-2);width:1%}
+code{font:12.5px var(--aa-mono);word-break:break-all}
+td a{text-decoration:none}td a:hover{text-decoration:underline;text-underline-offset:3px}
+footer{margin-top:40px;border-top:1px solid var(--aa-rule);padding:18px 0 36px;color:var(--aa-ink-3);font-size:13px}
+footer .wrap{display:flex;gap:6px 22px;flex-wrap:wrap}footer a{text-decoration:none}footer a:hover{color:var(--aa-ink)}
+.enter{animation:rise .7s var(--aa-ease) both;animation-delay:calc(var(--i,0) * 70ms + 60ms)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@media (max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.enter{animation:none}.sec::before,.sec h2 svg{transition:none}}
+.hero{padding:clamp(28px,5vh,52px) 0 22px}
+h1{font-size:clamp(40px,5vw,60px)}
+.t1,.t2{display:grid;gap:16px;margin-bottom:16px}
+.t1{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}
+.t2{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+.pane{position:relative;display:flex;flex-direction:column;gap:12px;min-width:0;padding:22px 24px 20px;color:var(--aa-ink);text-decoration:none;border-radius:var(--k-r-lg,16px);background:var(--aa-card);border:1px solid var(--aa-rule);box-shadow:var(--aa-shadow);transition:transform .35s var(--aa-ease),box-shadow .35s var(--aa-ease),border-color .35s var(--aa-ease)}
+a.pane:hover{transform:translateY(-2px);border-color:var(--aa-rule-2);box-shadow:0 2px 4px rgb(60 45 25 / 6%),0 22px 40px -22px rgb(60 45 25 / 32%)}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ph h2{font:600 20px/1.2 var(--aa-serif);margin:0}
+.ph .go,.row .go{display:inline-grid;color:var(--aa-ink-3);transition:transform .35s var(--aa-ease),color .2s}
+a.pane:hover .go,.row:hover .go{transform:translateX(4px);color:var(--aa-ink)}
+.ph .all{display:inline-flex;align-items:center;gap:4px;font-size:13.5px;color:var(--aa-ink-2);text-decoration:none}.ph .all svg{width:15px;height:15px}.ph .all:hover{color:var(--aa-ink)}
+.big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:-2px}
+.big b{font:400 clamp(44px,5vw,64px)/1 var(--aa-disp);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.big span{color:var(--aa-ink-2);font-size:14px}
+.big.bad b{color:var(--aa-st2)}
+.pane .k{font-size:12.5px;color:var(--aa-ink-3);margin:2px 0 -4px}
+.pane ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--aa-rule)}
+.pane li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--aa-rule);font-size:14px}
+.pane li>span:first-child{display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pane li b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pane .n{margin-top:auto;color:var(--aa-ink-3);font-size:12.5px}
+.bars{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.bars li{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 70px;align-items:center;gap:14px;padding:7px 0;border:0;font-size:14px}
+.bars .nm{display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bars img{width:16px;height:16px;flex:none}
+.bars i{display:block;height:8px;border-radius:4px;background:var(--aa-track);position:relative;overflow:hidden}
+.bars i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:4px;background:var(--aa-s-b);transform-origin:left;animation:grow .9s var(--aa-ease) both;animation-delay:.25s}
+@keyframes grow{from{transform:scaleX(0)}}
+.bars b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.up{list-style:none;margin:0;padding:0;display:grid;gap:2px}.up li{display:grid;grid-template-columns:minmax(0,1fr) 70px 64px;align-items:center;gap:12px;padding:6px 0;border:0;font-size:13.5px}.up span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.up i{display:block;height:6px;border-radius:3px;background:var(--aa-track);position:relative;overflow:hidden}.up i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:3px;background:var(--aa-st1)}.up b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.latest{margin:0}.latest ul{border-top:1px solid var(--aa-rule)}.latest li{padding:0;display:block}
+.latest li a{padding:9px 2px}
+.more{margin-top:28px}.more h2{font:600 20px/1.2 var(--aa-serif);margin:0 0 10px}
+.idx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;border-top:1px solid var(--aa-rule)}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr) auto 18px;align-items:center;gap:14px;padding:13px 4px;border-bottom:1px solid var(--aa-rule);color:var(--aa-ink);text-decoration:none;transition:background-color .2s var(--aa-ease)}
+.row:hover{background:var(--aa-hover)}
+.row b{font:600 15px/1.3 var(--aa-serif)}.row .hint{color:var(--aa-ink-2);font-size:13.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .n{color:var(--aa-ink-3);font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums}.row .go svg{width:16px;height:16px}
+@media (max-width:900px){.t1,.t2{grid-template-columns:minmax(0,1fr)}.idx{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.pane{padding:18px 16px 16px}.bars li{grid-template-columns:minmax(0,1fr) 64px;row-gap:4px}.bars i{grid-column:1/-1;grid-row:2}.row{grid-template-columns:80px minmax(0,1fr) 18px}.row .n{display:none}.big b{font-size:44px}}
+@media (prefers-reduced-motion:reduce){.bars i::after{animation:none}.pane,.row,.ph .go{transition:none}}
+/* plate style (B 「版」): the hero is a framed copperplate; panes are plates with a double rule and an engraving */
+.plate{position:relative;margin:clamp(14px,3vh,28px) 0 0;padding:14px;background:var(--aa-card);border:1px solid var(--aa-rule-2)}
+.plate::after{content:"";position:absolute;inset:6px;border:1px solid var(--aa-rule);pointer-events:none}
+.plate-img{aspect-ratio:1536/1024;max-height:min(62vh,560px);width:100%;background:var(--aa-ink);-webkit-mask:var(--pl-obs) center 72%/cover no-repeat;mask:var(--pl-obs) center 72%/cover no-repeat}
+.plate-t{position:absolute;left:3%;top:5%;max-width:640px;padding:30px 70px 46px 36px;background:radial-gradient(farthest-side at 42% 50%,var(--aa-card) 70%,color-mix(in srgb,var(--aa-card) 80%,transparent) 86%,transparent)}
+.plate-t h1{font:500 clamp(64px,9.5vw,132px)/.9 var(--aa-serif);letter-spacing:-.01em;margin:0 0 12px}
+.plate-t .say{font:italic 400 clamp(20px,2vw,26px)/1.3 var(--aa-serif);color:var(--aa-ink-2);margin:0 0 16px}
+.plate-t .lede{font-size:15.5px;max-width:30em}
+.cap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:10px 2px 26px;font:italic 15px/1.4 var(--aa-serif);color:var(--aa-ink-3)}
+.cap b{font:600 12px var(--aa-sans);letter-spacing:.16em;color:var(--aa-s-b);font-style:normal;margin-right:10px}
+.pane{border-radius:var(--k-r-lg,4px)}
+.pane::after{content:"";position:absolute;inset:5px;border:1px solid var(--aa-rule);pointer-events:none;border-radius:inherit}
+a.pane:hover{box-shadow:var(--aa-shadow),0 18px 34px -24px rgb(60 40 20 / 35%)}
+.ph h2{font:600 24px/1.2 var(--aa-serif)}
+.p-prices,.p-status,.p-plans{padding-top:104px}
+.p-prices::before,.p-status::before,.p-plans::before{content:"";position:absolute;top:16px;left:22px;width:130px;height:80px;background:var(--aa-ink);-webkit-mask:var(--pl) left center/contain no-repeat;mask:var(--pl) left center/contain no-repeat;opacity:.9}
+.p-prices{--pl:var(--pl-scale)}.p-status{--pl:var(--pl-light)}.p-plans{--pl:var(--pl-keys)}
+.bars i{border-radius:0}.bars i::after{border-radius:0;background:repeating-linear-gradient(135deg,var(--aa-s-b) 0 1.6px,transparent 1.6px 3.6px),color-mix(in srgb,var(--aa-s-b) 16%,transparent);box-shadow:inset 0 0 0 1px var(--aa-s-b)}
+.big b{font:500 clamp(46px,5vw,66px)/1 var(--aa-serif)}
+@media (max-width:820px){.plate{padding:8px}.plate-img{-webkit-mask-image:var(--pl-obs-s);mask-image:var(--pl-obs-s);aspect-ratio:3/2}.plate-t{position:static;background:none;padding:18px 8px 6px}.plate-t h1{font-size:64px}.p-prices,.p-status,.p-plans{padding-top:92px}}</style>
+<link rel="alternate" type="text/markdown" href="index.md" title="Markdown">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"DataCatalog","name":"Loop","url":"https://loop.firmiana.si/","license":"https://creativecommons.org/licenses/by/4.0/","isAccessibleForFree":true,"dataset":[{"@type":"Dataset","name":"API prices","description":"Official per-token prices of LLM APIs, with a source link for every price.","url":"https://loop.firmiana.si/prices/","distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://loop.firmiana.si/prices/v1/models.json"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://loop.firmiana.si/prices/v1/models.csv"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://loop.firmiana.si/prices/v1/offers.json"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://loop.firmiana.si/prices/v1/offers.csv"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://loop.firmiana.si/prices/v1/models-dev.json"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://loop.firmiana.si/prices/v1/history.json"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://loop.firmiana.si/prices/v1/history.csv"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://loop.firmiana.si/prices/v1/media.json"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://loop.firmiana.si/prices/v1/media.csv"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://loop.firmiana.si/prices/v1/free.json"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://loop.firmiana.si/prices/v1/free-router.json"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://loop.firmiana.si/prices/v1/rankings.json"}]},{"@type":"Dataset","name":"AI plans","description":"Prices, models and usage limits of consumer AI subscriptions.","url":"https://loop.firmiana.si/plans/","distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://loop.firmiana.si/plans/v1/plans.json"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://loop.firmiana.si/plans/v1/plans.csv"}]},{"@type":"Dataset","name":"API status","description":"Incidents and uptime of LLM APIs, from official status pages only.","url":"https://loop.firmiana.si/status/","distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://loop.firmiana.si/status/v1/incidents.json"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://loop.firmiana.si/status/v1/incidents.csv"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://loop.firmiana.si/status/v1/daily.csv"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://loop.firmiana.si/status/v1/monthly.csv"}]},{"@type":"Dataset","name":"Papers","description":"Top papers of the day on Hugging Face, and new arXiv papers in AI.","url":"https://loop.firmiana.si/papers/","distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://loop.firmiana.si/papers/v1/papers.json"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://loop.firmiana.si/papers/v1/hf-daily.csv"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://loop.firmiana.si/papers/v1/arxiv.csv"}]},{"@type":"Dataset","name":"Deprecations","description":"When each LLM API model shuts down and what to move to, from official deprecation pages.","url":"https://loop.firmiana.si/deprecations/","distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://loop.firmiana.si/deprecations/v1/deprecations.json"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://loop.firmiana.si/deprecations/v1/deprecations.csv"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://loop.firmiana.si/deprecations/v1/deprecations.ics"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://loop.firmiana.si/deprecations/v1/deprecations.zh.ics"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://loop.firmiana.si/deprecations/v1/feed.xml"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://loop.firmiana.si/deprecations/v1/feed.zh.xml"}]},{"@type":"Dataset","name":"China filings","description":"Generative AI services filed or registered with the Cyberspace Administration of China.","url":"https://loop.firmiana.si/filings/","distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://loop.firmiana.si/filings/v1/filings.json"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://loop.firmiana.si/filings/v1/filings.csv"}]},{"@type":"Dataset","name":"AI policy","description":"AI laws, rules and official actions in China, the EU and the US, from official sources.","url":"https://loop.firmiana.si/policy/","distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://loop.firmiana.si/policy/v1/policy.json"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://loop.firmiana.si/policy/v1/policy.csv"}]},{"@type":"Dataset","name":"Push","description":"New models, price changes, retirements and major outages, sent to your group or channel.","url":"https://loop.firmiana.si/push/","distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://loop.firmiana.si/push/v1/events.json"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://loop.firmiana.si/push/v1/events.xml"}]},{"@type":"Dataset","name":"Open source","description":"AI repositories gaining the most GitHub stars, and new models on Hugging Face and Ollama.","url":"https://loop.firmiana.si/opensource/","distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://loop.firmiana.si/opensource/v1/opensource.json"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://loop.firmiana.si/opensource/v1/github-stars.csv"}]},{"@type":"Dataset","name":"Capabilities","description":"What each LLM API supports, how it treats your data, and its rate limits. Official docs only.","url":"https://loop.firmiana.si/capabilities/","distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://loop.firmiana.si/capabilities/v1/capabilities.json"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://loop.firmiana.si/capabilities/v1/models.csv"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://loop.firmiana.si/capabilities/v1/rate-limits.csv"}]},{"@type":"Dataset","name":"Latest","description":"New models, price changes, major incidents, official release notes and livestreams.","url":"https://loop.firmiana.si/news/","distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://loop.firmiana.si/news/v1/news.json"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://loop.firmiana.si/news/v1/changes.json"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://loop.firmiana.si/news/v1/events.json"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://loop.firmiana.si/news/v1/events.ics"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://loop.firmiana.si/news/v1/sources.json"}]},{"@type":"Dataset","name":"API","description":"The open API: every dataset as static JSON, feeds and a calendar. No key.","url":"https://loop.firmiana.si/api/","distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://loop.firmiana.si/api/v1/index.json"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://loop.firmiana.si/api/v1/openapi.json"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://loop.firmiana.si/api/v1/feeds/all.atom"}]}]}]}</script>
+<style>@property --k-ink{syntax:"<length>";inherits:false;initial-value:0px}
+:root{--k-r-xs:2px;--k-r-sm:3px;--k-r-md:3px;--k-r-lg:4px;--k-r-pill:999px;--k-h-sm:32px;--k-h-md:36px;--k-h-lg:44px;--k-sw-w:34px;--k-sw-h:20px;--k-check:16px;--k-d-press:90ms;--k-d-fast:160ms;--k-d-base:260ms;--k-d-slow:420ms;--k-d-ink:520ms;--k-d-roll:420ms;--k-d-menu:180ms;--k-d-done:1600ms;--k-handoff:90ms;--k-e-out:cubic-bezier(.22,1,.36,1);--k-e-in-out:cubic-bezier(.65,0,.35,1);--k-e-spring:cubic-bezier(.3,1.35,.5,1);--k-e-settle:cubic-bezier(.25,1.2,.45,1);--k-e-ink:cubic-bezier(.2,.75,.25,1);--k-e-exit:cubic-bezier(.5,0,.75,0);--k-focus-w:2px;--k-focus-o:2px;--k-ring:4px;--k-ring-a:8%;--k-tick-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2016%2016'%3E%3Cpath%20d%3D'M3.5%208.4%206.6%2011.3%2012.5%204.9'%20fill%3D'none'%20stroke%3D'%23000'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3C%2Fsvg%3E");--k-x-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2010%2010'%3E%3Cpath%20d%3D'M2%202l6%206M8%202%202%208'%20stroke%3D'%23000'%20stroke-width%3D'1.6'%20stroke-linecap%3D'round'%2F%3E%3C%2Fsvg%3E");--k-thumb:var(--aa-card);--k-tick:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2016%2016'%3E%3Cpath%20d%3D'M3.5%208.4%206.6%2011.3%2012.5%204.9'%20fill%3D'none'%20stroke%3D'%23efe7d6'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3C%2Fsvg%3E");--k-chev:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2012%2012'%3E%3Cpath%20d%3D'M3%204.5%206%207.5%209%204.5'%20fill%3D'none'%20stroke%3D'%237d6d5a'%20stroke-width%3D'1.5'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3C%2Fsvg%3E")}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--k-thumb:color-mix(in srgb,var(--aa-ink) 14%,var(--aa-bg-2));--k-tick:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2016%2016'%3E%3Cpath%20d%3D'M3.5%208.4%206.6%2011.3%2012.5%204.9'%20fill%3D'none'%20stroke%3D'%231e1b17'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3C%2Fsvg%3E");--k-chev:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2012%2012'%3E%3Cpath%20d%3D'M3%204.5%206%207.5%209%204.5'%20fill%3D'none'%20stroke%3D'%23988a73'%20stroke-width%3D'1.5'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3C%2Fsvg%3E")}}
+:root[data-theme=dark]{--k-thumb:color-mix(in srgb,var(--aa-ink) 14%,var(--aa-bg-2));--k-tick:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2016%2016'%3E%3Cpath%20d%3D'M3.5%208.4%206.6%2011.3%2012.5%204.9'%20fill%3D'none'%20stroke%3D'%231e1b17'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3C%2Fsvg%3E");--k-chev:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2012%2012'%3E%3Cpath%20d%3D'M3%204.5%206%207.5%209%204.5'%20fill%3D'none'%20stroke%3D'%23988a73'%20stroke-width%3D'1.5'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3C%2Fsvg%3E")}
+@media (prefers-reduced-motion:reduce){:root{--k-d-press:0ms;--k-d-fast:0ms;--k-d-base:0ms;--k-d-slow:0ms;--k-d-ink:0ms;--k-d-roll:0ms;--k-d-menu:0ms;--k-d-done:0ms;--k-handoff:0ms}}
+/* Loop control kit: one look and one motion for every control on every page (docs/DESIGN.md).
+ *
+ * Sources. The copy morph, the ink switch, the rolling digits and the check pop are adapted from UI Moments originals
+ * (https://github.com/guanmo-ai/ui-moments, gallery/originals, commit a82d469), Copyright (c) 2026 guanmo-ai,
+ * MIT licence: see scripts/ui/LICENSE-ui-moments.txt. The two-edge "rubber" thumb and the gliding menu highlight follow
+ * the behaviour of React Bits RubberSegment and GlideSelect (https://github.com/DavidHDev/react-bits); no React Bits
+ * code is copied here, so this file is under the repository's MIT licence.
+ *
+ * Tokens (--k-*) come from scripts/ui/tokens.json; colours are the site palette (--aa-*). */
+
+/* ---------- press: every button sinks a little and springs back (kit.js, WAAPI on `scale`) ---------- */
+:is(.btn, .more-btn, .k-copy, .k-sel__btn, .chip, .seg button, .chips button, .tabs button):focus-visible,
+.k-menu [role='option']:focus-visible {
+  outline: var(--k-focus-w) solid var(--aa-ink);
+  outline-offset: var(--k-focus-o);
+}
+
+/* ---------- thumb: one sliding piece for every single-choice row (segmented, tabs, filter rows) ----------
+ * The leading edge moves first, the trailing edge follows a beat later and settles: the piece stretches across the
+ * gap and lands. kit.js sets --k-l / --k-rr (left / right insets), --k-t / --k-h and data-k-dir. */
+:where([data-kt]) { position: relative; } [data-kt] { isolation: isolate; }
+[data-kt] > * { position: relative; z-index: 1; }
+[data-kt]::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  left: var(--k-l, 0);
+  right: var(--k-rr, 100%);
+  top: var(--k-t, 3px);
+  height: var(--k-h, 0);
+  border-radius: var(--k-r-pill);
+  background: var(--k-thumb);
+  box-shadow: 0 1px 2px rgb(var(--aa-ink-rgb) / 10%), 0 0 0 1px var(--aa-rule);
+  opacity: var(--k-o, 0);
+  pointer-events: none;
+}
+[data-kt][data-k-live][data-k-dir='r']::before {
+  transition: right var(--k-d-base) var(--k-e-out), left var(--k-d-slow) var(--k-e-settle) var(--k-handoff), opacity var(--k-d-fast);
+}
+[data-kt][data-k-live][data-k-dir='l']::before {
+  transition: left var(--k-d-base) var(--k-e-out), right var(--k-d-slow) var(--k-e-settle) var(--k-handoff), opacity var(--k-d-fast);
+}
+[data-kt] > :is([aria-pressed='true'], [aria-checked='true'], [aria-selected='true']) {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+[data-kt] > .seg__ind, [data-kt] > .tabs__ind { display: none !important; }
+/* underline variant: serif section tabs */
+[data-kt=line]::before { top: calc(var(--k-t, 0) + var(--k-h, 0) - 2px); height: 2px; border-radius: 2px; background: var(--aa-ink); box-shadow: none; }
+/* ink variant: rows of filter chips; the chosen label turns paper as the ink arrives */
+[data-kt=ink]::before { background: var(--aa-ink); box-shadow: none; }
+[data-kt=ink] > button { background: transparent !important; transition: color var(--k-d-base) var(--k-e-out) var(--k-handoff), border-color var(--k-d-fast); }
+[data-kt=ink] > [aria-selected='true'], [data-kt=ink] > [aria-pressed='true'] { color: var(--aa-bg) !important; }
+[data-kt=ink] > [aria-selected='true'] span, [data-kt=ink] > [aria-pressed='true'] span { color: inherit !important; opacity: .7; }
+
+/* ---------- ink toggle: a chip that turns on fills with ink from where it was pressed (after UI Moments Ink Switch) ---------- */
+.chip[aria-pressed], [data-k-ink] { position: relative; isolation: isolate; overflow: hidden; }
+.chip[aria-pressed]::after, [data-k-ink]::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background: var(--aa-ink);
+  clip-path: circle(0 at var(--k-x, 50%) var(--k-y, 50%));
+  transition: clip-path var(--k-d-ink) var(--k-e-ink);
+}
+.chip[aria-pressed='true']::after, [data-k-ink][aria-pressed='true']::after { clip-path: circle(150% at var(--k-x, 50%) var(--k-y, 50%)); }
+.chip[aria-pressed='true'], [data-k-ink][aria-pressed='true'] {
+  background: var(--aa-card) !important;
+  border-color: var(--aa-ink) !important;
+  color: var(--aa-bg) !important;
+  transition: color var(--k-d-fast) var(--k-e-out) 60ms, border-color var(--k-d-fast);
+}
+
+/* ---------- switch (after UI Moments Ink Switch): ink spreads from the knob across the track ---------- */
+.k-sw-in { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.k-sw {
+  --k-cx: calc(var(--k-sw-w) - var(--k-sw-h) / 2);
+  --k-ink: 0px;
+  position: relative;
+  flex: none;
+  display: inline-block;
+  width: var(--k-sw-w);
+  height: var(--k-sw-h);
+  border-radius: var(--k-r-pill);
+  vertical-align: middle;
+  background: radial-gradient(circle at var(--k-cx) 50%, var(--aa-ink) var(--k-ink), var(--aa-track) calc(var(--k-ink) + .5px));
+  box-shadow: inset 0 0 0 1px var(--aa-rule-2);
+  transition: --k-ink var(--k-d-ink) var(--k-e-ink);
+}
+.k-sw-in:checked + .k-sw { --k-cx: calc(var(--k-sw-h) / 2); --k-ink: calc(var(--k-sw-w) * 1.3); box-shadow: inset 0 0 0 1px var(--aa-ink); }
+.k-sw i {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: calc(var(--k-sw-h) - 4px);
+  height: calc(var(--k-sw-h) - 4px);
+  border-radius: 50%;
+  background: var(--aa-card);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 22%);
+  transition: translate var(--k-d-slow) var(--k-e-spring);
+}
+.k-sw-in:checked + .k-sw i { translate: calc(var(--k-sw-w) - var(--k-sw-h)) 0; }
+.k-sw-in:focus-visible + .k-sw { outline: var(--k-focus-w) solid var(--aa-ink); outline-offset: var(--k-focus-o); }
+label:hover > .k-sw i { box-shadow: 0 1px 2px rgb(0 0 0 / 22%), 0 0 0 4px rgb(var(--aa-ink-rgb) / 7%); }
+
+/* ---------- checkbox and radio: the box fills with ink, the tick is drawn left to right, the dot grows ---------- */
+input[type='checkbox']:not(.k-sw-in), input[type='radio'] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: var(--k-check);
+  height: var(--k-check);
+  margin: 0;
+  border: 1.5px solid var(--aa-rule-2);
+  background: var(--aa-card) no-repeat left center / 0 100%;
+  vertical-align: -3px;
+  cursor: pointer;
+  transition: background-color var(--k-d-fast) var(--k-e-out), border-color var(--k-d-fast) var(--k-e-out), background-size var(--k-d-base) var(--k-e-out) 40ms, box-shadow var(--k-d-base) var(--k-e-spring);
+}
+input[type='checkbox']:not(.k-sw-in) { border-radius: 5px; }
+input[type='checkbox']:not(.k-sw-in):checked {
+  border-color: var(--aa-ink);
+  background-color: var(--aa-ink);
+  background-size: 100% 100%;
+  background-image: var(--k-tick);
+}
+input[type='radio'] { border-radius: 50%; box-shadow: inset 0 0 0 8px var(--aa-card); }
+input[type='radio']:checked { border-color: var(--aa-ink); background-color: var(--aa-ink); box-shadow: inset 0 0 0 3.5px var(--aa-card); }
+:is(input[type='checkbox'], input[type='radio']):hover:not(:checked) { border-color: var(--aa-ink-3); }
+:is(input[type='checkbox'], input[type='radio']):focus-visible { outline: var(--k-focus-w) solid var(--aa-ink); outline-offset: var(--k-focus-o); }
+
+/* ---------- copy (UI Moments Copy Button): the icon turns into a tick, the label rolls up ---------- */
+:where(.k-copy) { position: relative; }
+.k-copy__ico { display: inline-grid; flex: none; width: 14px; height: 14px; }
+.k-copy__ico svg { grid-area: 1 / 1; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: scale var(--k-d-slow) var(--k-e-spring), opacity var(--k-d-fast); }
+.k-copy__ico .k-check { stroke-width: 1.8; stroke-dasharray: 16; stroke-dashoffset: 16; color: var(--aa-ok); transition: stroke-dashoffset var(--k-d-base) var(--k-e-out) 90ms; }
+.k-copy[data-done] .k-copy__ico .k-clip { scale: .4; opacity: 0; }
+.k-copy[data-done] .k-copy__ico .k-check { stroke-dashoffset: 0; }
+.k-swap { display: inline-grid; overflow: hidden; text-align: left; }
+.k-swap > * { grid-area: 1 / 1; transition: translate var(--k-d-slow) var(--k-e-spring), opacity var(--k-d-fast); }
+.k-swap > :last-child { translate: 0 110%; opacity: 0; }
+[data-done] .k-swap > :first-child { translate: 0 -110%; opacity: 0; }
+[data-done] .k-swap > :last-child { translate: 0 0; opacity: 1; }
+.k-copy--bare { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border: 1px solid var(--aa-rule-2); border-radius: var(--k-r-pill); background: var(--aa-card); color: var(--aa-ink-2); font: inherit; font-size: 13px; cursor: pointer; transition: color var(--k-d-fast), border-color var(--k-d-fast); }
+.k-copy--bare:hover { color: var(--aa-ink); border-color: var(--aa-ink-3); }
+
+/* ---------- rolling digits (after UI Moments Odometer Stepper / Like Burst) ---------- */
+.k-roll { display: inline; font-variant-numeric: tabular-nums; white-space: pre; }
+.k-cell { display: inline-grid; overflow: hidden; vertical-align: top; }
+.k-cell > * { grid-area: 1 / 1; }
+.k-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- select: a capsule button and a menu that opens from its corner; the highlight glides ---------- */
+[data-k-native] { position: absolute !important; opacity: 0 !important; width: 1px !important; height: 1px !important; pointer-events: none !important; }
+.k-sel__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: var(--k-h-md);
+  max-width: 100%;
+  padding: 0 12px 0 14px;
+  border: 1px solid var(--aa-rule-2);
+  border-radius: var(--k-r-pill);
+  background: var(--aa-card);
+  color: var(--aa-ink);
+  font: inherit;
+  font-size: 13.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--k-d-fast), box-shadow var(--k-d-fast);
+}
+.k-sel__btn:hover { border-color: var(--aa-ink-3); }
+.k-sel__btn[aria-expanded='true'] { border-color: var(--aa-ink-3); box-shadow: 0 0 0 var(--k-ring) rgb(var(--aa-ink-rgb) / var(--k-ring-a)); }
+.k-sel__v { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.k-sel__btn svg { flex: none; width: 12px; height: 12px; color: var(--aa-ink-3); transition: rotate var(--k-d-slow) var(--k-e-spring); }
+.k-sel__btn[aria-expanded='true'] svg { rotate: 180deg; }
+.k-menu, .aa-more__menu {
+  border: 1px solid var(--aa-rule) !important;
+  border-radius: var(--k-r-md) !important;
+  background: var(--aa-card) !important;
+  box-shadow: 0 1px 2px rgb(var(--aa-ink-rgb) / 6%), 0 18px 40px -18px rgb(var(--aa-ink-rgb) / 38%) !important;
+}
+.k-menu {
+  position: fixed;
+  z-index: 90;
+  max-height: min(340px, 60vh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  font: 13.5px/1.2 var(--aa-sans);
+  color: var(--aa-ink);
+  outline: none;
+  scrollbar-width: thin;
+}
+.k-menu::before, .aa-more__menu::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  left: 6px;
+  right: 6px;
+  top: 0;
+  height: var(--k-hh, 0);
+  translate: 0 var(--k-hy, 0);
+  border-radius: 8px;
+  background: var(--aa-hover);
+  opacity: var(--k-ho, 0);
+  pointer-events: none;
+  transition: translate var(--k-d-fast) var(--k-e-out), height var(--k-d-fast) var(--k-e-out), opacity var(--k-d-fast);
+}
+.aa-more__menu a:hover { background: none !important; }
+.aa-more__menu a { position: relative; z-index: 1; }
+.k-menu [role='option'] { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 34px; padding: 0 10px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+.k-menu [role='option'][aria-selected='true'] { font-weight: 600; }
+.k-menu [role='option'][aria-selected='true']::after { content: ''; width: 12px; height: 12px; flex: none; background: currentColor; -webkit-mask: var(--k-tick-mask) center / contain no-repeat; mask: var(--k-tick-mask) center / contain no-repeat; }
+.k-menu [aria-disabled='true'] { opacity: .45; cursor: default; }
+.k-menu__g { position: relative; z-index: 1; padding: 10px 10px 4px; color: var(--aa-ink-3); font-size: 12px; }
+/* a native select left as is (touch screens keep the system picker): same capsule */
+select:not([data-k-native]) {
+  appearance: none;
+  -webkit-appearance: none;
+  height: var(--k-h-md);
+  padding: 0 32px 0 14px !important;
+  border: 1px solid var(--aa-rule-2) !important;
+  border-radius: var(--k-r-pill) !important;
+  background: var(--aa-card) var(--k-chev) no-repeat right 12px center / 12px 12px !important;
+  color: var(--aa-ink);
+  font: inherit;
+  font-size: 13.5px;
+}
+
+/* ---------- fields: one focus treatment ---------- */
+:is(input[type='search'], input[type='text'], input[type='url'], input[type='number'], input[type='email'], textarea):focus {
+  outline: none;
+  border-color: var(--aa-ink-3) !important;
+  box-shadow: 0 0 0 var(--k-ring) rgb(var(--aa-ink-rgb) / var(--k-ring-a)) !important;
+}
+:is(input[type='search'], input[type='text'], input[type='url'], input[type='number'], input[type='email'], textarea) {
+  transition: border-color var(--k-d-fast) var(--k-e-out), box-shadow var(--k-d-base) var(--k-e-out);
+}
+/* the search field's clear button: an ink cross, not the browser's blue one */
+input[type='search']::-webkit-search-cancel-button { -webkit-appearance: none; width: 14px; height: 14px; background: var(--aa-ink-3); -webkit-mask: var(--k-x-mask) center / 10px 10px no-repeat; cursor: pointer; }
+.k-shake { animation: k-shake var(--k-d-slow) var(--k-e-out); }
+@keyframes k-shake { 20% { translate: -5px 0; } 45% { translate: 4px 0; } 70% { translate: -2px 0; } }
+
+/* ---------- busy: a run button turns its triangle into a turning arc ---------- */
+.copy.run { position: relative; }
+.copy.run[disabled] svg { opacity: 0; }
+.copy.run[disabled]::before { content: ''; position: absolute; left: 12px; top: 50%; width: 11px; height: 11px; margin-top: -5.5px; border-radius: 50%; border: 1.5px solid currentColor; border-right-color: transparent; animation: k-spin .7s linear infinite; }
+@keyframes k-spin { to { rotate: 1turn; } }
+
+/* ---------- live marks breathe (UI Moments Breath Orb rhythm: four seconds in, four out) ---------- */
+.aa-tick__it.is-live b::before, .aa-live-dot.out, .dot.critical, .live::before { animation: k-breathe 4s ease-in-out infinite !important; }
+@keyframes k-breathe { 50% { opacity: .35; scale: .8; } }
+
+/* ---------- theme button: sun and moon trade places ---------- */
+.aa-theme { position: relative; }
+.aa-theme .aa-ico { display: block !important; transition: rotate var(--k-d-slow) var(--k-e-spring), scale var(--k-d-slow) var(--k-e-spring), opacity var(--k-d-fast); }
+.aa-theme .aa-sun { position: absolute; left: 50%; top: 50%; margin: -8px 0 0 -8px; opacity: 0; scale: .5; rotate: -90deg; }
+:root[data-theme='dark'] .aa-theme .aa-sun { opacity: 1; scale: 1; rotate: 0deg; }
+:root[data-theme='dark'] .aa-theme .aa-moon { opacity: 0; scale: .5; rotate: 90deg; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .aa-theme .aa-sun { opacity: 1; scale: 1; rotate: 0deg; }
+  :root:not([data-theme='light']) .aa-theme .aa-moon { opacity: 0; scale: .5; rotate: 90deg; }
+}
+
+/* ---------- small screens ---------- */
+@media (pointer: coarse) {
+  .seg button, .chips button { min-height: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aa-tick__it.is-live b::before, .aa-live-dot.out, .dot.critical, .live::before, .copy.run[disabled]::before { animation: none !important; }
+}
+
+/* ---------- defaults: the shared look of each control, at zero specificity (a section's own rule still wins).
+ * New markup should use these names and no section CSS of its own. ---------- */
+:where(.seg) { display: inline-flex; padding: 3px; border-radius: var(--k-r-pill); background: var(--aa-bg-2); border: 1px solid var(--aa-rule); }
+:where(.seg) > :where(button) { height: var(--k-h-sm); padding: 0 14px; border: 0; border-radius: var(--k-r-pill); background: transparent; color: var(--aa-ink-2); font: inherit; font-size: 13.5px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: color var(--k-d-fast) var(--k-e-out); }
+:where(.seg) > :where([aria-pressed='true'], [aria-checked='true'], [aria-selected='true']) { color: var(--aa-ink); }
+:where(.chip) { display: inline-flex; align-items: center; gap: 6px; height: var(--k-h-md); padding: 0 14px; border: 1px solid var(--aa-rule-2); border-radius: var(--k-r-pill); background: var(--aa-card); color: var(--aa-ink-2); font: inherit; font-size: 13.5px; font-weight: 500; white-space: nowrap; cursor: pointer; }
+:where(.chips) { display: flex; gap: 6px; flex-wrap: wrap; }
+:where(.chips) > :where(button) { display: inline-flex; align-items: center; gap: 7px; height: var(--k-h-sm); padding: 0 12px; border-radius: var(--k-r-pill); border: 1px solid var(--aa-rule); background: var(--aa-card); color: var(--aa-ink-2); font: inherit; font-size: 13.5px; cursor: pointer; }
+:where(.chips) > :where(button) span { font-size: 12px; color: var(--aa-ink-3); font-variant-numeric: tabular-nums; }
+:where(.tabs) { display: flex; gap: 26px; }
+:where(.tabs) > :where(button) { padding: 0 0 8px; border: 0; background: none; cursor: pointer; color: var(--aa-ink-3); font: 600 clamp(22px, 2.2vw, 28px)/1.15 var(--aa-serif); letter-spacing: -.015em; transition: color var(--k-d-base) var(--k-e-out); }
+:where(.tabs) > :where([aria-selected='true'], :hover) { color: var(--aa-ink); }
+:where(.btn) { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: var(--k-h-lg); padding: 0 18px; border: 0; border-radius: var(--k-r-pill); background: var(--aa-ink); color: var(--aa-bg); font: inherit; font-weight: 500; white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--k-d-fast) var(--k-e-out); }
+:where(.btn):hover { background: color-mix(in srgb, var(--aa-ink) 86%, var(--aa-bg)); }
+:where(.btn.ghost, .btn--ghost) { background: var(--aa-card); color: var(--aa-ink); box-shadow: inset 0 0 0 1px var(--aa-rule-2); }
+:where(.btn.ghost, .btn--ghost):hover { background: var(--aa-hover); }
+:where(.k-field) { height: var(--k-h-md); padding: 0 14px; border: 1px solid var(--aa-rule-2); border-radius: var(--k-r-pill); background: var(--aa-card); color: var(--aa-ink); font: inherit; font-size: 14px; }
+:where(.k-field)::placeholder { color: var(--aa-ink-3); }
+
+/* ---------- filter bar: a section's filters stay under the site bar while its list scrolls (wide screens) ---------- */
+@media (min-width: 761px) {
+  .tools, .controls, [data-k-bar] {
+    position: sticky;
+    top: var(--aa-bar-h);
+    z-index: 20;
+    margin-inline: -12px;
+    padding: 10px 12px;
+    border-radius: 0 0 var(--k-r-md) var(--k-r-md);
+    background: color-mix(in srgb, var(--aa-bg) 90%, transparent);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+}
+</style>
+</head>
+<body style="--pl-obs:url(_shared/plates/observatory.webp);--pl-obs-s:url(_shared/plates/observatory-900.webp);--pl-scale:url(_shared/plates/scale.webp);--pl-light:url(_shared/plates/light.webp);--pl-keys:url(_shared/plates/keys.webp);--pl-books:url(_shared/plates/books.webp)">
+<script data-k-kit>/* Loop control kit, behaviour half (styles: kit.css; rules: docs/DESIGN.md). Runs on every page, before the page's own
+ * scripts finish, and only enhances markup that is already there: without it every control still works.
+ *
+ * Adapted in part from UI Moments originals (https://github.com/guanmo-ai/ui-moments, gallery/originals, commit a82d469):
+ * the knob squash of Ink Switch, the Copy Button state, the digit roll of Like Burst / Odometer Stepper.
+ * Copyright (c) 2026 guanmo-ai, MIT licence: see scripts/ui/LICENSE-ui-moments.txt.
+ * The thumb's two edges and the menu's gliding highlight follow React Bits RubberSegment / GlideSelect in behaviour only;
+ * no React Bits code is copied.
+ *
+ * window.LoopUI: roll(el, text) · copied(button) · shake(el) · refresh(). __TOKENS__ is replaced at build time. */
+(function () {
+  if (window.LoopUI) return;
+  var T = {"d":{"press":90,"fast":160,"base":260,"slow":420,"ink":520,"roll":420,"menu":180,"done":1600},"e":{"out":"cubic-bezier(.22,1,.36,1)","in-out":"cubic-bezier(.65,0,.35,1)","spring":"cubic-bezier(.3,1.35,.5,1)","settle":"cubic-bezier(.25,1.2,.45,1)","ink":"cubic-bezier(.2,.75,.25,1)","exit":"cubic-bezier(.5,0,.75,0)"},"press":0.96,"handoff":90};
+  var doc = document;
+  var RM = matchMedia('(prefers-reduced-motion: reduce)');
+  var calm = function () { return RM.matches || !Element.prototype.animate; };
+  var ON = '[aria-pressed="true"],[aria-checked="true"],[aria-selected="true"]';
+  var zh = (doc.documentElement.lang || '').indexOf('zh') === 0;
+
+  /* ---------- press ---------- */
+  var PRESS = '.btn,.more-btn,button.b,.k-copy,.copy,.cp,.calc__share,.k-sel__btn,.chip,.seg button,.chips button,.aa-side button,.aa-tick__x,.pc__btn,.board__row,[data-k-press]';
+  doc.addEventListener('pointerdown', function (e) {
+    if (e.button || calm()) return;
+    var el = e.target.closest && e.target.closest(PRESS);
+    if (!el || el.disabled) return;
+    if (el.__kp) el.__kp.cancel();
+    el.__kp = el.animate([{ scale: '1' }, { scale: String(T.press) }], { duration: T.d.press, easing: T.e.out, fill: 'forwards' });
+    var up = function () {
+      removeEventListener('pointerup', up, true); removeEventListener('pointercancel', up, true);
+      var held = el.__kp;
+      el.__kp = el.animate([{ scale: String(T.press) }, { scale: '1' }], { duration: T.d.slow, easing: T.e.spring });
+      if (held) held.cancel();
+    };
+    addEventListener('pointerup', up, true); addEventListener('pointercancel', up, true);
+  }, true);
+
+  /* ---------- thumb: segmented controls, tabs, filter rows ---------- */
+  function thumb(c) {
+    if (c.__kt || !c.querySelector('button')) return;
+    c.__kt = 1;
+    // Attributes, not classes: a React root may rewrite className on re-render, never an attribute it did not set.
+    c.setAttribute('data-kt', c.classList.contains('tabs') ? 'line' : c.matches('.chips[role=tablist]') ? 'ink' : 'seg');
+    var place = function (animate) {
+      var s = null;
+      for (var i = 0; i < c.children.length; i++) if (c.children[i].matches(ON)) { s = c.children[i]; break; }
+      if (!s || !s.offsetWidth) { c.style.setProperty('--k-o', '0'); return; }
+      var l = s.offsetLeft, r = l + s.offsetWidth;
+      var still = !animate || calm() || c.__l == null;
+      c.dataset.kDir = c.__l == null || l + r >= c.__l + c.__r ? 'r' : 'l';
+      if (still) c.removeAttribute('data-k-live');
+      c.style.setProperty('--k-l', l + 'px');
+      c.style.setProperty('--k-rr', (c.clientWidth - r) + 'px');
+      c.style.setProperty('--k-t', s.offsetTop + 'px');
+      c.style.setProperty('--k-h', s.offsetHeight + 'px');
+      c.style.setProperty('--k-o', '1');
+      c.__l = l; c.__r = r;
+      if (still) { void c.offsetWidth; c.setAttribute('data-k-live', ''); }
+    };
+    place(false);
+    new MutationObserver(function () { place(true); }).observe(c, { subtree: true, attributes: true, attributeFilter: ['aria-pressed', 'aria-checked', 'aria-selected'] });
+    if (window.ResizeObserver) new ResizeObserver(function () { place(false); }).observe(c);
+    if (doc.fonts) doc.fonts.ready.then(function () { place(false); });
+  }
+
+  /* ---------- ink toggles remember where they were pressed ---------- */
+  doc.addEventListener('pointerdown', function (e) {
+    var c = e.target.closest && e.target.closest('.chip[aria-pressed],[data-k-ink]');
+    if (!c) return;
+    var r = c.getBoundingClientRect();
+    c.style.setProperty('--k-x', e.clientX - r.left + 'px');
+    c.style.setProperty('--k-y', e.clientY - r.top + 'px');
+  }, true);
+  doc.addEventListener('keydown', function (e) {
+    var c = (e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('.chip[aria-pressed],[data-k-ink]');
+    if (c) { c.style.removeProperty('--k-x'); c.style.removeProperty('--k-y'); }
+  }, true);
+
+  /* ---------- switches ---------- */
+  function sw(input) {
+    if (input.__ks) return;
+    input.__ks = 1;
+    input.classList.add('k-sw-in');
+    input.setAttribute('role', 'switch');
+    var s = doc.createElement('span');
+    s.className = 'k-sw';
+    s.setAttribute('aria-hidden', 'true');
+    s.appendChild(doc.createElement('i'));
+    input.insertAdjacentElement('afterend', s);
+    input.addEventListener('change', function () {
+      if (calm()) return;
+      s.firstChild.animate([{ scale: '1 1' }, { scale: '1.3 .84', offset: 0.32 }, { scale: '.94 1.06', offset: 0.68 }, { scale: '1 1' }], { duration: T.d.ink, easing: 'cubic-bezier(.3,.7,.4,1)' });
+    });
+  }
+  // A checkbox or radio that changes pops a little as its ink lands.
+  doc.addEventListener('change', function (e) {
+    var i = e.target;
+    if (calm() || !i.matches || !i.matches('input[type=checkbox]:not(.k-sw-in),input[type=radio]')) return;
+    i.animate([{ scale: '.8' }, { scale: '1' }], { duration: T.d.slow, easing: T.e.spring });
+  }, true);
+
+  /* ---------- copy ---------- */
+  var live = null;
+  function say(text) {
+    if (!live) { live = doc.createElement('span'); live.className = 'k-sr'; live.setAttribute('aria-live', 'polite'); doc.body.appendChild(live); }
+    live.textContent = ''; setTimeout(function () { live.textContent = text; }, 30);
+  }
+  function copied(b) {
+    b.setAttribute('data-done', '');
+    var l = b.querySelector('.k-swap > :last-child');
+    say(l ? l.textContent : zh ? '已复制' : 'Copied');
+    clearTimeout(b.__kc);
+    b.__kc = setTimeout(function () { b.removeAttribute('data-done'); }, T.d.done);
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (ok, no) {
+      var t = doc.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;opacity:0';
+      doc.body.appendChild(t); t.select();
+      try { doc.execCommand('copy') ? ok() : no(); } catch (err) { no(err); } t.remove();
+    });
+  }
+  doc.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-k-copy],[data-k-copy-from]');
+    if (!b) return;
+    var text = b.getAttribute('data-k-copy');
+    var from = b.getAttribute('data-k-copy-from');
+    if (from) {
+      var src = from === 'prev' ? b.previousElementSibling : from === 'code' ? b.parentElement.querySelector('pre,code') : doc.querySelector(from);
+      text = src ? src.textContent : '';
+    }
+    if (text == null) return;
+    copyText(text).then(function () { copied(b); }, function () { shake(b); });
+  });
+
+  /* ---------- rolling digits ---------- */
+  function numOf(s) { var m = /-?[0-9][0-9,]*(\.[0-9]+)?/.exec(s || ''); return m ? Number(m[0].replace(/,/g, '')) : NaN; }
+  function roll(el, text) {
+    text = String(text);
+    var old = el.__kv;
+    el.__kv = text;
+    if (old == null || old === text || calm()) { el.textContent = text; return; }
+    var up = !(numOf(text) < numOf(old));
+    // Characters line up from the right, like digits on a counter: 170 → 98 rolls only the changed places.
+    var shift = text.length - old.length;
+    var units = text.split('').map(function (c, i) { var j = i - shift; return [j >= 0 ? old[j] : '', c]; });
+    // A number that lost places (126 → 80): the dropped leading characters roll out of cells that then close.
+    for (var k = -shift - 1; k >= 0; k--) units.unshift([old[k], '']);
+    var sr = doc.createElement('span'); sr.className = 'k-sr'; sr.textContent = text;
+    var vis = doc.createElement('span'); vis.className = 'k-roll'; vis.setAttribute('aria-hidden', 'true');
+    var n = units.length;
+    units.forEach(function (u, i) {
+      var cell = doc.createElement('span'); cell.className = 'k-cell';
+      var nb = doc.createElement('span'); nb.textContent = u[1]; cell.appendChild(nb);
+      if (!u[1]) cell.__gone = 1;
+      vis.appendChild(cell);
+      if (u[0] === u[1]) return;
+      var ob = doc.createElement('span'); ob.textContent = u[0] || ' '; cell.appendChild(ob);
+      var o = { duration: T.d.roll, delay: (n - 1 - i) * 18, easing: T.e.settle };
+      nb.animate([{ transform: 'translateY(' + (up ? 100 : -100) + '%)', opacity: 0.2 }, { transform: 'none', opacity: 1 }], Object.assign({ fill: 'backwards' }, o));
+      ob.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(' + (up ? -100 : 100) + '%)', opacity: 0 }], Object.assign({ fill: 'forwards' }, o)).onfinish = function () { if (cell.__gone) cell.remove(); else ob.remove(); };
+    });
+    el.textContent = '';
+    el.appendChild(sr); el.appendChild(vis);
+  }
+
+  function shake(el) {
+    if (calm()) return;
+    el.classList.remove('k-shake'); void el.offsetWidth; el.classList.add('k-shake');
+    setTimeout(function () { el.classList.remove('k-shake'); }, T.d.slow);
+  }
+
+  /* ---------- glide select ---------- */
+  var CHEV = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var fine = matchMedia('(hover: hover) and (pointer: fine)');
+  var gid = 0;
+  var sels = [];
+  function nameOf(sel) {
+    if (sel.getAttribute('aria-label')) return sel.getAttribute('aria-label');
+    var lab = sel.labels && sel.labels[0];
+    if (!lab) return '';
+    var t = '';
+    lab.childNodes.forEach(function (n) { if (n.nodeType === 3) t += n.nodeValue; else if (n.nodeType === 1 && n !== sel && !n.contains(sel) && !n.classList.contains('k-sel__btn')) t += n.textContent; });
+    return t.trim();
+  }
+  function glideSelect(sel) {
+    if (sel.__kg || sel.multiple || sel.size > 1 || !fine.matches) return;
+    sel.__kg = 1;
+    var btn = doc.createElement('button');
+    btn.type = 'button';
+    btn.className = 'k-sel__btn';
+    btn.setAttribute('aria-haspopup', 'listbox');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = '<span class="k-sel__v"></span>' + CHEV;
+    var w = sel.getBoundingClientRect().width;
+    if (w > 60) btn.style.minWidth = Math.round(w) + 'px';
+    sel.setAttribute('data-k-native', '');
+    sel.tabIndex = -1;
+    sel.setAttribute('aria-hidden', 'true');
+    sel.insertAdjacentElement('afterend', btn);
+    var name = nameOf(sel);
+    var sync = function () {
+      var o = sel.options[sel.selectedIndex];
+      var v = o ? o.text : '';
+      btn.firstChild.textContent = v;
+      btn.setAttribute('aria-label', name ? name + ': ' + v : v);
+    };
+    sel.__ksync = sync;
+    sync();
+    sels.push(sel);
+    sel.addEventListener('change', sync);
+    ['value', 'selectedIndex'].forEach(function (p) {
+      var d = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, p);
+      Object.defineProperty(sel, p, { configurable: true, get: function () { return d.get.call(this); }, set: function (v) { d.set.call(this, v); sync(); } });
+    });
+    btn.addEventListener('click', function () { if (btn.getAttribute('aria-expanded') === 'true') close(); else open(sel, btn); });
+    btn.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(sel, btn); }
+    });
+  }
+  // A label around an enhanced select sends its clicks to the button, not to the hidden select.
+  doc.addEventListener('click', function (e) {
+    var lab = e.target.closest && e.target.closest('label');
+    var sel = lab && lab.querySelector('[data-k-native]');
+    if (sel && !e.target.closest('.k-sel__btn')) { e.preventDefault(); var b = sel.nextElementSibling; if (b) b.focus(); }
+    requestAnimationFrame(function () { sels.forEach(function (s) { if (s.isConnected) s.__ksync(); }); });
+  });
+
+  var menu = null;
+  function close(keepFocus) {
+    if (!menu) return;
+    var m = menu, btn = m.__btn;
+    menu = null;
+    btn.setAttribute('aria-expanded', 'false');
+    removeEventListener('pointerdown', outside, true);
+    removeEventListener('resize', closeNow); removeEventListener('scroll', onScroll, true);
+    if (keepFocus) btn.focus();
+    if (calm()) { m.remove(); return; }
+    m.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.98)' }], { duration: 120, easing: T.e.exit, fill: 'forwards' }).onfinish = function () { m.remove(); };
+  }
+  function closeNow() { close(false); }
+  // The page may scroll while a menu is open (smooth scrolling, a sticky bar settling): the menu follows its button
+  // and closes only once the button has left the screen.
+  function onScroll(e) {
+    if (!menu || menu.contains(e.target)) return;
+    var b = menu.__btn.getBoundingClientRect();
+    if (b.bottom < 0 || b.top > innerHeight) { close(false); return; }
+    place(menu, b);
+  }
+  function place(m, b) {
+    var h = m.offsetHeight, below = innerHeight - b.bottom - 8, up = below < Math.min(h, 220) && b.top > below;
+    m.style.left = Math.max(8, Math.min(b.left, innerWidth - m.offsetWidth - 8)) + 'px';
+    m.style.top = m.style.bottom = '';
+    if (up) { m.style.bottom = innerHeight - b.top + 6 + 'px'; m.style.transformOrigin = 'left bottom'; } else { m.style.top = b.bottom + 6 + 'px'; m.style.transformOrigin = 'left top'; }
+    return up;
+  }
+  function outside(e) { if (menu && !menu.contains(e.target) && e.target !== menu.__btn && !menu.__btn.contains(e.target)) close(false); }
+  function glide(m, row) {
+    if (!row) { m.style.setProperty('--k-ho', '0'); return; }
+    m.style.setProperty('--k-hy', row.offsetTop + 'px');
+    m.style.setProperty('--k-hh', row.offsetHeight + 'px');
+    m.style.setProperty('--k-ho', '1');
+  }
+  function open(sel, btn) {
+    close(false);
+    var m = doc.createElement('div');
+    m.className = 'k-menu';
+    m.id = 'k-menu-' + ++gid;
+    m.setAttribute('role', 'listbox');
+    m.setAttribute('aria-label', nameOf(sel) || '');
+    m.tabIndex = -1;
+    m.__btn = btn;
+    var rows = [];
+    var add = function (o, parent) {
+      var r = doc.createElement('div');
+      r.setAttribute('role', 'option');
+      r.id = m.id + '-' + rows.length;
+      r.textContent = o.text;
+      r.__i = o.index;
+      r.setAttribute('aria-selected', String(o.index === sel.selectedIndex));
+      if (o.disabled) r.setAttribute('aria-disabled', 'true');
+      parent.appendChild(r);
+      rows.push(r);
+    };
+    Array.prototype.forEach.call(sel.children, function (c) {
+      if (c.tagName === 'OPTGROUP') {
+        var g = doc.createElement('div'); g.className = 'k-menu__g'; g.setAttribute('role', 'presentation'); g.textContent = c.label; m.appendChild(g);
+        Array.prototype.forEach.call(c.children, function (o) { add(o, m); });
+      } else if (c.tagName === 'OPTION') add(c, m);
+    });
+    doc.body.appendChild(m);
+    var b = btn.getBoundingClientRect();
+    m.style.minWidth = Math.max(b.width, 160) + 'px';
+    var up = place(m, b);
+    menu = m;
+    btn.setAttribute('aria-expanded', 'true');
+    btn.setAttribute('aria-controls', m.id);
+    var cur = Math.max(0, rows.findIndex(function (r) { return r.__i === sel.selectedIndex; }));
+    var go = function (i) {
+      cur = i;
+      rows.forEach(function (r, k) { r.classList.toggle('is-active', k === i); });
+      m.setAttribute('aria-activedescendant', rows[i].id);
+      glide(m, rows[i]);
+      var top = rows[i].offsetTop, bot = top + rows[i].offsetHeight;
+      if (top < m.scrollTop + 6) m.scrollTop = top - 6; else if (bot > m.scrollTop + m.clientHeight - 6) m.scrollTop = bot - m.clientHeight + 6;
+    };
+    var step = function (from, d) { for (var i = from + d; i >= 0 && i < rows.length; i += d) if (!rows[i].hasAttribute('aria-disabled')) return i; return from; };
+    var choose = function (i) {
+      var r = rows[i];
+      if (!r || r.hasAttribute('aria-disabled')) return;
+      if (r.__i !== sel.selectedIndex) {
+        Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'selectedIndex').set.call(sel, r.__i);
+        sel.dispatchEvent(new Event('input', { bubbles: true }));
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+        sel.__ksync();
+      }
+      close(true);
+    };
+    m.style.setProperty('--k-ho', '0');
+    void m.offsetWidth;
+    go(cur);
+    m.focus({ preventScroll: true });
+    var typed = '', typedAt = 0;
+    m.addEventListener('keydown', function (e) {
+      var k = e.key;
+      if (k === 'ArrowDown') go(step(cur, 1));
+      else if (k === 'ArrowUp') go(step(cur, -1));
+      else if (k === 'Home') go(step(-1, 1));
+      else if (k === 'End') go(step(rows.length, -1));
+      else if (k === 'PageDown') go(Math.min(rows.length - 1, cur + 8));
+      else if (k === 'PageUp') go(Math.max(0, cur - 8));
+      else if (k === 'Enter' || k === ' ') choose(cur);
+      else if (k === 'Escape') close(true);
+      else if (k === 'Tab') { close(false); return; }
+      else if (k.length === 1) {
+        var now = Date.now(); typed = now - typedAt > 700 ? k.toLowerCase() : typed + k.toLowerCase(); typedAt = now;
+        for (var j = 1; j <= rows.length; j++) { var q = (cur + j) % rows.length; if (rows[q].textContent.toLowerCase().indexOf(typed) === 0) { go(q); break; } }
+      } else return;
+      e.preventDefault();
+    });
+    m.addEventListener('pointermove', function (e) { var r = e.target.closest('[role=option]'); if (r && rows.indexOf(r) !== cur && !r.hasAttribute('aria-disabled')) go(rows.indexOf(r)); });
+    m.addEventListener('click', function (e) { var r = e.target.closest('[role=option]'); if (r) choose(rows.indexOf(r)); });
+    addEventListener('pointerdown', outside, true);
+    addEventListener('resize', closeNow);
+    addEventListener('scroll', onScroll, true);
+    if (!calm()) m.animate([{ opacity: 0, transform: 'translateY(' + (up ? 4 : -4) + 'px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: T.d.menu, easing: T.e.out });
+  }
+
+  /* ---------- the bar's "More" menu: same opening, same gliding highlight ---------- */
+  function moreMenu(d) {
+    if (d.__km) return;
+    d.__km = 1;
+    var m = d.querySelector('.aa-more__menu');
+    if (!m) return;
+    d.addEventListener('toggle', function () {
+      if (d.open && !calm()) m.animate([{ opacity: 0, transform: 'translateY(-4px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: T.d.menu, easing: T.e.out });
+      m.style.setProperty('--k-ho', '0');
+    });
+    m.addEventListener('pointerover', function (e) { var a = e.target.closest('a'); if (a) glide(m, a); });
+    m.addEventListener('pointerleave', function () { glide(m, null); });
+    m.addEventListener('focusin', function (e) { glide(m, e.target.closest('a')); });
+  }
+
+  /* ---------- wiring ---------- */
+  // A server-rendered React root carries data-k-hydrate until it has hydrated: nothing is added inside it before then.
+  function each(root, sel, fn) {
+    root.querySelectorAll(sel).forEach(function (el) { if (!el.closest('[data-k-hydrate]')) fn(el); });
+  }
+  function refresh(root) {
+    root = root || doc;
+    each(root, '.seg,.tabs,.chips[role=tablist],[data-k-thumb]', thumb);
+    each(root, 'label.chk-ctl input[type=checkbox],label.tog input[type=checkbox],input[type=checkbox][data-k-switch]', sw);
+    each(root, 'select', glideSelect);
+    each(root, 'details.aa-more', moreMenu);
+  }
+  var pending = 0;
+  function boot() {
+    refresh();
+    new MutationObserver(function (recs) {
+      if (pending) return;
+      for (var i = 0; i < recs.length; i++) if (recs[i].addedNodes.length) { pending = requestAnimationFrame(function () { pending = 0; refresh(); }); return; }
+    }).observe(doc.body, { childList: true, subtree: true });
+  }
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot); else boot();
+
+  window.LoopUI = { roll: roll, copied: copied, shake: shake, refresh: refresh, copyText: copyText };
+})();
+</script>
+<div class="aa-mist" aria-hidden="true"></div><header class="aa-bar"><div class="aa-bar__in"><a class="aa-brand" href="./"><svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true"><defs><mask id="aa-mk"><rect width="64" height="64" fill="#fff"/><path d="M44.5 23.9L43.4 23.7L42.3 23.6L41.1 23.5L40 23.6L38.8 23.7L37.6 23.9L36.4 24.2L35.2 24.5L34.4 24.8" stroke="#000" stroke-width="7.199999999999999" fill="none"/><path d="M28 28.5L27.1 29.4L26.1 30.4L25.3 31.4L24.5 32.4L23.7 33.5L23.1 34.6L22.5 35.8L21.9 37L21.6 37.8" stroke="#000" stroke-width="7.199999999999999" fill="none"/><path d="M39.1 47.5L39.3 46.4L39.4 45.3L39.5 44.1L39.4 43L39.3 41.8L39.1 40.6L38.8 39.4L38.5 38.2L38.2 37.4" stroke="#000" stroke-width="7.199999999999999" fill="none"/><path d="M34.5 31L33.6 30.1L32.6 29.1L31.6 28.3L30.6 27.5L29.5 26.7L28.4 26.1L27.2 25.5L26 24.9L25.2 24.6" stroke="#000" stroke-width="7.199999999999999" fill="none"/><path d="M15.5 42.1L16.6 42.3L17.7 42.4L18.9 42.5L20 42.4L21.2 42.3L22.4 42.1L23.6 41.8L24.8 41.5L25.6 41.2" stroke="#000" stroke-width="7.199999999999999" fill="none"/><path d="M32 37.5L32.9 36.6L33.9 35.6L34.7 34.6L35.5 33.6L36.3 32.5L36.9 31.4L37.5 30.2L38.1 29L38.4 28.2" stroke="#000" stroke-width="7.199999999999999" fill="none"/><path d="M20.9 18.5L20.7 19.6L20.6 20.7L20.5 21.9L20.6 23L20.7 24.2L20.9 25.4L21.2 26.6L21.5 27.8L21.8 28.6" stroke="#000" stroke-width="7.199999999999999" fill="none"/><path d="M25.5 35L26.4 35.9L27.4 36.9L28.4 37.7L29.4 38.5L30.5 39.3L31.6 39.9L32.8 40.5L34 41.1L34.8 41.4" stroke="#000" stroke-width="7.199999999999999" fill="none"/></mask></defs><path d="M53 33L52.9 31.9L52.7 30.8L52.3 29.7L51.7 28.7L51 27.7L50.2 26.8L49.2 26L48.1 25.3L46.9 24.7L45.5 24.2L44.1 23.8L42.7 23.6L41.1 23.5L39.6 23.6L38 23.8L36.4 24.2L34.8 24.6L33.2 25.3L31.6 26.1L30.1 27L28.7 28L27.4 29.1L26.1 30.4L25 31.7L24 33.1L23.1 34.6L22.3 36.2L21.6 37.8L21.2 39.4L20.8 41L20.6 42.6L20.5 44.1L20.6 45.7L20.8 47.1L21.2 48.5L21.7 49.9L22.3 51.1L23 52.2L23.8 53.2L24.7 54L25.7 54.7L26.7 55.3L27.8 55.7L28.9 55.9L30 56L31.1 55.9L32.2 55.7L33.3 55.3L34.3 54.7L35.3 54L36.2 53.2L37 52.2L37.7 51.1L38.3 49.9L38.8 48.5L39.2 47.1L39.4 45.7L39.5 44.1L39.4 42.6L39.2 41L38.8 39.4L38.4 37.8L37.7 36.2L36.9 34.6L36 33.1L35 31.7L33.9 30.4L32.6 29.1L31.3 28L29.9 27L28.4 26.1L26.8 25.3L25.2 24.6L23.6 24.2L22 23.8L20.4 23.6L18.9 23.5L17.3 23.6L15.9 23.8L14.5 24.2L13.1 24.7L11.9 25.3L10.8 26L9.8 26.8L9 27.7L8.3 28.7L7.7 29.7L7.3 30.8L7.1 31.9L7 33L7.1 34.1L7.3 35.2L7.7 36.3L8.3 37.3L9 38.3L9.8 39.2L10.8 40L11.9 40.7L13.1 41.3L14.5 41.8L15.9 42.2L17.3 42.4L18.9 42.5L20.4 42.4L22 42.2L23.6 41.8L25.2 41.4L26.8 40.7L28.4 39.9L29.9 39L31.3 38L32.6 36.9L33.9 35.6L35 34.3L36 32.9L36.9 31.4L37.7 29.8L38.4 28.2L38.8 26.6L39.2 25L39.4 23.4L39.5 21.9L39.4 20.3L39.2 18.9L38.8 17.5L38.3 16.1L37.7 14.9L37 13.8L36.2 12.8L35.3 12L34.3 11.3L33.3 10.7L32.2 10.3L31.1 10.1L30 10L28.9 10.1L27.8 10.3L26.7 10.7L25.7 11.3L24.7 12L23.8 12.8L23 13.8L22.3 14.9L21.7 16.1L21.2 17.5L20.8 18.9L20.6 20.3L20.5 21.9L20.6 23.4L20.8 25L21.2 26.6L21.6 28.2L22.3 29.8L23.1 31.4L24 32.9L25 34.3L26.1 35.6L27.4 36.9L28.7 38L30.1 39L31.6 39.9L33.2 40.7L34.8 41.4L36.4 41.8L38 42.2L39.6 42.4L41.1 42.5L42.7 42.4L44.1 42.2L45.5 41.8L46.9 41.3L48.1 40.7L49.2 40L50.2 39.2L51 38.3L51.7 37.3L52.3 36.3L52.7 35.2L52.9 34.1Z" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linejoin="round" mask="url(#aa-mk)"/><path d="M45.2 24.1L44.1 23.8L43 23.7L41.9 23.6L40.7 23.5L39.6 23.6L38.4 23.7L37.2 24L36 24.3L34.8 24.6L33.6 25.1" fill="none" stroke="currentColor" stroke-width="3.8"/><path d="M28.7 28L27.7 28.8L26.7 29.7L25.8 30.7L25 31.7L24.2 32.8L23.5 33.9L22.9 35L22.3 36.2L21.8 37.4L21.4 38.6" fill="none" stroke="currentColor" stroke-width="3.8"/><path d="M38.9 48.2L39.2 47.1L39.3 46L39.4 44.9L39.5 43.7L39.4 42.6L39.3 41.4L39 40.2L38.7 39L38.4 37.8L37.9 36.6" fill="none" stroke="currentColor" stroke-width="3.8"/><path d="M35 31.7L34.2 30.7L33.3 29.7L32.3 28.8L31.3 28L30.2 27.2L29.1 26.5L28 25.9L26.8 25.3L25.6 24.8L24.4 24.4" fill="none" stroke="currentColor" stroke-width="3.8"/><path d="M14.8 41.9L15.9 42.2L17 42.3L18.1 42.4L19.3 42.5L20.4 42.4L21.6 42.3L22.8 42L24 41.7L25.2 41.4L26.4 40.9" fill="none" stroke="currentColor" stroke-width="3.8"/><path d="M31.3 38L32.3 37.2L33.3 36.3L34.2 35.3L35 34.3L35.8 33.2L36.5 32.1L37.1 31L37.7 29.8L38.2 28.6L38.6 27.4" fill="none" stroke="currentColor" stroke-width="3.8"/><path d="M21.1 17.8L20.8 18.9L20.7 20L20.6 21.1L20.5 22.3L20.6 23.4L20.7 24.6L21 25.8L21.3 27L21.6 28.2L22.1 29.4" fill="none" stroke="currentColor" stroke-width="3.8"/><path d="M25 34.3L25.8 35.3L26.7 36.3L27.7 37.2L28.7 38L29.8 38.8L30.9 39.5L32 40.1L33.2 40.7L34.4 41.2L35.6 41.6" fill="none" stroke="currentColor" stroke-width="3.8"/><circle cx="53.5" cy="10.5" r="3.4" fill="#c9702a"/></svg><span>Loop</span></a><nav class="aa-nav" aria-label="Loop"><a href="prices/"><span class="aa-long">API prices</span><span class="aa-short">Prices</span></a><a href="plans/"><span class="aa-long">AI plans</span><span class="aa-short">Plans</span></a><a href="status/"><span class="aa-long">API status</span><span class="aa-short">Status</span></a><a href="news/"><span class="aa-long">Latest</span><span class="aa-short">Latest</span></a><a href="api/"><span class="aa-long">API</span><span class="aa-short">API</span></a><details class="aa-more"><summary>More</summary><div class="aa-more__menu"><a class="aa-con-m" href="console/">Console</a><a href="papers/"><span class="aa-long">Papers</span><span class="aa-short">Papers</span></a><a href="deprecations/"><span class="aa-long">Deprecations</span><span class="aa-short">Deprecations</span></a><a href="filings/"><span class="aa-long">China filings</span><span class="aa-short">China filings</span></a><a href="policy/"><span class="aa-long">AI policy</span><span class="aa-short">AI policy</span></a><a href="push/"><span class="aa-long">Push</span><span class="aa-short">Push</span></a><a href="opensource/"><span class="aa-long">Open source</span><span class="aa-short">Open source</span></a><a href="capabilities/"><span class="aa-long">Capabilities</span><span class="aa-short">Capabilities</span></a><a href="calc/">Cost calculator</a><a href="embed/">Badges and embeds</a></div></details><span class="aa-ind" aria-hidden="true"></span></nav><span class="aa-sp"></span><div class="aa-side"><a class="aa-con" href="console/">Console</a><button type="button" class="aa-theme" aria-label="Switch light or dark theme" title="Switch light or dark theme"><svg class="aa-ico aa-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><svg class="aa-ico aa-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M3.2 12.8l1.1-1.1M11.7 4.3l1.1-1.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button><a class="lang" href="zh/" hreflang="zh-CN" data-lang="zh"><span class="aa-long">中文</span><span class="aa-short">中</span></a><a class="aa-gh" href="https://github.com/LynShen-Team/loop"><svg class="aa-ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg><span>GitHub</span></a></div></div></header><script>(function(){var b=document.querySelector('.aa-bar');if(!b)return;var n=b.querySelector('.aa-nav'),i=b.querySelector('.aa-ind');
+function put(a,on){if(!a){i.style.opacity='0';return}i.style.opacity='1';i.style.width=a.offsetWidth-24+'px';i.style.transform='translateX('+(a.offsetLeft+12)+'px)'}
+var cur=n.querySelector('a[aria-current]');i.style.transition='none';put(cur);i.offsetWidth;i.style.transition='';
+n.addEventListener('pointerover',function(e){var a=e.target.closest('a');if(a)put(a)});n.addEventListener('pointerleave',function(){put(cur)});
+addEventListener('resize',function(){put(cur)});if(document.fonts)document.fonts.ready.then(function(){i.style.transition='none';put(cur);i.offsetWidth;i.style.transition=''});
+var s=function(){b.classList.toggle('is-scrolled',scrollY>4)};addEventListener('scroll',s,{passive:true});s();
+var t=b.querySelector('.aa-theme');t&&t.addEventListener('click',function(){var d=document.documentElement,dark=d.dataset.theme?d.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,nx=dark?'light':'dark';
+var go=function(){d.dataset.theme=nx;try{localStorage.setItem('aa-theme',nx)}catch(e){}};if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(go);else go()});
+b.querySelectorAll('a[data-lang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('lang',a.dataset.lang)}catch(e){}})})})();</script><div class="aa-tick" id="aa-tick" data-newest="1voldwi"><div class="aa-tick__in"><a class="aa-tick__lab" href="news/">Latest</a><div class="aa-tick__vp"><div class="aa-tick__track"><div class="aa-tick__run"><a class="aa-tick__it" href="news/#news_release-note_433cf9ba10"><b>Official</b><span>Context API: two new result statuses and a time budget for the whole request</span><time>5 Dec 14:19 UTC</time></a><span class="aa-tick__sep" aria-hidden="true"></span><a class="aa-tick__it is-hot" href="news/#status_incident-opened_xai_ps_28040341f6ffcd7c"><b>Incident</b><span>xAI: API model outage</span><time>4 Dec 21:52 UTC</time></a><span class="aa-tick__sep" aria-hidden="true"></span><a class="aa-tick__it" href="news/#news_release-note_d7360afc0a"><b>Official</b><span>How NVIDIA NIM Tuning Delivers 2x Throughput for Open Models</span><time>4 Dec 17:49 UTC</time></a><span class="aa-tick__sep" aria-hidden="true"></span><a class="aa-tick__it" href="news/#news_release-note_1734fc7195"><b>Official</b><span>Measure GPU Compute Efficiency at Scale with NVIDIA Tensor Flop Utilization</span><time>4 Dec 16:00 UTC</time></a><span class="aa-tick__sep" aria-hidden="true"></span><a class="aa-tick__it" href="news/#news_new-model_alibaba_qwen435b"><b>New model</b><i>unconfirmed</i><span>Qwen4-35B (Alibaba (Qwen)) spotted</span><time>4 Dec 02:12 UTC</time></a><span class="aa-tick__sep" aria-hidden="true"></span><a class="aa-tick__it" href="news/#news_new-model_google_gemini4livetranslatemd"><b>New model</b><span>gemini-4-live-translate.md (Google) spotted</span><time>3 Dec 17:34 UTC</time></a><span class="aa-tick__sep" aria-hidden="true"></span><a class="aa-tick__it" href="news/#news_new-model_google_gemini4livemd"><b>New model</b><span>gemini-4-live.md (Google) spotted</span><time>3 Dec 17:34 UTC</time></a><span class="aa-tick__sep" aria-hidden="true"></span><a class="aa-tick__it" href="news/#news_new-model_minimax_minimaxm4"><b>New model</b><span>MiniMax-M4 (MiniMax) spotted</span><time>3 Dec 12:34 UTC</time></a><span class="aa-tick__sep" aria-hidden="true"></span><a class="aa-tick__it" href="news/#news_new-model_alibaba_qwen435ba3b"><b>New model</b><span>Qwen4-35B-A3B-FP8 (Alibaba (Qwen)) spotted</span><time>3 Dec 02:46 UTC</time></a><span class="aa-tick__sep" aria-hidden="true"></span><a class="aa-tick__it" href="news/#news_new-model_google_gemini4models"><b>New model</b><span>gemini-4-models (Google) spotted</span><time>2 Dec 19:19 UTC</time></a></div><div class="aa-tick__run" aria-hidden="true"><a class="aa-tick__it" href="news/#news_release-note_433cf9ba10"><b>Official</b><span>Context API: two new result statuses and a time budget for the whole request</span><time>5 Dec 14:19 UTC</time></a><span class="aa-tick__sep" aria-hidden="true"></span><a class="aa-tick__it is-hot" href="news/#status_incident-opened_xai_ps_28040341f6ffcd7c"><b>Incident</b><span>xAI: API model outage</span><time>4 Dec 21:52 UTC</time></a><span class="aa-tick__sep" aria-hidden="true"></span><a class="aa-tick__it" href="news/#news_release-note_d7360afc0a"><b>Official</b><span>How NVIDIA NIM Tuning Delivers 2x Throughput for Open Models</span><time>4 Dec 17:49 UTC</time></a><span class="aa-tick__sep" aria-hidden="true"></span><a class="aa-tick__it" href="news/#news_release-note_1734fc7195"><b>Official</b><span>Measure GPU Compute Efficiency at Scale with NVIDIA Tensor Flop Utilization</span><time>4 Dec 16:00 UTC</time></a><span class="aa-tick__sep" aria-hidden="true"></span><a class="aa-tick__it" href="news/#news_new-model_alibaba_qwen435b"><b>New model</b><i>unconfirmed</i><span>Qwen4-35B (Alibaba (Qwen)) spotted</span><time>4 Dec 02:12 UTC</time></a><span class="aa-tick__sep" aria-hidden="true"></span><a class="aa-tick__it" href="news/#news_new-model_google_gemini4livetranslatemd"><b>New model</b><span>gemini-4-live-translate.md (Google) spotted</span><time>3 Dec 17:34 UTC</time></a><span class="aa-tick__sep" aria-hidden="true"></span><a class="aa-tick__it" href="news/#news_new-model_google_gemini4livemd"><b>New model</b><span>gemini-4-live.md (Google) spotted</span><time>3 Dec 17:34 UTC</time></a><span class="aa-tick__sep" aria-hidden="true"></span><a class="aa-tick__it" href="news/#news_new-model_minimax_minimaxm4"><b>New model</b><span>MiniMax-M4 (MiniMax) spotted</span><time>3 Dec 12:34 UTC</time></a><span class="aa-tick__sep" aria-hidden="true"></span><a class="aa-tick__it" href="news/#news_new-model_alibaba_qwen435ba3b"><b>New model</b><span>Qwen4-35B-A3B-FP8 (Alibaba (Qwen)) spotted</span><time>3 Dec 02:46 UTC</time></a><span class="aa-tick__sep" aria-hidden="true"></span><a class="aa-tick__it" href="news/#news_new-model_google_gemini4models"><b>New model</b><span>gemini-4-models (Google) spotted</span><time>2 Dec 19:19 UTC</time></a></div></div></div><button type="button" class="aa-tick__x" aria-label="Hide the latest bar" title="Hide the latest bar"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div></div><script>(function(){var el=document.getElementById('aa-tick');if(!el)return;var key='aa-tick-off';
+try{if(localStorage.getItem(key)===el.dataset.newest){el.remove();return}}catch(e){}
+var lang=document.documentElement.lang.indexOf('zh')===0?'zh':'en',L=lang==='zh'?'正在直播':'Live now';
+var runs=el.querySelectorAll('.aa-tick__run'),now=Date.now(),live=0;
+runs.forEach(function(run){run.querySelectorAll('[data-s]').forEach(function(a){var s=Date.parse(a.dataset.s),e=a.dataset.e?Date.parse(a.dataset.e):s+7200000;if(now>=s&&now<=e){live=1;a.classList.add('is-live');a.querySelector('b').textContent=L;var t=a.querySelector('time');if(t)t.remove();if(a.dataset.watch&&!a.dataset.play){a.href=a.dataset.watch;a.target='_blank';a.rel='noopener'}var sep=a.nextElementSibling;run.insertBefore(a,run.firstChild);if(sep&&sep.classList.contains('aa-tick__sep')){run.insertBefore(sep,a.nextSibling)}}else if(now>e){a.style.display='none';var n=a.nextElementSibling;if(n&&n.classList.contains('aa-tick__sep'))n.style.display='none'}})});
+if(live)el.classList.add('has-live');
+var track=el.querySelector('.aa-tick__track'),w=runs[0].scrollWidth;track.style.setProperty('--aa-tick-dur',Math.max(30,Math.round(w/38))+'s');
+if(el.querySelector('.aa-tick__vp').clientWidth>=w)el.classList.add('is-short');
+el.querySelector('.aa-tick__x').addEventListener('click',function(){try{localStorage.setItem(key,el.dataset.newest)}catch(e){}el.classList.add('is-closing');setTimeout(function(){el.remove()},matchMedia('(prefers-reduced-motion: reduce)').matches?0:260)});
+})();</script>
+<main class="wrap">
+<figure class="plate enter"><div class="plate-img" role="img" aria-label="Copperplate engraving of a domed observatory on a hill at dawn"></div><div class="plate-t"><h1>Loop</h1><p class="say">Stay in the loop.</p><p class="lede">Official LLM API prices, consumer AI plans, and API incidents and uptime. Official sources only, all open data.</p></div></figure>
+<p class="cap enter"><span><b>Plate I</b>The observatory. One turn of the dome, and it is morning.</span><span>Updated 2026-12-05 14:45 UTC</span></p>
+<div class="t1">
+<a class="pane p-prices enter" style="--i:1" href="prices/"><div class="ph"><h2>API prices</h2><span class="go"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="big"><b>294</b><span>models from 29 providers, official prices</span></div><p class="k">Cheapest main models, blended per 1M tokens</p><ol class="bars"><li><span class="nm"><img src="prices/icons/anthropic.svg" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Claude Haiku 5.5</span><i style="--w:19%"></i><b>$0.2</b></li><li><span class="nm"><img src="prices/icons/deepseek.svg" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">DeepSeek V4.1 Flash</span><i style="--w:50%"></i><b>≈$0.52</b></li><li><span class="nm"><img src="prices/icons/minimax.svg" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">MiniMax M3</span><i style="--w:52%"></i><b>≈$0.55</b></li><li><span class="nm"><img src="prices/icons/xiaomi.svg" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">MiMo-V2.6-Pro</span><i style="--w:54%"></i><b>≈$0.56</b></li><li><span class="nm"><img src="prices/icons/tencent.svg" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Hy4</span><i style="--w:64%"></i><b>≈$0.67</b></li><li><span class="nm"><img src="prices/icons/mistral.svg" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Mistral Large 4</span><i style="--w:100%"></i><b>$1.05</b></li></ol></a>
+<a class="pane p-status enter" style="--i:2" href="status/"><div class="ph"><h2>API status</h2><span class="go"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="big bad"><b>3</b><span>providers reported incidents in 24 h</span></div><ul><li><span><i class="dot minor"></i>OpenAI <em class="live">ongoing</em></span><b>1</b></li><li><span><i class="dot minor"></i>DeepSeek</span><b>1</b></li><li><span><i class="dot critical"></i>xAI</span><b>1</b></li></ul><p class="k">Lowest availability, last 90 days</p><ol class="up"><li><span>OpenAI</span><i style="--w:100%"></i><b>96.35%</b></li><li><span>Anthropic</span><i style="--w:33%"></i><b>98.79%</b></li><li><span>Mistral</span><i style="--w:27%"></i><b>99.00%</b></li><li><span>xAI</span><i style="--w:21%"></i><b>99.24%</b></li><li><span>DeepSeek</span><i style="--w:20%"></i><b>99.29%</b></li></ol><p class="live-st" data-live-status hidden></p><span class="n">14 status pages · every 5 min</span></a>
+</div>
+<div class="t2">
+<a class="pane p-plans enter" style="--i:3" href="plans/"><div class="ph"><h2>AI plans</h2><span class="go"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="big"><b>$20</b><span>a month: 16 plans around this price</span></div><ul><li><span>ChatGPT Plus</span><b>$20</b></li><li><span>Codex Plus</span><b>$20</b></li><li><span>Claude Pro</span><b>$20</b></li><li><span>Claude Code Pro</span><b>$20</b></li></ul><span class="n">24 vendors · 145 plans</span></a>
+<section class="pane latest enter" style="--i:4"><div class="ph"><h2>Latest changes</h2><a class="all" href="news/">All news<svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><ul><li><a href="news/#news_new-model_alibaba_qwen435b"><time>4 Dec</time><b class="kd kd-new-model">New model</b><i class="un">unconfirmed</i><span>Qwen4-35B (Alibaba (Qwen)) spotted</span></a></li><li><a href="news/#news_new-model_google_gemini4livemd"><time>3 Dec</time><b class="kd kd-new-model">New model</b><span>gemini-4-live.md (Google) spotted</span></a></li><li><a href="news/#news_new-model_google_gemini4livetranslatemd"><time>3 Dec</time><b class="kd kd-new-model">New model</b><span>gemini-4-live-translate.md (Google) spotted</span></a></li><li><a href="news/#news_new-model_minimax_minimaxm4"><time>3 Dec</time><b class="kd kd-new-model">New model</b><span>MiniMax-M4 (MiniMax) spotted</span></a></li><li><a href="news/#news_release-note_433cf9ba10"><time>5 Dec</time><b class="kd kd-release-note">Official</b><span>Context API: two new result statuses and a time budget for the whole request</span></a></li><li><a href="news/#news_release-note_d7360afc0a"><time>4 Dec</time><b class="kd kd-release-note">Official</b><span>How NVIDIA NIM Tuning Delivers 2x Throughput for Open Models</span></a></li></ul></section>
+</div>
+<section class="more enter" style="--i:5"><h2>More data</h2><div class="idx"><a class="row" href="papers/"><b>Papers</b><span class="hint">Time to Ground: Can GUI Grounding Match Human Efficiency?</span><span class="n">78 on Daily Papers</span><span class="go"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="row" href="deprecations/"><b>Deprecations</b><span class="hint">hy4-preview · 2 d</span><span class="n">46 upcoming</span><span class="go"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="row" href="filings/"><b>China filings</b><span class="hint">2026年9月至10月 · +133</span><span class="n">1245 filed</span><span class="go"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="row" href="policy/"><b>AI policy</b><span class="hint">AI Act: ban on AI nudification and CSAM tools applies; output-marking transition ends</span><span class="n">55 items</span><span class="go"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="row" href="push/"><b>Push</b><span class="hint">OpenRouter: DeepSeek V4 Pro 0423 price changed</span><span class="n">299 events in 30 days</span><span class="go"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="row" href="opensource/"><b>Open source</b><span class="hint">wrong-nebula/forma +2,660</span><span class="n">2077 repositories</span><span class="go"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="row" href="capabilities/"><b>Capabilities</b><span class="hint">Zero data retention available · 6</span><span class="n">12 providers</span><span class="go"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></section>
+</main>
+<footer><div class="wrap"><span>Code MIT · Data CC BY 4.0</span><a href="https://github.com/LynShen-Team/loop">GitHub</a><span>Updated 2026-12-05 14:45 UTC</span><span>Made by LynShen-Team</span></div></footer>
+<script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!Element.prototype.animate)return;
+document.addEventListener('click',function(e){var s=e.target.closest('details[data-anim]>summary,details.data>summary');if(!s)return;var d=s.parentElement,c=s.nextElementSibling;if(!c||d.__busy)return;e.preventDefault();d.__busy=1;
+var h0=d.offsetHeight;if(!d.open){d.open=true;var h1=d.offsetHeight;var a=d.animate({height:[h0+'px',h1+'px']},{duration:420,easing:'cubic-bezier(.22,1,.36,1)'});c.animate({opacity:[0,1],transform:['translateY(-6px)','none']},{duration:420,easing:'cubic-bezier(.22,1,.36,1)'});d.style.overflow='hidden';a.onfinish=function(){d.style.overflow='';d.__busy=0}}
+else{var h1=s.offsetHeight;d.style.overflow='hidden';var a=d.animate({height:[h0+'px',h1+'px']},{duration:280,easing:'cubic-bezier(.65,0,.35,1)'});c.animate({opacity:[1,0]},{duration:200,fill:'forwards'});a.onfinish=function(){d.open=false;d.style.overflow='';d.__busy=0}}});})();</script>
+<script>(function(){if(window.aaPlay)return;var lang=document.documentElement.lang.indexOf('zh')===0?'zh':'en';
+var T=lang==='zh'?{load:'加载官方播放器',note:function(h){return '点击后会从 '+h+' 加载播放器。'},watch:function(h){return '在 '+h+' 观看'},close:'关闭'}:{load:'Load the official player',note:function(h){return 'Clicking loads the player from '+h+'.'},watch:function(h){return 'Watch on '+h},close:'Close'};
+var SRC={youtube:function(id){return 'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&mute=1&rel=0'},bilibili:function(id){return 'https://player.bilibili.com/player.html?bvid='+encodeURIComponent(id)+'&autoplay=0&muted=1'}};
+var HOST={youtube:'youtube-nocookie.com',bilibili:'player.bilibili.com'};
+function host(u){try{return new URL(u).hostname.replace(/^www./,'')}catch(e){return u}}
+window.aaPlay=function(spec,title,watch){var p=spec.split(':'),pf=p[0],id=p.slice(1).join(':');if(!SRC[pf]){if(watch)open(watch,'_blank','noopener');return}
+var d=document.createElement('dialog');d.className='aa-player';d.innerHTML='<div class="aa-player__bar"><b></b><button type="button" class="aa-player__x"></button></div><div class="aa-player__box"><div class="aa-player__face"><button type="button" class="aa-player__go"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span></span></button><p></p></div></div><div class="aa-player__foot"><a target="_blank" rel="noopener"></a></div>';
+d.querySelector('b').textContent=title||'';var x=d.querySelector('.aa-player__x');x.textContent=T.close;d.querySelector('.aa-player__go span').textContent=T.load;d.querySelector('.aa-player__face p').textContent=T.note(HOST[pf]);
+var a=d.querySelector('.aa-player__foot a');if(watch){a.href=watch;a.textContent=T.watch(host(watch))}else a.remove();
+d.querySelector('.aa-player__go').addEventListener('click',function(){var f=document.createElement('iframe');f.src=SRC[pf](id);f.title=title||'';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';var box=d.querySelector('.aa-player__box');box.innerHTML='';box.appendChild(f)});
+x.addEventListener('click',function(){d.close()});d.addEventListener('close',function(){d.remove()});d.addEventListener('click',function(e){if(e.target===d)d.close()});document.body.appendChild(d);d.showModal()};
+document.addEventListener('click',function(e){var b=e.target.closest('[data-play]');if(!b)return;if(b.tagName==='A'&&!b.classList.contains('is-live')&&!b.closest('.ev'))return;e.preventDefault();window.aaPlay(b.dataset.play,b.dataset.title,b.dataset.watch||b.getAttribute('href'))});})();</script>
+<script>(function(){var box=document.querySelector('[data-live-status]');if(!box||!window.fetch)return;var zh=document.documentElement.lang.indexOf('zh')===0;
+fetch('api/v1/status/live.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||Date.now()-Date.parse(d.generated_at)>600000)return;
+var bad=d.providers.filter(function(p){return p.state==='degraded'||p.state==='outage'});var t=new Intl.DateTimeFormat(zh?'zh-CN':'en-GB',{hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(d.generated_at));
+box.textContent='';var dot=document.createElement('i');dot.className='aa-live-dot '+(bad.length?(bad.some(function(p){return p.state==='outage'})?'out':'deg'):'ok');box.appendChild(dot);
+var s=document.createElement('span');s.textContent=(zh?'实时 '+t+' · ':'Live '+t+' · ')+(bad.length?bad.map(function(p){return p.name+(zh?(p.state==='outage'?' 故障':' 性能下降'):(p.state==='outage'?' outage':' degraded'))}).join(zh?'、':', '):(zh?'官方状态页都显示正常':'official status pages show normal'))+(function(n){return n?(zh?'（'+n+' 家暂未读到）':' ('+n+' not read just now)'):''})(d.providers.filter(function(p){return p.state==='unknown'}).length);box.appendChild(s);box.hidden=false}).catch(function(){})})();</script>
+</body>
+</html>

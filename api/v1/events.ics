@@ -1,0 +1,99 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Loop//Livestreams and events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Loop — AI livestreams and events
+X-PUBLISHED-TTL:PT1H
+BEGIN:VEVENT
+UID:microsoft-ignite-2026@loop.firmiana.si
+DTSTAMP:20261205T144532Z
+DTSTART;VALUE=DATE:20261116
+DTEND;VALUE=DATE:20261121
+SUMMARY:Microsoft Ignite 2026
+DESCRIPTION:Microsoft\nOfficial page: https://ignite.microsoft.com/en-US/h
+ ome
+URL:https://ignite.microsoft.com/en-US/home
+LOCATION:San Francisco and online
+END:VEVENT
+BEGIN:VEVENT
+UID:nvidia-gtc-dc-2026@loop.firmiana.si
+DTSTAMP:20261205T144532Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261204
+SUMMARY:NVIDIA GTC Washington\, D.C. 2026
+DESCRIPTION:NVIDIA\nOfficial page: https://www.nvidia.com/gtc/dc/
+URL:https://www.nvidia.com/gtc/dc/
+LOCATION:Washington\, D.C.
+END:VEVENT
+BEGIN:VEVENT
+UID:aws-reinvent-2026-developer-keynote@loop.firmiana.si
+DTSTAMP:20261205T144532Z
+DTSTART:20261201T033000Z
+DTEND:20261201T044500Z
+SUMMARY:AWS re:Invent 2026: Developer Keynote
+DESCRIPTION:AWS\nWatch: https://aws.amazon.com/events/reinvent/livestream/
+ \nOfficial page: https://aws.amazon.com/events/reinvent/sessions/keynotes
+ /
+URL:https://aws.amazon.com/events/reinvent/livestream/
+LOCATION:Las Vegas and online
+END:VEVENT
+BEGIN:VEVENT
+UID:aws-reinvent-2026-ceo-keynote@loop.firmiana.si
+DTSTAMP:20261205T144532Z
+DTSTART:20261201T163000Z
+DTEND:20261201T184500Z
+SUMMARY:AWS re:Invent 2026: CEO Keynote with Matt Garman
+DESCRIPTION:AWS\nWatch: https://aws.amazon.com/events/reinvent/livestream/
+ \nOfficial page: https://aws.amazon.com/events/reinvent/sessions/keynotes
+ /
+URL:https://aws.amazon.com/events/reinvent/livestream/
+LOCATION:Las Vegas and online
+END:VEVENT
+BEGIN:VEVENT
+UID:aws-reinvent-2026-data-ai-keynote@loop.firmiana.si
+DTSTAMP:20261205T144532Z
+DTSTART:20261202T163000Z
+DTEND:20261202T180000Z
+SUMMARY:AWS re:Invent 2026: Data & AI Keynote
+DESCRIPTION:AWS\nWatch: https://aws.amazon.com/events/reinvent/livestream/
+ \nOfficial page: https://aws.amazon.com/events/reinvent/sessions/keynotes
+ /
+URL:https://aws.amazon.com/events/reinvent/livestream/
+LOCATION:Las Vegas and online
+END:VEVENT
+BEGIN:VEVENT
+UID:aws-reinvent-2026-partner-keynote@loop.firmiana.si
+DTSTAMP:20261205T144532Z
+DTSTART:20261202T230000Z
+DTEND:20261203T000000Z
+SUMMARY:AWS re:Invent 2026: Partner Keynote
+DESCRIPTION:AWS\nWatch: https://aws.amazon.com/events/reinvent/livestream/
+ \nOfficial page: https://aws.amazon.com/events/reinvent/sessions/keynotes
+ /
+URL:https://aws.amazon.com/events/reinvent/livestream/
+LOCATION:Las Vegas and online
+END:VEVENT
+BEGIN:VEVENT
+UID:aws-reinvent-2026-technical-innovations-keynote@loop.firmiana.si
+DTSTAMP:20261205T144532Z
+DTSTART:20261203T163000Z
+DTEND:20261203T180000Z
+SUMMARY:AWS re:Invent 2026: Technical Innovations Keynote
+DESCRIPTION:AWS\nWatch: https://aws.amazon.com/events/reinvent/livestream/
+ \nOfficial page: https://aws.amazon.com/events/reinvent/sessions/keynotes
+ /
+URL:https://aws.amazon.com/events/reinvent/livestream/
+LOCATION:Las Vegas and online
+END:VEVENT
+BEGIN:VEVENT
+UID:nvidia-gtc-2027@loop.firmiana.si
+DTSTAMP:20261205T144532Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270319
+SUMMARY:NVIDIA GTC 2027
+DESCRIPTION:NVIDIA\nOfficial page: https://www.nvidia.com/gtc/
+URL:https://www.nvidia.com/gtc/
+LOCATION:San Jose
+END:VEVENT
+END:VCALENDAR
