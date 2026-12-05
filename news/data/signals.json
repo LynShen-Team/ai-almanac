@@ -256,6 +256,23 @@
    }
   },
   {
+   "id": "news:discussion:77da2dbe5e",
+   "type": "discussion",
+   "title": "OpenAI math papers: exotic four-spheres, smooth Poincaré conjecture false",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-05T01:08:51Z",
+   "source_url": "https://news.ycombinator.com/item?id=50769076",
+   "source": "hacker-news",
+   "class": "forum",
+   "seen_at": "2026-12-05T03:19:19Z",
+   "metrics": {
+    "points": 67,
+    "comments": 15,
+    "link": "https://github.com/openai/math/tree/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026"
+   }
+  },
+  {
    "id": "news:discussion:ef2be13a4c",
    "type": "discussion",
    "title": "My OpenAI Dot made a discovery without me asking",
@@ -4671,5 +4688,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-05T03:04:38Z"
+ "updated_at": "2026-12-05T03:19:35Z"
 }
