@@ -1,0 +1,12 @@
+Free Individuals trying Devin Free 1
+Pro Individual users $20/month 1
+Max Power users who need more quota $200/month 1
+Teams Teams working with Devin together $80/month Multiple
+$80/month: every Teams subscription is a flat $80/month, charged as prepaid on-demand credits.
+Cost controls with 3 usage tiers to cap how much each member can use. See Cost controls.
+Free mode: each member can run up to 2 cloud sessions at a time at no cost. See Free mode.
+Teams admins can connect a SAML 2.0 or OIDC identity provider (Okta, Microsoft Entra ID, or any compliant IdP) from Settings > Authentication. On a Teams account, SSO signs in existing members only, so invite people before they sign in through SSO. Follow the identity provider setup steps in the SSO onboarding guide; its auto-membership, role assignment, and SCIM provisioning steps apply to Enterp …
+Teams admins can cap each member’s usage with up to 3 usage tiers from Settings > Usage policies. Each tier sets a usage limit, members are assigned to a tier or fall back to the default tier, and new work is blocked once a member reaches their limit. See User limits for how tiers, overrides, and requests for additional usage work; budgets and budget-scoped limits apply to Enterprise only.
+On the Teams plan, every member can pick Free (powered by SWE-2) in the agent selector to run Devin cloud sessions at no cost. Each member can run up to 2 Free sessions at a time; to start a third, wait for one to finish or pick another mode. Sessions in other modes are billed as usual.
+Pro has a daily and weekly allowance. The daily allowance is more than 1/7 of the weekly, so you can keep working through weekends without giving up overall capacity for the week.
+On the Teams plan, credits fund all usage, and the $80/month subscription is added to the pool as credits each month.

@@ -1,0 +1,30 @@
+2026.3
+Last modified: 14 October 2026
+Since July 13, 2026, the JetBrains AI service is no longer available in China. You can still use AI Assistant there with your own API keys or third-party and local models. In JetBrains IDEs 2025.3.2 and later, you can also install ACP-compatible agents from the ACP registry. Using ACP agents does not require a JetBrains AI subscription.
+JetBrains AI offers several license tiers – AI Free[1], AI Pro, AI Ultimate[1], and AI Enterprise:
+[1]The AI Free and AI Ultimate tiers are available in most JetBrains IDEs starting from version 2025.1, though some restrictions may apply.
+10 AI credits per trial period
+3 AI credits per 30-days
+$10 USD
+10 AI credits per 30-days
+$30 USD
+35 AI credits per 30-days
+The number of AI credits included in your plan corresponds to its subscription price, with a small bonus for the AI Ultimate license tier. Each AI credit equals $1 USD charged in your local currency.
+If you run out of AI credits included in your subscription, you can purchase more to continue using AI features. Purchased AI credits are valid for 12 months and remain available until they are used or expire.
+Some license tiers may be unavailable in older versions of JetBrains IDEs. For example, the AI Free license tier is only available in IDEs starting from version 2025.1 or later. The AI Ultimate[4] license tier is available in IDEs starting from version 2024.2.1; earlier versions only support AI Pro and AI Enterprise license tiers:
+IDE versions 2025.1 and later
+IDE versions from 2024.2.1 up to 2025.1
+[4]
+IDE versions prior to 2024.2.1
+[4]In IDEs from versions 2024.2.1 to 2025.1, the AI Ultimate license tier is recognized as AI Pro but retains the same quota as AI Ultimate.
+The number of AI credits available to you matches the price of your subscription. Each AI credit corresponds to $1 USD charged in your local currency.
+~10 requests to generate code in AI Chat.
+~40 requests to generate code in the editor.
+~25 requests to explain selected code fragments with AI.
+~280 requests to write documentation.
+~140 requests to generate commit messages.
+The quota reset occurs every 30 days from the date when you first used your JetBrains AI license.
+Wait for the next 30-day cycle when the quota resets.
+Upgrade to a higher tier to renew the quota. This also increases the total number of AI credits available per 30-day period.
+Purchased AI credits stay valid for 12 months from the date they were added, unless specified or agreed differently. They remain available to you until they are used or expire.
+0 / 1000

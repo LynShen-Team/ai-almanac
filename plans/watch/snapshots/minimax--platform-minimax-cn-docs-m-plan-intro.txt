@@ -1,20 +1,22 @@
-M Plan 是专为个人打造的 AI 订阅，汇集 MiniMax 主流模型，涵盖文本、视频、图片与声音生成，让你在工作与爱好中都能得心应手。订阅分为 Go、Explore 和 Build 三个档位，可按使用强度选择。立即订阅
+M Plan 是专为个人打造的 AI 订阅，汇集 MiniMax 主流模型，涵盖文本、视频、图片与声音生成，让你在工作与爱好中都能得心应手。订阅分为 Go、Explore、Build 和 Scale 四个档位，可按使用强度选择。立即订阅
 可用模型
-MiniMax-M3.1-Flash-Preview 已下线，旧名称的请求将由 MiniMax-M3.1-Flash 提供服务。
-模型 Go Explore Build
-文本模型 可用 M3.1 Flash 可用 M3.1 Flash 可用 M3.1 Flash
-视频模型 不可用 可用 H3 可用 H3
-图片模型 可用 H3 Image 可用 H3 Image
-可用 H3 Image Highspeed 可用 H3 Image
-可用 H3 Image Highspeed
-声音模型 可用 可用 可用
-图片和视频模型仅受周额度限制，不受 5 小时额度限制。
+模型 Go Explore Build Scale
+语言模型 M4
+M3.1 Flash M4
+M3.1 Flash
+视频模型 不可用 H3 H3 H3
+图片模型 H3 Image H3 Image
+H3 Image Highspeed H3 Image
+H3 Image Highspeed
+声音模型 可用 可用 可用 可用
+Scale 所有模型仅受周额度限制，不受 5 小时额度限制。Go、Explore 和 Build 中，M4、图片和视频模型仅消耗周额度；其他模型同时消耗 5 小时额度和周额度。
 用量额度
 各档位用量的实际消耗会因模型、上下文长度和任务复杂度而不同，其中视频生成的消耗远高于文本，经常生成视频时额度会用得更快。你可以参考下表，按自己的实际使用习惯、任务场景来灵活选择档位。
 档位 用量（相对 Go） 使用参考
 Go - 入门使用，完成简单调研、轻量写作或小范围的代码修改。
 Explore 3 倍 每天使用，日常辅助编程、写作与资料整理，处理多轮任务。
 Build 12 倍 高频使用，处理长上下文、复杂的编程任务或大量多模态创作。
+Scale 33 倍 重度使用，推进大型项目开发、深入调研或密集的多模态创作。
 支持的产品
 订阅 M Plan 后，你可以通过以下两种方式使用：
 MiniMax Code · 官方推荐

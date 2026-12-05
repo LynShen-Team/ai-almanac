@@ -1,0 +1,33 @@
+Free trial: when you first upgrade to Pro, you’ll get the rest of the month free, plus 500 trial credits to use within 12 months.
+$0
+50 credits
+and Claude Sonnet 4.5
+$20
+1,000 credits
+Add-on credits ($0.04/credit)
+$40
+2,000 credits
+Add-on credits ($0.04/credit)
+$100
+5,000 credits
+Add-on credits ($0.04/credit)
+$200
+10,000 credits
+Add-on credits ($0.04/credit)
+Credit pooling for teams of 2 or more
+$20 per seat / month
+500 included credits / seat / month
+$0.04 per additional credit
+Administrators can create pools of Kiro credits, purchase credit pooling seats at $20/seat/month, and assign 2 or more seats to a credit pool. Each seat adds 500 included credits per month to the pool. Admins can purchase add-on credits at $0.04 per credit. All seat holders in a pool share the available credits.
+Kiro offers flexible pricing tiers designed around how developers use Kiro. New users can start with the perpetual Kiro Free tier, which includes 50 credits per month. The Free Tier includes access to open weight models and Claude Sonnet 4.5, with limits. You can upgrade to paid tiers ranging from Pro ($20/month), Pro+ ($40/month), Pro Max ($100/month), to Power ($200/month) for increased capacity …
+By default, your prompts are processed by Auto, an agent that uses a mix of different frontier models, combined with specialized models that are experts in specific tasks, intent detection, caching, and other techniques to give you a better balance of quality, latency, and costs. You can also choose a specific model, including OpenAI's GPT-5.6 (Sol, Terra, and Luna), Anthropic's Claude models (Opu …
+The first time you upgrade from Kiro Free to Pro, the rest of that month is free, and you get 500 trial credits to use within 12 months. Plan fees and credits are prorated to the second, so you get plan credits for the time left in the month, and your first bill arrives on the 1st of the following month. Trial credits are used after you run out of plan credits. Upgrading to a paid subscription req …
+A credit is a unit of work in response to user prompts. Simple prompts can consume less than 1 credit. More complex prompts, such as executing a spec task, typically cost more than 1 credit. Additionally, different models consume credits at different rates, with a prompt executed via Sonnet 4.6 costing more credits than executing it with Auto. For example, a given task that consumes X credits to e …
+You can see the monthly credit limits for your plan, the number of credits used, and credits remaining in your subscription dashboard accessible in Kiro. Credit usage is updated at least every 5 minutes. For credit pooling, credit usage can be tracked via admin dashboards.
+Yes — how it works depends on your plan: **When signing in with social login or AWS Builder ID (Pro, Pro+, Pro Max, Power):** Purchase add-on credits to continue working. Credits cost $0.04 each, are billed immediately when you buy a pack, and you control exactly how much extra capacity to add. Packs range from $5 (125 credits) to $100. Unused add-on credits roll over and expire 12 months from the …
+For team and enterprise usage, the default pricing model now uses credit pooling. Admins can purchase seats and assign 2 or more seats to a credit pool. Each seat adds 500 included credits per month to the pool and all seat holders in a pool can share credits. Learn about [team billing and management features](/docs/enterprise/billing/).
+For individual subscriptions, usage limits reset at the start of each billing month. Unused credits do not roll over to the next month. For credit pooling, unused included credits expire at the end of the monthly cycle. Any add-on credits that are added by the admin to the pool have a 12-month expiry after purchase.
+Credit pooling is Kiro’s pricing model for teams and enterprise customers that allows admins to share Kiro credits across teams. It is the default and only pricing model for new enterprise customers. Admins purchase credit pooling seats at $20/seat/month and assign 2 or more seats to a credit pool that is shared by the assigned seats. For each seat assigned to a pool, 500 credits are added to the  …
+The $20 per seat per month fee is an access fee for a credit pool. Every seat assignment to a pool adds 500 included credits to the pool. These included credits are available for use each month that the seat exists. Unused included credits do not roll over month-to-month. Add-on credits purchased by admins at $0.04 per credit roll over month over month and can be used for 12 months.
+Administrators can organize users into groups, assign them to credit pools, and set usage limits for individuals, groups, and profiles. They maintain visibility into user credit, pool credit, and seat utilization via dashboards and get alerts when utilization levels reach 80% and 100% so that they can purchase add-on credits for the pool. Administrators can manage Kiro credit usage with clear poli …
+Yes, Kiro pricing in [AWS GovCloud](https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-kiro.html) (US) Regions is approximately 20% higher than standard commercial region pricing. All Kiro subscription tiers (Pro, Pro+, Pro Max, and Power) are subject to this regional pricing adjustment when accessed through AWS GovCloud (US) Regions.

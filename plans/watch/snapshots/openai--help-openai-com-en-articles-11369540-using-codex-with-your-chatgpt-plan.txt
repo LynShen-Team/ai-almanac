@@ -1,5 +1,6 @@
 Using Codex with your ChatGPT plan
 Learn how to access and get started with Codex.
+Updated: yesterday
 Overview
 This article covers Codex, OpenAI's coding agent that helps you write, review, and ship code.
 If you're interested in ChatGPT Work, a separate ChatGPT experience for longer research and deliverable tasks, see: ChatGPT Work and Codex; for technical Codex details, see the Codex page on our developers site.
@@ -64,7 +65,7 @@ Sites availability depends on your plan, workspace, and what you want to do. For
 If Sites is available in Codex, describe what you want to build, review the preview, and use the available sharing controls.
 Building or editing a Site counts toward Codex usage. For the full workflow, see: Codex Sites developer guide.
 Workspace admins can control Sites creation and public publishing through the settings available to their plan.
-The controls available depend on your plan and workspace settings. If you can’t find a control you expect, contact OpenAI Support.
+The controls available depend on your plan and workspace settings.
 Developer mode for Browser use and in-app browser
 Developer mode works with Browser use in Chrome and the Codex in-app browser. It gives Codex controlled access to Chrome DevTools Protocol (CDP) for deeper browser debugging, such as inspecting console output, network traffic, page state, and JavaScript performance.
 You can enable the feature locally in the ChatGPT desktop app by opening Settings > Browser and turning on Enable full CDP access under Developer mode. Full CDP access lets Codex inspect and control sensitive browser internals that may put your data at risk, and Codex asks for explicit approval before it uses full CDP access to inspect a website.
@@ -89,8 +90,25 @@ What you can do next
 If your Enterprise workspace uses token-based billing in USD, contact your workspace admin to check the workspace budget, your effective user limit, and the reset period shown for each control. Follow your organization's process for requesting additional usage. For workspace controls, see: Manage usage limits and overages in ChatGPT Enterprise and Edu.
 Check the limit notice for the options available to your account. You may be able to add credits, use an available reset, upgrade, or wait until the displayed reset time. Eligible Plus and Pro users can buy credits without changing plans.
 If purchased credits appear missing, first check that you’re in the correct account or workspace and review your recent usage. The credits guide also explains how a negative balance can affect a later purchase.
-If the numbers still look wrong
-Contact OpenAI Support. Include the limit or credit balance you’re questioning, the reset time shown, a screenshot, the Codex client and model, and when it happened—including your time zone. Remove sensitive information from screenshots.
+Can Support investigate my Work or Codex usage?
+On personal plans, OpenAI Support is unable to investigate why you reached a limit sooner than expected or used more credits than expected. See which billing and access issues Support can investigate.
+How can I review my usage?
+On a personal plan, open Settings > Usage in ChatGPT to check your remaining allowance, reset times, and credit balance.
+In the Codex desktop app:
+Open Settings.
+Select Usage & billing.
+Select Analytics.
+Credits history shows credits used over time, grouped by product. Select a period that includes the day you want to check.
+In Usage history, select By model to see which models you used across your plan allowance and credits.
+If you see Top chats, select Credits used to sort recent chats. Expand a chat to see its models, reasoning effort, and speed when available.
+Top chats shows recent chats on this device. Each total covers the chat’s lifetime, including work by subagents, even if you select a shorter date range in the charts.
+Learn how the 5-hour and weekly limits work and why some tasks use more of your allowance.
+What happens if there’s an issue with my usage?
+OpenAI checks for errors in how Work and Codex count usage and deduct credits.
+If credits you bought are missing, sign in to the account you used to pay and check your balance and recent usage. If the credits are still missing, contact OpenAI Support with the purchase date and receipt reference.
+If a paid reset didn’t change your usage meter, don’t buy another reset. Follow the steps to check your reset and contact Support.
+Does using Codex guarantee that my task will be completed successfully?
+No. A task can still use your allowance or credits even if Work or Codex makes a mistake or doesn’t finish it. For personal plans, see how the refund and reset policy applies to unsuccessful tasks.
 Context and data controls
 Some Codex features can make Codex more helpful by letting it remember context, continue work over time, and connect with tools you choose to use. These include Memories, Scheduled Tasks, Codex’s in-app browser, and Computer Use. For more information on these and other features, including how to manage the data that these features store and interact with, see our developer center.
 Record & Replay
@@ -117,7 +135,7 @@ What can I try if Codex gets stuck?
 If Codex repeatedly shows “Context automatically compacted” without making progress, stop the affected task and start a new Codex chat with a short summary of your goal and the work already completed. Starting a new chat does not reset your usage limits.
 If Codex in the ChatGPT desktop app on Windows opens a site but cannot control its tab and shows a “Trusted RPC dependency” error, try the task in a new Codex chat. Keep the existing chat for reference. Do not edit or delete bundled browser files or trusted-path settings.
 Where can I find help troubleshooting Codex in the ChatGPT desktop app?
-If you run into issues using Codex in the ChatGPT desktop app, see: Troubleshooting. For more help, contact OpenAI Support.
+If you run into issues using Codex in the ChatGPT desktop app, see: Troubleshooting.
 How can I get access to Codex Enterprise Analytics?
 Codex Enterprise Analytics is available to Enterprise workspaces with Codex enabled. To use the API, ask a workspace owner or admin to create a workspace-scoped Admin key with the codex.enterprise.analytics.read permission.
 In Admin console, select the correct ChatGPT workspace, open Credentials > Admin keys, and set Codex analytics API to Read. API Platform organization keys do not provide access to ChatGPT workspace analytics.
@@ -146,13 +164,13 @@ Update any workspace defaults, saved model settings, managed configurations, or 
 This change does not affect the OpenAI API or using Codex with your own API key.
 Can Support reset my usage limits?
 No. OpenAI Support does not reset ChatGPT or Codex usage limits. If you reach a limit, wait until it resets or use another available option shown in your account.
-If you believe your usage was counted incorrectly, or access has not returned after the stated reset time, contact Support so we can investigate.
+If access hasn’t returned after the stated reset time, contact Support so we can investigate.
 How do one-time usage-limit resets work?
 OpenAI may occasionally provide eligible users with a one-time reset of Codex or ChatGPT Work usage limits. Eligibility, the limits affected, and any redemption or expiration requirements may vary by offer. Future resets are not guaranteed.
 Eligible ChatGPT Business users who received the November 24, 2026, banked reset have seven days from the grant to use it. See How resets work in Codex to find your reset and check its expiration.
 An automatic reset is applied directly to the usage limits covered by the announcement. The automatic reset itself is not saved for later. Usage after it is applied counts toward your refreshed allowance. Some offers may also include a separate banked reset. If you receive one, check your account or the offer for redemption and expiration details.
 We do not provide an additional reset, credit, refund, or other compensation solely because you were not eligible for a one-time reset, did not notice a correctly applied reset, or did not use a banked reset before its stated expiration.
-For free promotional resets, Support does not investigate whether a reset should have been granted or applied. For other usage issues, contact Support if your usage appears incorrect or access has not returned after the stated reset time.
+For free promotional resets, OpenAI Support is unable to investigate whether a reset should have been granted or applied.
 Why does Codex fail to start with approval_policy = "untrusted"?
 Codex no longer supports the untrusted approval policy. If your configuration still uses it, Codex may fail to start with this error: approval_policy = "untrusted" is no longer supported; remove this setting.
 This change applies to Codex CLI version 0.149.0 and later, the Codex desktop app version 26.818.31338 and later on macOS, Windows, and Linux, and the Codex VS Code extension version 26.818.31338 and later.

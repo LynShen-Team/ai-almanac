@@ -27,7 +27,6 @@ Claude Fable 5.22 Anthropic GA
 Claude Haiku 4.5 Anthropic GA
 Claude Haiku 5.5 Anthropic GA
 Claude Opus 4.8 Anthropic GA
-Claude Opus 4.8 (fast mode) (preview) Anthropic GA
 Claude Opus 5.5 Anthropic GA
 Claude Sonnet 4.6 Anthropic GA
 Claude Sonnet 5 Anthropic GA
@@ -80,7 +79,6 @@ Claude Opus 5.5
 Claude Sonnet 5
 Claude Sonnet 5.5
 Claude Haiku 5.5
-Claude Opus 4.8 (fast mode) (preview)
 Claude Fable 5
 Claude Fable 5.1
 Claude Fable 5.2
@@ -103,7 +101,6 @@ Model GitHub.com Copilot CLI Visual Studio Code Visual Studio Eclipse Xcode JetB
 Claude Haiku 4.5
 Claude Haiku 5.5
 Claude Opus 4.8
-Claude Opus 4.8 (fast mode) (preview)
 Claude Opus 5.5
 Claude Fable 5
 Claude Fable 5.1
@@ -179,7 +176,6 @@ Available models Copilot Pro Copilot Pro+ Copilot Max Copilot Business Copilot E
 Claude Haiku 4.5
 Claude Haiku 5.5
 Claude Opus 4.84
-Claude Opus 4.8 (fast mode) (preview)
 Claude Opus 5.5
 Claude Fable 52
 Claude Fable 5.12
@@ -235,11 +231,17 @@ Pre-GA models
 Open weight models (DeepSeek, Kimi K3)
 Models that are not covered by GitHub's data retention agreement (Claude Fable 5, Claude Fable 5.1, Claude Fable 5.2)
 For enterprises that have restricted models to data-resident or FedRAMP-compliant models, any models that do not respect these policies
+Text watermarking
+To support transparency about AI-generated content, Copilot uses text watermarking from model providers for text that models generate. A text watermark is an imperceptible signal embedded in the generated text. People can't see it, but detection tools can use it to identify the text as AI-generated.
+Each model provider applies its own watermarking technique, so the tools that can detect a watermark vary by provider. Because the watermark is part of the text itself, substantially editing, paraphrasing, or translating the text can weaken or remove it.
+Not all Copilot output is watermarked. For example, output from some models and utility models, and next edit suggestions, might not include a watermark.
+For information about provenance signals on images that Copilot generates, see About image generation in GitHub Copilot.
 Model support
 If a particular model seems unavailable, refer to the model vendor's support page for the latest information about its availability. If more than one model from different vendors is unavailable, contact GitHub Support or refer to the GitHub status page for additional information.
 Model retirement history
 The following table lists AI models that are retired or scheduled for retirement from Copilot, along with their retirement dates and suggested alternatives.
 Model name Retirement date Suggested alternative
+Claude Opus 4.8 (fast mode) (preview) 2026-11-30 Latest Claude Opus model
 Claude Opus 4.86 2026-11-16 Latest Claude Opus model
 Claude Opus 5 2026-11-16 Latest Claude Opus model
 GPT-5.6 Terra 2026-11-16 Latest GPT Terra model
