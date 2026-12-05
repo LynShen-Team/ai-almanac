@@ -716,7 +716,7 @@ models:
       output: [text]
     prices:
       - currency: USD
-        input: 0.44292
+        input: 0.42264
         output: 1.5356
         cache_read: 0.23
     sources:
