@@ -227,6 +227,18 @@
  ],
  "posts": [
   {
+   "id": "news:article:8f7267cc79",
+   "type": "article",
+   "title": "OpenAI’s annualized revenue reportedly hovers at $50B",
+   "summary": "Revenue was reportedly stagnant for the quarter, but the company also had a billing issue with its two new frontier models, it said, and ad revenue may be improving.",
+   "provider": null,
+   "published_at": "2026-12-05T00:14:47Z",
+   "source_url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
+   "source": "techcrunch-ai",
+   "class": "media",
+   "seen_at": "2026-12-05T00:19:31Z"
+  },
+  {
    "id": "news:sdk-release:39c5f7c681",
    "type": "sdk-release",
    "title": "@ai-sdk/vue@2.0.296",
@@ -4552,5 +4564,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-05T00:04:38Z"
+ "updated_at": "2026-12-05T00:19:40Z"
 }
