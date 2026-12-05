@@ -6,6 +6,19 @@
   },
   "incidents": [
     {
+      "id": "ps_cd4d9d35290c3267",
+      "title": "Tab completion requests failing",
+      "url": "https://status.x.ai/cursor-desktop/ps_cd4d9d35290c3267",
+      "started_at": "2026-12-05T06:05:47Z",
+      "resolved_at": null,
+      "severity": "major",
+      "severity_raw": "disruption",
+      "components": [
+        "Grok Build: Desktop"
+      ],
+      "updated_at": null
+    },
+    {
       "id": "ps_28040341f6ffcd7c",
       "title": "API model outage",
       "url": "https://status.x.ai/api-chat/ps_28040341f6ffcd7c",
