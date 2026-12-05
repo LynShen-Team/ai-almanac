@@ -227,6 +227,35 @@
  ],
  "posts": [
   {
+   "id": "news:sdk-release:7d961dd2f1",
+   "type": "sdk-release",
+   "title": "v7.70.0",
+   "summary": null,
+   "provider": "openai",
+   "published_at": "2026-12-05T02:59:42Z",
+   "source_url": "https://github.com/openai/openai-node/releases/tag/v7.70.0",
+   "source": "openai-node-releases",
+   "class": "official",
+   "seen_at": "2026-12-05T03:04:24Z"
+  },
+  {
+   "id": "news:discussion:664fafbce0",
+   "type": "discussion",
+   "title": "OpenAI: Smooth four-dimensional Poincaré conjecture disproved [pdf]",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-05T01:56:13Z",
+   "source_url": "https://news.ycombinator.com/item?id=50769342",
+   "source": "hacker-news",
+   "class": "forum",
+   "seen_at": "2026-12-05T03:04:23Z",
+   "metrics": {
+    "points": 63,
+    "comments": 11,
+    "link": "https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf"
+   }
+  },
+  {
    "id": "news:discussion:ef2be13a4c",
    "type": "discussion",
    "title": "My OpenAI Dot made a discovery without me asking",
@@ -1106,6 +1135,18 @@
     "replies": 21,
     "node": "openai"
    }
+  },
+  {
+   "id": "news:sdk-release:7e719f860b",
+   "type": "sdk-release",
+   "title": "v7.69.0",
+   "summary": null,
+   "provider": "openai",
+   "published_at": "2026-12-03T05:40:45Z",
+   "source_url": "https://github.com/openai/openai-node/releases/tag/v7.69.0",
+   "source": "openai-node-releases",
+   "class": "official",
+   "seen_at": "2026-12-05T03:04:24Z"
   },
   {
    "id": "news:article:1bbcf3e643",
@@ -4630,5 +4671,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-05T02:49:41Z"
+ "updated_at": "2026-12-05T03:04:38Z"
 }
