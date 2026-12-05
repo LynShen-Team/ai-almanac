@@ -1,0 +1,168 @@
+Amazon Bedrock offers select foundation models (FMs) from leading AI providers like Anthropic, Meta, Mistral AI, and Amazon for batch inference at a 50% lower price compared to on-demand inference pricing. To learn more about Batch, click here. Please refer to model list here.
+AI21 Labs
+AI21 Labs models Price per 1M input tokens Price per 1M output tokens
+Jamba 1.5 Large $2.00 $8.00
+Jamba 1.5 Mini $0.20 $0.40
+Jurassic-2 Mid $12.50 $12.50
+Jurassic-2 Ultra $18.80 $18.80
+Jamba-Instruct $0.50 $0.70
+AI21 labs
+An application developer makes the following API calls to Amazon Bedrock: a request to AI21’s Jurassic-2 Mid model to summarize an input of 10K tokens of input text to an output of 2K tokens.
+Total cost incurred = 10K tokens/1000 * $0.0125 + 2K tokens/1000 * $0.0125 = $0.15
+An application developer makes the following API calls to Amazon Bedrock on an hourly basis: a request to Amazon Titan Text Lite model to summarize an input of 2K tokens of input text to an output of 1K tokens.
+Total hourly cost incurred is = 2K tokens/1000 * $0.0003 + 1K tokens/1000 * $0.0004 = $0.001.
+An application developer makes the following API calls to Amazon Bedrock: a request to the Amazon Titan Image Generator base model to generate 1000 images of 1024 x 1024 in size of standard quality.
+Total cost incurred = 1000 images * $0.01 per image = $10
+An application developer customizes an Amazon Titan Image Generator model using 1000 image-text pairs. After training, the developer uses custom model provisioned throughput for 1 hour to evaluate the performance of the model. The fine-tuned model is stored for 1 month. After evaluation, the developer uses provisioned throughput (1-month commitment term) to host the customized model.
+Monthly cost incurred for fine-tuning = fine-tuning training ($.005 * 500 * 64), where $0.005 is the price per image seen, 500 is the number of steps, and 64 is the batch size, + custom model storage per month ($1.95) + 1 hour of custom model inference ($21) = $160 + $1.95 + 21 = $182.95
+An application developer buys two model units of Amazon Titan Text Express with a 1-month commitment for their text summarization use case.
+Total monthly cost incurred = 2 model units * $18.40/hour * 24 hours * 31 days = $27,379.20
+An application developer buys one model unit of the base Amazon Titan Image Generator model with a 1-month commitment.
+Total cost incurred = 1 model unit * $16.20 * 24 hours * 31 days = $12,052.80
+Example 1: Customer support chatbot
+The chatbot serves 1000 user queries per hour. Each user query has an average input length of 200 characters and receives a FM response of 1500 characters.
+Each user query of 200 characters correspond to 1 text unit.
+Each FM response of 1,500 characters correspond to 2 text units.
+Text units processed each hour = (1 + 2) * 1000 queries = 3000 text units
+Total cost incurred per hour for content filters and denied topics = 3000 * ($0.15 + $0.15) / 1000 = $0.90
+Example 2: Call center transcript summarization
+An application developer creates an application to summarize chat transcripts between users and support agents. It uses sensitive information filter to redact personally identifiable information (PII) in the generated summaries for 10,000 conversations.
+Each generated summary has an average of 3,500 characters that corresponds to 4 text units.
+Total cost incurred to summarize 10,000 conversations = 10000 * 4 * ($0.1/1000) = $4
+Example 3: Medical Protocol Verification Engine
+The system processes 5,000 patient cases per month. Each case involves:
+Patient data summary: 500 characters (1 text unit)
+Diagnostic assessment: 2,000 characters (2 text units)
+Treatment recommendation: 4,500 characters (5 text units)
+Text units processed per month = (1 + 2 + 5) 5,000 cases = 40,000 text units
+Total cost incurred per month for Automated Reasoning checks = 40,000 ($0.17) / 1000 = $6.80
+Example 1: Customer Support Chatbot (using Standard Retrieval)
+You index 50 GB of content from your SharePoint site — approximately 100,000 documents including PDFs, presentations, Word files, and images. Your agent handles 100,000 standard retrieval queries per month.
+50 GB × $5.00
+$250.00
+$0
+100,000 ÷ 1,000 × $1.00
+$100.00
+$0
+Monthly Total $350.00
+Example 2: Enterprise Research Assistant (using Agentic Retrieval)
+You index 50 GB of content from your SharePoint site — approximately 100,000 documents including PDFs, presentations, Word files, and images. Your agent handles 100,000 Agentic Retrieve API calls per month. On average, each agentic call makes 2 underlying Retrieve API calls.
+50 GB × $5.00
+$250.00
+Included $0
+100,000 ÷ 1,000 × $4.00
+$400.00
+(100,000 × 2) ÷ 1,000 × $1.00
+$200.00
+Included $0
+Monthly Total $850.00
+An application developer makes the following API calls to Amazon Bedrock in the US West (Oregon) Region: a request to Anthropic’s Claude model to summarize an input of 11K tokens of input text to an output of 4K tokens.
+Total cost incurred = 11K tokens/1000 * $0.008 + 4K tokens/1000 * $0.024 = $0.088 + $0.096 = $0.184
+Total monthly cost incurred = 1 model unit * $39.60 * 24 hours * 31 days = $29,462.40
+An application developer makes the following API calls to Amazon Bedrock: a request to Cohere’s Command model to summarize an input of 6K tokens of input text to an output of 2K tokens.
+Total cost incurred = 6K tokens/1,000 * $0.0015 + 2K tokens/1,000 * $0.0020 = $0.013
+An application developer makes the following API calls to Amazon Bedrock: A request to Cohere’s Command - Light model to summarize an input of 6K tokens of input text to an output of 2K tokens.
+Total cost incurred = 6K tokens/1000 * $0.0003 + 2K tokens/1000 * $0.0006 = $0.003
+An application developer makes the following API calls to Amazon Bedrock: A request to either Cohere’s Embed English or Embed Multilingual model to generate embeddings for 10K tokens of input.
+Total cost incurred = 10K tokens/1000 * $0.0001 = $.001
+An application developer customizes a Cohere Command model using 1000 tokens of data. After training, uses custom model provisioned throughput for 1 hour to evaluate the performance of the model. The fine-tuned model is stored for 1 month. After evaluation, the developer uses provisioned throughput (1mo commit) to host the customized model.
+Monthly cost incurred for fine-tuning = Fine-tuning training ($0.004 * 1000) + custom model storage per month ($1.95) + 1 hour of custom model inference ($49.50) = $55.45
+Monthly cost incurred for provisioned throughput (1-month commitment) of custom model = $39.60
+An application developer, buys one model unit of Cohere Command with a 1-month commitment for their text summarization use case.
+Total monthly cost incurred = 1 model unit * $39.60 * 24 hours * 31 days = $29,462.40
+Pricing Example: An application developer imports a customized Llama 3.1 type model that is 8B parameter in size with a 128K sequence length in us-east-1 region and deletes the model after 1 month. This requires 2 Custom Model Units. So, the price per minute will be $0.1570 because 2 Custom Model Units are required. The model storage costs for 2 Custom Model Units would be $3.90 for the month.
+There is no charge to import the model. The first successful invocation is at 8:03 AM, at which time the metering starts. The 5-minute metering windows are from 8:03 AM - 8:07 AM; 8:07 AM - 8:11 AM, and so on. If there is at least one invocation during any 5-minute period, the window will be considered active for billing. If there is an invocation at 8:03 AM and no further invocations after 8:07 A …
+Pricing example 1:
+Let’s say you process a 1,000 page document using BDA Custom Output. All 1,000 pages are processed using blueprint 1 which has 15 fields. The per page price for any blueprint with 30 fields or less is $0.040. The total cost would be $40.
+Total pages processed = 1,000
+Price per page for blueprints with less than 30 fields = $0.040
+Total charge = 1,000 * $0.040 = $40
+Pricing example 2:
+Let’s say you process 2 documents using BDA Custom Output. Document 1 has 40 pages and is processed using blueprint 1 which has 20 fields. Document 2 has 10 pages and is processed using blueprint 2, which has 40 fields. The per page price of blueprint 1 is $0.040 since it contains 30 fields or less. The per page price of blueprint 2 is $0.045. The processing cost for Document 1 using blueprint 1 i …
+Total pages processed = 50
+Price per page for Blueprint 1 with less than 30 fields = $0.040
+Price per page for Blueprint 2 with 40 fields = $0.040 + (# of additional fields above 30 *$0.0005 per field)
+Number of additional fields above 30 = 40 - 30 = 10
+Price per page for Blueprint 2 with 40 fields = $0.040 + (10 *$0.0005 per field) = $0.045
+Charge for Document 1 using Blueprint 1 = 40 pages x $0.040 per page = $1.6
+Charge for Document 2 using Blueprint 2 = 10 pages x $0.045 per page = $0.45
+Total charge = Charge for Document 1 + Charge for Document 2 = $1.6 + $0.45 = $2.05
+Pricing Example 3:
+Let’s say you setup Bedrock Knowledge Bases to use Bedrock Data Automation as a parser and then ingest a 1,000 page document. Note, cost structures differ between the Knowledge Bases parsing options. BDA uses per-page pricing, while Foundational Model parsers charge based on input and output tokens. For context, processing 1,000 pages, where 30% contain tables and 30% contain figures, typically re …
+Total pages processed = 1,000
+Price per page for standard output = $0.010
+Total charge = 1,000 * $0.010 = $10
+Pricing example 4:
+Let’s say you process a 60 minute video using BDA Standard Output. The per minute price for video standard output is $0.050. The total cost would be $3.00.
+Total minutes processed = 60
+Price per minute for video standard output = $0.050
+Total charge = 60 * $0.050 = $3.00
+Pricing example 5:
+Let’s say you process 2,000 images using BDA Custom Output. The first 1,000 images are processed using blueprint 1, which has 10 fields. The last 1,000 pages are processed using blueprint 2, which has 40 fields. The per image price for blueprint 1 is $0.005, since it contains 30 fields or less. The per image price of blueprint 2 is $0.01. The processing cost for the first 1,000 images using bluepr …
+Cost for first 1000 images = 1,000 images * $0.005 per image = $5.00
+Cost for second 1,000 images = 1,000 images * ($0.005 + (# of additional fields above 30 *$0.0005 per field))
+= 1,000 * ($0.005 + ((40-30)*$0.0005))
+= 1,000 * ($0.005 + (10*$0.0005)) = $10.00
+Total cost = $5.00 + $10.00 = $15.00
+Pricing example 6:
+Let’s assume that you want to use Bedrock Data Automation Standard Output to process 15,000 minutes of meeting audio recordings in your organization. The total cost of processing all 15,000 audio minutes would be $90.
+Total minutes processed = 15,000 minutes
+Total charge = 15,000 min × $0.006 = $90
+An application developer makes the following API calls to Amazon Bedrock on an hourly basis: a request to the DeepSeek-R1 model to summarize an input of 2K tokens of input text to an output of 1K tokens (including reasoning tokens):
+Total hourly cost incurred = 2K tokens/1000 * $0.00135 + 1K tokens/1000 * $0.0054 = $0.0081
+An application developer creates a flow to automate news summarization for traders. The flow includes an Input node that takes in an S3 location, and a S3 retrieval node that retrieves 10 files that include articles from 10 major news agency in S3 (2 node transitions). It then uses an iterator node to invoke a model with a prompt node to summarize each file (+ 10 files x 2 node transitions). It th …
+The number of node transition per flow execution is: 2+1+10*2 + 3 = 25 node transitions/flow execution
+The number of flow execution per month is: 24 hours *2* 5 days * 4 weeks = 960 flow executions/month.
+Total monthly bill is: 25 * 960 * $0.035/1000 = $0.84
+The bill will also include additional charges for AWS services used in the workflow execution, including Amazon S3 usages in the retrieval and storage nodes, and Amazon Bedrock foundation model usage in the prompt node.
+An application developer makes the following API calls to Amazon Bedrock: a request to Meta’s Llama 2 Chat (13B) model to summarize an input of 2K tokens of input text to an output of 500 tokens.
+Total cost incurred = 2K tokens/1000 * $0.00075 + 500 tokens/1000 * $0.001 = $0.002
+An application developer customizes the Llama 2 Pretrained (70B) model using 1000 tokens of data. After training, uses custom model provisioned throughput for 1 hour to evaluate the performance of the model. The fine-tuned model is stored for 1 month. After evaluation, the developer uses provisioned throughput (1mo commit) to host the customized model.
+Monthly cost incurred for fine-tuning = Fine tuning training ($0.00799 * 1000) + custom model storage per month ($1.95) + 1 hour of custom model inference ($23.50) = $33.44
+Monthly cost incurred for provisioned throughput (a 1-month commit) of custom model = $21.18
+An application developer buys one model unit of Meta Llama 2 with a 1-month commitment for their text summarization use case.
+Total monthly cost incurred = 1 model unit * $21.18 * 24 hours * 31 days = $15,757.92
+An application developer makes the following API calls to Amazon Bedrock on an hourly basis: a request to Mistral 7B model to summarize an input of 2K tokens of input text to an output of 1K tokens.
+Total hourly cost incurred = 2K tokens/1000 * $0.00015 + 1K tokens/1000 * $0.0002 = $0.0005
+An application developer makes the following API calls to Amazon Bedrock on an hourly basis: a request to Mixtral 8x7B model to summarize an input of 2K tokens of input text to an output of 1K tokens.
+Total hourly cost incurred = 2K tokens/1000 * $0.00045 + 1K tokens/1000 * $0.0007 = $0.0016
+An application developer makes the following API calls to Amazon Bedrock on an hourly basis: a request to Mistral Large model to summarize an input of 2K tokens of input text to an output of 1K tokens.
+Total hourly cost incurred = 2K tokens/1000 * $0.008 + 1K tokens/1000 * $0.024 = $0.04
+Model evaluation example 1:
+An application developer submits a dataset for human-based model evaluation using Anthropic Claude 2.1 and Anthropic Claude Instant in the US East (N. Virginia) AWS Region.
+The dataset contains 50 prompts, and the developer requires one worker to rate each prompt-response set (configurable in the evaluation job creation as “workers per prompt” parameter).
+There will be 50 tasks in this evaluation job (one task for each prompt-response set per each worker). The 50 prompts combine to 5000 input tokens, and the associated responses combine to 15,000 tokens for Anthropic Claude Instant and 20,000 tokens for Anthropic Claude 2.1.
+Item Number of input tokens Price per 1000 input tokens Cost of input Number of output tokens Price per 1000 output tokens Cost of output Number of human tasks Price per human task Cost of human tasks Total
+Claude Instant Inference 5000 $0.0008 $0.004 15000 $0.0024 $0.036 $0.04
+Claude 2.1 Inference 5000 $0.008 $0.04 20000 $0.024 $0.48 $0.52
+Human Tasks 50 $0.21 $10.50 $10.50
+Total $11.06
+Model evaluation example 2:
+An application developer submits a dataset for human-based model evaluation using Anthropic Claude 2.1 and Anthropic Claude Instant in the US East (N. Virginia) AWS Region.
+The dataset contains 50 prompts, and the developer requires two workers to rate each prompt-response set (configurable in the evaluation job creation as “workers per prompt” parameter). There will be 100 tasks in this evaluation job (1 task for each prompt-response set per each worker: 2 workers x 50 prompt-response sets = 100 human tasks).
+The 50 prompts combine to 5000 input tokens, and the associated responses combine to 15000 tokens for Anthropic Claude Instant and 20000 tokens for Anthropic Claude 2.1.
+Item Number of input tokens Price per 1000 input tokens Cost of input Number of output tokens Price per 1000 output tokens Cost of output Number of human tasks Price per human task Cost of human tasks Total
+Claude Instant Inference 5000 $0.0008 $0.0040 15000 $0.0024 $0.036 $0.04
+Claude 2.1 Inference 5000 $0.008 $0.0400 20000 $0.024 $0.48 $0.52
+Human Tasks 100 $0.21 $21.00 $21.00
+Total $21.56
+An application developer creates a prompt to summarize news for traders using Claude 3.5. The original prompt includes 429 tokens. The optimized prompt has 511 tokens, and includes more specific instructions and examples to generate more concise answer from the FMs. He uses the optimized prompt with 511 tokens as the input for prompt optimizer, and creates 2 new variants for Claude 3.7 and Nova Pr …
+The total number of input and output tokens for prompt optimization: 429 + 511 + 511 + 582 + 511 + 579 = 3,123
+Total monthly bill is: 3,123 / 1000 * $0.03 = $0.09
+An application developer makes the following API calls to Amazon Bedrock: a request to the SDXL model to generate a 512 x 512 image with a step size of 70 (premium quality).
+Total cost incurred = 1 image * $0.036 per image = $0.036
+An application developer makes the following API calls to Amazon Bedrock: A request to the SDXL 1.0 model to generate a 1024 x 1024 image with a step size of 70 (premium quality).
+Total cost incurred = 1 image * $0.08 per image = $0.08
+An application developer buys one model unit of SDXL 1.0 with a 1-month commitment.
+Total cost incurred = 1 * $49.86 * 24 hours * 31 days = $37,095.84
+An application developer makes the following API calls to Amazon Bedrock: a request to the Pegasus 1.2 model to describe what a 10-second-long video entails, which provides an output of 2,000 tokens.
+Total cost incurred = 10 seconds * $0.00049 + 2K tokens / 1000 * $0.0075 = $0.0199
+An application developer makes the following API calls to Amazon Bedrock: a request to the Marengo Embed [3.0 or 2.7] model to embed 10 videos, with a combined duration of 100 minutes.
+Total cost incurred = 100 minutes (i.e. 6000 secs) * $0.00070 = $4.2
+An application developer makes the following API calls to Amazon Bedrock: a request to the Marengo Embed 3.0 model to by providing a text and image together, to generate an embedding that they could use to find the clip that has the bag shown in the given image, across the embedding repository that they would have crated using above example.
+Total cost incurred = 1 text request * $0.00007 +1 image request * $0.0001 = $0.00017
+An application developer makes the following API calls to Amazon Bedrock: a request to the Marengo Embed [3.0 or 2.7] model to by providing a text to generate an embedding that they could use to find matching clips from an the embedding repository that they would have crated using above example.
+Total cost incurred = 1 text request * $0.00007 = $0.00007
+An application developer makes the following API calls to Amazon Bedrock: a request to Writer’s Palmyra X5 model to summarize an input of 10K tokens of input text to an output of 2K tokens.
+Total cost incurred = 10K tokens/1000 * $0.003 + 2K tokens/1000 * $0.015 = $0.06
+2

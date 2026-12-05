@@ -1,8 +1,8 @@
 DeepSeek-V4.1-Flash（升级 1017）
-Doubao Seedance 2.5
+Doubao-Seedance-2.5
 4~30 秒视频生成，全模态参考输入
-Doubao Seedream 5.5
-本章节列出方舟平台所有支持文本生成能力的大语言模型。其中带"深度思考"能力标签的模型，默认调用即启用深度思考；如需仅执行文本生成任务，可通过调用参数关闭深度思考（Chat API 传入 thinking.type=disabled，Responses API 传入 reasoning.effort=minimal）后使用，参数详情参见 深度思考。未带"深度思考"能力标签的模型（如 doubao-seed-character-251128）本身不支持深度思考，直接调用即可。
+Doubao-Seedream-5.5
+本章节列出方舟平台所有支持文本生成能力的大语言模型。其中带"深度思考"能力标签的模型，默认调用即启用深度思考；如需仅执行文本生成任务，可对支持关闭思考的模型通过调用参数关闭深度思考（Chat API 传入 thinking.type=disabled，Responses API 传入 reasoning.effort=minimal）后使用；参数详情参见 深度思考。未带"深度思考"能力标签的模型（如 doubao-seed-character-251128）本身不支持深度思考，直接调用即可。
 上下文窗口: 1024K
 最大输入: 1024K
 最大回答(默认 4K): 256K
@@ -77,6 +77,13 @@ doubao-seed-translation-250915
 最大回答(默认 3K): 3K
 最大 RPM: 5000
 最大 TPM: 500000
+glm-5-4-261123
+上下文窗口: 1024K
+最大输入: 1024K
+最大回答(默认 4K): 128K
+最大思维链: 128K
+最大 RPM: 3000
+最大 TPM: 3000000
 glm-5-3-flash-260828
 上下文窗口: 1024K
 最大输入: 1024K
@@ -199,6 +206,13 @@ doubao-seed-character-260628
 最大思维链: 32K
 最大 RPM: 30000
 最大 TPM: 5000000
+glm-5-4-261123
+上下文窗口: 1024K
+最大输入: 1024K
+最大回答(默认 4K): 128K
+最大思维链: 128K
+最大 RPM: 3000
+最大 TPM: 3000000
 glm-5-3-flash-260828
 上下文窗口: 1024K
 最大输入: 1024K
@@ -327,6 +341,7 @@ doubao-seed-2-0-mini-260428 LTS
 doubao-seed-2-0-pro-260215 即将下线
 doubao-seed-character-260628
 doubao-seed-character-251128
+glm-5-4-261123
 glm-5-3-flash-260828
 glm-5-2-260617
 kimi-k3-1-pro-261024
@@ -344,6 +359,7 @@ doubao-seed-2-0-mini-260428 LTS
 doubao-seed-2-0-pro-260215 即将下线
 doubao-seed-character-260628
 doubao-seed-character-251128
+glm-5-4-261123
 glm-5-3-flash-260828
 glm-5-2-260617
 kimi-k3-1-pro-261024
@@ -414,6 +430,13 @@ doubao-seed-character-260628
 最大思维链: 32K
 最大 RPM: 30000
 最大 TPM: 5000000
+glm-5-4-261123
+上下文窗口: 1024K
+最大输入: 1024K
+最大回答(默认 4K): 128K
+最大思维链: 128K
+最大 RPM: 3000
+最大 TPM: 3000000
 glm-5-3-flash-260828
 上下文窗口: 1024K
 最大输入: 1024K
@@ -467,7 +490,7 @@ deepseek-v4-flash-ga-260731
 最大思维链: 128K
 最大 RPM: 500
 最大 TPM: 1000000
-教程: Doubao Seedance 2.0 系列教程 | API: Video Generation API
+教程: Doubao-Seedance-2.0 系列教程 | API: Video Generation API
 doubao-seedance-2-5-260628
 480p（8bit 位深）
 720p（8bit 位深）
@@ -534,10 +557,13 @@ doubao-seedance-2-0-mini-260615
 个人用户: 180
 企业用户: 10
 个人用户: 3
-教程: 图片生成教程、Doubao Seedream 5.5 教程 | API: Image generation API
+教程: 图片生成教程、Doubao-Seedream-5.5 教程 | API: Image generation API
 doubao-seedream-5-5-261028
 1 张底图 + 最多 99 个图层（支持富文本 OCR）
-最大 IPM：500
+最大 IPM：50
+（以下时间采用 UTC+8 时区）
+2026 年 11 月 30 日 21:00 起开通该模型的账户，默认限流为 50 IPM。
+此前已开通该模型的账户，2026 年 12 月 4 日（含）前维持原有限流；2026 年 12 月 5 日起限流统一调整为 50 IPM。
 doubao-seedream-5-0-pro-260628
 1 张底图 + 最多 16 个图层
 最大 IPM：500
@@ -547,6 +573,13 @@ doubao-seedream-5-0-flash-260915
 doubao-seedream-4-0-260415
 （同时支持：doubao-seedream-4-0-20260415）
 最大 IPM：500
+教程: Seed-Audio 1.5 教程 | API: 音频生成 API
+doubao-seed-audio-1-5-261128
+音频时长：≤ 6 min
+（可选）视频时长：≤ 6 min
+音频文件格式：wav，mp3
+最大 RPM：120
+最大并发：5
 3D 生成能力
 教程: 3D 生成 | API: 3D 生成 API
 doubao-seed3d-2-0-260328
@@ -581,7 +614,7 @@ doubao-embedding-vision-250615 已停止新购，存量服务可用
 支持1024降维使用
 最大 RPM: 15000
 最大 TPM: 1200000
-最近更新时间：2026.11.27 18:11:17
+最近更新时间：2026.12.05 12:28:49
 3D 生成能力
 7x24小时专业工程师品质服务
 电话：400-034-7888
@@ -589,5 +622,5 @@ doubao-embedding-vision-250615 已停止新购，存量服务可用
 京公网安备11010802032137号
 京ICP备20018813号-3
 增值电信业务经营许可证京B2-20202418，A2.B1.B2-20202637
-网络文化经营许可证：京网文（2023）4872-140号
+网络文化经营许可证：京网文〔2026〕5098-163号
 域名注册服务机构许可：京D3-20250002

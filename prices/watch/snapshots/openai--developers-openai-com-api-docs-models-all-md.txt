@@ -7,10 +7,8 @@
 - [GPT-Image-2.5 Sunburst](/api/docs/models/gpt-image-2.5-sunburst.md): Our most capable model for image generation and editing
 - [GPT-Image-2.5 Flare](/api/docs/models/gpt-image-2.5-flare.md): Fast, high-quality everyday image generation
 - [GPT-Live-1.1](/api/docs/models/gpt-live-1.1.md): Full-duplex voice model for multilingual conversations.
-- [GPT-Live-1](/api/docs/models/gpt-live-1.md): Our premier model for natural, expressive voice conversations with smooth interruption handling.
 - [GPT-Realtime-2.1](/api/docs/models/gpt-realtime-2.1.md): Reasoning model with tool use
 - [GPT-Realtime-2.1 mini](/api/docs/models/gpt-realtime-2.1-mini.md): Reasoning model with tool use
-- [GPT-Realtime-2](/api/docs/models/gpt-realtime-2.md): Reasoning model with tool use
 - [GPT-Realtime-1.5](/api/docs/models/gpt-realtime-1.5.md): The best voice model for audio in, audio out
 - [GPT-Audio-1.5](/api/docs/models/gpt-audio-1.5.md): The best voice model for audio in, audio out with Chat Completions.
 - [GPT-6 Cyber](/api/docs/models/gpt-6-cyber.md): Investigate a vulnerability, reproduce it in an authorized test environment, or verify a fix.
@@ -35,9 +33,11 @@ Open-weight models under a permissive Apache 2.0 license.
 - [GPT-5.2](/api/docs/models/gpt-5.2.md): Previous flagship model for professional work with configurable reasoning effort
 - [GPT-5.2 Pro](/api/docs/models/gpt-5.2-pro.md): Previous pro model for professional work that produces smarter and more precise responses.
 - [GPT-Image-2](/api/docs/models/gpt-image-2.md): Deprecated. State-of-the-art image generation model
-- [GPT Image 1.5](/api/docs/models/gpt-image-1.5.md): Deprecated. Our previous image generation model
+- [GPT Image 1.5](/api/docs/models/gpt-image-1.5.md): Shut down. Retired image generation model
 - [GPT Image 1](/api/docs/models/gpt-image-1.md): Shut down. Retired image generation model
-- [GPT Image 1 mini](/api/docs/models/gpt-image-1-mini.md): Deprecated. A cost-efficient version of GPT Image 1
+- [GPT Image 1 mini](/api/docs/models/gpt-image-1-mini.md): Shut down. Retired image generation model
+- [GPT-Live-1](/api/docs/models/gpt-live-1.md): Deprecated. Full-duplex voice model for natural conversations with smooth interruption handling.
+- [GPT-Realtime-2](/api/docs/models/gpt-realtime-2.md): Deprecated. Reasoning model with tool use
 - [GPT-4o Transcribe](/api/docs/models/gpt-4o-transcribe.md): Deprecated. Speech-to-text model powered by GPT-4o
 - [GPT-4o Mini Transcribe](/api/docs/models/gpt-4o-mini-transcribe.md): Deprecated. Speech-to-text model powered by GPT-4o mini
 - [GPT-4o Transcribe Diarize](/api/docs/models/gpt-4o-transcribe-diarize.md): Deprecated. Transcription model that identifies who's speaking when

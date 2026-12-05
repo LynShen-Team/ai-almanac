@@ -1,4 +1,4 @@
-Codestral 25.01
+Codestral 24.05
 Codestral Mamba 7B
 DeepSeek V4.1 Flash 1017
 Devstral 2
@@ -9,6 +9,7 @@ Devstral Small 2
 GLM 5.2
 GLM 5.3
 GLM 5.3 Flash
+GLM-5.4
 Leanstral 1.5
 Magistral Medium 1.0
 Magistral Medium 1.1
@@ -60,6 +61,7 @@ Voxtral Mini Transcribe 3
 Voxtral Mini Transcribe Realtime 3
 Voxtral Small Transcribe 3
 Regional inference (+10%)
+GLM-5.4 $1.4 $0.14 $4.4
 GLM 5.3 Flash $0.15 $0.03 $0.5
 DeepSeek V4.1 Flash 1017 $0.3 $0.007 $1.2
 GLM 5.3 $1.4 $0.14 $4.4
@@ -68,6 +70,9 @@ Mistral Large 4 $0.7 $0.07 $2.1
 Ministral 3 (14B) $0.2 - $0.2
 Ministral 3 (8B) $0.15 - $0.15
 Ministral 3 (3B) $0.1 - $0.1
+Mistral 7B $0.25 - $0.25
+Magistral Small $0.5 - $1.5
+Magistral Medium $2 - $5
 Regional inference (+10%)
 OCR 4.1 $4 /1000 Pages - -
 OCR 3 $2 /1000 Pages - -
@@ -77,8 +82,6 @@ Voxtral Mini Transcribe Realtime 3 $0.008 /Min - -
 Voxtral Small Transcribe 3 $0.004 /Min - -
 Voxtral Mini TTS 3 $13 /M Chars - -
 Voxtral Small $0.004 /Min - $0.3
-Regional inference (+10%)
-Codestral $0.3 - $0.9
 Regional inference (+10%)
 Codestral Embed $0.15 - -
 Mistral Embed $0.1 - -

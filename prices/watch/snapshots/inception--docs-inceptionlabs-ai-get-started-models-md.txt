@@ -1,0 +1,78 @@
+> [card] [50% off Mercury 3](https://platform.inceptionlabs.ai)
+> [card] [50% off Mercury Decide](https://platform.inceptionlabs.ai)
+| Model | Input Price (1M Tokens) | Cached Input Price (1M Tokens) | Output Price (1M Tokens) | Supported Endpoints | Context Window | Max Output Tokens | Features | Supported Formats |
+| **Mercury 3** | ~~\$0.20~~ → **\$0.10** | ~~\$0.02~~ → **\$0.01** | ~~\$0.70~~ → **\$0.35** | `v1/chat/completions` | Chat: 1M | 131,072 | `Tool Calling` `Structured Outputs` | `Text` |
+| **Mercury Voice** | ~~\$0.40~~ → **\$0.20** | ~~\$0.04~~ → **\$0.02** | ~~\$1.50~~ → **\$0.75** | `v1/chat/completions` | Chat: 128K | 50,000 | `Tool Calling` `Structured Outputs` | `Text` |
+| **Mercury Decide** | ~~\$0.04~~ → **\$0.02** | \$0 | \$0 | `v1/decisions` | — | — | `Classification` `Scoring` `Extraction` | `Text / JSON / Image` |
+| **Mercury 2.5** | \$0.20 | \$0.02 | \$0.75 | `v1/chat/completions` | Chat: 260K | 65,536 | `Tool Calling` `Structured Outputs` | `Text` |
+| **Mercury 2** | \$0.25 | \$0.025 | \$0.75 | `v1/chat/completions` | Chat: 128K | 50,000 | `Tool Calling` `Structured Outputs` | `Text` |
+| **Mercury Edit 2** | \$0.25 | \$0.025 | \$0.75 | `v1/fim/completions` `v1/edit/completions` | FIM: 32K NextEdit: 32K | 8,192 | | `Text` |
+> [tab] Mercury 3
+> Our most intelligent model yet, with a 1M-token context window, up to 131,072 output tokens, and `instant`, `low`, `medium`, and `high` reasoning effort. Temperature is adjustable from 0.5 to 1.0.
+> Mercury 3 is **50% off at launch**: \$0.10 per million input tokens and \$0.35 per million output tokens (regularly \$0.20 and \$0.70).
+> `v1/chat/completions`
+> curl https://api.inceptionlabs.ai/v1/chat/completions \
+> "model": "mercury-3",
+> "max_completion_tokens": 8192
+> model="mercury-3",
+> max_completion_tokens=8192,
+> print(completion.choices[0].message.content)
+> model: 'mercury-3',
+> max_completion_tokens: 8192,
+> console.log(completion.choices[0]?.message.content);
+> Mercury Voice is available to enterprise customers through the OpenAI-compatible Inception API, and works with LiveKit, Pipecat, Vapi, Retell, or your own voice stack. It supports `low`, `medium`, and `high` reasoning effort. Temperature is adjustable from 0.5 to 1.0.
+> Mercury 3 is **50% off at launch**: \$0.10 per million input tokens and \$0.35 per million output tokens (regularly \$0.20 and \$0.70).
+> Evaluate named questions against shared context with `mercury-decide` at `v1/decisions`. Get binary probabilities, categorical choices, or ordinal scores with typed answers, or [extract](https://docs.inceptionlabs.ai/capabilities/extract.md) exact spans of the input text.
+> Only input tokens are billed, at **\$0.02 per million tokens** (50% off the regular \$0.04 price). Output tokens are reported but not charged. This endpoint does not support chat completions, streaming, or tool calling.
+> [tab] Mercury 2.5
+> `v1/chat/completions`
+> curl https://api.inceptionlabs.ai/v1/chat/completions \
+> "model": "mercury-2.5",
+> "max_completion_tokens": 8192
+> model="mercury-2.5",
+> max_completion_tokens=8192,
+> print(completion.choices[0].message.content)
+> model: 'mercury-2.5',
+> max_completion_tokens: 8192,
+> console.log(completion.choices[0]?.message.content);
+> [tab] Mercury 2
+> `v1/chat/completions`
+> curl https://api.inceptionlabs.ai/v1/chat/completions \
+> "model": "mercury-2",
+> "max_completion_tokens": 8192
+> model="mercury-2",
+> max_completion_tokens=8192,
+> print(completion.choices[0].message.content)
+> model: 'mercury-2',
+> max_completion_tokens: 8192,
+> console.log(completion.choices[0]?.message.content);
+> [tab] Mercury Edit 2
+> `v1/fim/completions`
+> curl https://api.inceptionlabs.ai/v1/fim/completions \
+> "model": "mercury-edit-2",
+> "prompt": "def factorial(n):\n if n <= 1:\n return 1\n return n * ",
+> "suffix": "\n\nprint(factorial(5))",
+> "max_tokens": 1000
+> model="mercury-edit-2",
+> prompt="def factorial(n):\n if n <= 1:\n return 1\n return n * ",
+> suffix="\n\nprint(factorial(5))",
+> max_tokens=1000,
+> print(completion.choices[0].text)
+> model: 'mercury-edit-2',
+> prompt: 'def factorial(n):\n if n <= 1:\n return 1\n return n * ',
+> suffix: '\n\nprint(factorial(5))',
+> max_tokens: 1000,
+> console.log(completion.choices[0]?.text);
+> `v1/edit/completions`
+> curl https://api.inceptionlabs.ai/v1/edit/completions \
+> "model": "mercury-edit-2",
+> {"role": "user", "content": "<|recently_viewed_code_snippets|>\n\n<|/recently_viewed_code_snippets|>\n\n<|current_file_content|>\ncurrent_file_path: solver.py\n'''\nfunction: flagAllNeighbors\n----------\nThis function marks each of the covered neighbors of the cell at the given row\n<|code_to_edit|>\nand col as flagged.\n'''\ndef flagAllNeighbors(board<|cursor|>, row, col): \n for r, c in b.get …
+> "max_tokens": 1000
+> model="mercury-edit-2",
+> {"role": "user", "content": "<|recently_viewed_code_snippets|>\n\n<|/recently_viewed_code_snippets|>\n\n<|current_file_content|>\ncurrent_file_path: solver.py\n'''\nfunction: flagAllNeighbors\n----------\nThis function marks each of the covered neighbors of the cell at the given row\n<|code_to_edit|>\nand col as flagged.\n'''\ndef flagAllNeighbors(board<|cursor|>, row, col): \n for r, c in b.get …
+> max_tokens=1000,
+> print(completion.choices[0].message.content)
+> model: 'mercury-edit-2',
+> { role: 'user', content: '<|recently_viewed_code_snippets|>\n\n<|/recently_viewed_code_snippets|>\n\n<|current_file_content|>\ncurrent_file_path: solver.py\n\'\'\'\nfunction: flagAllNeighbors\n----------\nThis function marks each of the covered neighbors of the cell at the given row\n<|code_to_edit|>\nand col as flagged.\n\'\'\'\ndef flagAllNeighbors(board<|cursor|>, row, col): \n for r, c in b. …
+> max_tokens: 1000,
+> console.log(completion.choices[0]?.message.content);

@@ -1,6 +1,7 @@
+step-5 1M tokens $1.00 $0.10 $2.70
 step-5-preview 1M tokens $1.00 $0.10 $2.70
 step-3.7-flash 1M tokens $0.20 $0.04 $1.15
-For step-5-preview, the cache-miss input price includes writing new content to the cache. Output tokens include both the model’s reasoning process and final answer. See Prompt caching for details.
+For step-5 and step-5-preview, the cache-miss input price includes writing new content to the cache. Output tokens include both the model’s reasoning process and final answer. See Prompt caching for details.
 step-3.5-flash 1M tokens $0.10 $0.02 $0.30
 step-3.5-flash-2603 1M tokens $0.10 $0.02 $0.30
 step-1o-turbo-vision 1M tokens $0.36 $0.07 $1.15
@@ -28,8 +29,8 @@ step-2x-large and step-image-edit-2 were retired on October 10, 2026. The text-t
 Internet search $0.006 / call
 Image search $0.02 / call
 File storage $0.08 / GB / day
-V0 Under $15 5 100 500,000
-V1 $15 to $69 20 400 2,000,000
-V2 $70 to $299 30 600 3,000,000
-V3 $300 to $1,499 40 800 4,000,000
-V4 $1,500 and above 130 2,600 13,000,000
+V0 Under $15 5 100 2,000,000
+V1 $15 to $69 20 400 8,000,000
+V2 $70 to $299 30 600 12,000,000
+V3 $300 to $1,499 40 800 16,000,000
+V4 $1,500 and above 130 2,600 50,000,000

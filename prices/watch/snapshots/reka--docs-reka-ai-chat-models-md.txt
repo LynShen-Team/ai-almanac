@@ -1,0 +1,23 @@
+| `deepseek4-flash` | 262k | Text | Yes | Yes | Yes |
+| `gemma4-26b` | 262k | Text, image | Yes | Yes | Yes |
+| `glm5.3` | 262k | Text | Yes | Yes | Yes |
+| `glm5.3-flash` | 262k | Text, image | Yes | Yes | Yes |
+| `qwen3.8-27b` | 262k | Text, image, video | Yes | No | Yes |
+| `reka-edge-2603` | 16k | Text, image, video | Yes | Yes | No |
+| `reka-flash-3` | 64k | Text | No | Yes | Yes |
+The model list changes as models are added and retired, and your account may see more. `GET /v1/models` is the authoritative list, and the [model catalog on developer.reka.ai](https://developer.reka.ai/models) has descriptions and current prices.
+base_url="https://api.reka.ai/v1",
+baseURL: "https://api.reka.ai/v1",
+curl https://api.reka.ai/v1/models \
+```json maxLines=40
+"id": "reka-edge-2603",
+"created": 1773154800,
+"name": "Reka Edge 2603",
+"context_length": 16384,
+"max_output_length": 16384,
+"prompt": "0.0000001",
+"completion": "0.0000001",
+"image": "0",
+"request": "0",
+"input_cache_read": "0"
+"hugging_face_id": "RekaAI/reka-edge-2603",

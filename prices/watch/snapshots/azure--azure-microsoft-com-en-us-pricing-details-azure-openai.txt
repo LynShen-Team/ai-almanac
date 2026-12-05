@@ -1,0 +1,1056 @@
+Batch API: Language models are also now available in the Batch API for global deployments and three regions, that returns completions within 24 hours for a 50% discount on Global Standard Pricing.
+Regional Deployment – Local Region (up to 27 regions)
+East US 2
+West US 2
+West US 3
+Australia Central 2
+Notice: As of Nov 1, 2026, 12-hour prompt cache writes are billed at the applicable 12-hour cache-write rate when explicitly requested. The default 30-minute option remains unchanged.
+Model Pricing (1M Tokens)
+GPT-Chat Latest 10142026 Global Input: $5
+Cached Input: $0.50
+Output: $30
+GPT-Chat Latest 10142026 Input: $5.50
+Cached Input: $0.55
+Output: $33
+GPT-6.2 Series
+Model Pricing (1M Tokens)
+GPT-6.2 Astra (short context) Global Input: $8
+Cached Input: $0.40
+Cache writes (30 min): $10
+Cache writes (12hr): $20
+Output: $40
+GPT-6.2 Astra (short context) Data Zone Input: $8.80
+Cached Input: $0.44
+Cache writes (30 min): $11
+Cache writes (12hr): $22
+Output: $44
+GPT-6.2 Astra (long context) Global Input: $16
+Cached Input: $0.80
+Cache writes (30 min): $20
+Cache writes (12hr): $40
+Output: $60
+GPT-6.2 Astra (long context) Data Zone Input: $17.60
+Cached Input: $0.88
+Cache writes (30 min): $22
+Cache writes (12hr): $44
+Output: $66
+GPT-6.2 Sol (short context) Global Input: $2
+Cached Input: $0.10
+Cache writes (30 min): $2.50
+Cache writes (12hr): $5
+Output: $10
+GPT-6.2 Sol (short context) Data Zone Input: $2.20
+Cached Input: $0.11
+Cache writes (30 min): $2.75
+Cache writes (12hr): $5.50
+Output: $11
+GPT-6.2 Sol (long context) Global Input: $4
+Cached Input: $0.20
+Cache writes (30 min): $5
+Cache writes (12hr): $10
+Output: $15
+GPT-6.2 Sol (long context) Data Zone Input: $4.40
+Cached Input: $0.22
+Cache writes (30 min): $5.50
+Cache writes (12hr): $11
+Output: $16.50
+GPT-6.1 Series
+Model Pricing (1M Tokens) Priority Processing (1M Tokens)
+GPT-6.1 Sol (short context) Global Input: $2
+Cached Input: $0.10
+Cache writes: $2.50
+Cache writes (12hr): $5
+Output: $10 N/A
+GPT-6.1 Sol (short context) Data Zone Input: $2.20
+Cached Input: $0.11
+Cache writes: $2.75
+Cache writes (12hr): N/A
+Output: $11 N/A
+GPT-6.1 Sol (long context) Global Input: $4
+Cached Input: $0.20
+Cache writes: $5
+Cache writes (12hr): N/A
+Output: $15 N/A
+GPT-6.1 Sol (long context) Data Zone Input: $4.40
+Cached Input: $0.22
+Cache writes: $5.50
+Cache writes (12hr): $11
+Output: $16.50 N/A
+GPT-6.1 Terra Short Context Global Input: $1
+Cached Input: $0.05
+Cache writes: $1.25
+Cache writes (12hr): N/A
+Output: $5 N/A
+GPT-6.1 Terra Short Context Data Zone Input: $1.10
+Cached Input: $0.06
+Cache writes: $1.38
+Cache writes (12hr): N/A
+Output: $5.50 N/A
+GPT-6.1 Terra Long Context Global Input: $2
+Cached Input: $0.10
+Cache writes: $2.50
+Cache writes (12hr): $5
+Output: $7.50 N/A
+GPT-6.1 Terra Long Context Data Zone Input: $2.20
+Cached Input: $0.11
+Cache writes: $2.75
+Cache writes (12hr): N/A
+Output: $8.25 N/A
+GPT-6 Series
+GPT-6 Astra, OpenAI's newest frontier model, is built to decide for organization, it reasons before it acts, commits to a course of action, and executes across the applications customers already run. Computer use is the marquee capability of this release.
+Model Pricing (1M Tokens) Flex Pricing (1M Tokens) Priority Processing (1M Tokens)
+GPT-6 Astra (short context) Global Input: $10
+Cached Input: $1
+Cache writes: $12.50
+Cache writes (12hr): $25
+Output: $50 Input: $5
+Cached Input: $0.50
+Cache writes: $6.25
+Output: $25 N/A
+GPT-6 Astra (short context) Data Zone Input: $11
+Cached Input: $1.10
+Cache writes: $13.75
+Cache writes (12hr): N/A
+Output: $55 N/A N/A
+GPT-6 Astra (long context) Global Input: $20
+Cached Input: $2
+Cache writes: $25
+Cache writes (12hr): $50
+Output: $75 Input: $10
+Cached Input: $1
+Cache writes: $12.50
+Output: $37.50 N/A
+GPT-6 Astra (long context) Data Zone Input: $22
+Cached Input: $2.20
+Cache writes: $27.50
+Cache writes (12hr): N/A
+Output: $82.50 N/A N/A
+GPT-6 Sol (short context) Global Input: $2
+Cached Input: $0.20
+Cache writes: $2.50
+Cache writes (12hr): $5
+Output: $10 Input: $1
+Cached Input: $0.10
+Cache writes: $1.25
+Output: $5 Input: $4
+Cached Input: $0.40
+Cache writes: $5
+Output: $20
+GPT-6 Sol (short context) Data Zone Input: $2.20
+Cached Input: $0.22
+Cache writes: $2.75
+Cache writes (12hr): $5.50
+Output: $11 N/A Input: $4.40
+Cached Input: $0.44
+Cache writes: $5.50
+Output: $22
+GPT-6 Sol (long context) Global Input: $4
+Cached Input: $0.40
+Cache writes: $5
+Cache writes (12hr): N/A
+Output: $15 Input: $2
+Cached Input: $0.20
+Cache writes: $2.50
+Output: $7.50 Input: $8
+Cached Input: $0.80
+Cache writes: $10
+Output: $30
+GPT-6 Sol (long context) Data Zone Input: $4.40
+Cached Input: $0.44
+Cache writes: $5.50
+Cache writes (12hr): $11
+Output: $16.50 N/A Input: $8.80
+Cached Input: $0.88
+Cache writes: $11
+Output: $33
+GPT-6 Luna (short context) Global Input: $0.10
+Cached Input: $0.01
+Cache writes: $0.125
+Cache writes (12hr): $0.25
+Output: $0.50 Input: $0.05
+Cached Input: $0.01
+Cache writes: $0.07
+Output: $0.25 N/A
+GPT-6 Luna (short context) Data Zone Input: $0.11
+Cached Input: $0.011
+Cache writes: $0.138
+Cache writes (12hr): $0.28
+Output: $0.55 N/A N/A
+GPT-6 Luna (long context) Global Input: $0.20
+Cached Input: $0.02
+Cache writes: $0.25
+Cache writes (12hr): N/A
+Output: $0.75 Input: $0.10
+Cached Input: $0.01
+Cache writes: $0.13
+Output: $0.38 N/A
+GPT-6 Luna (long context) Data Zone Input: $0.22
+Cached Input: $0.022
+Cache writes: $0.275
+Cache writes (12hr): $0.55
+Output: $0.83 N/A N/A
+GPT-5.6 Series
+Model Pricing (1M Tokens) Flex Pricing (1M Tokens) Priority Processing (1M Tokens)
+GPT-5.6-sol (short context) Global Input: $4
+Cached Input: $0.40
+Cache writes: $5
+Output: $20 Input: $2
+Cached Input: $0.20
+Cache writes: $2.50
+Output: $10 Input: $8
+Cached Input: $0.80
+Cache writes: $10
+Output: $40
+GPT-5.6-sol (short context) Data Zone Input: $4.40
+Cached Input: $0.44
+Cache writes: $5.50
+Output: $22 N/A Input: $8.80
+Cached Input: $0.88
+Cache writes: $11
+Output: $44
+GPT-5.6-sol (long context) Global Input: $8
+Cached Input: $0.80
+Cache writes: $10
+Output: $30 Input: $4
+Cached Input: $0.40
+Cache writes: $5
+Output: $15 Input: $16
+Cached Input: $1.60
+Cache writes: $20
+Output: $60
+GPT-5.6-sol (long context) Data Zone Input: $8.80
+Cached Input: $0.88
+Cache writes: $11
+Output: $33 N/A Input: $17.60
+Cached Input: $1.76
+Cache writes: $22
+Output: $66
+GPT-5.6-terra (short context) Global Input: $2
+Cached Input: $0.20
+Cache writes: $2.50
+Output: $12 Input: $1
+Cached Input: $0.10
+Cache writes: $1.25
+Output: $6 Input: $4
+Cached Input: $0.40
+Cache writes: $5
+Output: $24
+GPT-5.6-terra (short context) Data Zone Input: $2.20
+Cached Input: $0.22
+Cache writes: $2.75
+Output: $13.20 N/A Input: $4.40
+Cached Input: $0.44
+Cache writes: $5.50
+Output: $26.40
+GPT-5.6-terra (long context) Global Input: $4
+Cached Input: $0.40
+Cache writes: $5
+Output: $18 Input: $2
+Cached Input: $0.20
+Cache writes: $2.50
+Output: $9 Input: $8
+Cached Input: $0.80
+Cache writes: $10
+Output: $36
+GPT-5.6-terra (long context) Data Zone Input: $4.40
+Cached Input: $0.44
+Cache writes: $5.50
+Output: $19.80 N/A Input: $8.80
+Cached Input: $0.88
+Cache writes: $11
+Output: $39.60
+GPT-5.6-luna (short context) Global Input: $0.20
+Cached Input: $0.02
+Cache writes: $0.25
+Output: $1.20 Input: $0.10
+Cached Input: $0.01
+Cache writes: $0.13
+Output: $0.60 N/A
+GPT-5.6-luna (short context) Data Zone Input: $0.22
+Cached Input: $0.03
+Cache writes: $0.28
+Output: $1.32 N/A N/A
+GPT-5.6-luna (long context) Global Input: $0.40
+Cached Input: $0.04
+Cache writes: $0.50
+Output: $1.80 Input: $0.20
+Cached Input: $0.02
+Cache writes: $0.25
+Output: $0.90 Input: $0.80
+Cached Input: $0.08
+Cache writes: $1
+Output: $3.60
+GPT-5.6-luna (long context) Data Zone Input: $0.44
+Cached Input: $0.05
+Cache writes: $0.55
+Output: $1.98 N/A Input: $0.88
+Cached Input: $0.09
+Cache writes: $1.10
+Output: $3.96
+GPT 5.5 Series
+GPT-5.5 delivers advanced reasoning, instruction following, and agentic capabilities for production AI workloads.
+Model Pricing (1M Tokens) Priority Processing (1M Tokens)
+GPT-5.5 Global Input: $5
+Cached Input: $0.50
+Output: $30 Input: $12.50
+Cached Input: $1.25
+Output: $75
+GPT-5.5 Data Zone Input: $5.50
+Cached Input: $0.55
+Output: $33 Input: $13.75
+Cached Input: $1.38
+Output: $82.50
+GPT-5.5 Long Context Global Input: $10
+Cached Input: $1
+Output: $45 N/A
+GPT-5.5 Long Context Data Zone Input: $11
+Cached Input: $1.10
+Output: $49.50 N/A
+GPT 5.4 Series
+Model Pricing (1M Tokens) Priority Processing (1M Tokens) Pricing with Batch API (1M Tokens)
+GPT-5.4 (<272k context length) Global Input: $2.50
+Cached Input: $0.25
+Output: $15 Input: $5
+Cached Input: $0.50
+Output: $30 Input: $1.25
+Cached Input: $0.13
+Output: $7.50
+GPT-5.4 (<272k context length) Data Zone Input: $2.75
+Cached Input: $0.28
+Output: $16.50 Input: $5.50
+Cached Input: $0.55
+Output: $33 N/A
+GPT-5.4 (>272k context length) Global Input: $5
+Cached Input: $0.50
+Output: $22.50 N/A N/A
+GPT-5.4 Pro (<272k context length) Global Input: $30
+Output: $180 N/A N/A
+GPT-5.4 Pro (>272k context length) Global Input: $60
+Output: $270 N/A N/A
+GPT-5.4 mini Global Input: $0.75
+Cached Input: $0.08
+Output: $4.50 Input: $1.50
+Cached Input: $0.15
+Output: $9 Input: $0.38
+Cached Input: $0.04
+Output: $2.25
+GPT-5.4 mini Data Zone Input: $0.83
+Cached Input: $0.09
+Output: $4.95 Input: $1.65
+Cached Input: $0.17
+Output: $9.90 N/A
+GPT-5.4 nano Global Input: $0.20
+Cached Input: $0.02
+Output: $1.25 N/A N/A
+GPT-5.3 Series
+Unifies the frontier coding performance of GPT-5.2-Codex with the reasoning and professional knowledge capabilities of GPT-5.2.
+Model Pricing (1M Tokens) Priority Processing (1M Tokens)
+GPT-5.3 Codex Global Input: $1.75
+Cached Input: $0.18
+Output: $14 N/A
+GPT-5.3 Chat Global Input: $1.75
+Cached Input: $0.18
+Output: $14 N/A
+GPT-5.2
+GPT-5.2 delivers the deep reasoning and expanded context handling necessary for building sophisticated AI agents capable of automating complex, long-running tasks across all business functions.
+Model Pricing (1M Tokens) Priority Processing (1M Tokens)
+GPT-5.2 Codex Global Input: $1.75
+Cached Input: $0.18
+Output: $14 N/A
+GPT-5.2 Global Input: $1.75
+Cached Input: $0.18
+Output: $14 Input: $3.50
+Cached Input: $0.35
+Output: $28
+GPT-5.2 Data Zone Input: $1.93
+Cached Input: $0.20
+Output: $15.40 Input: $3.85
+Cached Input: $0.39
+Output: $30.80
+GPT-5.2-chat latest Global Input: $1.75
+Cached Input: $0.18
+Output: $14 N/A
+GPT-5.2-chat Data Zone Input: $1.93
+Cached Input: $0.20
+Output: $15.40 N/A
+GPT-5.1
+The GPT-5.1 series is built to respond faster to users in a variety of situations with adaptive reasoning, improving latency and cost efficiency across the series by varying thinking time more significantly. This, combined with other tooling improvements, enhanced stepwise reasoning visibility, multimodal intelligence, and enterprise-grade compliance.
+Model Pricing (1M Tokens) Priority Processing (1M Tokens)
+GPT-5.1 Global Input: $1.25
+Cached Input: $0.13
+Output: $10 Input: $2.50
+Cached Input: $0.25
+Output: $20
+GPT-5.1 Data Zone Input: $1.38
+Cached Input: $0.14
+Output: $11 Input: $2.75
+Cached Input: $0.28
+Output: $22
+GPT-5.1-chat Global Input: $1.25
+Cached Input: $0.13
+Output: $10 N/A
+GPT-5.1-codex Global Input: $1.25
+Cached Input: $0.13
+Output: $10 N/A
+GPT-5.1-codex-max Global Input: $1.25
+Cached Input: $0.13
+Output: $10 N/A
+GPT-5.1-codex-mini Global Input: $0.25
+Cached Input: $0.03
+Output: $2 N/A
+GPT-5 series
+Model Pricing (1M Tokens) Priority Processing (1M Tokens) Pricing with Batch API (1M Tokens)
+GPT-5 2025-08-07 Global Input: $1.25
+Cached Input: $0.13
+Output: $10 N/A Input: $0.63
+Cached Input: $0.07
+Output: $5
+GPT-5 Data Zone Input: $1.38
+Cached Input: $0.14
+Output: $11 N/A Input: $0.69
+Cached Input: $0.07
+Output: $5.50
+GPT-5 Pro Global Input: $15
+Output: $120 N/A N/A
+GPT-5 Codex Global Input: $1.25
+Cached Input: $0.13
+Output: $10 N/A N/A
+GPT-5-mini Global Input: $0.25
+Cached Input: $0.03
+Output: $2 N/A N/A
+GPT-5-mini Data Zone Input: $0.28
+Cached Input: $0.03
+Output: $2.20 N/A N/A
+GPT-5-nano Global Input: $0.05
+Cached Input: $0.01
+Output: $0.40 N/A N/A
+GPT-5-nano Data Zone Input: $0.06
+Cached Input: $0.01
+Output: $0.44 N/A N/A
+GPT-5 chat Global Input: $1.25
+Cached Input: $0.13
+Output: $10 N/A N/A
+o3-deep research Global Input: $10
+Cached Input: $2.50
+Output: $40
+o3
+o3 is a powerful reasoning model from the o-series of reasoning models, pushing the frontier across coding, math, science, and visual perception. It excels in complex queries requiring multi-faceted analysis and performs strongly in visual tasks like analyzing images, charts, and graphics. The model features a 200K token context window and has a knowledge cutoff of June 2024.
+Model Pricing (1M Tokens) Pricing with Batch API (1M Tokens)
+o3 2025-04-16 Global Input: $2
+Cached Input: $0.50
+Output: $8 Input: $1
+Output: $4
+o3 2025-04-16 Data Zone Input: $2.20
+Cached Input: $0.55
+Output: $8.80 Input: $1.10
+Output: $4.40
+o3 2025-04-16 Regional Input: $2.20
+Cached Input: $0.55
+Output: $8.80 N/A
+o4-mini
+o4-mini is a compact, efficient, and cost-effective reasoning model from OpenAI's o-series. It excels in math, coding, and visual tasks. The model features a 200K token context window and has a knowledge cutoff of June 2024.
+Model Pricing (1M Tokens) Pricing with Batch API (1M Tokens)
+o4-mini 2025-04-16 Global Input: $1.10
+Cached Input: $0.28
+Output: $4.40 Input: $0.55
+Output: $2.20
+o4-mini 2025-04-16 Data Zone Input: $1.21
+Cached Input: $0.31
+Output: $4.84 Input: $0.61
+Output: $2.42
+o4-mini 2025-04-16 Regional Input: $1.21
+Cached Input: $0.31
+Output: $4.84 N/A
+GPT-4.1 series
+GPT-4.1 series is a highly advanced general-purpose model with extensive world knowledge and an enhanced ability to understand user intent, making it particularly adept at creative tasks and agentic planning. The series features a 1 million token context window and has a knowledge cutoff of June 2024.
+Model Standard Pricing (1M Tokens) Priority Processing (1M Tokens) Pricing with Batch API (1M Tokens)
+GPT-4.1-2025-04-14 Global Input: $2
+Cached Input: $0.50
+Output: $8 Input: $3.50
+Cached Input: $0.88
+Output: $14 Input: $1
+Output: $4
+GPT-4.1-2025-04-14 Data Zone Input: $2.20
+Cached Input: $0.55
+Output: $8.80 Input: $3.85
+Cached Input: $0.97
+Output: $15.40 Input: $1.10
+Output: $4.40
+GPT-4.1-2025-04-14 Regional Input: $2.20
+Cached Input: $0.55
+Output: $8.80 N/A N/A
+GPT-4.1-mini-2025-04-14 Global Input: $0.40
+Cached Input: $0.10
+Output: $1.60 Input: $0.70
+Cached Input: $0.18
+Output: $2.80 Input: $0.20
+Output: $0.80
+GPT-4.1-mini-2025-04-14 Data Zone Input: $0.44
+Cached Input: $0.11
+Output: $1.76 Input: $0.77
+Cached Input: $0.20
+Output: $3.08 Input: $0.22
+Output: $0.88
+GPT-4.1-mini-2025-04-14 Regional Input: $0.44
+Cached Input: $0.11
+Output: $1.76 N/A N/A
+GPT-4.1-nano-2025-04-14 Global Input: $0.10
+Cached Input: $0.03
+Output: $0.40 N/A Input: $0.05
+Output: $0.20
+GPT-4.1-nano-2025-04-14 Data Zone Input: $0.11
+Cached Input: $0.03
+Output: $0.44 N/A Input: $0.06
+Output: $0.22
+GPT-4.1-nano-2025-04-14 Regional Input: $0.11
+Cached Input: $0.03
+Output: $0.44 N/A N/A
+Sora 2
+Sora 2 Global Portrait: 720x1280
+Landscape: 1280x720 $0.10
+Model Pricing (1M Tokens) Pricing with Batch API (1M Tokens)
+Image-2.5-flare Global Input Text: $5
+Cached Input Text: $1.25
+Input Image: $8
+Cached Input Image: $2
+Output Image: $30 N/A
+Image-2.5-sunburst Global Input Text: $5
+Cached Input Text: $1.25
+Input Image: $8
+Cached Input Image: $2
+Output Image: $30 N/A
+GPT-Image-2 Global Input Text: $5
+Cached Input Text: $1.25
+Input Image: $8
+Cached Input Image: $2
+Output Image: $30 N/A
+GPT-Image-1.5 Global Input Text: $5
+Cached Input Text: $1.25
+Input Image: $8
+Cached Input Image: $2
+Output Text: $10
+Output Image: $32 N/A
+GPT-Image-1.5 Data Zone Input Text: $5.50
+Cached Input Text: $1.38
+Input Image: $8.80
+Cached Input Image: $2.20
+Output Text: $11
+Output Image: $35.20 N/A
+GPT-Image-1-mini Global Input Text: $2
+Cached Input Text: $0.20
+Input Image: $2.50
+Cached Input Image: $0.25
+Output Image: $8 N/A
+GPT-Image-1 Global Input Text: $5
+Cached Input Text: $1.25
+Input Image: $10
+Cached Input Image: $2.50
+Output Image: $40
+GPT-Image-1 Regional Input Text: $5.50
+Cached Input Text: $1.25
+Input Image: $11
+Cached Input Image: $2.50
+Output Image: $44
+GPT-Image-1 Data Zone Input Text: $5.50
+Input Image: $11
+Output Image: $44
+GPT-4.5
+GPT-4.5-preview is the latest general purpose model with deep world knowledge and better understanding of user intent that makes it good at creative tasks and agentic planning. The model has 128K context and an October 2023 knowledge cutoff.
+o1
+o1 is the new reasoning model series for complex tasks. The model has 200K context and an October 2023 knowledge cutoff.
+Model Pricing (1M Tokens) Pricing with Batch API (1M Tokens)
+o1 2024-12-17 Global Input: $15
+Cached Input: $7.50
+Output: $60 N/A
+o1 2024-12-17 US/EU – Data Zones Input: $16.50
+Cached Input: $8.25
+Output: $66 N/A
+o1 2024-12-17 Regional Input: $16.50
+Cached Input: $8.25
+Output: $66 N/A
+o1 preview 2024-09-12 Global Input: N/A
+o1 preview 2024-09-12 US/EU – Data Zones Input: $16.50
+Cached Input: $8.25
+Output: $66 N/A
+o1 preview 2024-09-12 Regional Input: N/A
+o3 Mini
+The o3 mini is the updated version of o1 mini model. o3-mini is a fast, cost-efficient reasoning model tailored to coding, math, and science use cases.
+The o3-mini model now boasts an expanded context input window of 200K tokens and a maximum output of 100K tokens, providing ample space for complex and detailed responses. The o1 mini model has 128K context input. Both o3 and o1 models have a knowledge cutoff of October 2023.
+Model Pricing (1M Tokens) Pricing with Batch API (1M Tokens)
+o3 mini 2025-01-31 Global Input: $1.10
+Cached Input: $0.55
+Output: $4.40 Input: $0.55
+Output: $2.20
+o3 mini 2025-01-31-US/EU – Data Zones Input: $1.21
+Cached Input: $0.605
+Output: $4.84 Input: $0.605
+Output: $2.42
+o3 mini 2025-01-31 Regional Input: $1.21
+Cached Input: $0.605
+Output: $4.84 N/A
+o1-mini 2024-09-12 Global Input: $1.10
+Cached Input: $0.55
+Output: $4.40 N/A
+o1-mini 2024-09-12 US/EU – Data Zones Input: $1.21
+Cached Input: $0.605
+Output: $4.84 N/A
+o1-mini 2024-09-12 Regional Input: $1.21
+Cached Input: $0.605
+Output: $4.84 N/A
+gpt-oss-120b offers a high-performing, open and controllable LLM—blending frontier reasoning skills with enterprise-grade flexibility and deployment autonomy.
+Model Pricing (1M Tokens)
+gpt-oss-120b Input: $0.15
+Output: $0.60
+GPT-Live Global $3/per 1 unit hour
+GPT-Live Data Zone $3.30/per 1 unit hour
+GPT-realtime and GPT-audio models are now available via Azure AI Foundry and Azure OpenAI Service, enabling high-fidelity, low-latency voice interactions for production-grade applications. Additional audio models include GPT-4o, transcribe mini, and mini-tts, which deliver advanced speech-to-text and text-to-speech capabilities with emotionally expressive voices, customizable outputs, and superior …
+Model Pricing (1M Tokens) Pricing with Batch API (1M Tokens)
+GPT-Realtime-2.1 Global Text
+Input: $4
+Cached Input: $0.40
+Output: $24
+Input: $32
+Cached Input: $0.40
+Output: $64
+Input: $5
+Cached Input: $0.50
+GPT-Realtime 2.1 Data Zone Text
+Input: $4.40
+Cached Input: $0.44
+Output: $26.40
+Input: $35.20
+Cached Input: $0.44
+Output: $70.40
+Input: $5.50
+Cached Input: $0.55
+GPT-Realtime 2.1 mini Global Text
+Input: $0.60
+Cached Input: $0.06
+Output: $2.40
+Input: $10
+Cached Input: $0.30
+Output: $20
+Input: $0.80
+Cached Input: $0.08
+GPT-Realtime 2.1 mini Data Zone Text
+Input: $0.66
+Cached Input: $0.07
+Output: $2.64
+Input: $11
+Cached Input: $0.33
+Output: $22
+Input: $0.88
+Cached Input: $0.09
+GPT-Realtime-2 Global Text
+Input: $4
+Cached Input: $0.40
+Output: $24
+Input: $32
+Cached Input: $0.40
+Output: $64
+Input: $5
+Cached Input: $0.50
+GPT-Realtime-Translate Global Output: $2.04/hour N/A
+GPT-Realtime-Whisper Global Output: $1.02/hour N/A
+GPT-realtime-1.5 Global Text
+Input: $4
+Cached Input: $0.40
+Output: $16
+Input: $32
+Cached Input: $0.40
+Output: $64
+Input: $5
+Cached Input: $0.50
+GPT-realtime-1.5 Data Zone Text
+Input: $4.40
+Cached Input: $0.44
+Output: $17.60
+Input: $35.20
+Cached Input: $0.44
+Output: $70.40
+Input: $5.50
+Cached Input: $0.55
+GPT-audio-1.5 Global Text
+Input: $2.50
+Output: $10
+Input: $32
+Output: $64
+Input: $4
+Cached Input: $0.40
+Output: $16
+Input: $32
+Cached Input: $0.40
+Output: $64
+Input: $5
+Cached Input: $0.50
+GPT-realtime-mini-2025-12-15 Global Text
+Input: $0.60
+Cached Input: $0.06
+Output: $2.40
+Input: $10
+Cached Input: $0.30
+Output: $20
+Input: $0.80
+Cached Input: $0.08
+Input: $2.50
+Output: $10
+Input: $40
+Output: $80
+GPT-audio-mini-2025-12-15 Global Text
+Input: $0.60
+Output: $2.40
+Input: $10
+Output: $20
+GPT-Transcribe Global $0.27/1 Unit Hour N/A
+GPT-Live-Transcribe Global $1.02/1 Unit Hour N/A
+GPT-4o-Transcribe Text
+Input: $2.50
+Output: $10
+Input: $6
+GPT-4o-transcribe-diarize Text
+Input: $2.50
+Output: $10
+Input: $6
+GPT-4o-mini-transcribe-2025-12-15 Text
+Input: $1.25
+Output: $5
+Input: $3
+GPT-4o-mini-TTS-2025-12-15 Text
+Input: $0.60
+Output: $12
+computer-use-preview Global Input: $3/1M tokens
+Output: $12/1M tokens
+Computer Use (Responses API only) Input: $3/1M tokens
+Output: $12/1M tokens
+File Search Tool Call (Responses API only) $2.50/1K tool calls
+File Search* $0.11/GB of vector-storage per day (1 GB free)
+Code Interpreter** $0.033/session
+*GB refers to binary gigabytes, where 1 gb is 2^30 bytes.
+**If your assistant calls Code Interpreter simultaneously in two different threads, this would create two Code Interpreter sessions (2 * $0.033). Each session is active by default for one hour, which means that you would only pay this fee once if your user keeps giving instructions to Code Interpreter in the same thread for up to one hour.
+Inference cost (input and output) varies based on the GPT model used with each Assistant. If your assistant calls Code Interpreter simultaneously in two different threads, this would create two Code Interpreter sessions (2 * $0.033). Each session is active by default for one hour, which means that the price is for up to one hour of giving instructions to Code Interpreter in the same thread.
+Featured in the Realtime API, the GPT-4o-Realtime-Preview supports multilingual speech-to-speech capabilities. Optimized for real-time, low-latency conversations, it enables natural interactions with minimal delay, ideal for chatbots and conversational AI. GPT-4o is the comprehensive, more powerful version designed for complex tasks, while GPT-4o Mini is a smaller, more affordable option ideal for …
+Model Pricing (1M Tokens)
+GPT-4o-Realtime-Preview-2024-12-17-Global Text
+Input: $5
+Cached Input: $2.50
+Output: $20
+Input: $40
+Cached Input: $2.50
+Output: $80
+GPT-4o-Realtime-Preview-2024-12-17-US/EU – Data Zones Text
+Input: $5.50
+Cached Input: $2.75
+Output: $22
+Input: $44
+Cached Input: $2.75
+Output: $88
+GPT-4o-Realtime-Preview-2024-12-17-Regional Text
+Input: $5.50
+Cached Input: $2.75
+Output: $22
+Input: $44
+Cached Input: $2.75
+Output: $88
+GPT-4o-Mini-Realtime-Preview-2024-12-17-Global Text
+Input: $0.60
+Cached Input: $0.30
+Output: $2.40
+Input: $10
+Cached Input: $0.30
+Output: $20
+GPT-4o-Mini-Realtime-Preview-2024-12-17-US/EU – Data Zones Text
+Input: $0.66
+Cached Input: $0.33
+Output: $2.64
+Input: $11
+Cached Input: $0.33
+Output: $22
+GPT-4o-Mini-Realtime-Preview-2024-12-17-Regional Text
+Input: $0.66
+Cached Input: $0.33
+Output: $2.64
+Input: $11
+Cached Input: $0.33
+Output: $22
+GPT-4o-Realtime-Preview-2024-10-01-Global Text
+Input: $5
+Cached Input: $2.50
+Output: $20
+Input: $100
+Cached Input: $20
+Output: $200
+GPT-4o-Realtime-Preview-2024-10-01-US/EU – Data Zones Text
+Input: $5.50
+Cached Input: $2.75
+Output: $22
+Input: $110
+Cached Input: $22
+Output: $220
+GPT-4o-Realtime-Preview-2024-10-01-Regional Text
+Input: $5.50
+Cached Input: $2.75
+Output: $22
+Input: $110
+Cached Input: $22
+Output: $220
+Featured in the Chat Completions API, the GPT 4o-Audio-Preview model processes and generates audio content. It supports advanced features like speech recognition and audio synthesis, ideal for asynchronous speech interactions and sentiment analysis. GPT-4o is the comprehensive, more powerful version designed for complex tasks, while GPT-4o Mini is a smaller, more affordable option ideal for simple …
+Model Pricing (1M Tokens)
+GPT-4o-Audio-Preview-2024-12-17-Global Text
+Input: $2.50
+Output: $10
+Input: $40
+Output: $80
+GPT-4o-Audio-Preview-2024-12-17-US/EU – Data Zones Text
+Input: $2.75
+Output: $11
+Input: $44
+Output: $88
+GPT-4o-Audio-Preview-2024-12-17-Regional Text
+Input: $2.75
+Output: $11
+Input: $44
+Output: $88
+GPT-4o-Mini-Audio-Preview-2024-12-17-Global Text
+Input: $0.15
+Output: $0.60
+Input: $10
+Output: $20
+GPT-4o-Mini-Audio-Preview-2024-12-17-US/EU – Data Zones Text
+Input: $0.165
+Output: $0.66
+Input: $11
+Output: $22
+GPT-4o-Mini-Audio-Preview-2024-12-17-Regional Text
+Input: $0.165
+Output: $0.66
+Input: $11
+Output: $22
+GPT-4o
+GPT-4o is the most advanced multimodal model that’s faster and cheaper than GPT-4 Turbo with stronger vision capabilities. The model has 128K context and an October 2023 knowledge cutoff.
+Model Pricing (1M Tokens) Pricing with Batch API (1M Tokens)
+GPT-4o-2024-1120 Global Input: $2.50
+Cached Input: $1.25
+Output: $10 Input: $1.25
+Output: $5
+GPT-4o-2024-1120 US/EU – Data Zones Input: $2.75
+Cached Input: $1.375
+Output: $11 Input: N/A
+GPT-4o-2024-1120 Regional Input: $2.75
+Cached Input: $1.375
+Output: $11 N/A
+GPT-4o-2024-08-06 Global Input: $2.50
+Cached Input: $1.25
+Output: $10 Input: $1.25
+Output: $5
+GPT-4o-2024-08-06 US/EU – Data Zones Input: $2.75
+Cached Input: $1.375
+Output: $11 Input: $1.375
+Output: $5.50
+GPT-4o-2024-08-06 Regional Input: $2.75
+Cached Input: $1.375
+Output: $11 N/A
+GPT-4o-2024-0513 Global Input: $5
+Output: $15 Input: $2.50
+Output: $7.50
+GPT-4o-2024-0513 US/EU – Data Zones Input: $5.50
+Output: $16.50 N/A
+GPT-4o-2024-0513 Regional Input: $5.50
+Output: $16.50 N/A
+GPT-4o mini
+GPT-4o mini is the most cost-efficient small model, and has vision capabilities. The model has 128K context and an October 2023 knowledge cutoff.
+Model Pricing (1M Tokens) Pricing with Batch API (1M Tokens)
+GPT-4o-mini-0718 Global Input: $0.15
+Cached Input: $0.075
+Output: $0.60 Input: $0.075
+Output: $0.30
+GPT-4o-mini-0718 US/EU – Data Zones Input: $0.165
+Cached Input: $0.083
+Output: $0.66 Input: N/A
+GPT-4o-mini-0718 Regional Input: $0.165
+Cached Input: $0.083
+Output: $0.66 N/A
+GPT-6 Sol (short context) Global 15 $1 $260 $2,652
+GPT-6 Sol (short context) Data Zone 15 $1.10 $286 $2,916
+GPT-6 Astra (short context) Global 15 $1 $260 $2,652
+GPT-6 Astra (short context) Data Zone 15 $1.10 $286 $2,916
+GPT-5.6-sol (short context) Global 15 $1 $260 $2,652
+GPT-5.6-sol (short context) Data Zone 15 $1.10 $286 $2,916
+GPT-5.6 Sol (Short Context) Regional 50 $2 $286 $2,916
+GPT-5.6-terra (short context) Global 15 $1 $260 $2,652
+GPT-5.6-terra (short context) Data Zone 15 $1.10 $286 $2,916
+GPT-5.6 Terra (Short Context) Regional 50 $2 $286 $2,916
+GPT-5.5 Global 15 $1 $260 $2,652
+GPT-5.5 Data Zone 15 $1.10 $286 $2,916
+GPT-5.5 Regional 50 $2 $286 $2,916
+GPT-5.4 (<272k context length) Global 15 $1 $260 $2,652
+GPT-5.4 (<272k context length) Data Zone 15 $1.10 $286 $2,916
+GPT-5.4 (<272k context length) Regional 50 $2 $286 $2,916
+GPT-5.3 Codex Global 15 $1 $260 $2,652
+GPT-5.3 Codex Data Zone 15 $1.10 $286 $2,916
+GPT-5.3 Codex Regional 50 $2 $286 $2,916
+GPT-5.2 Codex Global 15 $1 $260 $2,652
+GPT-5.2 Codex Data Zone 15 $1.10 $286 $2,916
+GPT-5.2 Codex Regional 50 $2 $286 $2,916
+GPT-5.2 Global 15 $1 $260 $2,652
+GPT-5.2 Data Zones 15 $1.10 $286 $2,916
+GPT-5.2 Regional 50 $2 $286 $2,916
+GPT-5.1 Codex Global 15 $1 $260 $2,652
+GPT-5.1 Codex Data Zones 15 $1.10 $286 $2,916
+GPT-5.1 Codex Regional 50 $2 $286 $2,916
+GPT-5.1 Global 15 $1 $260 $2,652
+GPT-5.1 Data Zones 15 $1.10 $286 $2,916
+GPT-5.1 Regional 50 $2 $286 $2,916
+GPT-5-mini Global 15 $1 $260 $2,652
+GPT-5-mini Data Zones 15 $1.10 $286 $2,916
+GPT-5-mini Regional 50 $2 $286 $2,916
+GPT-5 Global 15 $1 $260 $2,652
+GPT-5 Data Zones 15 $1.10 $286 $2,916
+GPT-5 Regional 50 $2 $286 $2,916
+GPT-4.1 Global 15 $1 $260 $2,652
+GPT-4.1 Data Zones 15 $1.10 $286 $2,916
+GPT-4.1 Regional 50 $2 $286 $2,916
+GPT-4.1-mini Global 15 $1 $260 $2,652
+GPT-4.1-mini US/EU Data Zones 15 $1.10 $286 $2,916
+GPT-4.1-mini Regional 25 $2 $286 $2,916
+GPT-4.1-nano Global 15 $1 $260 $2,652
+GPT-4.1-nano US/EU Data Zones 15 $1.10 $286 $2,916
+GPT-4.1-nano Regional 25 $2 $286 $2,916
+o3-mini Global 15 $1 $260 $2,652
+o3-mini US/EU Data Zones 15 $1.10 $286 $2,916
+o3-mini Regional 25 $2 $286 $2,916
+o3 Global 15 $1 $260 $2,652
+o3 US/EU Data Zones 15 $1.10 $286 $2,916
+o3 Regional 50 $2 $286 $2,916
+o4-mini Global 15 $1 $260 $2,652
+o4-mini US/EU Data Zones 15 $1.10 $286 $2,916
+o4-mini Regional 25 $2 $286 $2,916
+GPT-4o Global 15 $1 $260 $2,652
+GPT-4o US/EU Data Zones 15 $1.10 $286 $2,916
+GPT-4o Regional 50 $2 $286 $2,916
+Fine-Tuned GPT-4o-Regional 50 $2 $286 $2,916
+GPT-4o Mini Global 15 $1 $260 $2,652
+GPT-4o Mini US/EU Data Zones 15 $1.10 $286 $2,916
+GPT-4o Mini Regional 25 $2 $286 $2,916
+Fine-Tuned GPT-4o-Mini Regional 25 $2 $286 $2,916
+o4-mini (Reinforcement fine-tuning) Regional Input: $1.21/1M tokens
+Output: $4.84/1M tokens
+Training: $110/hour
+Hosting: $1.7/hour
+GPT-4o: $2.75/1M tokens
+o3-mini: $1.21/1M tokens
+GPT-4o: $1.375/1M tokens
+o3-mini: $0.605/1M tokens
+GPT-4o: $11/1M tokens
+o3-mini: $4.84/1M tokens
+Global Input: $1.10/1M tokens
+Output: $4.40/1M tokens
+Training: $100/hour
+Hosting: $1.7/hour
+GPT-4o: $2.75/1M tokens
+o3-mini: $1.21/1M tokens
+GPT-4o: $1.375/1M tokens
+o3-mini: $0.605/1M tokens
+GPT-4o: $11/1M tokens
+o3-mini: $4.84/1M tokens
+Developer Input: $1.10/1M tokens
+Cached Input: $0.275/1M tokens
+Output: $4.40/1M tokens
+Training: $50/hour
+GPT-4.1 Regional Input: $2.20/1M tokens
+Cached Input: $0.55/1M tokens
+Output: $8.80/1M tokens
+Training: $27.5/1M tokens
+Hosting: $1.7/hour
+Global Input: $2/1M tokens
+Cached Input: $0.50/1M tokens
+Output: $8/1M tokens
+Training: $25/1M tokens
+Hosting: $1.7/hour
+Developer Input: $2/1M tokens
+Cached Input: $0.50/1M tokens
+Output: $8/1M tokens
+Training: $12.50/1M tokens
+GPT-4.1-mini Regional Input: $0.44/1M tokens
+Cached Input: $0.11/1M tokens
+Output: $1.76/1M tokens
+Training: $5.5/1M tokens
+Hosting: $1.7/hour
+Global Input: $0.40/1M tokens
+Cached Input: $0.10/1M tokens
+Output: $1.60/1M tokens
+Training: $5/1M tokens
+Hosting: $1.7/hour
+Developer Input: $0.40/1M tokens
+Cached Input: $0.10/1M tokens
+Output: $1.60/1M tokens
+Training: $2.50/1M tokens
+GPT-4.1-nano Regional Input: $0.11/1M tokens
+Cached Input: $0.028/1M tokens
+Output: $0.44/1M tokens
+Training: $1.7/1M tokens
+Hosting: $1.7/hour
+Global Input: $0.10/1M tokens
+Cached Input: $0.025/1M tokens
+Output: $0.40/1M tokens
+Training: $1.5/1M tokens
+Hosting: $1.7/hour
+Developer Input: $0.10/1M tokens
+Cached Input: $0.025/1M tokens
+Output: $0.40/1M tokens
+Training: $0.75/1M tokens
+GPT-4o-2024-08-06 Regional Input: N/A/1M tokens
+Cached Input: N/A/1M tokens
+Output: N/A/1M tokens
+Training: N/A/1M tokens
+Global Input: N/A/1M tokens
+Cached Input: N/A/1M tokens
+Output: N/A/1M tokens
+Training: N/A/1M tokens
+Developer Training: N/A/1M tokens
+GPT-4o-mini Regional Input: N/A/1M tokens
+Cached Input: N/A/1M tokens
+Output: N/A/1M tokens
+Training: N/A/1M tokens
+Global Input: N/A/1M tokens
+Cached Input: N/A/1M tokens
+Output: N/A/1M tokens
+Training: N/A/1M tokens
+Developer Training: N/A/1M tokens
+GPT-3.5-Turbo (16K) Regional Input: N/A/1M tokens
+Output: N/A/1M tokens
+Training: N/A/1M tokens
+GPT OSS 20B Regional Input: $0.07/1M tokens
+Output: $0.3/1M tokens
+Training: $3.60/1M tokens
+Hosting: $0.3/hour
+Data Zone Input: $0.08/1M tokens
+Output: $0.4/1M tokens
+Training: $4/1M tokens
+Hosting: $0.4/hour
+Models Quality Resolution Price (per 100 images)
+Dall-E-3 Standard 1024 * 1024 $4.40
+Standard 1024 * 1792,
+1792 * 1024 $8.80
+Dall-E-3 HD 1024 * 1024 $8.80
+HD 1024 * 1792,
+1792 * 1024 $13.20
+Dall-E-2 Standard 1024 * 1024 $2
+Models Per 1,000 tokens
+Ada $0.00011
+Ada DataZone $0.00011
+text-embedding-3-large $0.000143
+text-embedding-3-large DataZone $0.000143
+text-embedding-3-small $0.000022
+text-embedding-3-small DataZone $0.000022
+Models Context Input (Per 1M Tokens) Output (Per 1M Tokens)
+GPT-3.5-Turbo-0301 4K $1.50 $2
+GPT-3.5-Turbo-0613 4K $1.50 $2
+GPT-3.5-Turbo-0613 16K $3 $4
+GPT-3.5-Turbo-1106 16K N/A N/A
+GPT-3.5-Turbo-0125 16K $0.55 $1.65
+GPT-3.5-Turbo-Instruct 4K $1.65 $2.20
+GPT-4-Turbo 128K $11 $33
+GPT-4-Turbo-Vision 128K N/A N/A
+GPT-4 8K $30 $60
+GPT-4 32K $60 $120
+Get free cloud services and a $200 credit to explore Azure for 30 days.

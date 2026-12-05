@@ -1,0 +1,35 @@
+> Fetch the complete documentation index at: https://docs.ai21.com/llms.txt
+Built on the novel Mamba-Transformer architecture, these highly efficient and powerful models push the boundaries of AI. They deliver unmatched speed and quality and feature the longest context window (256K tokens) among open models.
+> [card] Jamba2 Mini
+> Jamba2 Mini blends efficiency and steerability into a 12B-active parameters model, delivering reliable output on core enterprise workflows.
+> [card] Jamba2 3B
+> Jamba2 3B packs reliability and steerability into a compact 3B model, powering on-device applications and supporting agentic systems.
+> With a 256K context window, Jamba excels on the kinds of use cases enterprises rely on in their workflows, from analyzing lengthy documents to enhancing RAG workflows at the retrieval stage. And due to its efficiency-optimized hybrid architecture, it can do all this at a lower cost than competitors.
+Jamba models officially support 9 languages:
+| Jamba Large | 398B parameters (94B active) | 256K | 1.7 | 2025-07 | `jamba-large` |
+| Jamba Mini | 52B parameters (12B active) | 256K | 2 | 2026-01 | `jamba-mini` |
+| Jamba 3B | 3B parameters | 256K | 2 | 2026-01 | N/A |
+Engineers and data scientists at AI21 labs created the model to help developers and businesses leverage AI to build real-world products with tangible value. The Jamba model family supports multi-language and zero-shot instruction-following.
+* **Organization developing model:** AI21 Labs
+* **Knowledge cutoff date** August 22nd, 2024
+* **Contact:** [info@ai21.com](mailto:info@ai21.com)
+* `jamba-large` currently points to `jamba-large-1.7-2025-07`
+* `jamba-mini` currently points to `jamba-mini-2-2026-01`
+* `jamba-large-1.7` points to `jamba-large-1.7-2025-07`
+* `jamba-mini-2` points to `jamba-mini-2-2026-01`
+| Jamba Mini 1.7 | 2025-07 | `jamba-mini-1.7-2025-08` | 2026-02-01 |
+| Jamba Large 1.6 | 2025-03 | `jamba-large-1.6-2025-03` | 2025-08-03 |
+| Jamba Mini 1.6 | 2025-03 | `jamba-mini-1.6-2025-03` | 2025-08-03 |
+| Jamba Large 1.5 | 2024-08 | `jamba-large-1.5-2024-08` | 2025-05-06 |
+| Jamba Mini 1.5 | 2024-08 | `jamba-mini-1.5-2024-08` | 2025-05-06 |
+* [**SOC 2 compliance**](https://www.ai21.com/blog/soc-2-report)
+* **ISO 27001, ISO 27017, and ISO 27018 certifications**
+* [**Trust Center**](https://trust.ai21.com/?_gl=1*l2aasw*_gcl_aw*R0NMLjE3NDMzMTc1MTkuQ2owS0NRand0SjZfQmhEV0FSSXNBR2FubUtleDU5blZFaW9lRWctVG5HQno3Q092d2RoSUluVWpUdURPRWR1My1BdlBhRURGcWY0LVFzY2FBaFduRUFMd193Y0I.*_gcl_au*MTgyMTk2NzA0MS4xNzQyMjg0MjU3)
+AI21 Labs is on a mission to supercharge human productivity with machines working alongside humans as thought partners, thereby promoting human welfare and prosperity. To deliver its promise, this technology must be deployed and used in a responsible and sustainable way, taking into consideration potential risks, including malicious use by bad actors, accidental misuse, and broader societal harms. …
+AI21 provides open access to Jamba that can be used to power a large variety of useful applications. We believe it is important to ensure that this technology is used in a responsible way, while allowing developers the freedom they need to experiment rapidly and deploy solutions at scale. Overall, we view the safe implementation of this technology as a partnership and collaboration between AI21 an …
+In order to use Jamba, you are required to comply with our [Terms of Service](https://lp.ai21.com/hubfs/resources/AI21-Models-Terms-of-Service.pdf?_gl=1*jr1jnx*_gcl_au*MTg4MDYzNjU4MC4xNzM0NTA4MjE4) and with the following [Usage Guidelines](https://docs.ai21.com/docs/responsible-use-1.md#usage-guidelines).
+Please check these usage guidelines periodically, as they may be updated from time to time. For any questions, clarifications or concerns, please contact [safety@ai21.com.](mailto:safety@ai21.com)
+* **Recency:** Jamba was trained on a dataset created in March 2024, and therefore has no knowledge of events that have occurred after that date. We update our models regularly to keep them as current as possible, but there are notable gaps and inaccuracies in responses as a result of this lack of recency.
+Access Jamba via the [AI21 Studio API](https://docs.ai21.com/reference/jamba-1-6-api-ref.md) or [deploy privately](https://docs.ai21.com/docs/self-deployment).\
+See our [Quick Start Guide](https://docs.ai21.com/docs/sdk.md) for integration steps, SDKs, and sample code.\
+Explore Jamba in action on the [AI21 Studio Playground](https://studio.ai21.com/v2?tab=jamba_playground).

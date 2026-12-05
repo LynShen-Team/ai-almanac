@@ -1,0 +1,16 @@
+2月28日起，日日新大模型全面降价，个别模型百万tokens调用量不超过1元，欢迎广大用户前来调用！
+千tokens：1 千tokens = 1000 tokens，调用模型服务时根据实际的输入和输出tokens数量收费。
+输入字符数：中文单字、单个英文字母以及标点符号均算做1个字符。
+调用速率限制：后付费模式下使用模型服务默认调用规格，不同模型服务的调用速率限制可能不同。客户在1分钟内的请求量和消耗的token数量，不能超过默认调用规格中的RPM和TPM，任意一项有超出，则超出部分的请求将会失败，请求失败错误码为429。
+实现图片、文本、视频能力的原生统一提供多款不同参数量、不同上下文窗口长度能力强大的融合模态模型，适配各类应用场景。性能顶尖，超越GPT-4o。
+SenseNova-V6.5-Pro模型调用 输入tokens 0.003元/千tokens 输出tokens 0.009元/千tokens
+SenseNova-V6.5-Turbo模型调用 输入tokens 0.0015元/千tokens 输出tokens 0.0045元/千tokens
+SenseNova-V6-Pro模型调用 输入tokens 0.003元/千tokens 输出tokens 0.009元/千tokens
+SenseNova-V6-Turbo模型调用 输入tokens 0.0015元/千tokens 输出tokens 0.0045元/千tokens
+SenseNova-V6-Reasoner模型调用 输入tokens 0.004元/千tokens 输出tokens 0.016元/千tokens
+SenseNova-V6-Omni模型调用 分钟 0.2元/分钟
+SenseChat-Vision模型调用 输入tokens 0.01元/千tokens 输出tokens 0.06元/千tokens
+SenseNova-Audio-Fusion-0603模型调用 输入字符数 3.5元/万字符
+nova-tts-1模型调用 输入字符数 限时免费体验
+SenseChat-Character-Pro模型调用 输入tokens、输出tokens 0.015元/千tokens
+SenseChat-Character模型调用 输入tokens、输出tokens 0.012元/千tokens

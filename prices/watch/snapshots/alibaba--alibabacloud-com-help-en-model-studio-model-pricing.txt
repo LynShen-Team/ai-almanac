@@ -1,4 +1,4 @@
-Updated at: 2026-11-27 07:02:58
+Updated at: 2026-12-05 03:32:51
 Some models support context caching (Explicit Cache and implicit cache). Input tokens that hit the cache and tokens used to create an Explicit Cache are billed at unit prices different from standard input (for example, Explicit Cache creation is billed at 125% of the standard input unit price, and cache hits are billed at 10%). The input unit prices in the price tables of this page do not include  …
 In the billing ranges, K indicates 1,000 and M indicates 1,000,000. For example, 128K means 128,000 tokens, 256K means 256,000 tokens, and 1M means 1,000,000 tokens.
 For example, a model has two billing ranges: 0 < Token ≤ 32K and 32K < Token ≤ 128K. If the input is 100K tokens, since the value falls in the second range (32K < 100K ≤ 128K), all tokens are billed at the unit price of the second tier.
@@ -147,7 +147,6 @@ Current capabilities are equivalent to qwen3.7-flash-2026-07-15
 0<Token≤32K
 $0.030
 $0.130
-1 million Tokens
 32K<Token≤256K
 $0.100
 $0.400
@@ -158,7 +157,6 @@ qwen3.7-flash-2026-07-15
 0<Token≤32K
 $0.030
 $0.130
-1 million Tokens
 32K<Token≤256K
 $0.100
 $0.400
@@ -332,6 +330,14 @@ $0.087
 $0.144
 $7.742
 $23.367
+Qwen4
+Factors that affect billing: If the model supports Batch calls, the unit prices of both input and output tokens are billed at 50% of the real-time inference price; if the model supports context caching, only input tokens enjoy a discount. The two cannot take effect at the same time.
+Validity: Within 90 days from the date of Model Studio activation/model release/application approval (whichever is later)
+qwen4-35b-a3b
+0<Token≤1M
+$0.06
+$0.36
+1 million Tokens
 Qwen3.8
 Validity: Within 90 days from the date of Model Studio activation/model release/application approval (whichever is later)
 qwen3.8-2.4t-a95b
@@ -372,6 +378,7 @@ qwen3.5-35b-a3b
 0<Token≤256K
 $0.25
 $2
+Validity: Within 90 days from the date of Model Studio activation/model release/application approval (whichever is later)
 qwen2-vl-72b-instruct
 $2.294
 $6.881
@@ -607,12 +614,12 @@ $0.14/s
 $0.28/ s
 wan3.0-video
 480P
-Original$0.05/ s (30% off for a limited time)
+$0.05/ s
 30 s
 720P
-Original$0.1/ s (30% off for a limited time)
+$0.1/ s
 1080P
-Original$0.2/ s (30% off for a limited time)
+$0.2/ s
 Wan-T2V
 Different output video resolutions (480P/720P/1080P) have different unit prices; failed requests do not incur fees or consume the free quota.
 Validity: 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later)
@@ -1076,10 +1083,12 @@ $0.5
 $1.4
 1 million Tokens
 The free quota is valid for 90 days from Model Studio activation, model release, or application approval, whichever is later.
+decision-model-preview (retires on December 14, 2026)
 $0.042
 1 million tokens
 Note on decommissioned models: Decommissioned models such as the Qwen2.5 series are no longer available, and their prices cannot be queried. Please use newer models instead.
 On this page （1）
+Qwen4
 Qwen3.8
 Qwen3.6
 Qwen3.5

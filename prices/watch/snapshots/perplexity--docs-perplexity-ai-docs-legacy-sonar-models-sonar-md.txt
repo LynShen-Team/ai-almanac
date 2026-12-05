@@ -1,0 +1,51 @@
+> Legacy Sonar documentation (superseded by the Perplexity Agent API at POST /v1/agent). Learn about the Sonar search model, including its pricing, API usage, and best-fit use cases.
+> **Sonar Chat Completions has been superseded by the [Agent API](https://docs.perplexity.ai/docs/agent-api/quickstart.md) (`POST /v1/agent`).** This page is kept as a legacy reference. Asynchronous Sonar requests are no longer supported; use [background mode](https://docs.perplexity.ai/docs/agent-api/background-mode.md) in the Agent API instead. For ranked web search results with page text and no …
+\$1
+Per 1M Tokens
+\$1
+Per 1M Tokens
+### Price Per 1K Requests
+\$12
+\$8
+\$5
+### 128K context length
+--url https://api.perplexity.ai/v1/sonar \
+url = "https://api.perplexity.ai/v1/sonar"
+"id": "a954f304-9a7a-44f5-9605-152e9f5b1c74",
+"created": 1756485752,
+"prompt_tokens": 9,
+"completion_tokens": 402,
+"total_tokens": 411,
+"input_tokens_cost": 0.0,
+"output_tokens_cost": 0.0,
+"request_cost": 0.005,
+"total_cost": 0.005
+"https://champaignmagazine.com/2025/07/01/ai-by-ai-first-half-of-2025-themes-and-breakthroughs/",
+"title": "AI by AI: First Half of 2025 Themes and Breakthroughs",
+"url": "https://champaignmagazine.com/2025/07/01/ai-by-ai-first-half-of-2025-themes-and-breakthroughs/",
+"date": "2025-07-01",
+"last_updated": "2025-08-29",
+"snippet": "Research published on May 13, 2025, by philosopher Frank Martela suggests AI is approaching conditions for free will, sparking ethical debates."
+"date": "2025-08-28",
+"last_updated": "2025-08-29",
+"title": "Latest AI Breakthroughs and News: June, July, August 2025",
+"date": "2025-08-29",
+"last_updated": "2025-08-29",
+"date": "2025-08-28",
+"last_updated": "2025-08-29",
+"title": "Future of AI: 7 Key AI Trends For 2025 & 2026",
+"date": "2025-08-15",
+"last_updated": "2025-08-29",
+"index": 0,
+"content": "The latest AI research breakthroughs as of mid-2025 include significant advancements across AI models, robotics, quantum computing, and sustainable AI technologies. Key highlights are:\n\n- **GPT-4o**, released in May 2025, integrates real-time speech, vision, text, and memory with near-human expressiveness, enabling a shift from chatbot interfaces to fluid, embodied AI assistants with …
+> > * Prompt Tokens: 9
+> > * Completion Tokens: 402
+> **1. Calculate Input Tokens Cost**
+> 9 tokens ÷ 1,000,000 × \$1 = \$0.000009
+> **2. Calculate Output Tokens Cost**
+> 411 tokens ÷ 1,000,000 × \$1 = \$0.000411
+> **3. Calculate Search Context Cost**
+> 1 request × \$5 ÷ 1,000 = \$0.005
+> **4. Calculate Total Cost**
+> \$0.000009 + \$0.000411 + \$0.005 = \$0.005420
+> > **Total cost for this request: \$0.005420**

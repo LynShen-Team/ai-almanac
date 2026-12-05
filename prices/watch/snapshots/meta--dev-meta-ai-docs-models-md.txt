@@ -1,0 +1,24 @@
+Meta ships seven model lines. [Muse Wonder](https://dev.meta.ai/docs/models#muse-wonder), [Muse Spark](https://dev.meta.ai/docs/models#muse-spark), [Muse Ember](https://dev.meta.ai/docs/models#muse-ember), [Muse Image](https://dev.meta.ai/docs/models#muse-image), [Muse Voice Transcribe](https://dev.meta.ai/docs/models#muse-voice-transcribe), and [Segment Anything Model (SAM)](https://dev.meta.ai/d …
+| Image and video segmentation | [Segment Anything Model](https://dev.meta.ai/docs/models#sam-3) | Text prompt, image, and video | Text (geometry) | [Responses](https://dev.meta.ai/docs/protocols/responses), [Segmentation](https://dev.meta.ai/docs/sam/overview) |
+| `muse-wonder-1.0` | Text, image, video, audio, PDF | Text | 1,048,576 tokens |
+Muse Spark is Meta's model for agentic and coding work at scale, such as multi-step tool loops, software engineering assistants, and long-context reasoning. It comes in three versions, and Muse Spark 1.3 is recommended for new work.
+| `muse-spark-1.3`, `muse-spark-1.2`, `muse-spark-1.1` | Text, image, video, audio, PDF | Text | 1,048,576 tokens |
+| `muse-ember-1.0` | Text, image, video, audio, PDF | Text |
+| `muse-image-1.0` | Text, image | Image |
+Reach Muse Image two ways: the [Responses API](https://dev.meta.ai/docs/protocols/responses) for conversational, multi-turn editing, or the single-shot [`/v1/images/generations`](https://dev.meta.ai/docs/api-reference/images/create-image) and [`/v1/images/edits`](https://dev.meta.ai/docs/api-reference/images/edit-image) endpoints for one-off calls. See the [Image generation](https://dev.meta.ai/do …
+| `muse-voice-transcribe-1.0` | Audio | Text transcript |
+Muse Voice Transcribe is built for real-time speech products: voice agents, meeting and call intelligence, live transcription, dictation, captioning, and high-volume transcription. It supports streaming speaker diarization, native endpointing and voice activity detection, contextual and keyword biasing, 25 evaluated languages with code-switching, and turn-level timestamps.
+Reach Muse Voice Transcribe two ways: the realtime WebSocket endpoint (`wss://api.meta.ai/v1/asr/realtime`) for live audio, or the file endpoint ([`POST /v1/asr/transcribe`](https://dev.meta.ai/docs/api-reference/voice/transcribe)) for a recording you already have.
+SAM 3.1 is Meta's segmentation model on Meta Model API. Give it a short noun phrase such as "yellow school bus" with an image or video, and it returns every match as a box and a pixel-accurate mask. Or mark specific objects with boxes, points, or masks to segment only those objects. One model handles both stills and clips, and in video it follows each object across frames.
+| `sam-3.1` | Text prompt, image, video | Boxes and masks |
+Reach SAM 3.1 over the [Responses API](https://dev.meta.ai/docs/protocols/responses) ([`POST /v1/responses`](https://dev.meta.ai/docs/api-reference/responses/create-response)), and upload clips through the [Files API](https://dev.meta.ai/docs/file-handling) when you segment them more than once. See the [SAM overview](https://dev.meta.ai/docs/sam/overview) to get started.
+Muse Spark Open is the open-weight release of Muse Spark: an 816B-parameter mixture-of-experts model with 42B active parameters. You don't call it over Model API. Download the weights and serve them through a runtime such as SGLang, vLLM, TensorRT-LLM, or llama.cpp, or call it through a hosted inference provider.
+- **[Get the model](https://dev.meta.ai/docs/muse-spark-open/get-the-model)**: download the BF16 or NVFP4 weights.
+base_url="https://api.meta.ai/v1",
+print(response.model_dump_json(indent=2))
+baseURL: 'https://api.meta.ai/v1',
+console.log(JSON.stringify({ object: models.object, data: models.data }, null, 2));
+"https://api.meta.ai/v1/models",
+print(json.dumps(response.json(), indent=2))
+curl -X GET "https://api.meta.ai/v1/models" \
+The response returns models sorted newest-first by creation time, with the model ID as a stable tiebreaker. Each object includes a `created` field — the Unix timestamp in seconds for when the model was added to the registry. `GET /v1/models/{model}` returns the same `created` value for a single model.

@@ -1,0 +1,56 @@
+* **Orchestrator API:** per token, at each model's rates. The [service tier](https://docs.perplexity.ai/docs/orchestrator/models.md#billing) can change token rates on supported OpenAI models. No per-request fees. Requests rejected with a `429` are not billed.
+* **Agent API:** per token, at each model's rates, plus tool fees. Most tools bill per call; `sandbox` bills per started 20-minute block of container time, plus each SDK web search made inside it. The `flex` (0.5×) and `priority` (2×) service tiers change the token rates only for models that list that tier on the [Agent API Models page](https://docs.perplexity.ai/docs/agent-api/models.md). Other m …
+For supported OpenAI models, [service tiers](https://docs.perplexity.ai/docs/orchestrator/models.md#billing) scale token rates by 0.5× for `flex` and 2× for `priority`. The listed rates for `google/gemini-3.7-flash` and `google/gemini-3.8-flash` apply through December 31, 2026. Through December 15, 2026, the Orchestrator API bills `perplexity/deepseek-v4.1-flash` and `perplexity/glm-5.3-flash` at  …
+The listed rates for `google/gemini-3.7-flash` and `google/gemini-3.8-flash` apply through December 31, 2026.
+| **`web_search` (standard)** | \$0.0025 per invocation | Standard web search with `search_type: "web"`. \$2.50 per 1,000 invocations |
+| **`web_search` (Fast Search)** | \$0.001 per invocation | The same tool with `search_type: "fast"`. \$1.00 per 1,000 invocations. See [Fast Search](https://docs.perplexity.ai/docs/search/fast-search.md) |
+| **`image_search`** | \$0.0025 per successful invocation | Finds structured image results with domain, format, and safe-search filters. \$2.50 per 1,000 successful invocations |
+| **`fetch_url`** | \$0.0005 per invocation | Fetches web pages. If the tool uses a model to extract content, you also pay for that model's tokens. |
+| **`people_search`** | \$0.005 per invocation | Looks up professionals, employees, and people. \$5 per 1,000 tool invocations |
+| **`finance_search`** | \$0.005 per invocation | Retrieves financial data and market information. \$5 per 1,000 tool invocations |
+| **`sandbox`** | \$0.03 per 20-minute block | Isolated container for running code during an Agent API request. Billed for each started 20-minute block of container time, measured from the container's start through its last command. The block is a billing unit, not a runtime cap. |
+| **`sandbox` SDK web search** | \$0.001 per invocation | Web searches made with the SDK preinstalled in the sandbox. \$1.00 per 1,000 invocations |
+> Most tool costs are per invocation. `sandbox` is billed per started 20-minute block of container time, plus each SDK web search made inside it. Tool costs are separate from model token costs.
+| API | Price per 1K requests | Description |
+| **Search API** | \$5.00 | Ranked web results as JSON, with page text extracted into each result's `snippet`. No model, no generated answer, no token billing. Filter by domain, language, and date, and bias results by country. |
+| **Search API with [Fast Search](https://docs.perplexity.ai/docs/search/fast-search.md)** | \$1.00 | Lower-latency results in the same response format. Set `search_type: "fast"` |
+Search API cost = successful requests ÷ 1,000 × the price per 1K requests.
+| One `POST /search` with one query, up to 20 results | 1 | \$5.00 ÷ 1,000 = \$0.005 |
+| One `POST /search` with one query and `search_type: "fast"` | 1 | \$1.00 ÷ 1,000 = \$0.001 |
+| One `POST /search` with a `query` array of five queries | 1 | \$0.005 (standard) or \$0.001 (Fast Search) |
+| 10,000 successful standard requests in a month | 10,000 | 10 × \$5.00 = \$50.00 |
+| Monitor type | Price | Price per 1,000 units |
+| Search | \$0.001 per succeeded Search run | \$1 per 1,000 runs |
+| Page | \$0.001 per counted fetched URL in a succeeded Page run | \$1 per 1,000 counted URLs |
+Search and Page cost = (succeeded Search runs + counted fetched URLs from succeeded Page runs) × \$0.001. Failed and skipped Search and Page runs are free.
+The [Context API](https://docs.perplexity.ai/docs/context/quickstart.md) returns the content of web pages you already have URLs for. It costs \$1.00 per 1,000 fetched URLs (\$0.001 per URL). Requests without `criteria` have no token billing.
+> **Billing unit:** each URL in a successful `POST /v1/context` response whose `status.type` is `ok` or `not_modified`, whatever `formats` asks for. Highlights and metadata-only requests with `"formats": []` are billed the same way. URLs that fail are free, including invalid, blocked, empty, and timed-out URLs.
+Context API cost without `criteria` = billable URLs (`ok` or `not_modified`) ÷ 1,000 × \$1.00.
+### Contextualized Embeddings v2
+| Model | Dimensions | Price (\$/1M tokens) | Images (\$/1M tokens) |
+| `pplx-embed-v2-context-0.6b` | 1024 | \$0.02 | \$0.40 |
+| `pplx-embed-v2-context-9b` | 2048 or 1024 | \$0.12 | \$0.42 |
+| Model | Dimensions | Price (\$/1M tokens) |
+| `pplx-embed-v1-0.6b` | 1024 | \$0.004 |
+| `pplx-embed-v1-4b` | 2560 | \$0.03 |
+| Model | Dimensions | Price (\$/1M tokens) |
+| `pplx-embed-context-v1-0.6b` | 1024 | \$0.008 |
+| `pplx-embed-context-v1-4b` | 2560 | \$0.05 |
+Embeddings cost = tokens ÷ 1,000,000 × the model's rate. For example, 40M tokens on `pplx-embed-context-v1-4b` cost 40 × \$0.05 = \$2.00.
+| Model | Price (\$/1M input tokens) | Output tokens | Per-request fee |
+| `pplx-decider-v1.3` | \$0.02 | Free | None |
+| `pplx-decider-flash-v1.3` | \$0.01 | Free | None |
+| `pplx-decider-v1.2` | \$0.02 | Free | None |
+| `pplx-decider-flash-v1.2` | \$0.01 | Free | None |
+> **Aliases:** `pplx-decider-latest` and `perplexity/pplx-decider-latest` select `pplx-decider-v1.3`. `pplx-decider-flash-latest` and `perplexity/pplx-decider-flash-latest` select `pplx-decider-flash-v1.3`. An alias bills at the rate of the model it selects. `pplx-decider-v1.1-27b` is a legacy alias of `pplx-decider-v1-27b`; both bill at \$0.02.
+> **Billing unit:** you pay for input tokens, plus web searches and URL fetches if you set `mode: "web_grounding"`. The `state`, every question, any images, fetched page text, and any search results added to the `state` count as input; the response reports the exact number as `usage.input_tokens`, so you can compute the token cost of a request from the response you already receive. A request with  …
+A request with `mode: "web_grounding"` runs one [Fast Search](https://docs.perplexity.ai/docs/search/fast-search.md) for each of its questions, up to 100, before the model answers. Each search costs \$0.001 (\$1 per 1,000), in addition to input tokens, so at most \$0.10 in searches per request. Questions that produce the same search query share one search.
+When `state` is a page URL, the API also fetches the page before searching. Each successful URL fetch costs \$0.0005; a failed fetch is not billed. One successful fetch and three successful searches cost \$0.0035, plus input tokens.
+* **Not billed:** a search that fails or runs out of time, a question with no text to search, and requests rejected before search: an invalid `mode`, more than 100 questions, a missing or unknown `model`, or a `state` that is not a string, object, or array. A request can be billed for fewer searches than it has questions.
+Token counts: 1 token is about 4 characters of English text. The exact count varies with language and content.
+* Fresh input tokens × the model's input rate ÷ 1,000,000.
+* Cache reads × the model's cache-read rate ÷ 1,000,000.
+* Cache writes × the model's cache-write rate ÷ 1,000,000, if the model charges for writes. Otherwise, use the model's input rate for those tokens.
+* Output tokens × the model's output rate ÷ 1,000,000. Output tokens already include reasoning tokens.
+Use the [model rate](https://docs.perplexity.ai/docs/agent-api/models.md) for the full input size of each call. On supported models, multiply token costs by 0.5 for `flex` or 2 for `priority`. Add each applicable [tool fee](#tool-pricing) once. Service tiers do not change tool fees.
+* [Contact the sales team](https://perplexity.typeform.com/to/m3WnMaG6): ask about custom pricing, dedicated support, and enterprise features.

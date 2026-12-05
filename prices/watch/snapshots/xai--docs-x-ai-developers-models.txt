@@ -25,4 +25,4 @@ Minimum image size: both width and height at least 8 pixels, and at least 512 pi
 Image URLs must use https://, be publicly reachable and download within 5 seconds
 On the Responses API, grok-4.7 always returns reasoning.encrypted_content, even when include does not list it. See Encrypted reasoning content.
 The knowledge cut-off date of Grok 4.7 is May 2026.
-Last updated: November 25, 2026
+Last updated: November 26, 2026

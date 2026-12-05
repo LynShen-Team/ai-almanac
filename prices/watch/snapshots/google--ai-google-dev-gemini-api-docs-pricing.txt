@@ -4,25 +4,9 @@ gemini-4-carbon
 Our most capable reasoning model, built for complex software engineering, deep mathematical and scientific problem solving, high factual accuracy, autonomous multi-step agents, and long-decode generation up to 1M tokens.
 Gemini 4 Carbon is not available on the Free tier. Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding.
 Feature Free Tier Paid Tier, per 1M tokens in USD
-Input price Not available $2.00 through November 30, 2026.
-$4.00 starting December 1, 2026.
-Output price (including thinking tokens) Not available $10.00 through November 30, 2026.
-$20.00 starting December 1, 2026.
-Context caching price Not available $0.10 through November 30, 2026.
-$0.20 starting December 1, 2026.
-Grounding with Google Search* Not available 5,000 free search requests per month (shared across all Gemini 3 and newer models), then $14 per 1,000 requests (subject to a daily cap of 1,500 requests per day).
-Grounding with Google Maps Not available 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000 search queries.
-Gemini 4 Argon
-gemini-4-argon
-Our efficient Gemini 4 frontier reasoning model. It delivers Gemini 4 intelligence with faster responses and lower token spend per turn compared to Gemini 4 Carbon across complex coding, agentic, math, and science tasks.
-Gemini 4 Argon is not available on the Free tier. Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding.
-Feature Free Tier Paid Tier, per 1M tokens in USD
-Input price Not available $2.00 through November 30, 2026.
-$4.00 starting December 1, 2026.
-Output price (including thinking tokens) Not available $10.00 through November 30, 2026.
-$20.00 starting December 1, 2026.
-Context caching price Not available $0.10 through November 30, 2026.
-$0.20 starting December 1, 2026.
+Input price Not available $4.00
+Output price (including thinking tokens) Not available $20.00
+Context caching price Not available $0.20
 Grounding with Google Search* Not available 5,000 free search requests per month (shared across all Gemini 3 and newer models), then $14 per 1,000 requests (subject to a daily cap of 1,500 requests per day).
 Grounding with Google Maps Not available 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000 search queries.
 Gemini 4 Neon
@@ -42,6 +26,34 @@ Feature Free Tier Paid Tier, per 1M tokens in USD
 Input price Free of charge $1.50
 Output price (including thinking tokens) Free of charge $7.50
 Context caching price Free of charge $0.075
+Grounding with Google Search* Not available 5,000 free search requests per month (shared across all Gemini 3 and newer models), then $14 per 1,000 requests (subject to a daily cap of 1,500 requests per day).
+Grounding with Google Maps Not available 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000 search queries.
+Gemini 4 Live
+gemini-4-live
+Real-time multimodal audio model with fast default responses, optional configurable thinking levels, over 2,000 preset voices, and Proactive Video.
+Feature Free Tier Paid Tier, per 1M tokens in USD
+Input price Free of charge $0.75 (text)
+$3.00 or $0.005/min (audio)
+$1.00 or $0.002/min (image/video)
+Output price (including thinking tokens) Free of charge $4.50 (text)
+$12.00 or $0.018/min (audio)
+Grounding with Google Search* Supported 5,000 free search requests per month (shared across all Gemini 3 and newer models), then $14 per 1,000 requests (subject to a daily cap of 1,500 requests per day).
+Gemini 4 Live Translate
+gemini-4-live-translate
+Real-time speech-to-speech translation across more than 70 languages with faster startup, instant voice replication, and over 2,000 preset voices.
+Feature Free Tier Paid Tier, per 1M tokens in USD
+Input price Free of charge $3.50 or $0.0053/min* (audio)
+Output price Free of charge $21.00 or $0.0315/min* (audio)
+* Billing is based on total input and output audio token consumption, calculated at a rate of 25 tokens per second of audio, equating to an effective price of approximately $0.0368 per minute.
+Gemini 4 Argon
+gemini-4-argon
+Gemini 4 Argon (gemini-4-argon) is deprecated. Effective December 15, 2026, it will no longer be available to select in Google AI Studio. API requests to gemini-4-argon will automatically route to Gemini 4 Carbon (gemini-4-carbon) at Gemini 4 Carbon rates. For faster responses and lower per-turn token spend, consider Gemini 4 Neon (gemini-4-neon).
+Gemini 4 Argon is a deprecated Gemini 4 frontier reasoning model. Starting December 15, 2026, requests automatically route to Gemini 4 Carbon.
+Gemini 4 Argon is not available on the Free tier. Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding.
+Feature Free Tier Paid Tier, per 1M tokens in USD
+Input price Not available $4.00
+Output price (including thinking tokens) Not available $20.00
+Context caching price Not available $0.20
 Grounding with Google Search* Not available 5,000 free search requests per month (shared across all Gemini 3 and newer models), then $14 per 1,000 requests (subject to a daily cap of 1,500 requests per day).
 Grounding with Google Maps Not available 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000 search queries.
 Gemini 3.8 Flash
@@ -241,32 +253,6 @@ and $0.24 per 4K image
 Grounding with Google Search*** Not available**** 5,000 free search requests per month (shared across all Gemini 3 and newer models), then $14 per 1,000 requests (subject to a daily cap of 1,500 requests per day).
 * Image input is set at 560 tokens or $0.0011 per image.
 ** Image output is priced at $120 per 1,000,000 tokens. Output images from 1024x1024px (1K) and up to 2048x2048px (2K) consume 1120 tokens and are equivalent to $0.134 per image. Output images up to 4096x4096px (4K) consume 2000 tokens and are equivalent to $0.24 per image.
-Gemini 2.5 Pro
-gemini-2.5-pro
-Gemini 2.5 Pro (gemini-2.5-pro) is deprecated and is no longer available to select in Google AI Studio. Effective December 1, 2026, all API requests to gemini-2.5-pro will automatically route to Gemini 3.8 Flash (gemini-3.8-flash) and be billed at Gemini 3.8 Flash rates.
-Feature Free Tier Paid Tier, per 1M tokens in USD
-Input price Free of charge $1.25, prompts <= 200k tokens
-$2.50, prompts > 200k tokens
-Output price (including thinking tokens) Free of charge $10.00, prompts <= 200k tokens
-$15.00, prompts > 200k
-Context caching price Not available $0.125, prompts <= 200k tokens
-$0.25, prompts > 200k
-$4.50 / 1,000,000 tokens per hour (storage price)
-Grounding with Google Search Not available 1,500 RPD (free), then $35 / 1,000 grounded prompts
-Grounding with Google Maps Not available 10,000 RPD (free), then $25 / 1,000 grounded prompts
-Gemini 2.5 Flash
-gemini-2.5-flash
-Gemini 2.5 Flash (gemini-2.5-flash) is deprecated and is no longer available to select in Google AI Studio. Effective December 1, 2026, all API requests to gemini-2.5-flash will automatically route to Gemini 3.5 Flash-Lite (gemini-3.5-flash-lite) and be billed at Gemini 3.5 Flash-Lite rates.
-Our first hybrid reasoning model which supports a 1M token context window and has thinking budgets.
-Feature Free Tier Paid Tier, per 1M tokens in USD
-Input price Free of charge $0.30 (text / image / video)
-$1.00 (audio)
-Output price (including thinking tokens) Free of charge $2.50
-Context caching price Not available $0.03 (text / image / video)
-$0.1 (audio)
-$1.00 / 1,000,000 tokens per hour (storage price)
-Grounding with Google Search Free of charge, up to 500 RPD (limit shared with Flash-Lite RPD) 1,500 RPD (free, limit shared with Flash-Lite RPD), then $35 / 1,000 grounded prompts
-Grounding with Google Maps 500 RPD 1,500 RPD (free), then $25 / 1,000 grounded prompts
 Gemini 2.5 Flash-Lite
 gemini-2.5-flash-lite
 Feature Free Tier Paid Tier, per 1M tokens in USD
@@ -288,7 +274,7 @@ $12.00 (audio)
 Gemini 2.5 Flash Image (Nano Banana) 🍌
 gemini-2.5-flash-image
 Warning: Gemini 2.5 Flash Image (gemini-2.5-flash-image) is deprecated and will be shut down on March 15, 2027; migrate to Gemini 3.1 Flash Lite Image to avoid service disruption.
-Text input and output is priced the same as Gemini 2.5 Flash.
+Text output is priced at $2.50 per 1M tokens ($1.25 per 1M tokens for Batch and Flex, and $4.50 per 1M tokens for Priority).
 Feature Free Tier Paid Tier, per 1M tokens in USD
 Input price Not available $0.30 (text / image)
 Output price Not available $0.039 per image*
@@ -363,9 +349,11 @@ Custom Tools endpoint (Gemini 3.1 Pro Preview) Not available Same as Gemini 3.1 
 Agentic video understanding: When using agentic video understanding, token usage is variable based on the content loaded by the model rather than full video length. This typically results in up to 88% fewer input tokens for long-form video, though token counts depend on query complexity and dynamic sampling depth (which may exceed 1 FPS for detailed visual segments). See Agentic video understandin …
 Search Grounding rate limits: On the Gemini Developer API, Grounding with Google Search on Gemini 3 and newer models is subject to a default daily rate limit of 1,500 requests per day (RPD) per project across all paid tiers, resetting daily at midnight Pacific Time. For high-volume production workloads requiring higher daily limits, consider using Vertex AI, which provides a default quota of 1,000 …
 Gemini 4 Carbon
-Gemini 4 Argon
 Gemini 4 Neon
 Gemini 4 Hydrogen
+Gemini 4 Live
+Gemini 4 Live Translate
+Gemini 4 Argon
 Gemini 3.8 Flash
 Gemini 3.6 Flash
 Gemini 3.5 Transcribe Live
@@ -386,8 +374,6 @@ Gemini 3.8 Flash-Lite TTS
 Gemini 3.1 Flash TTS Preview
 Gemini 3 Flash Preview
 Gemini 3 Pro Image (Nano Banana Pro) 🍌
-Gemini 2.5 Pro
-Gemini 2.5 Flash
 Gemini 2.5 Flash-Lite
 Gemini 2.5 Flash Native Audio (Live API)
 Gemini 2.5 Flash Image (Nano Banana) 🍌

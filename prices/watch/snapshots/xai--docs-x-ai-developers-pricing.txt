@@ -77,7 +77,7 @@ Priority Processing gives text requests higher scheduling priority for lower lat
 Token pricing Standard rates 2x standard rates
 The 2x multiplier applies to all token types — input, output, cached, and reasoning. Prompt caching discounts are applied before the multiplier.
 Grok 4.7 Fast pricing (Cursor and Grok Build only)
-Grok 4.7 Fast is the same Grok 4.7 model served on faster infrastructure. It costs 2x the standard token rates, or 1.5x for long-context requests. It's available only in Cursor and Grok Build, and is billed through your plan there. It is not available on the public xAI API, and Grok Build's free tier does not include it.
+Grok 4.7 Fast is the same Grok 4.7 model served on faster infrastructure. It costs 2x the standard token rates, or 1.5x for long-context requests. It's available only in Cursor and Grok Build, and is billed through your plan there. It is not available on the public Grok API, and Grok Build's free tier does not include it.
 < 200k $4.00 / 1M $1.00 / 1M $12.00 / 1M
 ≥ 200k $6.00 / 1M $1.50 / 1M $18.00 / 1M
 Long-context rates apply once a request's prompt reaches 200k tokens. Cursor bills its own fast variant through your Cursor plan.
@@ -91,5 +91,5 @@ Collection storage $0.10 / GiB / day
 File downloads $0.20 / GiB downloaded
 Collection downloads $0.20 / GiB downloaded
 For violations that are caught before generation in the Responses API, we will charge a $0.05 usage guideline violation fee per request.
-Last updated: November 24, 2026
+Last updated: November 25, 2026
 Grok 4.7 Fast pricing (Cursor and Grok Build only)

@@ -1,18 +1,18 @@
 DeepSeek-V4.1-Flash（升级 1017）
-deepseek-v4.1-flash 模型高峰、空闲时段如下。实际费用以请求完成时间对应的计费时段为准。
+DeepSeek-V4.1-Flash 模型高峰、空闲时段如下。实际费用以请求完成时间对应的计费时段为准。
 高峰时段：北京时间周一至周五 09:00–12:00、14:00–18:00。
 输入长度 [0, 1024]
 6.00
 0.017
 1.20
 30.00
-doubao-seed-2.1-pro
+Doubao-Seed-2.1-pro
 输入长度 [0, 1024]
 6.00
 0.017
 1.20
 30.00
-doubao-seed-2.1-lite
+Doubao-Seed-2.1-lite
 输入长度 [0, 1024]
 0.80
 12.00
@@ -20,13 +20,13 @@ doubao-seed-2.1-lite
 0.16
 2.40
 2.70
-doubao-seed-2.1-turbo
+Doubao-Seed-2.1-turbo
 输入长度 [0, 256]
 3.00
 0.017
 0.60
 15.00
-doubao-seed-2.0-pro
+Doubao-Seed-2.0-pro
 输入长度 [0, 32]
 3.2
 0.017
@@ -42,7 +42,7 @@ doubao-seed-2.0-pro
 0.017
 1.92
 48.0
-doubao-seed-2.0-lite
+Doubao-Seed-2.0-lite
 输入长度 [0, 32]
 0.6
 9.0
@@ -64,7 +64,7 @@ doubao-seed-2.0-lite
 0.36
 5.4
 10.8
-doubao-seed-2.0-mini
+Doubao-Seed-2.0-mini
 输入长度 [0, 32]
 0.2
 3.0
@@ -98,22 +98,27 @@ doubao-seed-2.0-mini
 6.00
 1.20
 3.60
-glm-5.3-flash
-0.80
-0.017
-0.23
-2.80
-glm-5.2
+GLM-5.4
 8.00
 0.017
 2.00
 28.00
-kimi-k3.1-pro
+GLM-5.3-Flash
+0.80
+0.017
+0.23
+2.80
+GLM-5.2
+8.00
+0.017
+2.00
+28.00
+Kimi-K3.1-Pro
 13.00
 0.017
 1.30
 68.00
-deepseek-v4-1-flash
+DeepSeek-V4.1-Flash
 1.00
 0.017
 0.02
@@ -122,7 +127,7 @@ deepseek-v4-1-flash
 0.017
 0.04
 8.00
-deepseek-v4-1-flash 经济版
+DeepSeek-V4.1-Flash经济版
 0.80
 0.017
 0.016
@@ -131,30 +136,30 @@ deepseek-v4-1-flash 经济版
 0.017
 0.032
 6.40
-deepseek-v4-pro 正式版
+DeepSeek-V4-Pro正式版
 9.00
 0.017
 0.30
 27.00
-deepseek-v4-flash 正式版
+DeepSeek-V4-Flash正式版
 3.00
 0.017
 0.10
 9.00
 举例：请求输入 200K tokens，输出 14K tokens，满足 输入长度 (128, 256] 条件，模型输入输出 token 按照：输入 2.4 元/M token，输出 24 元/M token 单价计费。
-doubao-seed-2.1-lite
+Doubao-Seed-2.1-lite
 输入长度 [0, 1024]
 1.60
 24.00
 0.32
 4.80
 5.40
-doubao-seed-2.1-turbo
+Doubao-Seed-2.1-turbo
 输入长度 [0, 256]
 6.00
 1.20
 30.00
-doubao-seed-2.0-pro
+Doubao-Seed-2.0-pro
 输入长度 [0, 32]
 9.6
 1.92
@@ -167,7 +172,7 @@ doubao-seed-2.0-pro
 28.8
 5.76
 144.0
-doubao-seed-2.0-lite
+Doubao-Seed-2.0-lite
 输入长度 [0, 32]
 1.2
 18.0
@@ -186,7 +191,7 @@ doubao-seed-2.0-lite
 0.72
 10.8
 21.6
-doubao-seed-2.0-mini
+Doubao-Seed-2.0-mini
 输入长度 [0, 32]
 0.4
 6.0
@@ -205,24 +210,24 @@ doubao-seed-2.0-mini
 0.32
 4.8
 16.0
-doubao-seed-2.1-pro
+Doubao-Seed-2.1-pro
 输入长度 [0, 1024]
 3.00
 1.20
 15.00
-doubao-seed-2.1-lite
+Doubao-Seed-2.1-lite
 输入长度 [0, 1024]
 0.40
 6.00
 0.16
 2.40
 1.35
-doubao-seed-2.1-turbo
+Doubao-Seed-2.1-turbo
 输入长度 [0, 256]
 1.50
 0.60
 7.50
-doubao-seed-2.0-pro
+Doubao-Seed-2.0-pro
 输入长度 [0, 32]
 1.60
 0.64
@@ -235,7 +240,7 @@ doubao-seed-2.0-pro
 4.80
 1.92
 24.00
-doubao-seed-2.0-lite
+Doubao-Seed-2.0-lite
 输入长度 [0, 32]
 0.30
 4.50
@@ -251,7 +256,7 @@ doubao-seed-2.0-lite
 13.50
 0.36
 5.40
-doubao-seed-2.0-mini
+Doubao-Seed-2.0-mini
 输入长度 [0, 32]
 0.10
 1.50
@@ -270,37 +275,37 @@ doubao-seed-2.0-mini
 0.16
 2.40
 4.00
-deepseek-v4-1-flash
+DeepSeek-V4.1-Flash
 1.00
 0.02
 4.00
-deepseek-v4-pro 正式版
+DeepSeek-V4-Pro正式版
 4.50
 0.30
 13.50
-deepseek-v4-flash 正式版
+DeepSeek-V4-Flash正式版
 1.50
 0.10
 4.50
 在线推理（低优）的输入和输出 token 单价约为在线推理（常规）的 50%，缓存命中单价与在线推理（常规）相同。
-doubao-seed-2.1-pro
+Doubao-Seed-2.1-pro
 输入长度 [0, 1024]
 3.00
 1.20
 15.00
-doubao-seed-2.1-lite
+Doubao-Seed-2.1-lite
 输入长度 [0, 1024]
 0.40
 6.00
 0.16
 2.40
 1.35
-doubao-seed-2.1-turbo
+Doubao-Seed-2.1-turbo
 输入长度 [0, 256]
 1.50
 0.60
 7.50
-doubao-seed-2.0-pro
+Doubao-Seed-2.0-pro
 输入长度 [0, 32]
 1.6
 0.64
@@ -313,7 +318,7 @@ doubao-seed-2.0-pro
 4.8
 1.92
 24.0
-doubao-seed-2.0-lite
+Doubao-Seed-2.0-lite
 输入长度 [0, 32]
 0.3
 4.5
@@ -329,7 +334,7 @@ doubao-seed-2.0-lite
 13.5
 0.36
 5.4
-doubao-seed-2.0-mini
+Doubao-Seed-2.0-mini
 输入长度 [0, 32]
 0.1
 1.5
@@ -351,23 +356,23 @@ doubao-seed-2.0-mini
 0.60
 0.24
 1.80
-deepseek-v4-1-flash
+DeepSeek-V4.1-Flash
 1.00
 0.02
 4.00
-deepseek-v4-pro 正式版
+DeepSeek-V4-Pro正式版
 4.50
 0.30
 13.50
-deepseek-v4-flash 正式版
+DeepSeek-V4-Flash正式版
 1.50
 0.10
 4.50
-doubao-seed-2.0-pro 系列支持分段计费，即根据每次请求的输入及输出长度，采用不同 token 单价。
+Doubao-Seed-2.0-pro 系列支持分段计费，即根据每次请求的输入及输出长度，采用不同 token 单价。
 举例：当某次请求的输入长度为 200K，输出长度为 14K 时，满足 输入长度 (128, 256] 条件，模型产生的所有 token 按照：输入4.8 元/M token，输出 24.0 元/M token 单价计费。
-每条视频的价格可使用 Seedance 2.0 系列价格计算器 、Seedance 2.5 系列价格计算器 估算，也可参考下方 价格示例 了解典型场景的视频价格。
-Seedance 2.x
-Seedance 2.5
+每条视频的价格可使用 Doubao-Seedance-2.0 系列价格计算器 、Doubao-Seedance-2.5 系列价格计算器 估算，也可参考下方 价格示例 了解典型场景的视频价格。
+Seedance-2.x
+Doubao-Seedance-2.5
 480p、720p
 70.00
 42.00
@@ -377,11 +382,11 @@ Seedance 2.5
 4K
 31.00
 19.00
-Seedance 2.5 flash
+Doubao-Seedance-2.5-flash
 480p、720p
 46.00
 28.00
-Seedance 2.0
+Doubao-Seedance-2.0
 480p、720p
 46.00
 28.00
@@ -391,29 +396,29 @@ Seedance 2.0
 4K
 26.00
 16.00
-Seedance 2.0 fast
+Doubao-Seedance-2.0-fast
 480p、720p
 37.00
 22.00
-Seedance 2.0 mini
+Doubao-Seedance-2.0-mini
 480p、720p
 23.00
 14.00
 token 用量估算公式：(输入视频时长+输出视频时长) × 输出视频的宽 × 输出视频的高 × 输出视频的帧率/1024，该计算结果为估算值，准确 token 用量以调用 API 后返回的 usage.completion_tokens 字段为准。
-Seedance 2.5 样片（Draft）模式 包含两步任务，每个任务独立计费：
+Doubao-Seedance-2.5 样片（Draft）模式 包含两步任务，每个任务独立计费：
 Step 1：生成 Draft 视频，按 480p 视频计费。
 Step 2：基于 Draft 生成正式视频，按目标分辨率计费：
 token 单价根据 Step 1 是否包含输入视频确定。
 计算 token 用量时，输入视频时长按 Step 1 的输入视频计算，Draft 视频不计入。
-对于 Seedance 2.0 系列、Seedance 2.5 系列模型，当输入包含视频时，存在最低 token 用量限制：
-最低 token 用量与分辨率、宽高比、视频输出时长有关，可查询 Seedance 2.0 系列最低 token 用量表格（估算值） 、Seedance 2.5 系列最低 token 用量表格（估算值） 或使用 Seedance 2.0 系列价格计算器 、Seedance 2.5 系列价格计算器 估算视频任务的最低 token 用量，准确用量以调用 API 后返回的 usage.completion_tokens 字段为准。
-Seedance 2.5 系列
+对于 Doubao-Seedance-2.0 系列、Doubao-Seedance-2.5 系列模型，当输入包含视频时，存在最低 token 用量限制：
+最低 token 用量与分辨率、宽高比、视频输出时长有关，可查询 Doubao-Seedance-2.0 系列最低 token 用量表格（估算值） 、Doubao-Seedance-2.5 系列最低 token 用量表格（估算值） 或使用 Doubao-Seedance-2.0 系列价格计算器 、Doubao-Seedance-2.5 系列价格计算器 估算视频任务的最低 token 用量，准确用量以调用 API 后返回的 usage.completion_tokens 字段为准。
+Doubao-Seedance-2.5 系列
 以下价格均按 16:9、输出视频时长 5 秒估算。
 480p
 720p
 1080p
 4K
-Seedance 2.5
+Doubao-Seedance-2.5
 3.36
 7.56
 18.71
@@ -422,18 +427,18 @@ Seedance 2.5
 1.51
 3.74
 6.03
-Seedance 2.5 flash
+Doubao-Seedance-2.5-flash
 2.21
 4.97
 0.44
 0.99
-Seedance 2.0 系列
+Doubao-Seedance-2.0 系列
 以下价格均按 16:9、输出视频时长 5 秒估算。
 480p
 720p
 1080p
 4K
-Seedance 2.0
+Doubao-Seedance-2.0
 2.31
 4.97
 12.39
@@ -442,43 +447,50 @@ Seedance 2.0
 0.99
 2.48
 5.05
-Seedance 2.0 fast
+Doubao-Seedance-2.0-fast
 1.86
 4.00
 0.37
 0.80
-Seedance 2.0 mini
+Doubao-Seedance-2.0-mini
 1.16
 2.48
 0.23
 0.50
-doubao-seedream-5-5
+Doubao-Seedream-5.5
 0.05
 P ≤ 2.61M：0.13
 2.61M < P ≤ 4.63M：0.23
 4.63M < P ≤ 8.30M：0.52
-doubao-seedream-5-0-pro
+Doubao-Seedream-5.0-pro
 第 2 张起：0.02
 P ≤ 2.61M：0.30
 P > 2.61M：0.60
 P ≤ 2.61M：0.15
 P > 2.61M：0.30
-doubao-seedream-5-0-flash
+Doubao-Seedream-5.0-flash
 0.12
-doubao-seedream-4-0
+Doubao-Seedream-4.0
 0.20
-Seedream 5.5 / 5.0 pro 图层拆分场景，单次请求中的每个图层可能归属不同分辨率档位，按实际生成情况计费。
-Seedream 4.0 组图场景，按实际生成的图片数量计费。
+Doubao-Seedream-5.5 / Doubao-Seedream-5.0-pro 图层拆分场景，单次请求中的每个图层可能归属不同分辨率档位，按实际生成情况计费。
+Doubao-Seedream-4.0 组图场景，按实际生成的图片数量计费。
+doubao-seed-audio-1-5
+1.00
+6.00
+4.00
+0.35
+音频计费用量以响应中的 usage.duration_ms 为准，该字段表示模型原始输出的音频时长。倍速不影响计费时长，例如模型原始生成 1 分钟音频，调用时配置 2 倍速，实际输出音频为 0.5 分钟，仍按 1 分钟计费。
+音频分轨按每条实际输出音轨分别计费；复合轨视为 1 条输出音轨，不按其包含的音频类别数重复计费。
 3D 生成模型
 产物（3D 文件）
-doubao-seed3d-2.0
+Doubao-Seed3D-2.0
 带纹理和 PBR 材质的 3D 模型文件
 2.40
 30K token / 次 * 80 元/M token
-Hyper3d-Gen2
+Hyper3D-Gen2
 1.80
 30K token / 次 * 60 元/M token
-Hitem3d-2.0
+Hitem3D-2.0
 5.80
 72.5K token / 次 * 80 元/M token
 10.15
@@ -488,7 +500,7 @@ Hitem3d-2.0
 13.05
 163.125K token / 次 * 80 元/M token
 按成功输出 3D 文件数计费。
-Hyper3d-Gen2 模型提供优惠资源包，购买链接：影眸大模型服务资源包
+Hyper3D-Gen2 模型提供优惠资源包，购买链接：影眸大模型服务资源包
 3M token：150元，可生成 100次，平均 1.5 元/次。
 30M token：1000元，可生成 1000次，平均 1 元/次。
 0.70
@@ -505,7 +517,7 @@ doubao-seed-2.0-mini
 15
 10
 20
-doubao-seed-2.0-lite
+Doubao-Seed-2.0-lite
 输入长度 [0, 32]
 1.20
 18.00
@@ -518,7 +530,7 @@ doubao-seed-2.0-lite
 3.60
 54.00
 21.60
-doubao-seed-2.0-mini
+Doubao-Seed-2.0-mini
 输入长度 [0, 32]
 0.40
 6.00
@@ -531,7 +543,7 @@ doubao-seed-2.0-mini
 1.60
 24.00
 16.00
-doubao-seed-2.0-lite
+Doubao-Seed-2.0-lite
 输入长度 [0, 32]
 1.20
 18.00
@@ -550,7 +562,7 @@ doubao-seed-2.0-lite
 0.72
 10.80
 21.60
-doubao-seed-2.0-mini
+Doubao-Seed-2.0-mini
 输入长度 [0, 32]
 0.40
 6.00
@@ -609,9 +621,9 @@ visual_search：0.02 元/次
 200 元/月
 500 元/月
 1000 元/月
-最近更新时间：2026.11.26 19:19:26
-Seedance 2.5 系列
-Seedance 2.0 系列
+最近更新时间：2026.12.05 12:28:13
+Doubao-Seedance-2.5 系列
+Doubao-Seedance-2.0 系列
 3D 生成模型
 7x24小时专业工程师品质服务
 电话：400-034-7888
@@ -619,5 +631,5 @@ Seedance 2.0 系列
 京公网安备11010802032137号
 京ICP备20018813号-3
 增值电信业务经营许可证京B2-20202418，A2.B1.B2-20202637
-网络文化经营许可证：京网文（2023）4872-140号
+网络文化经营许可证：京网文〔2026〕5098-163号
 域名注册服务机构许可：京D3-20250002

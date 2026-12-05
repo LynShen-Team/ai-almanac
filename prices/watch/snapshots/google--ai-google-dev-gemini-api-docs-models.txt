@@ -11,16 +11,24 @@ Gemini 4 Hydrogen
 Model code gemini-4-hydrogen
 Context 1M tokens
 Max output 64K / 1M tokens
-Gemini 4 Argon
-Our efficient Gemini 4 frontier reasoning model, delivering faster responses and lower token spend per turn compared to Gemini 4 Carbon across complex coding, agentic, math, and science tasks.
-Model code gemini-4-argon
-Context 1M tokens
-Max output 64K / 1M tokens
+Gemini 4 Live
+Real-time multimodal audio model with fast default responses, optional configurable thinking levels, over 2,000 expressive voices, and Proactive Video.
+Model code gemini-4-live
+Context 128K tokens
+Max output 64K tokens
+Gemini 4 Live Translate
+Real-time speech-to-speech translation across 70+ languages, starting in under two seconds with instant voice replication or over 2,000 preset voices.
+Model code gemini-4-live-translate
+Context 16K tokens
+Max output 32K tokens
 All Gemini 4 models
+gemini-4-argon is deprecated. Effective December 15, 2026, it will no longer be available to select in Google AI Studio. API requests to gemini-4-argon will automatically route to gemini-4-carbon at Gemini 4 Carbon rates. Update your model string to gemini-4-carbon, or use gemini-4-neon for faster responses. Review the Gemini 4 Carbon migration guide or the Gemini 4 Neon migration guide before Dec …
 Gemini 4 Carbon gemini-4-carbon
 Gemini 4 Neon gemini-4-neon
 Gemini 4 Hydrogen gemini-4-hydrogen
-Gemini 4 Argon gemini-4-argon
+Gemini 4 Argon (Deprecated) gemini-4-argon
+Gemini 4 Live gemini-4-live
+Gemini 4 Live Translate gemini-4-live-translate
 Gemini 3
 spark Gemini 3.8 Flash
 settings_voice Gemini 3.8 Live
@@ -40,9 +48,9 @@ movie_filter Genie 4
 Stream real-time, steerable 24 fps interactive worlds with synchronized 48 kHz stereo audio over WebRTC and WebSockets.
 spark Gemini 3 Flash
 translate Gemini 3.5 Live Translate
-Low-latency, real-time speech to speech translation model that supports 70+ languages.
+Previous-generation real-time speech-to-speech translation model. We recommend updating to Gemini 4 Live Translate.
 settings_voice Gemini 3.1 Flash Live
-Legacy Live API preview model. We recommend updating to Gemini 3.8 Live.
+Legacy Live API preview model. We recommend updating to Gemini 4 Live.
 graphic_eq Gemini 3.1 Flash TTS
 Legacy TTS preview model. We recommend updating to Gemini 3.8 Flash TTS or Gemini 3.8 Flash-Lite TTS.
 All Gemini 3 models
@@ -68,8 +76,7 @@ Gemini 3.5 Live Translate gemini-3.5-live-translate-preview
 Gemini 3.1 Flash Live gemini-3.1-flash-live-preview
 Gemini 3.1 Flash TTS gemini-3.1-flash-tts-preview
 Gemini 2.5 Flash
-gemini-2.5-flash is deprecated and is no longer available to select in Google AI Studio (API access to the 2.5 models is limited to existing users). Effective December 1, 2026, all API requests to gemini-2.5-flash will automatically route to gemini-3.5-flash-lite. Update your model string to gemini-3.5-flash-lite and review the Gemini 3.5 Flash-Lite migration guide before December 1, 2026.
-Gemini 2.5 Flash Our best price-performance model for low-latency, high-volume tasks that require reasoning. gemini-2.5-flash
+gemini-2.5-flash is deprecated and no longer available to select in Google AI Studio. API requests to gemini-2.5-flash automatically route to its replacement, gemini-3.5-flash-lite. Update your model string to gemini-3.5-flash-lite and review the Gemini 3.5 Flash-Lite migration guide.
 Nano Banana State-of-the-art native image generation and editing designed for fast, creative workflows. gemini-2.5-flash-image
 Gemini 2.5 Flash Live Optimized for real-time conversational agents with sub-second native audio streaming. gemini-2.5-flash-native-audio-preview-12-2025
 Gemini 2.5 Flash TTS Controllable text-to-speech audio generation with fine control over style and pacing. gemini-2.5-flash-preview-tts
@@ -77,14 +84,15 @@ Gemini 2.5 Flash-Lite
 To ensure reliable performance for everyone, we are limiting access to the 2.5 models to users who have actively used them in the past. gemini-2.5-flash-lite is not deprecated and will continue to be served until further notice through the API. For any new projects, use our latest models: Gemini 4 Hydrogen or 3.5 Flash-Lite. This helps us maintain sufficient capacity for both ongoing legacy workfl …
 Gemini 2.5 Flash-Lite The fastest and most budget-friendly multimodal model in the 2.5 family. gemini-2.5-flash-lite
 Gemini 2.5 Pro
-gemini-2.5-pro is deprecated and is no longer available to select in Google AI Studio (API access to the 2.5 models is limited to existing users). Effective December 1, 2026, all API requests to gemini-2.5-pro will automatically route to gemini-3.8-flash. Update your model string to gemini-3.8-flash and review the Gemini 3.8 Flash migration guide before December 1, 2026.
-Gemini 2.5 Pro Our most advanced model for complex tasks, featuring deep reasoning and coding capabilities in the 2.5 family. gemini-2.5-pro
+gemini-2.5-pro is deprecated and no longer available to select in Google AI Studio. API requests to gemini-2.5-pro automatically route to its replacement, gemini-3.8-flash. Update your model string to gemini-3.8-flash and review the Gemini 3.8 Flash migration guide.
 Gemini 2.5 Pro TTS High-fidelity speech synthesis optimized for quality in structured workflows like podcasts and audiobooks. gemini-2.5-pro-preview-tts
-Gemini 3.8 Live The default option for most low-latency voice agent experiences and real-time dialogue without reasoning delays. gemini-3.8-live
-Gemini 3.8 Live Extended Thinking Our high-reasoning audio-to-audio model, recommended when higher background reasoning is required during live interactions. gemini-3.8-live-extended-thinking
+Gemini 4 Live Unified real-time multimodal audio model with fast default responses, configurable thinking levels, over 2,000 expressive voices, and Proactive Video. gemini-4-live
+Gemini 4 Live Translate Real-time speech-to-speech translation across 70+ languages, starting in under two seconds with instant voice replication or over 2,000 preset voices. gemini-4-live-translate
+Gemini 3.8 Live Previous-generation Live API model for low-latency voice agent experiences. We recommend updating to Gemini 4 Live. gemini-3.8-live
+Gemini 3.8 Live Extended Thinking Previous-generation Live API model with background reasoning for voice interactions. We recommend updating to Gemini 4 Live. gemini-3.8-live-extended-thinking
 Gemini 3.8 Flash TTS Flagship creative text-to-speech model for studio-grade voice fidelity, expressive acting, and regional dialects across 130 languages. gemini-3.8-flash-tts
 Gemini 3.8 Flash-Lite TTS Fast, cost-efficient text-to-speech model built for high-throughput production workloads across 101 languages. gemini-3.8-flash-lite-tts
-Gemini 3.1 Flash Live Legacy audio-to-audio preview model. We recommend updating to Gemini 3.8 Live. gemini-3.1-flash-live-preview
+Gemini 3.1 Flash Live Legacy audio-to-audio preview model. We recommend updating to Gemini 4 Live. gemini-3.1-flash-live-preview
 Gemini 3.1 Flash TTS Legacy text-to-speech preview model. We recommend updating to Gemini 3.8 Flash TTS or Gemini 3.8 Flash-Lite TTS. gemini-3.1-flash-tts-preview
 Gemini 2.5 Flash Live Our flagship Live API model for low-latency, bidirectional voice and video agents with native audio reasoning. gemini-2.5-flash-native-audio-preview-12-2025
 Gemini 2.5 Flash TTS Fast and controllable text-to-speech for low-latency, cost-efficient applications and real-time assistants. gemini-2.5-flash-preview-tts

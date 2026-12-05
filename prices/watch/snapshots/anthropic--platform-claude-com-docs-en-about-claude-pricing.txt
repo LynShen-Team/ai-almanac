@@ -163,17 +163,17 @@ All other models 0.1x See Model pricing
 For Claude 4.6 and later models, specifying US-only inference through the inference_geo parameter incurs a 1.1x multiplier on all token pricing categories, including input tokens, output tokens, cache writes, and cache reads. On Claude Haiku 5.5, the multiplier also applies to the higher prices for prompts over 100,000 tokens (see Long context pricing). Global routing (the default) uses standard p …
 Whether the 1.1x multiplier applies depends on the platform:
 Models earlier than Claude 4.6 don’t support the inference_geo parameter and always use standard pricing. On these models, a request that includes the parameter returns a 400 error.
-Fast mode provides up to 2.5x higher output tokens per second at premium pricing. It is available for Claude Fable 5.2, Claude Opus 5.5, Claude Opus 5, and Claude Opus 4.8. Fast mode is in research preview for Claude Opus 5 and deprecated for Claude Opus 4.8.
+Fast mode provides up to 2.5x higher output tokens per second at premium pricing. It is available for Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, and Claude Opus 5. Fast mode is in research preview for Claude Opus 5.
 Fast mode pricing applies across the full context window, including requests over 200k input tokens.
 Fast mode is available on the Claude API (first-party). For Claude Opus 5.5, it is also available on Claude Models on Google Cloud (Anthropic managed) and on Claude in Microsoft Foundry for deployments hosted on Azure.
 Fast mode for Claude Fable 5.2 is also available on Claude Models on Google Cloud (Anthropic managed).
 Fast mode for Claude Fable 5.2 is also available on Claude Models on Google Cloud (Google managed). Google Cloud sets its prices there. See Cloud platform pricing.
 Fast mode for Claude Fable 5.2 is also available on Claude in Microsoft Foundry for deployments hosted on Anthropic. See Claude in Microsoft Foundry pricing.
-Fast mode is also available for Claude Mythos 5.2 on the Claude API. Availability of fast mode lists every platform where Claude Mythos 5.2 has fast mode.
+Availability of fast mode lists every platform where Claude Mythos 5.2 has fast mode.
 Claude Fable 5.2 $16 USD / MTok $80 USD / MTok
 Claude Mythos 5.2 $16 USD / MTok $80 USD / MTok
 Claude Opus 5.5 $8 USD / MTok $40 USD / MTok
-Claude Opus 5 / Claude Opus 4.8 $10 USD / MTok $50 USD / MTok
+Claude Opus 5 $10 USD / MTok $50 USD / MTok
 The Batch API allows asynchronous processing of large volumes of requests with a 50 percent discount on both input and output tokens.
 Claude Fable 5.2
 $4 / MTok
@@ -332,3 +332,4 @@ Output tokens 15,000 × $20 USD / 1,000,000 $0.30 USD
 Session runtime 1.0 hour × $0.08 USD $0.08 USD
 Total $0.428 USD
 Tokens are pieces of text that models process. How many tokens the same text produces depends on the model’s tokenizer, the language, and the type of content. Claude 4.7 and later models and Claude Mythos Preview (claude-mythos-preview) use a newer tokenizer that produces approximately 30 percent more tokens for the same text than earlier models. To see how many tokens a request uses on a specific …
+Buy credits on the Billing page (platform.claude.com/spending/billing) in the Claude Console. The minimum purchase is $5 USD.
