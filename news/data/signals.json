@@ -227,6 +227,23 @@
  ],
  "posts": [
   {
+   "id": "news:discussion:ef2be13a4c",
+   "type": "discussion",
+   "title": "My OpenAI Dot made a discovery without me asking",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-05T00:32:42Z",
+   "source_url": "https://news.ycombinator.com/item?id=50768834",
+   "source": "hacker-news",
+   "class": "forum",
+   "seen_at": "2026-12-05T01:49:22Z",
+   "metrics": {
+    "points": 92,
+    "comments": 21,
+    "link": "https://echo.ls/dots-cwc/"
+   }
+  },
+  {
    "id": "news:article:8f7267cc79",
    "type": "article",
    "title": "OpenAI’s annualized revenue reportedly hovers at $50B",
@@ -483,6 +500,22 @@
     "points": 60,
     "comments": 46,
     "link": "https://futurism.com/artificial-intelligence/openai-financial-trouble"
+   }
+  },
+  {
+   "id": "news:discussion:4faa6c040a",
+   "type": "discussion",
+   "title": "qwen4-35B-A3B 出来了，要不要本地部署？",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-04T03:39:23Z",
+   "source_url": "https://www.v2ex.com/t/1262112",
+   "source": "v2ex",
+   "class": "forum",
+   "seen_at": "2026-12-05T01:49:28Z",
+   "metrics": {
+    "replies": 20,
+    "node": "localllm"
    }
   },
   {
@@ -4564,5 +4597,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-05T01:34:38Z"
+ "updated_at": "2026-12-05T01:49:45Z"
 }
