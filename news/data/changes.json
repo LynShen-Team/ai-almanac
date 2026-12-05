@@ -1,10 +1,115 @@
 {
  "schema": "https://loop.firmiana.si/news/v1/news.schema.json",
  "version": 1,
- "generated_at": "2026-12-04T23:42:34Z",
+ "generated_at": "2026-12-05T00:12:40Z",
  "license": "CC-BY-4.0",
  "description": "Recorded change log (prices and plans), newest first. Seeded from git history after cc6bbb4.",
  "items": [
+  {
+   "id": "prices:price-change:openrouter/deepseek/deepseek-v4-pro:2026-12-05T00:12:40Z",
+   "type": "price-change",
+   "title": "OpenRouter: DeepSeek V4 Pro 0423 price changed",
+   "title_zh": "OpenRouter：DeepSeek V4 Pro 0423 调价",
+   "summary": "input $0.62544 → $0.6153 (per 1M tokens).",
+   "summary_zh": "输入 $0.62544 → $0.6153（每百万 token）。",
+   "provider": "openrouter",
+   "published_at": "2026-12-05T00:12:40Z",
+   "source_url": "https://openrouter.ai/deepseek/deepseek-v4-pro",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "platform",
+    "model": "openrouter/deepseek/deepseek-v4-pro",
+    "old": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.62544,
+     "output": 1.5075,
+     "cache_read": 0.22,
+     "cache_write": null
+    },
+    "new": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.6153,
+     "output": 1.5075,
+     "cache_read": 0.22,
+     "cache_write": null
+    }
+   }
+  },
+  {
+   "id": "prices:price-change:openrouter/qwen/qwen3.6-35b-a3b:2026-12-05T00:12:40Z",
+   "type": "price-change",
+   "title": "OpenRouter: Qwen3.6 35B A3B price changed",
+   "title_zh": "OpenRouter：Qwen3.6 35B A3B 调价",
+   "summary": "input $0.12 → $0.117, output $0.9 → $0.875, cache read $0.108 → $0.105 (per 1M tokens).",
+   "summary_zh": "输入 $0.12 → $0.117，输出 $0.9 → $0.875，缓存读取 $0.108 → $0.105（每百万 token）。",
+   "provider": "openrouter",
+   "published_at": "2026-12-05T00:12:40Z",
+   "source_url": "https://openrouter.ai/qwen/qwen3.6-35b-a3b",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "platform",
+    "model": "openrouter/qwen/qwen3.6-35b-a3b",
+    "old": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.12,
+     "output": 0.9,
+     "cache_read": 0.108,
+     "cache_write": null
+    },
+    "new": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.117,
+     "output": 0.875,
+     "cache_read": 0.105,
+     "cache_write": null
+    }
+   }
+  },
+  {
+   "id": "prices:price-change:openrouter/tencent/hy4:2026-12-05T00:12:40Z",
+   "type": "price-change",
+   "title": "OpenRouter: Hy4 price changed",
+   "title_zh": "OpenRouter：Hy4 调价",
+   "summary": "input $0.417 → $0.834, output $1.2505 → $2.501, cache read $0.021 → $0.042 (per 1M tokens).",
+   "summary_zh": "输入 $0.417 → $0.834，输出 $1.2505 → $2.501，缓存读取 $0.021 → $0.042（每百万 token）。",
+   "provider": "openrouter",
+   "published_at": "2026-12-05T00:12:40Z",
+   "source_url": "https://openrouter.ai/tencent/hy4",
+   "links": [],
+   "status": "confirmed",
+   "metrics": {
+    "scope": "platform",
+    "model": "openrouter/tencent/hy4",
+    "old": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.417,
+     "output": 1.2505,
+     "cache_read": 0.021,
+     "cache_write": null
+    },
+    "new": {
+     "tier": "standard",
+     "region": null,
+     "currency": "USD",
+     "input": 0.834,
+     "output": 2.501,
+     "cache_read": 0.042,
+     "cache_write": null
+    }
+   }
+  },
   {
    "id": "prices:price-change:openrouter/deepseek/deepseek-v4-pro:2026-12-04T23:42:34Z",
    "type": "price-change",
