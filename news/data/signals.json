@@ -227,6 +227,18 @@
  ],
  "posts": [
   {
+   "id": "news:sdk-release:6c98966547",
+   "type": "sdk-release",
+   "title": "b13005",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-05T10:59:45Z",
+   "source_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13005",
+   "source": "llama-cpp-releases",
+   "class": "official",
+   "seen_at": "2026-12-05T11:04:35Z"
+  },
+  {
    "id": "news:article:2c050f4cea",
    "type": "article",
    "title": "Fantastic ML Discoveries and Where to Find Them",
@@ -4936,5 +4948,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-05T10:49:59Z"
+ "updated_at": "2026-12-05T11:04:39Z"
 }
