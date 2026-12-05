@@ -3150,9 +3150,9 @@ models:
       output: [text]
     prices:
       - currency: USD
-        input: 0.095
-        output: 0.71
-        cache_read: 0.085
+        input: 0.102
+        output: 0.765
+        cache_read: 0.092
     sources:
       pricing: https://openrouter.ai/qwen/qwen3.6-35b-a3b
     verified: 2026-12-05
