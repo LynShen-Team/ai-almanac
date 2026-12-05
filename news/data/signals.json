@@ -539,6 +539,22 @@
    }
   },
   {
+   "id": "news:discussion:40b14f406f",
+   "type": "discussion",
+   "title": "Gemini 4 Neon 项目实战体验",
+   "summary": null,
+   "provider": null,
+   "published_at": "2026-12-04T09:46:22Z",
+   "source_url": "https://www.v2ex.com/t/1262249",
+   "source": "v2ex",
+   "class": "forum",
+   "seen_at": "2026-12-05T09:34:21Z",
+   "metrics": {
+    "replies": 20,
+    "node": "programmer"
+   }
+  },
+  {
    "id": "news:article:34d20fabaa",
    "type": "article",
    "title": "BAIR at NeurIPS 2026",
@@ -4920,5 +4936,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-05T09:19:42Z"
+ "updated_at": "2026-12-05T09:34:46Z"
 }
