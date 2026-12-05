@@ -227,6 +227,18 @@
  ],
  "posts": [
   {
+   "id": "news:release-note:433cf9ba10",
+   "type": "release-note",
+   "title": "Context API: two new result statuses and a time budget for the whole request",
+   "summary": null,
+   "provider": "perplexity",
+   "published_at": "2026-12-05T14:19:27Z",
+   "source_url": "https://docs.perplexity.ai/changelog/changelog",
+   "source": "perplexity-changelog",
+   "class": "official",
+   "seen_at": "2026-12-05T14:19:29Z"
+  },
+  {
    "id": "news:sdk-release:6c98966547",
    "type": "sdk-release",
    "title": "b13005",
@@ -4948,5 +4960,5 @@
    "date_only": true
   }
  ],
- "updated_at": "2026-12-05T14:04:44Z"
+ "updated_at": "2026-12-05T14:19:46Z"
 }
